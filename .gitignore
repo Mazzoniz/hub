@@ -1,0 +1,9 @@
+# Cópia pessoal com os dados da planilha — não vai para o GitHub
+*com meus dados*.html
+
+# Backups baixados pelo programa
+backup-gastos-*.json
+
+# Arquivos locais
+.claude/
+.build/
