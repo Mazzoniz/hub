@@ -54,6 +54,9 @@ body.aberto .item h2,body.dentro .item h2{opacity:.13}
 .cheio b{font-variant-numeric:tabular-nums}
 .cheio:disabled{opacity:.45;cursor:not-allowed}
 #qtdSacola{position:absolute;top:-4px;right:-4px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:#e01e37;color:#fff;font:700 14px/24px "Instrument Sans",sans-serif;text-align:center}
+#btSacola.amei:has(em:not([hidden])) svg{fill:#e01e37;stroke:#e01e37}
+.cartao img[data-mini]{opacity:0}
+#sorte{margin:2px 0 0}
 #btSacola.pula{animation:pula .5s var(--molde)}
 @keyframes pula{35%{transform:scale(1.25)}}
 #dica{position:fixed;inset:auto 0 calc(var(--sb) + 70px);text-align:center;font-weight:700;font-size:14px;margin:0;pointer-events:none;opacity:0;transition:opacity .4s}

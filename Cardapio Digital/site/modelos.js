@@ -61,7 +61,7 @@ function grao(rx, ry) { // relevo fino, compartilhado
     x.putImageData(d, 0, 0); return c; })();
   const t = new T.CanvasTexture(graoC); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx, ry); return t;
 }
-const mat = (cor, o = {}) => new (o.clearcoat || o.sheen ? T.MeshPhysicalMaterial : T.MeshStandardMaterial)({ color: cor, roughness: .6, ...o });
+const mat = (cor, o = {}) => new ('clearcoat' in o ? T.MeshPhysicalMaterial : T.MeshStandardMaterial)({ color: cor, roughness: .6, ...o });
 const pint = (o = {}) => mat('#fff', { vertexColors: true, ...o });
 const vidro = () => new T.MeshPhysicalMaterial({ color: '#fff', roughness: .04, metalness: 0, transparent: true, opacity: .2, envMapIntensity: 2.2, depthWrite: false, clearcoat: 1, side: T.DoubleSide });
 function M(g, m, sombra = true) { const o = new T.Mesh(g, m); o.castShadow = sombra; o.receiveShadow = true; return o; }
@@ -303,6 +303,7 @@ const MODELOS = {
     return { inclina: 0, altura: 2.6, meio: 0, larg: 2.6, plano: true, partes: [P('foto', '', G(o), { sempre: true })] };
   }
 };
+window.KIT = { T, PI, V, rnd, entre, fbm, molda, normais, tom, torno, tornoReto, disco, tubo, caixa, tela, grao, mat, pint, vidro, M, G, copias, doLista, folha, morangoMeio, P, copo, canudo, MODELOS, CONF };
 window.NOMES_MODELOS = { burger: 'Hambúrguer', frango: 'Sanduíche de frango', dog: 'Cachorro-quente', pizza: 'Pizza', fritas: 'Batata frita', shake: 'Milk-shake', acai: 'Açaí', donut: 'Rosquinha', limonada: 'Copo de suco', lata: 'Lata' };
 
 // Monta um produto pronto para animar
@@ -310,9 +311,9 @@ window.criaModelo = p => {
   sem = 7; const m = (MODELOS[p.foto ? 'foto' : p.modelo] || MODELOS.foto)(p), raiz = new T.Group(), giro = new T.Group(), corpo = new T.Group(); raiz.add(giro); giro.add(corpo);
   m.pilha = m.partes.some(q => q.h);
   for (const q of m.partes) { q.v = q.off ? 0 : 1; q.alvo = q.v; q.vel = 0; corpo.add(q.obj); if (q.vidro) q.obj.traverse(o => o.renderOrder = 3); if (q.sub) q.sub.forEach(o => o.userData.s = o.scale.x); }
-  if (m.pilha) { m.larg = 2.35; }
+  if (m.pilha) m.larg ||= 2.35;
   const chao = new T.Mesh(new T.CircleGeometry(4, 40).rotateX(-PI / 2), new T.ShadowMaterial({ opacity: .26, depthWrite: false })); chao.receiveShadow = true; giro.parent.add(chao);
-  for (const q of m.partes) { q.obj.position.set(0, 0, 0); const b = new T.Box3().setFromObject(q.obj); q.c = b.isEmpty() ? V(0, 0, 0) : b.getCenter(V(0, 0, 0)); }
+  for (const q of m.partes) { q.obj.position.set(0, 0, 0); const b = new T.Box3().setFromObject(q.obj); q.c = b.isEmpty() ? V(0, 0, 0) : b.getCenter(V(0, 0, 0)); q.w = b.isEmpty() ? 0 : (b.max.x - b.min.x) / 2; }
   Object.assign(m, { raiz, giro, corpo, chao, abre: 0, sel: {} });
   m.pos = (dt) => {
     let y = 0; const e = m.abre, por = Object.fromEntries(m.partes.map(q => [q.id, q])), n = m.partes.filter(q => q.h && q.alvo).length;
@@ -320,12 +321,12 @@ window.criaModelo = p => {
       if (dt) { q.vel += ((q.alvo - q.v) * 190 - q.vel * 19) * dt; q.v += q.vel * dt; } else { q.v = q.alvo; q.vel = 0; }
       const v = Math.max(0, q.v), o = q.obj, fora = 1 - Math.min(1, v); o.visible = v > .02;
       if (q.sub) { for (const s of q.sub) { s.visible = v > .02; s.scale.setScalar(Math.max(.001, v)); } continue; }
-      if (q.h) { o.position.set(fora * 1.9, y + fora * .5, 0); y += q.h * v + e * .22 * Math.min(1, v); }
+      if (q.h) { o.position.set(fora * 1.9, y + fora * .5, 0); y += q.h * v + e * (m.vao || .22) * Math.min(1, v); }
       else { let cai = 0; if (q.cai) cai = (1 - Math.min(1, por[q.cai[0]].v)) * q.cai[1]; o.position.set(q.pos[0] + q.ex[0] * e + fora * 1.4, q.pos[1] + q.ex[1] * e + fora * .5 - cai, q.pos[2] + q.ex[2] * e); }
       o.scale.setScalar(Math.max(.001, Math.min(1.06, v)));
     }
     m.topo = m.pilha ? y : m.altura; const meio = m.pilha ? y / 2 : m.meio + (m.exAlt ? (m.exAlt - m.altura) * .22 * e : 0);
-    corpo.position.y = -meio; chao.position.y = -meio - .01 + (m.pilha ? 0 : e * Math.min(0, ...m.partes.map(q => q.ex[1])) ) + (p.modelo == 'donut' && !p.foto ? -.44 : p.modelo == 'dog' && !p.foto ? -.4 : 0); chao.visible = !m.plano;
+    corpo.position.y = -meio; chao.position.y = -meio - .01 + (m.pilha ? 0 : e * Math.min(0, ...m.partes.map(q => q.ex[1])) ) + (p.foto ? 0 : p.modelo == 'donut' ? -.44 : p.modelo == 'dog' ? -.4 : m.piso || 0); chao.visible = !m.plano;
     m.alt = m.pilha ? y + .25 : mix(m.altura, m.exAlt || m.altura, e); m.largo = m.larg * (1 + e * (p.modelo == 'pizza' ? .28 : 0));
   };
   // aplica as escolhas do cliente

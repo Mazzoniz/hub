@@ -12,11 +12,19 @@ Site de cardápio que rola como o TikTok: um produto por tela, em 3D, com visual
 - `site/painel.js`: painel do dono (endereço do site com `#painel` no final)
 - `site/estilo.css`, `site/fontes/`, `site/lib/`: visual, letras e bibliotecas livres (three.js e qrcode-generator, licença MIT; letras com licença OFL)
 
+- `site/modelos-cafe.js`: mais 17 desenhos (sorvetes, xícaras, bolos, waffle, salgados)
+- `cereja-cafe/`: versão só para ver e escolher, 28 produtos, inspirada no Cherry's Sorvete & Café (@cherryssjp, São José dos Pinhais). Não é o cardápio oficial: nome, produtos e preços são de exemplo
+- `sincroniza.sh`: copia melhorias de `site/` para as lojas, sem mexer no `dados.js` delas
+
+## Dois modos (`modo` no `dados.js` ou no painel)
+- `ver`: a pessoa toca em "Quero este" e mostra a lista no balcão. Nada é enviado
+- `pedir`: sacola e pedido pelo WhatsApp
+
 ## Skill
 `skills/cardapio-digital-3d`
 
 ## Estado atual
-Pronto, com loja de demonstração ("Boca Cheia"). Testado em telas simuladas de celular e computador; falta testar em celular de verdade.
+Pronto nos dois modos, com loja de demonstração ("Boca Cheia"). Testado em telas simuladas de celular e computador; falta testar em celular de verdade.
 
 ## Limites
 - O painel salva só no aparelho do dono. Para valer para todos: Baixar dados.js e trocar o arquivo no site.

@@ -14,6 +14,11 @@ O site pronto está no hub, em `Cardapio Digital/site`. Não refaça: copie a pa
 4. Para o 3D reagir, o `id` em `tirar` e `extras` tem que ser igual ao `id` da parte no `modelos.js` (ex.: `cebola`, `bacon`). Com outro id o pedido funciona, só o desenho não muda.
 5. Nunca invente avaliações, número de curtidas ou preços de uma loja real.
 
+6. `loja.modo`: `"ver"` (só escolher, sem pedido) ou `"pedir"`. Dê a cada loja uma `chave` própria (ex.: `"cereja."`) para não misturar dados no aparelho.
+7. Melhorou o motor? Mexa em `site/` e rode `sincroniza.sh`.
+8. Desenhos de café e sorveteria ficam em `modelos-cafe.js`; `visual` no produto muda cor e tipo (xícara, fatia de bolo por `camadas`, copo gelado).
+9. Loja real que não autorizou: use nome próprio e diga que é exemplo.
+
 ## Criar um desenho 3D novo
 Em `modelos.js`, some uma função em `MODELOS` que devolve `{ inclina, altura, meio, larg, exAlt, partes }` e o nome em `NOMES_MODELOS`.
 - `P(id, nome, objeto, { h })` empilha; sem `h`, a peça fica em `pos` e se afasta por `ex` ao abrir. `off: true` só aparece como extra.

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cardápio digital</title>
+<meta name="claude:search" content="Cardápio digital de lanchonete em português, com um produto em 3D por tela, para rolar como no TikTok. A pessoa gira o lanche, abre para ver por dentro, tira e põe ingredientes, monta a sacola e manda o pedido pelo WhatsApp. Tem painel do dono para trocar produtos, preços e fotos.">
+<meta name="description" content="Role, monte do seu jeito e peça pelo WhatsApp.">
+<meta name="theme-color" content="#ffb400">
+<link rel="preload" href="fontes/titulo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main id="feed" aria-label="Produtos"></main>
+<canvas id="palco" aria-hidden="true"></canvas>
+<div id="rotulos" aria-hidden="true"></div>
+
+<header id="topo">
+  <div class="marca"><strong id="lojaNome"></strong><span id="lojaStatus"></span></div>
+  <nav id="abas" class="vidro" aria-label="Categorias"></nav>
+  <button id="btBusca" class="vidro redondo" aria-label="Buscar no cardápio"><svg><use href="#i-busca"/></svg></button>
+</header>
+
+<section id="ficha" aria-live="polite">
+  <p id="fDesc"></p>
+  <p id="fInfo"></p>
+</section>
+
+<div id="trilho">
+  <button id="btFav" class="acao" aria-pressed="false"><i class="vidro"><svg><use href="#i-coracao"/></svg></i><span>Favorito</span></button>
+  <button id="btDentro" class="acao" aria-pressed="false"><i class="vidro"><svg><use href="#i-camadas"/></svg></i><span>Por dentro</span></button>
+  <button id="btMontar" class="acao"><i class="vidro"><svg><use href="#i-ajuste"/></svg></i><span>Montar</span></button>
+  <button id="btEnviar" class="acao"><i class="vidro"><svg><use href="#i-enviar"/></svg></i><span>Enviar</span></button>
+</div>
+
+<div id="barra">
+  <button id="btLista" class="vidro redondo" aria-label="Ver cardápio completo"><svg><use href="#i-grade"/></svg></button>
+  <button id="btAdd" class="cheio"><span>Adicionar</span><b id="fPreco"></b></button>
+  <button id="btSacola" class="vidro redondo" aria-label="Abrir sacola"><svg><use href="#i-sacola"/></svg><em id="qtdSacola" hidden></em></button>
+</div>
+<p id="dica">Role para ver o próximo</p>
+<div id="aviso" role="status"></div>
+
+<div id="veu"></div>
+<section id="folha" role="dialog" aria-modal="true" aria-labelledby="folhaTit" tabindex="-1" inert>
+  <div id="puxa"><i></i></div>
+  <header><button id="btVolta" class="redondo" aria-label="Voltar" hidden><svg><use href="#i-volta"/></svg></button><h2 id="folhaTit"></h2><button id="btFecha" class="redondo" aria-label="Fechar"><svg><use href="#i-x"/></svg></button></header>
+  <div id="folhaCorpo"></div>
+  <footer id="folhaPe"></footer>
+</section>
+<div id="painel" hidden></div>
+<noscript>Este cardápio precisa de JavaScript para funcionar.</noscript>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-coracao" viewBox="0 0 24 24"><path d="M12 20.3C5.6 15.8 3 12.5 3 9a4.7 4.7 0 0 1 9-2 4.7 4.7 0 0 1 9 2c0 3.5-2.6 6.8-9 11.300Z"/></symbol>
+  <symbol id="i-camadas" viewBox="0 0 24 24"><path d="m12 3 8.5 4L12 11 3.5 7 12 3Z"/><path d="m3.5 12 8.5 4 8.5-4M3.5 17l8.5 4 8.5-4"/></symbol>
+  <symbol id="i-ajuste" viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></symbol>
+  <symbol id="i-enviar" viewBox="0 0 24 24"><path d="M12 15V3.500M7.5 7.5 12 3l4.5 4.500M5 12v7.500h14V12"/></symbol>
+  <symbol id="i-grade" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></symbol>
+  <symbol id="i-sacola" viewBox="0 0 24 24"><path d="M5 8h14l1 12.500H4L5 8Z"/><path d="M8.5 10.500V7a3.5 3.5 0 0 1 7 0v3.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-volta" viewBox="0 0 24 24"><path d="M14.5 5 8 12l6.5 7"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-menos" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+</svg>
+<script src="lib/three.min.js"></script>
+<script src="lib/qrcode.js"></script>
+<script src="dados.js"></script>
+<script src="modelos.js"></script>
+<script src="modelos-cafe.js"></script>
+<script src="cena.js"></script>
+<script src="app.js"></script>
+<script src="painel.js"></script>
+</body>
+</html>

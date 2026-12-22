@@ -35,6 +35,8 @@
 
 # Cardápio Digital: site completo
 !/Cardapio Digital/site/**
+!/Cardapio Digital/cereja-cafe/**
+!/Cardapio Digital/sincroniza.sh
 
 # Anime Curtas: só o código (vídeo, som e prévias ficam no PC)
 !/Anime Curtas/*/cena.html
