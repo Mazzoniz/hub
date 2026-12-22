@@ -17,6 +17,7 @@ Central de todos os meus projetos. Cada projeto tem a sua pasta e um `PROJETO.md
 | Curio Quest | [Curio Quest](Curio%20Quest/PROJETO.md) | `rodar-jogo-antigo-no-pc`, `reviver-jogo-com-servidor-morto`, `descobrir-jogo-antigo` | contexto |
 | Teen Titans Go | [Teen Titans Go](Teen%20Titans%20Go/PROJETO.md) | `rodar-jogo-antigo-no-pc`, `descobrir-jogo-antigo` | contexto |
 | Chrome Wars Arena | [Chrome Wars Arena](Chrome%20Wars%20Arena/PROJETO.md) | `rodar-jogo-antigo-no-pc`, `descobrir-jogo-antigo` | contexto |
+| Organização do Claude (hub) | [Organizacao do Claude](Organizacao%20do%20Claude/PROJETO.md) | — | contexto |
 
 ## Skills
 Todas ficam em [`skills/`](skills).
