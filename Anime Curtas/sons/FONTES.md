@@ -13,5 +13,12 @@ Licenças conferidas em 22/12/2026. Os arquivos ficam só no PC; baixe de novo p
 | foley/sininhos | freesound.org/people/MrCisum/sounds/336664 | 9,5 · 27 a 32 · 36 a 42 |
 | foley/papel | freesound.org/people/lzmraul/sounds/389467 | 4,2 · 6,8 · 9,4 |
 | foley/vento | freesound.org/people/Borgory/sounds/751473 | rajada em 46 |
+| foley/xicara | freesound.org/people/megashroom/sounds/391497 | pousar 1,0 · 9,7 · toque leve 5,3 · 6,4 |
+| foley/balanco | freesound.org/people/alienistcog/sounds/124972 | ida 2,1 · volta 3,5 |
+| foley/tarde | freesound.org/people/alessandrozangrossi/sounds/636912 | grilo e pássaros, tudo |
+| foley/varanda | freesound.org/people/mrh4hn/sounds/426620 | 1,9 · 3,8 · 4,8 · 5,9 |
+| foley/rangido | freesound.org/people/Rudmer_Rotteveel/sounds/502507 | 2,1 · 3,0 · 5,1 |
+| foley/pano | freesound.org/people/PhilllChabbb/sounds/245839 | 5,4 a 7,6 (depois de 20 tem apito) |
+| foley/porta1, porta2 | freesound.org/people/Ryding/sounds/125958 e amholma/sounds/344360 | fechar 1,9 · trinco 0,9 |
 | piano | github.com/sfzinstruments/SplendidGrandPiano (camada PP) | notas soltas |
 | kalimba, glock | github.com/sgossner/VCSL | notas soltas |

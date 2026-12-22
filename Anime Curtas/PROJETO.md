@@ -11,6 +11,7 @@ Curtas originais em estilo anime, feitos só com código (imagem, música e efei
 - `ultima-ficha/`: 30 s, com história e legenda. Lia entra num mundo de fliperama para buscar o irmão, e cada golpe apaga uma lembrança dela.
 - `ultima-luz/`: 10 s, drama em estilo boneco de stop motion 3D, roteiro do Mazoni. Um homem espera alguém, tem esperança e apaga a luz.
 - `plantava-estrelas/`: "O Homem que Plantava Estrelas", 25 s, lápis 2D, roteiro do Mazoni. Só as estrelas têm cor.
+- `casa-que-esperava/`: "A Casa que Ainda Esperava", 41 s, mundo em grafite e só ela em cor. Roteiro do Mazoni.
 - `sons/`: gravações reais gratuitas usadas nos curtas (só no PC). Links e licenças no `FONTES.md`.
 - `estilos/`: 8 imagens de estilos diferentes (papel, aquarela, pixel art, vitral, low poly, óleo, 3D fofo, lápis).
 

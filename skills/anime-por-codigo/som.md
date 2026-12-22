@@ -17,5 +17,8 @@ O Mazoni não quer som sintetizado com cara de IA. Modelo: `Anime Curtas/plantav
 7. Silêncio é escolha: ação delicada sem música, e o ambiente cai no momento mais emocionante.
 8. Final entre -17 e -16 LUFS, pico abaixo de -1 dB.
 
+## Música que conta a história
+Dê um instrumento a cada personagem. Em `casa-que-esperava`, o piano (ele) chama com quatro notas e a kalimba (ela) só responde durante a lembrança; no fim ele chama e ninguém responde. Lembrança não faz barulho: tire os efeitos dela.
+
 ## Ritmo
 Emoção pede tempo: ação de cada vez, objeto importante uns 2 s na tela, frase final uns 3 s. A tabela `RT` (tempo do filme → tempo da pose) muda o ritmo sem redesenhar; vento e brilho usam o tempo real para não virar câmera lenta.
