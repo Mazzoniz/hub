@@ -1,9 +1,47 @@
-# Cópia pessoal com os dados da planilha — não vai para o GitHub
-*com meus dados*.html
+# ============================================================
+# HUB: lista do que PODE ir para o GitHub
+# Tudo é bloqueado por padrão. Só entra o que estiver liberado
+# com "!" abaixo. Assim APK, jogos, planilhas e dados pessoais
+# nunca sobem por acidente.
+# ============================================================
 
-# Backups baixados pelo programa
+# 1) Bloqueia tudo, mas deixa o Git olhar dentro das pastas
+*
+!*/
+
+# 2) Arquivos do hub
+!/.gitignore
+!/README.md
+!/CLAUDE.md
+!/skills/**
+!/ferramentas/**
+
+# 3) Contexto de cada projeto (todo projeto tem um)
+!**/PROJETO.md
+
+# 4) Código e documentos de cada projeto (só o que é seu)
+# Controle de Gastos: só a versão SEM dados
+!/Softwares/Controle de Gastos.html
+!/Softwares/README.md
+
+# One Block Supremo: código-fonte do mapa
+!/One Block Supremo/**
+
+# Ganhar din din: só os textos de abordagem e oferta (as listas .csv ficam no PC)
+!/Ganhar din din/**/*.md
+
+# 5) Bloqueios finais (valem mesmo se liberado acima)
+*com meus dados*
 backup-gastos-*.json
-
-# Arquivos locais
+*.mcworld
+*.apk
+*.obb
+*.csv
+*.xlsx
 .claude/
 .build/
+__pycache__/
+node_modules/
+
+# Pacotes gerados (não versionar)
+/ferramentas/pacotes/
