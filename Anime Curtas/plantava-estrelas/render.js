@@ -1,8 +1,8 @@
-// node render.js                -> video.mp4 (10 s, 24 qps; junta audio.wav se existir)
+// node render.js                -> video.mp4 (25,5 s, 24 qps; junta audio.wav se existir)
 // node render.js 1.5,3.6,8      -> quadros soltos em previa/ e uma folha previa/folha.png
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os');
 const { spawn, spawnSync } = require('child_process');
-const DIR = __dirname, FPS = 24, DUR = 15;
+const DIR = __dirname, FPS = 24, DUR = 25.5;
 const chrome = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(fs.existsSync);
 const arg = process.argv[2], png = !!arg;
 const times = png ? arg.split(',').map(Number) : Array.from({ length: FPS * DUR }, (_, i) => i / FPS);
