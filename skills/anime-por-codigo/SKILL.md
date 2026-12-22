@@ -1,9 +1,13 @@
 ---
 name: anime-por-codigo
-description: Cria curtas animados originais em estilo anime (10 a 60 s) só com código, com música e efeitos sintetizados, e entrega em MP4. Use quando Mazoni pedir vídeo, animação, anime, cena de luta, abertura ou clipe visual com áudio feito pelo Claude, ou quiser alterar o "Corte da Noite".
+description: Cria curtas animados originais em estilo anime (10 a 60 s) só com código, com música e efeitos sintetizados, e entrega em MP4. Use quando Mazoni pedir vídeo, animação, anime, cena de luta, super-herói, abertura ou clipe visual com áudio feito pelo Claude, ou quiser alterar o "Corte da Noite".
 ---
 # Anime por código
-Modelo pronto: `Anime Curtas/corte-da-noite/`. Copie a pasta para `Anime Curtas/<nome>/` e altere; não comece do zero.
+Modelos prontos em `Anime Curtas/`. Copie a pasta do mais parecido para `Anime Curtas/<nome>/` e altere; não comece do zero.
+- `corte-da-noite/`: luz de cinema, água, lua, close de olho, espada.
+- `ultima-guarda/`: gibi (retícula, contorno preto), cidade, heróis de corpo inteiro com pose (`pose`, `body`), tiras de quadrinho, título, trilha com metais e bateria.
+
+Em cada pasta:
 
 - `cena.html`: cenário, luz e água (sombreador), personagem em vetor (canvas) e a linha do tempo (`T1..TB` e `frame(t)`).
 - `audio.py`: trilha e efeitos só com numpy. Os tempos têm de bater com `T1..TB`.
@@ -21,6 +25,10 @@ Modelo pronto: `Anime Curtas/corte-da-noite/`. Copie a pasta para `Anime Curtas/
 - Contorno de luz no personagem vindo da lua ou do sol.
 - Impacto: 5 a 7 quadros em preto e branco com um só destaque vermelho e silhueta com borda.
 - Quase silêncio antes da explosão: é o que dá peso ao som.
+
+- Uma ideia de cor que conta a história (mundo só em vermelho e preto; cada herói traz uma cor).
+- Cortes e golpes na batida da música (120 bpm = 0,5 s).
+- Vários personagens: desenhe cada um em camada própria, senão o brilho do de trás vaza no da frente.
 
 ## Limites
 É desenho por código: ótimo em cenário, luz e efeito; mais simples em rosto, mãos e movimento de corpo. Para atuação complexa, avise que precisa de arte desenhada ou de um gerador de vídeo.
