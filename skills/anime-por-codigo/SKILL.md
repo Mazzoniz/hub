@@ -1,11 +1,13 @@
 ---
 name: anime-por-codigo
-description: Cria curtas animados originais em estilo anime (10 a 60 s) só com código, com música e efeitos sintetizados, e entrega em MP4. Use quando Mazoni pedir vídeo, animação, anime, cena de luta, super-herói, abertura ou clipe visual com áudio feito pelo Claude, ou quiser alterar o "Corte da Noite".
+description: Cria curtas animados originais em estilo anime (10 a 60 s) só com código, com música e efeitos sintetizados, e entrega em MP4. Use quando Mazoni pedir vídeo, animação, anime, cena de luta, super-herói, terror, mistério, abertura ou clipe visual com áudio feito pelo Claude, ou quiser alterar o "Corte da Noite".
 ---
 # Anime por código
 Modelos prontos em `Anime Curtas/`. Copie a pasta do mais parecido para `Anime Curtas/<nome>/` e altere; não comece do zero.
 - `corte-da-noite/`: luz de cinema, água, lua, close de olho, espada.
 - `ultima-guarda/`: gibi (retícula, contorno preto), cidade, heróis de corpo inteiro com pose (`pose`, `body`), tiras de quadrinho, título, trilha com metais e bateria.
+- `ultima-foto/`: mistério noir (traço de gravura, chuva, mural, câmera que entra na foto), jazz.
+- `nao-apague-a-luz/`: terror em 3D de verdade (tudo no sombreador: corredor, criatura com pose, lanterna, sombras, fita VHS), sons de medo.
 
 Em cada pasta:
 
@@ -29,6 +31,11 @@ Em cada pasta:
 - Uma ideia de cor que conta a história (mundo só em vermelho e preto; cada herói traz uma cor).
 - Cortes e golpes na batida da música (120 bpm = 0,5 s).
 - Vários personagens: desenhe cada um em camada própria, senão o brilho do de trás vaza no da frente.
+
+- Final com virada: a última imagem muda o sentido do que veio antes.
+- Terror: mostre pouco e longe, aproxime a cada luz, silêncio antes do susto e corte seco depois. Luz da lanterna cai de perto, senão a criatura estoura.
+- Brilhos (`GL`) seguem a mesma câmera do cenário, senão saem do lugar.
+- Poucos flashes seguidos (luz piscando faz mal a algumas pessoas). Avise quando houver susto.
 
 ## Limites
 É desenho por código: ótimo em cenário, luz e efeito; mais simples em rosto, mãos e movimento de corpo. Para atuação complexa, avise que precisa de arte desenhada ou de um gerador de vídeo.
