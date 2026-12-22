@@ -20,6 +20,7 @@ Central de todos os meus projetos. Cada projeto tem a sua pasta e um `PROJETO.md
 | Organização do Claude (hub) | [Organizacao do Claude](Organizacao%20do%20Claude/PROJETO.md) | — | contexto |
 | PromTech | [PromTech](PromTech/PROJETO.md) | `instalar-python-windows-server`, `envio-eventos-api-rest`, `leitura-codigos-iso-6346` | contexto |
 | Anime Curtas | [Anime Curtas](Anime%20Curtas/PROJETO.md) | `anime-por-codigo` | código |
+| Cardápio Digital | [Cardapio Digital](Cardapio%20Digital/PROJETO.md) | `cardapio-digital-3d` | código |
 
 ## Skills
 Todas ficam em [`skills/`](skills).
@@ -41,6 +42,7 @@ Todas ficam em [`skills/`](skills).
 | `instalar-python-windows-server` | Instalar programa Python em servidor Windows |
 | `estudar-reels` | Aprender com reels e vídeos |
 | `anime-por-codigo` | Curta animado estilo anime com som, feito por código |
+| `cardapio-digital-3d` | Cardápio que rola como o TikTok, em 3D, com pedido no WhatsApp |
 
 As 9 de `rodar-jogo-antigo-no-pc` até `estudar-reels` já vêm instaladas pelo claude.ai (como plugins). A cópia aqui é o backup e o lugar de editar.
 

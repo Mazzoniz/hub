@@ -1,0 +1,71 @@
+// Tudo o que muda de uma loja para outra fica aqui.
+// O painel (abra o site com #painel no final do endereço) gera este arquivo pronto.
+window.CARDAPIO = {
+  loja: {
+    nome: "Boca Cheia",
+    frase: "Lanches feitos na hora",
+    whatsapp: "",            // só números, com 55 e DDD. Ex.: 5511999999999
+    pixChave: "",            // vazio = a loja combina o Pix na conversa
+    pixNome: "BOCA CHEIA",
+    pixCidade: "SAO PAULO",
+    endereco: "Rua de Exemplo, 100",
+    tempo: "30 a 45 min",
+    minimo: 20,
+    exemplo: true,           // mostra o aviso de loja de demonstração
+    // domingo a sábado: [abre, fecha]; vazio = fechado
+    horario: [["17:00","23:00"],["11:00","23:00"],["11:00","23:00"],["11:00","23:00"],["11:00","23:00"],["11:00","23:59"],["11:00","23:59"]],
+    bairros: [ { nome: "Centro", taxa: 5 }, { nome: "Jardim das Flores", taxa: 7 }, { nome: "Vila Nova", taxa: 9 } ]
+  },
+  categorias: ["Lanches", "Pizzas", "Porções", "Doces", "Bebidas"],
+  produtos: [
+    { id: "smash-duplo", nome: "Smash duplo", categoria: "Lanches", preco: 32.9, cor: "#ffb400", modelo: "burger",
+      descricao: "Dois discos de carne de 90 g na chapa, queijo derretido, alface, tomate e cebola roxa no pão brioche.",
+      alergenos: "Glúten, leite, ovo, gergelim",
+      tirar: [ {id:"cebola",nome:"Cebola roxa"}, {id:"tomate",nome:"Tomate"}, {id:"alface",nome:"Alface"}, {id:"picles",nome:"Picles"}, {id:"molho",nome:"Molho da casa"} ],
+      extras: [ {id:"bacon",nome:"Bacon",preco:6,max:1}, {id:"carne3",nome:"Mais um disco de carne",preco:9,max:1}, {id:"ovo",nome:"Ovo frito",preco:4,max:1} ] },
+    { id: "batata-na-caixa", nome: "Batata na caixa", categoria: "Porções", preco: 19.9, cor: "#1fa9b8", modelo: "fritas", vegetariano: true,
+      descricao: "Batata cortada grossa, frita duas vezes para ficar crocante por fora e macia por dentro.",
+      alergenos: "Pode conter glúten",
+      extras: [ {id:"cheddar",nome:"Cheddar cremoso",preco:6,max:1}, {id:"baconbits",nome:"Bacon em cubos",preco:6,max:1} ] },
+    { id: "pizza-pepperoni", nome: "Pizza pepperoni", categoria: "Pizzas", preco: 54.9, cor: "#1c7a4a", modelo: "pizza",
+      descricao: "Oito fatias de massa de longa fermentação, molho de tomate, muçarela e pepperoni que vira copinho no forno.",
+      alergenos: "Glúten, leite",
+      tirar: [ {id:"manjericao",nome:"Manjericão"}, {id:"azeitona",nome:"Azeitona"} ],
+      extras: [ {id:"cogumelo",nome:"Cogumelo",preco:7,max:1} ] },
+    { id: "milk-shake", nome: "Milk-shake", categoria: "Doces", preco: 22.9, cor: "#ff86ad", modelo: "shake", vegetariano: true,
+      descricao: "Sorvete batido na hora, chantili e uma cereja no topo. Copo de 400 ml.",
+      alergenos: "Leite",
+      escolha: { nome: "Sabor", itens: [ {id:"morango",nome:"Morango",cor:"#f7a3b8"}, {id:"chocolate",nome:"Chocolate",cor:"#7a4a30"}, {id:"baunilha",nome:"Baunilha",cor:"#f6e6bd"} ] },
+      tirar: [ {id:"chantili",nome:"Chantili"}, {id:"cereja",nome:"Cereja"} ],
+      extras: [ {id:"granulado",nome:"Granulado",preco:2,max:1} ] },
+    { id: "dogao-completo", nome: "Dogão completo", categoria: "Lanches", preco: 24.9, cor: "#2f6df6", modelo: "dog",
+      descricao: "Salsicha grande, milho, ervilha, mostarda, ketchup e muita batata palha no pão macio.",
+      alergenos: "Glúten, leite, soja, mostarda",
+      tirar: [ {id:"ketchup",nome:"Ketchup"}, {id:"mostarda",nome:"Mostarda"}, {id:"milho",nome:"Milho e ervilha"}, {id:"palha",nome:"Batata palha"} ],
+      extras: [ {id:"salsicha2",nome:"Mais uma salsicha",preco:5,max:1} ] },
+    { id: "acai-na-tigela", nome: "Açaí na tigela", categoria: "Doces", preco: 26.9, cor: "#b9dd3f", modelo: "acai", vegetariano: true,
+      descricao: "Açaí batido na hora, banana, morango e granola crocante. Tigela de 500 ml.",
+      alergenos: "Aveia, castanhas. Leite condensado contém leite",
+      tirar: [ {id:"banana",nome:"Banana"}, {id:"morangos",nome:"Morango"}, {id:"granola",nome:"Granola"} ],
+      extras: [ {id:"condensado",nome:"Leite condensado",preco:3,max:1} ] },
+    { id: "frango-crocante", nome: "Frango crocante", categoria: "Lanches", preco: 29.9, cor: "#e03a26", modelo: "frango",
+      descricao: "Sobrecoxa empanada bem crocante, queijo, picles, alface e maionese da casa.",
+      alergenos: "Glúten, leite, ovo, gergelim",
+      tirar: [ {id:"picles",nome:"Picles"}, {id:"alface",nome:"Alface"}, {id:"queijo",nome:"Queijo"}, {id:"molho",nome:"Maionese da casa"} ],
+      extras: [ {id:"bacon",nome:"Bacon",preco:6,max:1}, {id:"tomate",nome:"Tomate",preco:2,max:1} ] },
+    { id: "limonada", nome: "Limonada", categoria: "Bebidas", preco: 12.9, cor: "#ffd93b", modelo: "limonada",
+      descricao: "Limão espremido na hora, hortelã e bastante gelo. Copo de 400 ml.",
+      alergenos: "Nenhum",
+      tirar: [ {id:"gelo",nome:"Gelo"}, {id:"hortela",nome:"Hortelã"} ],
+      escolha: { nome: "Açúcar", itens: [ {id:"normal",nome:"Com açúcar"}, {id:"pouco",nome:"Pouco açúcar"}, {id:"sem",nome:"Sem açúcar"} ] } },
+    { id: "rosquinha", nome: "Rosquinha", categoria: "Doces", preco: 11.9, cor: "#7d4fd6", modelo: "donut", vegetariano: true,
+      descricao: "Massa fofinha, frita no dia, com cobertura brilhante e granulado.",
+      alergenos: "Glúten, leite, ovo",
+      escolha: { nome: "Cobertura", itens: [ {id:"morango",nome:"Morango",cor:"#ff6fa5"}, {id:"chocolate",nome:"Chocolate",cor:"#4a2415"}, {id:"limao",nome:"Limão",cor:"#c6e36a"} ] },
+      tirar: [ {id:"granulado",nome:"Granulado"} ] },
+    { id: "refri-lata", nome: "Refri lata", categoria: "Bebidas", preco: 7.9, cor: "#ff7a2f", modelo: "lata",
+      descricao: "Lata de 350 ml bem gelada, direto da geladeira.",
+      alergenos: "Nenhum",
+      escolha: { nome: "Sabor", itens: [ {id:"cola",nome:"Cola",cor:"#b3121d"}, {id:"guarana",nome:"Guaraná",cor:"#0b7a3e"}, {id:"laranja",nome:"Laranja",cor:"#f28a00"}, {id:"zero",nome:"Cola zero",cor:"#1b1b1f"} ] } }
+  ]
+};

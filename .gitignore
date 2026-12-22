@@ -33,6 +33,9 @@
 !/Cronograma de Atividades/cronogramas.html
 !/Reforma do Quarto/prompt-quarto.json
 
+# Cardápio Digital: site completo
+!/Cardapio Digital/site/**
+
 # Anime Curtas: só o código (vídeo, som e prévias ficam no PC)
 !/Anime Curtas/*/cena.html
 !/Anime Curtas/*/audio.py
