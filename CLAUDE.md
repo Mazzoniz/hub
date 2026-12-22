@@ -27,6 +27,10 @@ Claude Code/                 <- hub (repo privado "hub")
 7. **Antes de cada commit, rode `git status`** e confira a lista. Use `git add` com caminhos ou `git add -A` só depois de conferir que o `.gitignore` está no lugar.
 8. **Push:** `git push origin main`. Se pedir login, deixe abrir a janela do GitHub e peça para o usuário autorizar. Nunca digite senha ou token.
 
+## Regra fixa do Mazoni (21/12/2026)
+- **Tarefa extensa, que peça um projeto, vira skill:** crie a pasta do projeto (`ferramentas/novo-projeto.ps1`), a skill em `skills/<nome>/SKILL.md` e a linha no `README.md`, sem precisar pedir.
+- **Tudo vai para o Git:** ao terminar, atualize o `PROJETO.md`, faça commit e `git push origin main` no hub, sem precisar pedir. Libere o código novo no `.gitignore` do hub. Senhas, tokens, dados pessoais, listas de clientes e arquivos de terceiros continuam fora.
+
 ## Remotos
 - `origin` = `https://github.com/Mazzoniz/hub` (privado, tudo)
 - `controle-publico` = `https://github.com/Mazzoniz/Controle-de-Gastos` (público, só o programa sem dados). Ver a skill `controle-de-gastos`.

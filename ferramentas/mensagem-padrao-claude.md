@@ -12,6 +12,7 @@ Sempre que a gente criar uma skill, uma ferramenta (script, prompt, modelo) ou t
 1. me entregue o arquivo pronto (a skill como .skill, a ferramenta como arquivo);
 2. me diga em qual pasta do hub ele vai (skills/<nome>, ferramentas/ ou <Projeto>/);
 3. me dê um resumo de 3 a 5 linhas para eu colar no PROJETO.md do projeto.
+Tarefa extensa, que peça um projeto, sempre vira skill. Tudo deve ir para o Git do hub, para ficar organizado (nunca senhas, dados pessoais ou arquivos de terceiros).
 Responda em português do Brasil, curto e sem termos técnicos.
 ```
 

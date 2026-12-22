@@ -48,4 +48,4 @@ O programa vive em dois repositórios:
 - **Hub (privado):** `C:\Outros\Claude Code`, remoto `origin` = https://github.com/Mazzoniz/hub. Toda mudança vai pra ele junto com o resto do hub (ver `CLAUDE.md` do hub). O `.gitignore` do hub já bloqueia a cópia "com meus dados".
 - **Público:** remoto `controle-publico` = https://github.com/Mazzoniz/Controle-de-Gastos (branch `main`), com `Controle de Gastos.html`, `README.md` e `.gitignore` na raiz. Para atualizar: clone esse repo numa pasta temporária, copie por cima só `Softwares\Controle de Gastos.html` e `Softwares\README.md`, confira que não há dado pessoal, faça commit e push de lá. Nunca empurre o hub para esse remoto.
 - Login pelo Git Credential Manager; `gh` não está instalado. Nunca digitar senha/token pelo usuário.
-- Só faça commit/push quando ele pedir. Mensagem termina com a linha de coautoria do Claude.
+- No hub, faça commit e push ao terminar, sem pedir. No repositório público, só quando ele pedir. Mensagem termina com a linha de coautoria do Claude.
