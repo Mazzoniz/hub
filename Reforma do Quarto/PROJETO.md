@@ -4,7 +4,7 @@
 Quarto em estilo industrial gamer aconchegante, orçamento de até R$ 3.000 em 3 fases (base, setup e luz, decoração).
 
 ## Arquivos
-- O prompt JSON das imagens ficou no chat "Arrumação e decoração do quarto".
+- `prompt-quarto.json`: prompt das imagens por etapa
 
 ## Skill
 nenhuma ainda

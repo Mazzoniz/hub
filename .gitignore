@@ -30,6 +30,9 @@
 # Ganhar din din: só os textos de abordagem e oferta (as listas .csv ficam no PC)
 !/Ganhar din din/**/*.md
 
+!/Cronograma de Atividades/cronogramas.html
+!/Reforma do Quarto/prompt-quarto.json
+
 # 5) Bloqueios finais (valem mesmo se liberado acima)
 *com meus dados*
 backup-gastos-*.json

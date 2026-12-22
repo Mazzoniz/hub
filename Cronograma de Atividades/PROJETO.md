@@ -4,7 +4,8 @@
 Página (artifact do Claude) com pastas, cronogramas, atividades, grade de dias e gráficos, compartilhável com a equipe.
 
 ## Arquivos
-- Online: https://claude.ai/artifact/51VK7yeTsGQvo3xKkZVi6q (o código fica no Claude, não aqui)
+- Online: https://claude.ai/artifact/51VK7yeTsGQvo3xKkZVi6q 
+- `cronogramas.html`: código da página
 
 ## Skill
 nenhuma ainda

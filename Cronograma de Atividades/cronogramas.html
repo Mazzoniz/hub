@@ -1,0 +1,875 @@
+<title>Cronogramas da Equipe</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: sidebar com pastas + área principal com abas (Lista · Cronograma · Gráficos). Estética de prancheta de planejamento. */
+:root{
+  --bg:#F3F5F9; --panel:#FFFFFF; --panel2:#EEF1F6; --ink:#15202D; --muted:#5A6779; --line:#DCE2EA;
+  --accent:#2B59C3; --accent-soft:#E3EBFB; --today:#E0572B;
+  --done:#2E9E6A; --doing:#D4921A; --todo:#8D99AA; --over:#D2463C;
+  --cell:#F7F9FC; --weekend:#ECEFF4; --shadow:0 8px 30px rgba(21,32,45,.12);
+  --f-ui:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-num:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F151D; --panel:#17202B; --panel2:#1E2935; --ink:#E6ECF3; --muted:#9AA7B8; --line:#2A3746;
+  --accent:#7DA2FF; --accent-soft:#1F2D4A; --today:#FF7A4D;
+  --done:#43C08A; --doing:#F0B23E; --todo:#6E7B8C; --over:#FF6B5F;
+  --cell:#1A2430; --weekend:#141C26; --shadow:0 8px 30px rgba(0,0,0,.45); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F151D; --panel:#17202B; --panel2:#1E2935; --ink:#E6ECF3; --muted:#9AA7B8; --line:#2A3746;
+  --accent:#7DA2FF; --accent-soft:#1F2D4A; --today:#FF7A4D;
+  --done:#43C08A; --doing:#F0B23E; --todo:#6E7B8C; --over:#FF6B5F;
+  --cell:#1A2430; --weekend:#141C26; --shadow:0 8px 30px rgba(0,0,0,.45); color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:14px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;text-wrap:balance;letter-spacing:-.01em}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.app{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100%}
+aside{background:var(--panel);border-right:1px solid var(--line);padding-block:18px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:14px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{flex:none}
+.brand b{font-size:16px;font-weight:800}
+.brand small{display:block;color:var(--muted);font-size:12px}
+.side-actions{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600;font-size:13px;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#0F151D}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#0F151D}}
+.btn.danger{color:var(--over)}
+.btn.danger.solid{background:var(--over);border-color:var(--over);color:#fff}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.sm{padding:4px 8px;font-size:12px}
+.side-actions .btn{flex:1}
+.nav-item{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:7px;cursor:pointer;border:0;background:none;width:100%;text-align:left}
+.nav-item:hover{background:var(--panel2)}
+.nav-item.active{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.folder-head{font-weight:700}
+.caret{width:14px;transition:transform .15s;color:var(--muted);flex:none}
+.folder.closed .caret{transform:rotate(-90deg)}
+.folder.closed .folder-body{display:none}
+.dot{width:10px;height:10px;border-radius:3px;flex:none}
+.nav-item .grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.count{font-size:11px;color:var(--muted)}
+.folder-body{padding-left:18px;display:flex;flex-direction:column;gap:1px}
+.mini-bar{width:34px;height:4px;border-radius:2px;background:var(--line);overflow:hidden;flex:none}
+.mini-bar i{display:block;height:100%;background:var(--done)}
+.more{opacity:0;border:0;background:none;cursor:pointer;color:var(--muted);padding:0 4px;font-size:16px;line-height:1}
+.nav-item:hover .more,.more:focus-visible{opacity:1}
+@media (hover:none){.more{opacity:1}}
+.side-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;padding:6px 8px 2px}
+.empty-side{color:var(--muted);font-size:13px;padding:6px 8px}
+
+main{min-width:0;padding-block:22px 40px;padding-left:max(16px,2.2vw);padding-right:max(16px,env(safe-area-inset-right,0px),2.2vw);display:flex;flex-direction:column;gap:18px}
+.topbar{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.topbar .titles{flex:1;min-width:220px}
+.crumb{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.topbar h1{font-size:24px;font-weight:800}
+.desc{color:var(--muted);margin-top:2px;max-width:70ch}
+.menu-btn{display:none}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .lab{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+.kpi .val{font-size:22px;font-weight:600;margin-top:2px}
+.kpi .sub{font-size:12px;color:var(--muted)}
+.progress{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:8px}
+.progress i{display:block;height:100%;background:var(--done)}
+
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{border:0;background:none;padding:9px 14px;cursor:pointer;font-weight:700;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.toolbar .spacer{flex:1}
+input[type=text],input[type=search],input[type=date],input[type=number],select,textarea{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-width:0}
+textarea{resize:vertical;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--panel2)}
+td.r,th.r{text-align:right}
+.act-title{font-weight:700}
+.act-title.done{text-decoration:line-through;color:var(--muted)}
+.act-notes{font-size:12px;color:var(--muted);max-width:40ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;border:1px solid currentColor}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.todo{color:var(--todo)} .pill.doing{color:var(--doing)} .pill.done{color:var(--done)}
+.owner{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.avatar{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;flex:none}
+.over{color:var(--over);font-weight:700}
+.chk{width:18px;height:18px;accent-color:var(--done);cursor:pointer}
+.row-actions{display:flex;gap:2px;justify-content:flex-end}
+
+/* Gantt */
+.gantt-wrap{overflow-x:auto}
+.gantt{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}
+.gantt th,.gantt td{padding:0;border-bottom:1px solid var(--line)}
+.gantt .namecol{position:sticky;left:0;background:var(--panel);z-index:2;min-width:220px;max-width:220px;padding:8px 12px;border-right:1px solid var(--line)}
+.gantt thead .namecol{z-index:3}
+.gantt .dh{width:30px;min-width:30px;text-align:center;font-size:10px;padding:6px 0;color:var(--muted);letter-spacing:0;text-transform:none}
+.gantt .dh b{display:block;font-family:var(--f-num);font-size:12px;color:var(--ink)}
+.gantt .dh.we{background:var(--weekend)}
+.gantt .dh.today b{color:var(--today)}
+.gantt .dh.today{box-shadow:inset 0 -2px 0 var(--today)}
+.gc{width:30px;height:38px;text-align:center;position:relative;background:var(--cell)}
+.gc.we{background:var(--weekend)}
+.gc.inrange::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--line)}
+.gc.on::before{content:"";position:absolute;inset:8px 3px;border-radius:5px;background:var(--c);z-index:1}
+.gc.today{box-shadow:inset 1px 0 0 var(--today),inset -1px 0 0 var(--today)}
+.ro .gc{cursor:default}
+.gc.click{cursor:pointer}
+.gc.click:hover{outline:1px solid var(--accent);outline-offset:-1px}
+.gname{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gsub{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.monthnav{display:flex;align-items:center;gap:6px}
+.monthnav strong{min-width:150px;text-align:center}
+
+/* Charts */
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.chart{padding:16px}
+.chart h3{font-size:15px;font-weight:800}
+.chart p.cap{margin:2px 0 10px;color:var(--muted);font-size:12px}
+.chart svg{width:100%;height:auto;display:block}
+.chart svg text{fill:var(--muted);font-family:var(--f-ui);font-size:12px}
+.chart svg text.strong{fill:var(--ink);font-weight:700}
+.chart svg .grid{stroke:var(--line);stroke-width:1}
+.chart.wide{grid-column:1/-1}
+
+/* Overview */
+.ov-group{display:flex;flex-direction:column;gap:10px}
+.ov-group h2{font-size:14px;display:flex;align-items:center;gap:8px}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.ov-card{padding:14px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:12px}
+.ov-card:hover{border-color:var(--accent)}
+.ov-card b{font-size:15px}
+.ov-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);gap:8px}
+
+.empty{padding:40px 20px;text-align:center;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:10px}
+.empty h2{color:var(--ink);font-size:18px}
+.banner{padding:10px 14px;border-radius:10px;background:var(--accent-soft);color:var(--ink);font-size:13px}
+.banner.warn{background:color-mix(in srgb,var(--doing) 18%,var(--panel))}
+
+/* Modal */
+.overlay{position:fixed;inset:0;background:rgba(10,16,24,.5);display:flex;align-items:flex-start;justify-content:center;padding:max(24px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 24px max(12px,env(safe-area-inset-left,0px));z-index:50;overflow:auto}
+.modal{background:var(--panel);border-radius:14px;box-shadow:var(--shadow);width:100%;max-width:560px;padding:20px;display:flex;flex-direction:column;gap:14px;border:1px solid var(--line)}
+.modal.big{max-width:760px}
+.modal h2{font-size:18px;font-weight:800}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{font-size:12px;font-weight:700;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.modal-foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;align-items:center}
+.modal-foot .left{margin-right:auto}
+.err{color:var(--over);font-size:13px;font-weight:600}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatch{width:28px;height:28px;border-radius:7px;border:2px solid transparent;cursor:pointer}
+.swatch.sel{border-color:var(--ink)}
+
+/* Day picker */
+.picker{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--cell)}
+.picker-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.picker-head strong{flex:1;text-align:center;min-width:120px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .wd{text-align:center;font-size:11px;font-weight:700;color:var(--muted);padding:2px 0}
+.day{aspect-ratio:1/1;max-width:100%;border:1px solid var(--line);background:var(--panel);border-radius:8px;cursor:pointer;font-family:var(--f-num);font-size:13px;display:grid;place-items:center}
+.day.we{background:var(--weekend)}
+.day.sel{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+:root[data-theme="dark"] .day.sel{color:#0F151D}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .day.sel{color:#0F151D}}
+.day:disabled{opacity:.3;cursor:not-allowed}
+.day.today{box-shadow:inset 0 0 0 2px var(--today)}
+.picker-foot{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted)}
+.picker-foot .spacer{flex:1}
+
+.popmenu{position:fixed;z-index:60;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:4px;min-width:170px;display:flex;flex-direction:column}
+.popmenu button{border:0;background:none;text-align:left;padding:8px 10px;border-radius:6px;cursor:pointer}
+.popmenu button:hover{background:var(--panel2)}
+.popmenu button.danger{color:var(--over)}
+.toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:9px;font-weight:600;z-index:70;font-size:13px;max-width:90vw}
+
+.ro .w{display:none!important}
+
+@media (max-width:860px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  aside{position:fixed;inset:0 auto 0 0;width:min(300px,86vw);z-index:40;transform:translateX(-102%);transition:transform .2s;box-shadow:var(--shadow);padding-top:max(18px,env(safe-area-inset-top,0px))}
+  .side-open aside{transform:none}
+  .scrim{position:fixed;inset:0;background:rgba(10,16,24,.4);z-index:39}
+  .menu-btn{display:inline-flex}
+  .gantt .namecol{min-width:150px;max-width:150px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="app" id="app">
+  <aside id="side"></aside>
+  <main id="main">
+    <div class="empty"><h2>Carregando cronogramas…</h2><p>Conectando aos dados compartilhados da equipe.</p></div>
+  </main>
+</div>
+<div id="layer"></div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2,"0");
+const iso = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y,m-1,d); };
+const fmt = s => s ? s.slice(8,10)+"/"+s.slice(5,7)+"/"+s.slice(0,4) : "—";
+const fmtShort = s => s ? s.slice(8,10)+"/"+s.slice(5,7) : "—";
+const TODAY = iso(new Date());
+const MONTHS = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const WD = ["D","S","T","Q","Q","S","S"];
+const dim = (y,m) => new Date(y,m+1,0).getDate();
+const ym = s => s.slice(0,7);
+const addMonth = (k,n) => { const [y,m] = k.split("-").map(Number); const d = new Date(y,m-1+n,1); return d.getFullYear()+"-"+pad(d.getMonth()+1); };
+const monthLabel = k => { const [y,m] = k.split("-").map(Number); return MONTHS[m-1]+" "+y; };
+const isWE = d => { const w = d.getDay(); return w===0 || w===6; };
+const num = v => { const n = parseFloat(String(v ?? "").replace(",", ".")); return isFinite(n) && n >= 0 ? n : 0; };
+const fmtH = n => (Math.round((n||0)*10)/10).toLocaleString("pt-BR") + "h";
+const STATUS = {todo:"A fazer", doing:"Em andamento", done:"Concluída"};
+const FOLDER_COLORS = ["#2B59C3","#2E9E6A","#D4921A","#C2410C","#8B5CF6","#0E8A8A","#D23F7A","#64748B"];
+const AV_COLORS = ["#2B59C3","#2E9E6A","#B7791F","#C2410C","#7C3AED","#0E7C86","#BE185D","#475569"];
+const avColor = name => { let h=0; for (const c of name||"") h = (h*31 + c.charCodeAt(0))>>>0; return AV_COLORS[h % AV_COLORS.length]; };
+const initials = n => (n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase() || "?";
+const statusColor = st => `var(--${st||"todo"})`;
+
+/* ---------- state ---------- */
+const S = {
+  folders: [], schedules: [], activities: [],
+  loaded: {folders:false, schedules:false, activities:false},
+  sel: null, tab: "lista", ganttMonth: null,
+  closed: new Set(), q: "", fStatus: "", fOwner: "",
+  canWrite: true, db: null, noDb: false, slow: false
+};
+try { const c = JSON.parse(localStorage.getItem("crono.closed")||"[]"); c.forEach(x=>S.closed.add(x)); } catch(e){}
+try { S.tab = localStorage.getItem("crono.tab") || "lista"; } catch(e){}
+const saveLocal = () => { try { localStorage.setItem("crono.closed", JSON.stringify([...S.closed])); localStorage.setItem("crono.tab", S.tab); } catch(e){} };
+
+const schedOf = id => S.schedules.find(s => s.id === id);
+const folderOf = id => S.folders.find(f => f.id === id);
+const actsOf = sid => S.activities.filter(a => a.scheduleId === sid);
+const byName = (a,b) => (a.name||"").localeCompare(b.name||"", "pt-BR");
+
+function stats(acts){
+  const n = acts.length, done = acts.filter(a=>a.status==="done").length, doing = acts.filter(a=>a.status==="doing").length;
+  const est = acts.reduce((s,a)=>s+num(a.estHours),0), spent = acts.reduce((s,a)=>s+num(a.spentHours),0);
+  const starts = acts.map(a=>a.start).filter(Boolean).sort(), ends = acts.map(a=>a.end).filter(Boolean).sort();
+  const days = new Set(); acts.forEach(a => (a.days||[]).forEach(d=>days.add(d)));
+  return {n, done, doing, todo:n-done-doing, est, spent, pct: n? Math.round(done/n*100):0, start: starts[0], end: ends[ends.length-1], days: days.size};
+}
+
+/* ---------- toast / errors ---------- */
+let toastT;
+function toast(msg){ let t = $("#toast"); if(!t){ t=document.createElement("div"); t.id="toast"; t.className="toast"; t.setAttribute("role","status"); document.body.appendChild(t);} t.textContent=msg; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>{t.hidden=true},2600); }
+async function write(fn, okMsg){
+  if (!S.db) { toast("Os dados não estão disponíveis nesta visualização."); return false; }
+  try { await fn(S.db); if (okMsg) toast(okMsg); return true; }
+  catch(e){
+    if (e && e.code === "invalid_argument" && S.canWrite === null) { S.canWrite = false; applyRO(); toast("Você tem acesso só de leitura."); }
+    else if (e && e.code === "quota_exceeded") toast("Limite de armazenamento atingido. Exclua itens antigos e tente de novo.");
+    else toast("Não foi possível salvar. Tente de novo.");
+    console.error(e); return false;
+  }
+}
+function applyRO(){ document.body.classList.toggle("ro", S.canWrite === false); }
+
+/* ---------- rendering ---------- */
+function render(){ renderSide(); renderMain(); }
+
+function renderSide(){
+  const side = $("#side");
+  const folders = [...S.folders].sort(byName);
+  const loose = S.schedules.filter(s => !s.folderId || !folderOf(s.folderId)).sort(byName);
+  const schedRow = s => {
+    const st = stats(actsOf(s.id));
+    return `<div class="nav-item ${S.sel===s.id?"active":""}" data-act="open" data-id="${esc(s.id)}" role="button" tabindex="0">
+      <span class="grow">${esc(s.name)}</span>
+      <span class="mini-bar" title="${st.pct}% concluído"><i style="width:${st.pct}%"></i></span>
+      <button class="more w" data-act="schedMenu" data-id="${esc(s.id)}" aria-label="Opções do cronograma">⋯</button>
+    </div>`;
+  };
+  let html = `
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="var(--accent)"/><rect x="7" y="9" width="12" height="4" rx="2" fill="#fff"/><rect x="12" y="15" width="15" height="4" rx="2" fill="#fff" opacity=".8"/><rect x="9" y="21" width="9" height="4" rx="2" fill="#fff" opacity=".6"/></svg>
+      <div><b>Cronogramas</b><small>Planejamento da equipe</small></div>
+    </div>
+    <div class="side-actions w">
+      <button class="btn" data-act="newFolder">+ Pasta</button>
+      <button class="btn primary" data-act="newSched">+ Cronograma</button>
+    </div>
+    <button class="nav-item ${S.sel===null?"active":""}" data-act="home">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z" fill="currentColor" opacity=".7"/></svg>
+      <span class="grow">Visão geral</span>
+    </button>
+    <div class="side-label">Pastas</div>`;
+  if (!folders.length && !loose.length) html += `<div class="empty-side">Nenhuma pasta ainda.</div>`;
+  for (const f of folders){
+    const ss = S.schedules.filter(s=>s.folderId===f.id).sort(byName);
+    html += `<div class="folder ${S.closed.has(f.id)?"closed":""}">
+      <div class="nav-item folder-head" data-act="toggleFolder" data-id="${esc(f.id)}" role="button" tabindex="0">
+        <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span class="dot" style="background:${esc(f.color||FOLDER_COLORS[0])}"></span>
+        <span class="grow">${esc(f.name)}</span><span class="count num">${ss.length}</span>
+        <button class="more w" data-act="folderMenu" data-id="${esc(f.id)}" aria-label="Opções da pasta">⋯</button>
+      </div>
+      <div class="folder-body">${ss.map(schedRow).join("") || `<div class="empty-side">Pasta vazia</div>`}</div>
+    </div>`;
+  }
+  if (loose.length) html += `<div class="side-label">Sem pasta</div>` + loose.map(schedRow).join("");
+  side.innerHTML = html;
+}
+
+function keepFocus(fn){
+  const a = document.activeElement, id = a && a.id, s = a && a.selectionStart, e = a && a.selectionEnd;
+  fn();
+  if (id){ const n = document.getElementById(id); if (n && n !== document.activeElement){ n.focus(); try{ if (s!=null) n.setSelectionRange(s,e);}catch(x){} } }
+}
+
+function renderMain(){
+  keepFocus(() => {
+    const main = $("#main");
+    const ready = S.loaded.folders && S.loaded.schedules && S.loaded.activities;
+    let banner = "";
+    if (S.noDb) banner = `<div class="banner warn">Os dados compartilhados não estão disponíveis nesta visualização. Abra a página no claude.ai com sua conta para ver e editar os cronogramas.</div>`;
+    else if (S.slow && !ready) banner = `<div class="banner warn">Ainda não foi possível conectar aos dados. Verifique sua conexão; a página continua tentando.</div>`;
+    else if (S.canWrite === false) banner = `<div class="banner">Você tem acesso só de leitura a estes cronogramas.</div>`;
+    if (!ready && !S.noDb){ main.innerHTML = banner + `<div class="empty"><h2>Carregando cronogramas…</h2><p>Conectando aos dados compartilhados da equipe.</p></div>`; return; }
+    const s = S.sel && schedOf(S.sel);
+    if (S.sel && !s) S.sel = null;
+    main.innerHTML = banner + (s ? viewSchedule(s) : viewHome());
+  });
+}
+
+const menuBtn = `<button class="btn menu-btn" data-act="sideOpen" aria-label="Abrir pastas">☰ Pastas</button>`;
+
+function viewHome(){
+  const all = stats(S.activities);
+  let html = `<div class="topbar">${menuBtn}<div class="titles"><div class="crumb">Todas as pastas</div><h1>Visão geral</h1><p class="desc">Acompanhe o andamento de todos os cronogramas da equipe.</p></div>
+    <div class="w" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="newFolder">+ Pasta</button><button class="btn primary" data-act="newSched">+ Cronograma</button></div></div>`;
+  if (!S.schedules.length){
+    return html + `<div class="card empty">
+      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="10" width="52" height="46" rx="8" fill="none" stroke="var(--line)" stroke-width="2"/><path d="M6 22h52" stroke="var(--line)" stroke-width="2"/><rect x="14" y="30" width="20" height="5" rx="2.5" fill="var(--accent)"/><rect x="24" y="39" width="24" height="5" rx="2.5" fill="var(--doing)"/><rect x="18" y="48" width="14" height="5" rx="2.5" fill="var(--done)"/></svg>
+      <h2>Nenhum cronograma ainda</h2>
+      <p>Crie uma pasta para organizar (por cliente, setor ou projeto) e depois um cronograma com as atividades, responsáveis, horas e dias de trabalho.</p>
+      <div class="w" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+        <button class="btn primary" data-act="newSched">Criar primeiro cronograma</button>
+        <button class="btn" data-act="sample">Carregar um exemplo</button>
+      </div></div>`;
+  }
+  html += `<div class="kpis">
+    ${kpi("Cronogramas", S.schedules.length, S.folders.length+" pasta"+(S.folders.length===1?"":"s"))}
+    ${kpi("Atividades", all.n, all.doing+" em andamento")}
+    ${kpi("Concluídas", all.done, all.pct+"% do total", all.pct)}
+    ${kpi("Horas gastas", fmtH(all.spent), "de "+fmtH(all.est)+" previstas")}
+  </div>`;
+  const groups = [...S.folders].sort(byName).map(f => ({f, ss: S.schedules.filter(s=>s.folderId===f.id)}));
+  const loose = S.schedules.filter(s => !s.folderId || !folderOf(s.folderId));
+  if (loose.length) groups.push({f:null, ss:loose});
+  for (const g of groups){
+    if (!g.ss.length) continue;
+    html += `<section class="ov-group"><h2>${g.f?`<span class="dot" style="background:${esc(g.f.color)}"></span>${esc(g.f.name)}`:"Sem pasta"}</h2><div class="ov-grid">`;
+    for (const s of g.ss.sort(byName)){
+      const st = stats(actsOf(s.id));
+      html += `<button class="ov-card" data-act="open" data-id="${esc(s.id)}">
+        <b>${esc(s.name)}</b>
+        <div class="ov-meta"><span>${st.n} atividade${st.n===1?"":"s"}</span><span class="num">${st.start?fmtShort(st.start)+" – "+fmtShort(st.end):"sem datas"}</span></div>
+        <div class="progress" style="margin-top:2px"><i style="width:${st.pct}%"></i></div>
+        <div class="ov-meta"><span>${st.pct}% concluído</span><span class="num ${st.spent>st.est&&st.est>0?"over":""}">${fmtH(st.spent)} / ${fmtH(st.est)}</span></div>
+      </button>`;
+    }
+    html += `</div></section>`;
+  }
+  return html;
+}
+
+function kpi(lab, val, sub, pct){
+  return `<div class="kpi"><div class="lab">${lab}</div><div class="val num">${esc(val)}</div><div class="sub">${esc(sub||"")}</div>${pct!=null?`<div class="progress"><i style="width:${pct}%"></i></div>`:""}</div>`;
+}
+
+function viewSchedule(s){
+  const acts = actsOf(s.id);
+  const st = stats(acts);
+  const f = folderOf(s.folderId);
+  const overPct = st.est ? Math.round(st.spent/st.est*100) : 0;
+  let html = `<div class="topbar">${menuBtn}
+    <div class="titles">
+      <div class="crumb">${f?`<span class="dot" style="background:${esc(f.color)}"></span>${esc(f.name)}`:"Sem pasta"}</div>
+      <h1>${esc(s.name)}</h1>${s.description?`<p class="desc">${esc(s.description)}</p>`:""}
+    </div>
+    <div class="w" style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" data-act="editSched" data-id="${esc(s.id)}">Editar</button>
+      <button class="btn primary" data-act="newAct">+ Atividade</button>
+    </div></div>
+  <div class="kpis">
+    ${kpi("Atividades", st.n, `${st.todo} a fazer · ${st.doing} em andamento`)}
+    ${kpi("Concluídas", `${st.done}/${st.n}`, st.pct+"% concluído", st.pct)}
+    ${kpi("Horas previstas", fmtH(st.est), st.days+" dia"+(st.days===1?"":"s")+" de trabalho")}
+    ${kpi("Horas gastas", fmtH(st.spent), st.est? overPct+"% do previsto" : "sem previsão")}
+    ${kpi("Período", st.start?fmtShort(st.start)+" – "+fmtShort(st.end):"—", st.start? (st.end<TODAY && st.pct<100 ? "prazo vencido" : st.start>TODAY ? "ainda não começou" : "em execução") : "defina as datas")}
+  </div>
+  <div class="tabs" role="tablist">
+    ${[["lista","Lista"],["gantt","Cronograma"],["graficos","Gráficos"]].map(([k,l])=>`<button class="tab ${S.tab===k?"active":""}" role="tab" aria-selected="${S.tab===k}" data-act="tab" data-id="${k}">${l}</button>`).join("")}
+  </div>`;
+  if (!acts.length){
+    return html + `<div class="card empty"><h2>Nenhuma atividade neste cronograma</h2><p>Adicione a primeira atividade com responsável, horas previstas, datas e os dias do mês em que ela vai acontecer.</p><button class="btn primary w" data-act="newAct">+ Adicionar atividade</button></div>`;
+  }
+  if (S.tab === "gantt") html += viewGantt(acts);
+  else if (S.tab === "graficos") html += viewCharts(acts, st);
+  else html += viewList(acts);
+  return html;
+}
+
+function ownerChip(name){
+  if (!name) return `<span style="color:var(--muted)">—</span>`;
+  return `<span class="owner"><span class="avatar" style="background:${avColor(name)}">${esc(initials(name))}</span>${esc(name)}</span>`;
+}
+const sortActs = acts => [...acts].sort((a,b)=> (a.start||"9999").localeCompare(b.start||"9999") || (a.title||"").localeCompare(b.title||"","pt-BR"));
+const owners = acts => [...new Set(acts.map(a=>(a.owner||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+
+function viewList(acts){
+  const q = S.q.trim().toLowerCase();
+  const list = sortActs(acts).filter(a =>
+    (!q || (a.title||"").toLowerCase().includes(q) || (a.owner||"").toLowerCase().includes(q) || (a.notes||"").toLowerCase().includes(q)) &&
+    (!S.fStatus || a.status===S.fStatus) && (!S.fOwner || a.owner===S.fOwner));
+  const os = owners(acts);
+  let html = `<div class="toolbar">
+    <input type="search" id="f-q" placeholder="Buscar atividade ou responsável" value="${esc(S.q)}" style="flex:1;min-width:180px;max-width:320px">
+    <select id="f-status" aria-label="Filtrar por status"><option value="">Todos os status</option>${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${S.fStatus===k?"selected":""}>${v}</option>`).join("")}</select>
+    <select id="f-owner" aria-label="Filtrar por responsável"><option value="">Todos os responsáveis</option>${os.map(o=>`<option ${S.fOwner===o?"selected":""}>${esc(o)}</option>`).join("")}</select>
+  </div>
+  <div class="card table-wrap"><table>
+    <thead><tr><th class="w" style="width:36px"></th><th>Atividade</th><th>Responsável</th><th>Status</th><th>Início</th><th>Fim</th><th class="r">Dias</th><th class="r">Previsto</th><th class="r">Gasto</th><th class="w"></th></tr></thead><tbody>`;
+  for (const a of list){
+    const est = num(a.estHours), sp = num(a.spentHours), nd = (a.days||[]).length;
+    const late = a.status!=="done" && a.end && a.end < TODAY;
+    html += `<tr>
+      <td class="w"><input type="checkbox" class="chk" data-change="done" data-id="${esc(a.id)}" ${a.status==="done"?"checked":""} aria-label="Marcar como concluída"></td>
+      <td><div class="act-title ${a.status==="done"?"done":""}">${esc(a.title)}</div>${a.notes?`<div class="act-notes">${esc(a.notes)}</div>`:""}</td>
+      <td>${ownerChip(a.owner)}</td>
+      <td><span class="pill ${a.status||"todo"}">${STATUS[a.status||"todo"]}</span>${late?` <span class="over" style="font-size:12px">atrasada</span>`:""}</td>
+      <td class="num">${fmt(a.start)}</td><td class="num">${fmt(a.end)}</td>
+      <td class="r num" title="${nd && est ? fmtH(est/nd)+" por dia" : ""}">${nd||"—"}</td>
+      <td class="r num">${fmtH(est)}</td>
+      <td class="r num ${sp>est&&est>0?"over":""}">${fmtH(sp)}</td>
+      <td class="w"><div class="row-actions"><button class="btn ghost sm" data-act="editAct" data-id="${esc(a.id)}">Editar</button></div></td>
+    </tr>`;
+  }
+  if (!list.length) html += `<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:28px">Nenhuma atividade com esses filtros.</td></tr>`;
+  return html + `</tbody></table></div>`;
+}
+
+function viewGantt(acts){
+  const sorted = sortActs(acts);
+  if (!S.ganttMonth){
+    const firstDays = sorted.flatMap(a=>a.days||[]).sort();
+    const inRange = sorted.some(a => a.start && a.end && ym(a.start)<=ym(TODAY) && ym(a.end)>=ym(TODAY));
+    S.ganttMonth = inRange ? ym(TODAY) : (firstDays[0] ? ym(firstDays[0]) : (sorted[0]&&sorted[0].start ? ym(sorted[0].start) : ym(TODAY)));
+  }
+  const [y,m] = S.ganttMonth.split("-").map(Number);
+  const n = dim(y,m-1);
+  const dates = Array.from({length:n},(_,i)=>new Date(y,m-1,i+1));
+  let html = `<div class="toolbar">
+    <div class="monthnav"><button class="btn sm" data-act="gm" data-id="-1" aria-label="Mês anterior">‹</button><strong>${monthLabel(S.ganttMonth)}</strong><button class="btn sm" data-act="gm" data-id="1" aria-label="Próximo mês">›</button></div>
+    <button class="btn sm" data-act="gmToday">Hoje</button>
+    <span class="spacer"></span>
+    <div class="legend"><span><i style="background:var(--todo)"></i>A fazer</span><span><i style="background:var(--doing)"></i>Em andamento</span><span><i style="background:var(--done)"></i>Concluída</span><span><i style="background:var(--weekend);border:1px solid var(--line)"></i>Fim de semana</span></div>
+  </div>
+  <p class="w" style="margin:0;color:var(--muted);font-size:12px">Clique num dia para marcar ou desmarcar que a atividade acontece nele.</p>
+  <div class="card gantt-wrap"><table class="gantt"><thead><tr><th class="namecol">Atividade</th>`;
+  for (const d of dates){ const k = iso(d); html += `<th class="dh ${isWE(d)?"we":""} ${k===TODAY?"today":""}">${WD[d.getDay()]}<b>${d.getDate()}</b></th>`; }
+  html += `</tr></thead><tbody>`;
+  let shown = 0;
+  for (const a of sorted){
+    const days = new Set(a.days||[]);
+    const nInMonth = (a.days||[]).filter(d=>d.startsWith(S.ganttMonth)).length;
+    const touches = nInMonth || (a.start && a.end && ym(a.start)<=S.ganttMonth && ym(a.end)>=S.ganttMonth);
+    if (!touches) continue;
+    shown++;
+    html += `<tr><td class="namecol"><div class="gname" title="${esc(a.title)}">${esc(a.title)}</div><div class="gsub">${esc(a.owner||"Sem responsável")} · ${nInMonth} dia${nInMonth===1?"":"s"} · ${fmtH(num(a.estHours))}</div></td>`;
+    for (const d of dates){
+      const k = iso(d), on = days.has(k), inr = a.start && a.end && k>=a.start && k<=a.end;
+      html += `<td class="gc ${isWE(d)?"we":""} ${on?"on":""} ${inr?"inrange":""} ${k===TODAY?"today":""} ${S.canWrite!==false?"click":""}" style="--c:${statusColor(a.status)}" data-act="cell" data-id="${esc(a.id)}" data-day="${k}" title="${esc(a.title)} · ${fmt(k)}${on?" (dia de trabalho)":""}"></td>`;
+    }
+    html += `</tr>`;
+  }
+  if (!shown) html += `<tr><td class="namecol" style="color:var(--muted)">Nenhuma atividade neste mês</td><td colspan="${n}" style="background:var(--cell)"></td></tr>`;
+  html += `</tbody>`;
+  // daily load row
+  html += `<tfoot><tr><td class="namecol" style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em">Atividades no dia</td>`;
+  for (const d of dates){ const k = iso(d); const c = sorted.filter(a=>(a.days||[]).includes(k)).length; html += `<td class="dh num" style="font-size:11px;color:${c?"var(--ink)":"var(--muted)"}">${c||"·"}</td>`; }
+  html += `</tr></tfoot></table></div>`;
+  return html;
+}
+
+/* ---------- charts ---------- */
+function donut(st){
+  const R=62, C=2*Math.PI*R, parts=[["done",st.done],["doing",st.doing],["todo",st.todo]];
+  let off=0, segs="";
+  for (const [k,v] of parts){ if(!v) continue; const len=C*v/st.n; segs+=`<circle cx="90" cy="90" r="${R}" fill="none" stroke="${statusColor(k)}" stroke-width="22" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)"/>`; off+=len; }
+  const leg = parts.map(([k,v],i)=>`<g transform="translate(210 ${56+i*30})"><rect width="12" height="12" rx="3" fill="${statusColor(k)}"/><text x="20" y="11" class="strong">${STATUS[k]}</text><text x="20" y="11" dx="130" text-anchor="end" class="num">${v}</text></g>`).join("");
+  return `<svg viewBox="0 0 400 180" role="img" aria-label="Atividades por status"><circle cx="90" cy="90" r="${R}" fill="none" stroke="var(--line)" stroke-width="22"/>${segs}
+    <text x="90" y="92" text-anchor="middle" class="strong" style="font-size:26px">${st.pct}%</text><text x="90" y="112" text-anchor="middle">concluído</text>${leg}</svg>`;
+}
+function niceMax(v){ if(v<=0) return 1; const p=Math.pow(10,Math.floor(Math.log10(v))); const n=v/p; return (n<=1?1:n<=2?2:n<=5?5:10)*p; }
+function bars(rows, labelA, labelB){
+  const W=640, L=170, Rr=60, rowH=34, top=26;
+  const max = niceMax(Math.max(1,...rows.map(r=>Math.max(r.a,r.b))));
+  const H = top + rows.length*rowH + 22, bw = W-L-Rr, x = v => L + v/max*bw;
+  let g = "";
+  for (let i=0;i<=4;i++){ const v=max*i/4, xx=x(v); g+=`<line class="grid" x1="${xx}" x2="${xx}" y1="${top-6}" y2="${H-20}"/><text x="${xx}" y="${H-4}" text-anchor="middle" class="num" style="font-size:11px">${fmtH(v)}</text>`; }
+  rows.forEach((r,i)=>{
+    const y0 = top + i*rowH, lab = r.label.length>24 ? r.label.slice(0,23)+"…" : r.label;
+    const over = r.b > r.a && r.a > 0;
+    g += `<text x="${L-10}" y="${y0+16}" text-anchor="end" class="strong"><title>${esc(r.label)}</title>${esc(lab)}</text>
+      <rect x="${L}" y="${y0+3}" width="${Math.max(0,x(r.a)-L)}" height="10" rx="3" fill="var(--accent)" opacity=".35"/>
+      <rect x="${L}" y="${y0+15}" width="${Math.max(0,x(r.b)-L)}" height="10" rx="3" fill="${over?"var(--over)":"var(--accent)"}"/>
+      <text x="${Math.max(x(r.a),x(r.b))+6}" y="${y0+18}" class="num" style="font-size:11px">${fmtH(r.b)} / ${fmtH(r.a)}</text>`;
+  });
+  const leg = `<g transform="translate(${L} 6)"><rect width="12" height="10" rx="3" fill="var(--accent)" opacity=".35"/><text x="18" y="9">${labelA}</text><rect x="110" width="12" height="10" rx="3" fill="var(--accent)"/><text x="128" y="9">${labelB}</text><rect x="210" width="12" height="10" rx="3" fill="var(--over)"/><text x="228" y="9">Acima do previsto</text></g>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${labelA} e ${labelB}">${leg}${g}</svg>`;
+}
+function daysByMonth(acts){
+  const m = {}; acts.forEach(a=>(a.days||[]).forEach(d=>{ const k=ym(d); m[k]=(m[k]||0)+1; }));
+  const keys = Object.keys(m).sort(); if(!keys.length) return `<p class="cap">Nenhum dia de trabalho marcado ainda.</p>`;
+  const W=640,H=200,L=36,B=30,T=14, max=niceMax(Math.max(...keys.map(k=>m[k]))), bw=(W-L-10)/keys.length;
+  let g=""; for(let i=0;i<=4;i++){ const v=max*i/4, y=H-B-(H-B-T)*i/4; g+=`<line class="grid" x1="${L}" x2="${W-6}" y1="${y}" y2="${y}"/><text x="${L-6}" y="${y+4}" text-anchor="end" class="num" style="font-size:11px">${Math.round(v)}</text>`; }
+  keys.forEach((k,i)=>{ const v=m[k], h=(H-B-T)*v/max, x=L+i*bw+bw*.2, w=bw*.6; const [yy,mm]=k.split("-");
+    g+=`<rect x="${x}" y="${H-B-h}" width="${w}" height="${h}" rx="4" fill="var(--accent)"><title>${monthLabel(k)}: ${v} dias-atividade</title></rect><text x="${x+w/2}" y="${H-B-h-5}" text-anchor="middle" class="strong num" style="font-size:11px">${v}</text><text x="${x+w/2}" y="${H-10}" text-anchor="middle">${MONTHS[+mm-1].slice(0,3)}/${yy.slice(2)}</text>`; });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Dias de trabalho por mês">${g}</svg>`;
+}
+function viewCharts(acts, st){
+  const per = sortActs(acts).map(a=>({label:a.title||"(sem nome)", a:num(a.estHours), b:num(a.spentHours)}));
+  const byOwner = {}; acts.forEach(a=>{ const k=(a.owner||"").trim()||"Sem responsável"; byOwner[k]=byOwner[k]||{label:k,a:0,b:0,n:0,d:0}; byOwner[k].a+=num(a.estHours); byOwner[k].b+=num(a.spentHours); byOwner[k].n++; if(a.status==="done") byOwner[k].d++; });
+  const ownersRows = Object.values(byOwner).sort((x,y)=>y.b-x.b);
+  const doneRows = ownersRows.map(o=>`<tr><td>${ownerChip(o.label==="Sem responsável"?"":o.label)||"—"}</td><td class="r num">${o.d}/${o.n}</td><td class="r num">${fmtH(o.b)}</td></tr>`).join("");
+  return `<div class="charts">
+    <div class="card chart"><h3>Atividades concluídas</h3><p class="cap">${st.done} de ${st.n} atividades concluídas.</p>${donut(st)}</div>
+    <div class="card chart"><h3>Por responsável</h3><p class="cap">Atividades concluídas e horas gastas por pessoa.</p>
+      <div class="table-wrap"><table><thead><tr><th>Responsável</th><th class="r">Concluídas</th><th class="r">Horas gastas</th></tr></thead><tbody>${doneRows}</tbody></table></div></div>
+    <div class="card chart wide"><h3>Tempo previsto x gasto por atividade</h3><p class="cap">Total: ${fmtH(st.spent)} gastas de ${fmtH(st.est)} previstas.</p>${bars(per,"Previsto","Gasto")}</div>
+    <div class="card chart"><h3>Horas por responsável</h3><p class="cap">Previsto e gasto somados por pessoa.</p>${bars(ownersRows,"Previsto","Gasto")}</div>
+    <div class="card chart"><h3>Dias de trabalho por mês</h3><p class="cap">Soma dos dias marcados em cada atividade.</p>${daysByMonth(acts)}</div>
+  </div>`;
+}
+
+/* ---------- modal system ---------- */
+function openModal(html, cls){
+  closeMenu();
+  const layer = $("#layer");
+  layer.innerHTML = `<div class="overlay" data-overlay><div class="modal ${cls||""}" role="dialog" aria-modal="true">${html}</div></div>`;
+  const first = layer.querySelector("input,select,textarea"); if (first) setTimeout(()=>first.focus(),0);
+  return layer.querySelector(".modal");
+}
+function closeModal(){ $("#layer").innerHTML = ""; MS = null; }
+let MS = null; // modal state
+
+function confirmBox(title, text, okText, onOk){
+  openModal(`<h2>${esc(title)}</h2><p style="margin:0;color:var(--muted)">${esc(text)}</p>
+    <div class="modal-foot"><button class="btn" data-act="close">Cancelar</button><button class="btn danger solid" id="cf-ok">${esc(okText)}</button></div>`);
+  $("#cf-ok").onclick = async () => { $("#cf-ok").disabled = true; await onOk(); closeModal(); };
+}
+
+function folderForm(f){
+  MS = {color: f ? f.color : FOLDER_COLORS[S.folders.length % FOLDER_COLORS.length]};
+  openModal(`<h2>${f?"Editar pasta":"Nova pasta"}</h2>
+    <div class="field"><label for="ff-name">Nome da pasta</label><input type="text" id="ff-name" maxlength="80" value="${esc(f?f.name:"")}" placeholder="Ex.: Obras 2026, Cliente ACME, Marketing"></div>
+    <div class="field"><label>Cor</label><div class="swatches" id="ff-sw">${FOLDER_COLORS.map(c=>`<button type="button" class="swatch ${c===MS.color?"sel":""}" style="background:${c}" data-act="swatch" data-id="${c}" aria-label="Cor ${c}"></button>`).join("")}</div></div>
+    <div class="err" id="ff-err" hidden></div>
+    <div class="modal-foot"><button class="btn" data-act="close">Cancelar</button><button class="btn primary" id="ff-ok">${f?"Salvar":"Criar pasta"}</button></div>`);
+  const submit = async () => {
+    const name = $("#ff-name").value.trim();
+    if (!name){ const e=$("#ff-err"); e.textContent="Dê um nome para a pasta."; e.hidden=false; return; }
+    $("#ff-ok").disabled = true;
+    const ok = await write(db => f ? db.doc("folders/"+f.id).update({name, color:MS.color}) : db.collection("folders").add({name, color:MS.color, createdAt:Date.now()}), f?"Pasta salva":"Pasta criada");
+    if (ok) closeModal(); else $("#ff-ok").disabled = false;
+  };
+  $("#ff-ok").onclick = submit;
+  $("#ff-name").onkeydown = e => { if (e.key==="Enter") submit(); };
+}
+
+function schedForm(s, presetFolder){
+  const folders = [...S.folders].sort(byName);
+  const cur = s ? (s.folderId||"") : (presetFolder||"");
+  openModal(`<h2>${s?"Editar cronograma":"Novo cronograma"}</h2>
+    <div class="field"><label for="sf-name">Nome do cronograma</label><input type="text" id="sf-name" maxlength="120" value="${esc(s?s.name:"")}" placeholder="Ex.: Implantação do sistema – Fase 1"></div>
+    <div class="field"><label for="sf-folder">Pasta</label><select id="sf-folder"><option value="">Sem pasta</option>${folders.map(f=>`<option value="${esc(f.id)}" ${cur===f.id?"selected":""}>${esc(f.name)}</option>`).join("")}</select></div>
+    <div class="field"><label for="sf-desc">Descrição (opcional)</label><textarea id="sf-desc" rows="3" maxlength="600" placeholder="Objetivo, cliente, observações…">${esc(s?s.description:"")}</textarea></div>
+    <div class="err" id="sf-err" hidden></div>
+    <div class="modal-foot">${s?`<button class="btn danger left" data-act="delSched" data-id="${esc(s.id)}">Excluir</button>`:""}<button class="btn" data-act="close">Cancelar</button><button class="btn primary" id="sf-ok">${s?"Salvar":"Criar cronograma"}</button></div>`);
+  $("#sf-ok").onclick = async () => {
+    const name = $("#sf-name").value.trim(), folderId = $("#sf-folder").value || null, description = $("#sf-desc").value.trim();
+    if (!name){ const e=$("#sf-err"); e.textContent="Dê um nome para o cronograma."; e.hidden=false; return; }
+    $("#sf-ok").disabled = true;
+    let newId = null;
+    const ok = await write(async db => {
+      if (s) await db.doc("schedules/"+s.id).update({name, folderId, description});
+      else { const ref = db.collection("schedules").doc(); newId = ref.id; await ref.set({name, folderId, description, createdAt:Date.now()}); }
+    }, s?"Cronograma salvo":"Cronograma criado");
+    if (ok){ closeModal(); if (newId){ if (folderId) S.closed.delete(folderId); select(newId); } }
+    else $("#sf-ok").disabled = false;
+  };
+}
+
+/* ---------- activity form with day picker ---------- */
+function actForm(a){
+  const s = schedOf(S.sel); if (!s) return;
+  const os = owners(S.activities);
+  MS = { days: new Set(a ? (a.days||[]) : []), month: null, editing: a };
+  openModal(`<h2>${a?"Editar atividade":"Nova atividade"}</h2>
+    <div class="field"><label for="af-title">Atividade</label><input type="text" id="af-title" maxlength="160" value="${esc(a?a.title:"")}" placeholder="Ex.: Levantamento de requisitos"></div>
+    <div class="grid2">
+      <div class="field"><label for="af-owner">Responsável</label><input type="text" id="af-owner" list="af-owners" maxlength="80" value="${esc(a?a.owner:"")}" placeholder="Nome da pessoa"><datalist id="af-owners">${os.map(o=>`<option value="${esc(o)}">`).join("")}</datalist></div>
+      <div class="field"><label for="af-status">Status</label><select id="af-status">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${(a?a.status:"todo")===k?"selected":""}>${v}</option>`).join("")}</select></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="af-est">Tempo previsto (horas)</label><input type="text" inputmode="decimal" id="af-est" value="${a&&a.estHours?String(a.estHours).replace(".",","):""}" placeholder="Ex.: 16"></div>
+      <div class="field"><label for="af-spent">Tempo gasto (horas)</label><input type="text" inputmode="decimal" id="af-spent" value="${a&&a.spentHours?String(a.spentHours).replace(".",","):""}" placeholder="Ex.: 4,5"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="af-start">Data de começo</label><input type="date" id="af-start" value="${esc(a?a.start:"")}"></div>
+      <div class="field"><label for="af-end">Data de fim</label><input type="date" id="af-end" value="${esc(a?a.end:"")}"></div>
+    </div>
+    <div class="field"><label>Dias que serão utilizados</label><div class="picker" id="af-picker"></div></div>
+    <div class="field"><label for="af-notes">Observações (opcional)</label><textarea id="af-notes" rows="2" maxlength="1000">${esc(a?a.notes:"")}</textarea></div>
+    <div class="err" id="af-err" hidden></div>
+    <div class="modal-foot">${a?`<button class="btn danger left" data-act="delAct" data-id="${esc(a.id)}">Excluir</button>`:""}<button class="btn" data-act="close">Cancelar</button><button class="btn primary" id="af-ok">${a?"Salvar":"Adicionar atividade"}</button></div>`, "big");
+  const onRange = () => {
+    const st = $("#af-start").value, en = $("#af-end").value;
+    if (st && en && st <= en){
+      for (const d of [...MS.days]) if (d < st || d > en) MS.days.delete(d);
+      if (!MS.month || MS.month < ym(st) || MS.month > ym(en)) MS.month = ym(st);
+    }
+    drawPicker();
+  };
+  $("#af-start").onchange = () => { const st=$("#af-start").value, en=$("#af-end"); if (st && (!en.value || en.value < st)) en.value = st; onRange(); };
+  $("#af-end").onchange = onRange;
+  const sd = [...MS.days].sort();
+  MS.month = sd.length ? ym(sd[0]) : (a && a.start ? ym(a.start) : null);
+  drawPicker();
+  $("#af-ok").onclick = saveAct;
+}
+
+function drawPicker(){
+  const el = $("#af-picker"); if (!el) return;
+  const st = $("#af-start").value, en = $("#af-end").value;
+  if (!st || !en){ el.innerHTML = `<p style="margin:0;color:var(--muted);font-size:13px">Escolha a data de começo e a data de fim. Depois marque, mês a mês, os dias em que a atividade vai acontecer.</p>`; return; }
+  if (st > en){ el.innerHTML = `<p class="err" style="margin:0">A data de fim precisa ser igual ou depois da data de começo.</p>`; return; }
+  if (!MS.month) MS.month = ym(st);
+  const [y,m] = MS.month.split("-").map(Number), n = dim(y,m-1), first = new Date(y,m-1,1).getDay();
+  const canPrev = MS.month > ym(st), canNext = MS.month < ym(en);
+  const inMonth = [...MS.days].filter(d=>d.startsWith(MS.month)).length;
+  let cells = WD.map(w=>`<div class="wd">${w}</div>`).join("") + "<div></div>".repeat(first);
+  for (let d=1; d<=n; d++){
+    const dt = new Date(y,m-1,d), k = iso(dt), dis = k<st || k>en;
+    cells += `<button type="button" class="day ${isWE(dt)?"we":""} ${MS.days.has(k)?"sel":""} ${k===TODAY?"today":""}" data-act="pday" data-id="${k}" ${dis?"disabled":""} aria-pressed="${MS.days.has(k)}" aria-label="${d} de ${MONTHS[m-1]}">${d}</button>`;
+  }
+  el.innerHTML = `<div class="picker-head">
+      <button type="button" class="btn sm" data-act="pm" data-id="-1" ${canPrev?"":"disabled"} aria-label="Mês anterior">‹</button>
+      <strong>${monthLabel(MS.month)}</strong>
+      <button type="button" class="btn sm" data-act="pm" data-id="1" ${canNext?"":"disabled"} aria-label="Próximo mês">›</button>
+    </div>
+    <div class="cal">${cells}</div>
+    <div class="picker-foot">
+      <button type="button" class="btn sm" data-act="pfill" data-id="work">Dias úteis do mês</button>
+      <button type="button" class="btn sm" data-act="pfill" data-id="all">Todos do mês</button>
+      <button type="button" class="btn sm" data-act="pfill" data-id="clear">Limpar mês</button>
+      <span class="spacer"></span>
+      <span><b class="num">${inMonth}</b> neste mês · <b class="num">${MS.days.size}</b> no total</span>
+    </div>`;
+}
+
+async function saveAct(){
+  const err = $("#af-err");
+  const title = $("#af-title").value.trim(), start = $("#af-start").value, end = $("#af-end").value;
+  const showErr = t => { err.textContent = t; err.hidden = false; };
+  if (!title) return showErr("Dê um nome para a atividade.");
+  if (start && end && start > end) return showErr("A data de fim precisa ser igual ou depois da data de começo.");
+  if ((start && !end) || (!start && end)) return showErr("Preencha as duas datas, de começo e de fim.");
+  const data = {
+    title, owner: $("#af-owner").value.trim(), status: $("#af-status").value,
+    estHours: num($("#af-est").value), spentHours: num($("#af-spent").value),
+    start: start || "", end: end || "", days: [...MS.days].filter(d => !start || (d>=start && d<=end)).sort(),
+    notes: $("#af-notes").value.trim()
+  };
+  const a = MS.editing;
+  $("#af-ok").disabled = true;
+  const ok = await write(db => a ? db.doc("activities/"+a.id).update(data) : db.collection("activities").add({...data, scheduleId:S.sel, createdAt:Date.now()}), a?"Atividade salva":"Atividade adicionada");
+  if (ok) closeModal(); else $("#af-ok").disabled = false;
+}
+
+/* ---------- popover menu ---------- */
+function closeMenu(){ const m = $("#popmenu"); if (m) m.remove(); }
+function showMenu(anchor, items){
+  closeMenu();
+  const r = anchor.getBoundingClientRect();
+  const m = document.createElement("div"); m.id="popmenu"; m.className="popmenu"; m.setAttribute("role","menu");
+  items.forEach(([label, fn, danger]) => { const b=document.createElement("button"); b.textContent=label; b.setAttribute("role","menuitem"); if(danger) b.className="danger"; b.onclick=e=>{e.stopPropagation(); closeMenu(); fn();}; m.appendChild(b); });
+  document.body.appendChild(m);
+  const w = m.offsetWidth, h = m.offsetHeight;
+  m.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.right - w)) + "px";
+  m.style.top = (r.bottom + h + 8 > window.innerHeight ? Math.max(8, r.top - h - 4) : r.bottom + 4) + "px";
+  m.querySelector("button").focus();
+}
+
+/* ---------- navigation ---------- */
+function select(id){
+  S.sel = id; S.ganttMonth = null; S.q = ""; S.fStatus = ""; S.fOwner = "";
+  document.body.classList.remove("side-open"); const sc=$("#scrim"); if (sc) sc.remove();
+  const h = id && /^[A-Za-z0-9-]+$/.test(id) ? "#s-"+id : "";
+  if (location.hash !== h){ try { history.replaceState(null, "", h || location.pathname + location.search); } catch(e){ if (h) location.hash = h; } }
+  render(); window.scrollTo(0,0);
+}
+function fromHash(){ const h = location.hash.replace(/^#/, ""); if (h.startsWith("s-")) S.sel = h.slice(2); }
+window.addEventListener("hashchange", () => { fromHash(); render(); });
+
+/* ---------- actions ---------- */
+async function deleteSchedule(id){
+  const acts = actsOf(id);
+  await write(async db => { for (const a of acts) await db.doc("activities/"+a.id).delete(); await db.doc("schedules/"+id).delete(); }, "Cronograma excluído");
+  if (S.sel === id) select(null);
+}
+const ACT = {
+  close: closeModal,
+  home: () => select(null),
+  open: id => select(id),
+  sideOpen: () => { document.body.classList.add("side-open"); const sc=document.createElement("div"); sc.id="scrim"; sc.className="scrim"; sc.onclick=()=>{document.body.classList.remove("side-open"); sc.remove();}; document.body.appendChild(sc); },
+  toggleFolder: id => { S.closed.has(id) ? S.closed.delete(id) : S.closed.add(id); saveLocal(); renderSide(); },
+  newFolder: () => folderForm(null),
+  newSched: () => schedForm(null, (schedOf(S.sel)||{}).folderId),
+  editSched: id => schedForm(schedOf(id)),
+  delSched: id => { const s = schedOf(id), n = actsOf(id).length; confirmBox("Excluir cronograma?", `"${s.name}" e suas ${n} atividade${n===1?"":"s"} serão apagados para toda a equipe. Isso não pode ser desfeito.`, "Excluir cronograma", () => deleteSchedule(id)); },
+  newAct: () => actForm(null),
+  editAct: id => actForm(S.activities.find(a=>a.id===id)),
+  delAct: id => { const a = S.activities.find(x=>x.id===id); confirmBox("Excluir atividade?", `"${a.title}" será apagada para toda a equipe.`, "Excluir atividade", () => write(db => db.doc("activities/"+id).delete(), "Atividade excluída")); },
+  tab: id => { S.tab = id; saveLocal(); renderMain(); },
+  gm: id => { S.ganttMonth = addMonth(S.ganttMonth, +id); renderMain(); },
+  gmToday: () => { S.ganttMonth = ym(TODAY); renderMain(); },
+  swatch: (id) => { MS.color = id; document.querySelectorAll("#ff-sw .swatch").forEach(b => b.classList.toggle("sel", b.dataset.id === id)); },
+  pm: id => { MS.month = addMonth(MS.month, +id); drawPicker(); },
+  pday: id => { MS.days.has(id) ? MS.days.delete(id) : MS.days.add(id); drawPicker(); },
+  pfill: mode => {
+    const st = $("#af-start").value, en = $("#af-end").value; const [y,m] = MS.month.split("-").map(Number);
+    for (let d=1; d<=dim(y,m-1); d++){ const dt=new Date(y,m-1,d), k=iso(dt); if (k<st||k>en) continue;
+      if (mode==="clear") MS.days.delete(k); else if (mode==="all" || !isWE(dt)) MS.days.add(k); }
+    drawPicker();
+  },
+  cell: (id, el) => {
+    if (S.canWrite === false) return;
+    const a = S.activities.find(x=>x.id===id); if (!a) return;
+    const k = el.dataset.day, days = new Set(a.days||[]);
+    days.has(k) ? days.delete(k) : days.add(k);
+    const upd = {days:[...days].sort()};
+    if (!days.has(k)) {} else { if (!a.start || k < a.start) upd.start = k; if (!a.end || k > a.end) upd.end = k; }
+    write(db => db.doc("activities/"+id).update(upd));
+  },
+  folderMenu: (id, el) => { const f = folderOf(id); showMenu(el, [
+    ["Novo cronograma aqui", () => schedForm(null, id)],
+    ["Renomear / cor", () => folderForm(f)],
+    ["Excluir pasta", () => { const n = S.schedules.filter(s=>s.folderId===id).length; confirmBox("Excluir pasta?", n ? `A pasta "${f.name}" será excluída. Os ${n} cronograma${n===1?"":"s"} dentro dela vão para "Sem pasta" e não serão apagados.` : `A pasta "${f.name}" será excluída.`, "Excluir pasta", () => write(async db => { for (const s of S.schedules.filter(s=>s.folderId===id)) await db.doc("schedules/"+s.id).update({folderId:null}); await db.doc("folders/"+id).delete(); }, "Pasta excluída")); }, true]
+  ]); },
+  schedMenu: (id, el) => { const s = schedOf(id); showMenu(el, [
+    ["Abrir", () => select(id)],
+    ["Editar / mover de pasta", () => schedForm(s)],
+    ["Duplicar", () => duplicate(s)],
+    ["Excluir", () => ACT.delSched(id), true]
+  ]); },
+  sample: () => loadSample()
+};
+
+async function duplicate(s){
+  let newId;
+  await write(async db => {
+    const ref = db.collection("schedules").doc(); newId = ref.id;
+    await ref.set({name: s.name+" (cópia)", folderId: s.folderId||null, description: s.description||"", createdAt: Date.now()});
+    for (const a of actsOf(s.id)){ const {id, ...rest} = a; await db.collection("activities").add({...rest, scheduleId:newId, status:"todo", spentHours:0, createdAt:Date.now()}); }
+  }, "Cronograma duplicado");
+  if (newId) select(newId);
+}
+
+async function loadSample(){
+  const base = new Date(); base.setDate(1);
+  const Y = base.getFullYear(), M = base.getMonth();
+  const d = (mo, day) => iso(new Date(Y, M+mo, day));
+  const work = (from, to) => { const out=[]; const a=parse(from), b=parse(to); for (let x=new Date(a); x<=b; x.setDate(x.getDate()+1)) if(!isWE(x)) out.push(iso(x)); return out; };
+  let sid;
+  await write(async db => {
+    const f = await db.collection("folders").add({name:"Exemplo", color:FOLDER_COLORS[4], createdAt:Date.now()});
+    const sref = db.collection("schedules").doc(); sid = sref.id;
+    await sref.set({name:"Reforma do escritório (exemplo)", folderId:f.id, description:"Cronograma de exemplo para conhecer a ferramenta. Pode editar ou excluir à vontade.", createdAt:Date.now()});
+    const acts = [
+      {title:"Levantamento e orçamento", owner:"Ana", status:"done", estHours:12, spentHours:14, start:d(0,2), end:d(0,6)},
+      {title:"Compra de materiais", owner:"Bruno", status:"doing", estHours:8, spentHours:5, start:d(0,9), end:d(0,13)},
+      {title:"Pintura das salas", owner:"Carla", status:"todo", estHours:32, spentHours:0, start:d(0,16), end:d(0,27)},
+      {title:"Instalação elétrica", owner:"Bruno", status:"todo", estHours:20, spentHours:0, start:d(0,20), end:d(1,5)},
+      {title:"Montagem dos móveis", owner:"Ana", status:"todo", estHours:16, spentHours:0, start:d(1,6), end:d(1,14)}
+    ];
+    for (const a of acts){
+      let days = work(a.start, a.end);
+      if (a.title.startsWith("Pintura")) days = days.filter((_,i)=>i%2===0);
+      await db.collection("activities").add({...a, days, notes:"", scheduleId:sid, createdAt:Date.now()});
+    }
+  }, "Exemplo carregado");
+  if (sid) select(sid);
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", e => {
+  if (!e.target.closest("#popmenu")) closeMenu();
+  const ov = e.target.closest("[data-overlay]"); if (ov && e.target === ov) { closeModal(); return; }
+  const el = e.target.closest("[data-act]"); if (!el) return;
+  if (el.disabled) return;
+  const fn = ACT[el.dataset.act]; if (!fn) return;
+  e.stopPropagation(); fn(el.dataset.id, el, e);
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape"){ if ($("#popmenu")) closeMenu(); else if ($("#layer").innerHTML) closeModal(); }
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches('[role="button"][data-act]')){ e.preventDefault(); e.target.click(); }
+});
+document.addEventListener("input", e => { if (e.target.id === "f-q"){ S.q = e.target.value; renderMain(); } });
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.id === "f-status"){ S.fStatus = t.value; renderMain(); }
+  else if (t.id === "f-owner"){ S.fOwner = t.value; renderMain(); }
+  else if (t.dataset.change === "done"){ write(db => db.doc("activities/"+t.dataset.id).update({status: t.checked ? "done" : "todo"}), t.checked ? "Atividade concluída" : "Atividade reaberta"); }
+});
+
+/* ---------- boot ---------- */
+fromHash();
+render();
+(async () => {
+  const slowT = setTimeout(() => { S.slow = true; renderMain(); }, 10000);
+  const db = window.claude && window.claude.use ? await window.claude.use("db") : null;
+  if (!db){ clearTimeout(slowT); S.noDb = true; S.canWrite = false; applyRO(); render(); return; }
+  S.db = db;
+  if (window.claude && window.claude.use) window.claude.use("user").then(u => {
+    if (!u) return; const c = u.can ? u.can("data.write") : null;
+    Promise.resolve(c).then(v => { S.canWrite = v === false ? false : (v === true ? true : null); applyRO(); renderMain(); });
+  }).catch(()=>{});
+  let pending = 3;
+  const sub = (name, key) => db.collection(name).onSnapshot(snap => {
+    S[key] = snap.docs.map(d => ({id:d.id, ...d.data()}));
+    if (!S.loaded[key] && !snap.metadata.fromCache){ S.loaded[key] = true; if (--pending === 0) clearTimeout(slowT); }
+    else if (!S.loaded[key] && snap.docs.length){ S.loaded[key] = true; if (--pending === 0) clearTimeout(slowT); }
+    render();
+  }, err => { console.error(err); clearTimeout(slowT); S.loaded[key] = true; S.slow = true; render(); });
+  sub("folders", "folders"); sub("schedules", "schedules"); sub("activities", "activities");
+})();
+})();
+</script>

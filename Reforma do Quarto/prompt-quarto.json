@@ -1,0 +1,86 @@
+{
+  "como_usar": {
+    "passo_1": "Abra o ChatGPT (ou outro gerador de imagem) e anexe as fotos atuais do quarto + a imagem de referência (o quarto com LED roxo).",
+    "passo_2": "Cole o bloco 'mensagem_inicial' abaixo e envie.",
+    "passo_3": "Depois mande uma etapa por vez, colando o campo 'prompt' de cada etapa. Peça sempre: 'mantenha o mesmo quarto, mesmo ângulo e mesmas proporções da imagem anterior'.",
+    "dica": "Os prompts estão em inglês porque os geradores de imagem entendem melhor. Se a imagem sair diferente do seu quarto, responda: 'keep the exact room geometry from my photos, only change what this stage describes'."
+  },
+
+  "mensagem_inicial": "I am renovating my small bedroom and I want you to generate photorealistic images of how it will look, stage by stage. I attached photos of the room as it is today and one reference photo of the mood I want. Keep the real room geometry, window and door positions from my photos in every image. Use the room description below as the source of truth for every stage. Wait for me to send each stage before generating it.",
+
+  "descricao_do_quarto": {
+    "formato": "Small L-shaped bedroom. Main rectangle 3.90 m wide x 1.60 m deep, plus a lower section 2.65 m x 0.98 m on the left side. Total floor area about 8.8 m2. Low ceiling, about 2.40 m.",
+    "teto": "White PVC slatted ceiling (narrow horizontal planks).",
+    "paredes": "Smooth light gray / off-white painted walls.",
+    "piso_atual": "Orange-brown ceramic tiles.",
+    "janela": "Old steel-frame window 1.20 m x 1.20 m, divided in a grid of 4 columns x 6 rows of small glass panes, sliding sashes. Bottom of the window is 1.15 m above the floor. Located on the short left wall.",
+    "entrada": "Entrance door in the corner opposite the window, next to the wall with a minimalist black line drawing of the New York City skyline.",
+    "porta_desativada": "An old white wooden panel door (4 vertical panels on top, 2 horizontal panels at the bottom) on the long back wall, near the window corner. It is no longer used.",
+    "closet": "Open wall closet on the long front wall: three white floating shelves, each with a chrome hanging rod below, black hangers with t-shirts and jackets organized by color.",
+    "decoracao_existente": [
+      "Black thin-line drawing of the New York City skyline (with Statue of Liberty) on the wall next to the desk",
+      "Black thin-line drawing of the Chrome offline dinosaur running on a desert line with cacti, plus three pixel-art hearts, on the wall near the entrance",
+      "A white-and-black pixel 'question mark block' plaque on the wall",
+      "Black-and-white triptych of the Brooklyn Bridge at night (three vertical framed panels)",
+      "Small retro signs: 'Space Research' rocket poster, red 'AVISO! Jogo online não tem pause' sign, Wi-Fi sign"
+    ]
+  },
+
+  "estilo_final": {
+    "nome": "Cozy industrial gamer room",
+    "paleta": "Matte black, warm natural wood, light gray walls, dark charcoal textiles, accent LED in purple and blue.",
+    "materiais": "Black metal, medium-tone wood, vinyl wood-look floor, plush dark rug, green plants.",
+    "iluminacao": "Warm 2700K main light from a black industrial dome pendant + warm table lamp; purple/blue LED strips hidden under the shelves glowing on the wall; soft RGB glow behind the monitors.",
+    "clima": "Cozy, evening, calm, like the attached reference photo."
+  },
+
+  "angulo_da_camera": "Eye-level photo taken from the entrance door, looking toward the window on the far wall. The long back wall with the desk is on the RIGHT side of the image, the closet wall is on the LEFT side. Wide-angle 16mm lens, realistic interior photography. Use this exact same angle in every stage unless the stage says otherwise.",
+
+  "etapas": [
+    {
+      "numero": 1,
+      "nome": "Quarto vazio e organizado (sem a cama)",
+      "o_que_muda": "Cama removida, roupas guardadas, chão livre, cadeira de plástico removida, sapatos fora do chão. Ainda com piso cerâmico laranja, janela e porta antigas.",
+      "prompt": "Photorealistic interior photo of the same small L-shaped bedroom, now completely tidy and almost empty. The bed has been removed. The floor (orange-brown ceramic tiles) is clean and clear. The open closet with three white shelves and chrome rods on the left wall has clothes neatly hung by color. The current black desk with two monitors stays against the right wall. The old steel grid window and the old white panel door are still in their original state. Neutral cool ceiling light. Keep the room geometry, window, doors, wall drawings and posters exactly as in my photos. Camera: eye level from the entrance, wide-angle, realistic."
+    },
+    {
+      "numero": 2,
+      "nome": "Base: piso, porta e janela",
+      "o_que_muda": "Piso vinílico de madeira com rodapé, porta desativada pintada de preto fosco com maçaneta preta, janela de ferro pintada de preto fosco com vidros novos, persiana rolô blackout cinza-escura, fios escondidos em canaleta branca.",
+      "prompt": "Same room and same camera angle as the previous image. Replace the ceramic floor with a wood-look vinyl plank floor in a medium natural oak tone, with a matching baseboard. The old unused panel door on the back wall is now painted matte black with a matte black handle. The steel grid window frame is now painted matte black, all glass panes are clean and intact, giving a modern industrial look. A dark charcoal blackout roller blind is mounted above the window, half raised. All exposed cables are hidden in slim white wall raceways. Walls stay light gray, ceiling stays white PVC slats. Furniture unchanged. Photorealistic interior photography, daytime soft light."
+    },
+    {
+      "numero": 3,
+      "nome": "Setup: mesa industrial, prateleiras e luz principal",
+      "o_que_muda": "Mesa industrial reta 1,80 x 0,60 (metal preto + tampo de madeira) na parede da direita, cadeira preta de escritório, 3 prateleiras de madeira com mão-francesa preta acima da mesa, pendente industrial preto no centro do teto com luz quente.",
+      "prompt": "Same room and same camera angle. On the right wall there is now a long straight industrial desk, 1.80 m x 0.60 m, with a matte black steel frame, a warm wood top and a lower black metal shelf. On it: two monitors, a mechanical keyboard with red backlight, a mouse on a large dark desk mat. A black mesh ergonomic office chair. Above the desk, three floating wood shelves on black metal brackets holding books, a Rubik's cube, a Nintendo Switch box and small collectibles. A black industrial dome pendant lamp hangs from the center of the ceiling, with a warm 2700K filament bulb. The black-and-white Brooklyn Bridge triptych hangs above the desk area. Black vinyl wood-look floor and black window/door from the previous stage remain. Early evening, warm light. Photorealistic."
+    },
+    {
+      "numero": 4,
+      "nome": "Decoração final à noite (igual à referência)",
+      "o_que_muda": "Fitas LED roxo/azul embaixo das prateleiras, LED atrás dos monitores, tapete felpudo grafite, puff/poltrona com abajur onde era a cama, plantas pendentes, parede de quadros com molduras pretas, luminária de bloco '?' na janela, sapateira preta embaixo do closet.",
+      "prompt": "Same room and same camera angle, final result at night, matching the mood of the attached reference photo. Purple and blue LED strips are hidden under the wall shelves above the desk, casting a soft glow on the wall. Subtle RGB glow behind the monitors. The warm industrial pendant light is on. In the corner by the window, where the bed used to be: a large plush charcoal shaggy rug, a comfortable dark gray armchair (or large bean bag) and a small warm table lamp. A gallery wall of posters in thin black frames above the armchair, including the 'Space Research' rocket poster and retro gamer signs. Trailing green plants (pothos / ivy) hanging from the shelves. A small glowing pixel 'question mark block' lamp on the window sill. The window has the dark blackout roller blind half down, night outside. Under the open closet on the left, a slim black shoe rack with sneakers neatly arranged. The room is tidy, cozy and warm, dark ambient with purple, blue and warm orange light. Photorealistic interior photography, long exposure, high detail."
+    },
+    {
+      "numero": 5,
+      "nome": "Ângulo extra: vista da janela para a mesa e o skyline",
+      "o_que_muda": "Mesmo resultado final, visto do canto da janela, para mostrar a mesa com o desenho do skyline de NY iluminado pelo LED.",
+      "prompt": "Same finished room at night, but now the camera is in the corner next to the window, looking toward the desk and the entrance. The long industrial desk with two monitors is in the foreground on the left; on the wall at the end of the desk the black line drawing of the New York City skyline is softly lit by purple and blue LED light. Next to it, the entrance door. On the adjacent wall, the line drawing of the Chrome dinosaur running among cacti with three pixel hearts and the pixel question mark block. Wood-look vinyl floor, charcoal rug, plants, warm pendant light. Cozy industrial gamer bedroom, photorealistic interior photography."
+    },
+    {
+      "numero": 6,
+      "nome": "Opcional: mesma cena de dia",
+      "o_que_muda": "Resultado final com luz natural, LEDs apagados.",
+      "prompt": "Exact same finished room and camera angle as stage 4, but during the day: blackout roller blind fully raised, natural daylight entering through the matte black steel grid window, LED strips off, pendant off. Shows the real colors of the wood floor, black metal desk, plants and charcoal rug. Photorealistic interior photography."
+    }
+  ],
+
+  "prompt_negativo": "Do not add a bed in stages 2 to 6. Do not change the room size, ceiling height, window size or door positions. No large furniture that does not fit in a 3.90 m x 2.58 m room. No cartoon or 3D render look, no distorted text, no extra windows, no people.",
+
+  "orcamento_referencia": {
+    "total_estimado": "R$ 2.970",
+    "fase_1_base": "R$ 1.260 (piso, rodapé, porta, janela, persiana)",
+    "fase_2_setup_e_luz": "R$ 990 (mesa, pendente, LED, prateleiras, canaleta)",
+    "fase_3_decoracao": "R$ 720 (tapete, puff, abajur, plantas, molduras, sapateira, cesto)"
+  }
+}
