@@ -31,5 +31,14 @@ Ele achou aquele curta duro. Ler antes de animar qualquer personagem.
 - Personagem em 12 desenhos por segundo; câmera e luz em 24; golpe rápido também em 24.
 - Reação importante: segurar pelo menos 12 quadros.
 
+## Luta em 3D (modelo pronto: `Anime Curtas/ate-amanhecer`)
+- Tela 2.39 com barras, uma lente e um foco por plano, algo desfocado na frente, luz de contorno. Mundo numa cor só; a cor quente guardada para a virada.
+- Leia a luta de perfil. Alterne: aberto, mão, rosto, troca de golpes, choque de perto, voo, silêncio, virada.
+- Mão: mostre fechada em torno de um objeto, com os dedos fechando um a um. Confira cada mão em plano fechado antes do render.
+- No choque, prenda a mão do outro na própria lâmina (posição calculada pela espada), com a lâmina entre os rostos.
+- Capa: malha de triângulos com vizinhos presos entre si. Varetas soltas viram tentáculos.
+- Neblina demais deixa tudo leitoso: escureça e guarde o brilho para a luz principal.
+- Desenho em GPU: uma única chamada da cena num só laço (marcha, sombra e contorno), senão o navegador não termina de preparar. Todo "espaço vazio" precisa de distância real até o objeto; valor fixo gera faixa preta.
+
 ## Perguntas antes de entregar
 Tem peso? Sei onde olhar? Alguma coisa para? A pose explica sem legenda? Tirando brilho e partícula, ainda é boa?

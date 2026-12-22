@@ -12,6 +12,7 @@ Curtas originais em estilo anime, feitos só com código (imagem, música e efei
 - `ultima-luz/`: 10 s, drama em estilo boneco de stop motion 3D, roteiro do Mazoni. Um homem espera alguém, tem esperança e apaga a luz.
 - `plantava-estrelas/`: "O Homem que Plantava Estrelas", 25 s, lápis 2D, roteiro do Mazoni. Só as estrelas têm cor.
 - `casa-que-esperava/`: "A Casa que Ainda Esperava", 41 s, mundo em grafite e só ela em cor. Roteiro do Mazoni.
+- `ate-amanhecer/`: "Até Amanhecer", 15 s, luta de um caçador contra um vampiro em 3D, tela larga de cinema. Ele vence cortando a corda da cortina: o sol entra.
 - `sons/`: gravações reais gratuitas usadas nos curtas (só no PC). Links e licenças no `FONTES.md`.
 - `estilos/`: 8 imagens de estilos diferentes (papel, aquarela, pixel art, vitral, low poly, óleo, 3D fofo, lápis).
 
@@ -19,7 +20,7 @@ Curtas originais em estilo anime, feitos só com código (imagem, música e efei
 `skills/anime-por-codigo`
 
 ## Estado atual
-Primeira versão dos sete curtas pronta (1920x1080, 24 quadros por segundo, com som). Os vídeos ficam só no PC.
+Primeira versão dos curtas pronta (1920x1080, 24 quadros por segundo, com som). Os vídeos ficam só no PC.
 
 ## Próximos passos
 - Ideia do Mazoni: canal de histórias curtas emocionantes (saudade, lições de vida). Falta escolher a primeira história.
