@@ -33,6 +33,11 @@
 !/Cronograma de Atividades/cronogramas.html
 !/Reforma do Quarto/prompt-quarto.json
 
+# Anime Curtas: só o código (vídeo, som e prévias ficam no PC)
+!/Anime Curtas/*/cena.html
+!/Anime Curtas/*/audio.py
+!/Anime Curtas/*/render.js
+
 # 5) Bloqueios finais (valem mesmo se liberado acima)
 *com meus dados*
 backup-gastos-*.json

@@ -19,6 +19,7 @@ Central de todos os meus projetos. Cada projeto tem a sua pasta e um `PROJETO.md
 | Chrome Wars Arena | [Chrome Wars Arena](Chrome%20Wars%20Arena/PROJETO.md) | `rodar-jogo-antigo-no-pc`, `descobrir-jogo-antigo` | contexto |
 | Organização do Claude (hub) | [Organizacao do Claude](Organizacao%20do%20Claude/PROJETO.md) | — | contexto |
 | PromTech | [PromTech](PromTech/PROJETO.md) | `instalar-python-windows-server`, `envio-eventos-api-rest`, `leitura-codigos-iso-6346` | contexto |
+| Anime Curtas | [Anime Curtas](Anime%20Curtas/PROJETO.md) | `anime-por-codigo` | código |
 
 ## Skills
 Todas ficam em [`skills/`](skills).
@@ -39,8 +40,9 @@ Todas ficam em [`skills/`](skills).
 | `envio-eventos-api-rest` | Enviar eventos para API |
 | `instalar-python-windows-server` | Instalar programa Python em servidor Windows |
 | `estudar-reels` | Aprender com reels e vídeos |
+| `anime-por-codigo` | Curta animado estilo anime com som, feito por código |
 
-As 9 últimas já vêm instaladas pelo claude.ai (como plugins). A cópia aqui é o backup e o lugar de editar.
+As 9 de `rodar-jogo-antigo-no-pc` até `estudar-reels` já vêm instaladas pelo claude.ai (como plugins). A cópia aqui é o backup e o lugar de editar.
 
 Para instalar no Claude Code deste PC:
 ```powershell

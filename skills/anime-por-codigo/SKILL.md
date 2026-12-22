@@ -1,0 +1,27 @@
+---
+name: anime-por-codigo
+description: Cria curtas animados originais em estilo anime (10 a 60 s) só com código, com música e efeitos sintetizados, e entrega em MP4. Use quando Mazoni pedir vídeo, animação, anime, cena de luta, abertura ou clipe visual com áudio feito pelo Claude, ou quiser alterar o "Corte da Noite".
+---
+# Anime por código
+Modelo pronto: `Anime Curtas/corte-da-noite/`. Copie a pasta para `Anime Curtas/<nome>/` e altere; não comece do zero.
+
+- `cena.html`: cenário, luz e água (sombreador), personagem em vetor (canvas) e a linha do tempo (`T1..TB` e `frame(t)`).
+- `audio.py`: trilha e efeitos só com numpy. Os tempos têm de bater com `T1..TB`.
+- `render.js`: `node render.js 1,3.5,7` gera a prévia `previa/folha.png`; `node render.js` gera `video.mp4` com `audio.wav`.
+
+## Passo a passo
+1. Ideia em 4 a 5 planos: calma, close, preparação, impacto, revelação. Mundo e personagens originais: pode se inspirar em técnica (luz, câmera, partículas), nunca copiar personagem ou obra.
+2. Prévia de uns 12 quadros. Olhe a folha e corrija antes do render completo.
+3. `python audio.py`, depois `node render.js` em segundo plano.
+4. Confira duração, som e quadros do MP4 pronto. Envie e atualize o `PROJETO.md`.
+
+## O que dá qualidade
+- Personagem a 12 quadros por segundo, câmera e efeitos a 24.
+- Cenário escuro e saturado; brilho forte só em lua, sol, lâmina e bordas. Se tudo brilha, estoura e lava as cores.
+- Contorno de luz no personagem vindo da lua ou do sol.
+- Impacto: 5 a 7 quadros em preto e branco com um só destaque vermelho e silhueta com borda.
+- Quase silêncio antes da explosão: é o que dá peso ao som.
+
+## Limites
+É desenho por código: ótimo em cenário, luz e efeito; mais simples em rosto, mãos e movimento de corpo. Para atuação complexa, avise que precisa de arte desenhada ou de um gerador de vídeo.
+Vídeo, `audio.wav` e `previa/` ficam só no PC; o Git guarda o código.

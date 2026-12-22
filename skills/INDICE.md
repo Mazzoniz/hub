@@ -15,6 +15,7 @@ Abra só a que servir: `skills/<nome>/SKILL.md`.
 - envio-eventos-api-rest: Enviar eventos para API
 - instalar-python-windows-server: Instalar programa Python em servidor Windows
 - estudar-reels: Aprender com reels e vídeos
+- anime-por-codigo: Curta animado estilo anime com som, feito por código
 - ferramentas/novo-projeto.ps1: Cria a pasta de um projeto novo com o `PROJETO.md`
 - ferramentas/instalar-skills.ps1: Copia as skills do hub para o Claude Code
 - ferramentas/empacotar-skills.ps1: Gera um `.skill` de cada skill (em `ferramentas/pacotes`, fora do Git)
