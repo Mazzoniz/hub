@@ -3,6 +3,8 @@ name: anime-por-codigo
 description: Cria curtas animados originais em estilo anime (10 a 60 s) só com código, com música e efeitos sintetizados, e entrega em MP4. Use quando Mazoni pedir vídeo, animação, anime, cena de luta, super-herói, terror, mistério, abertura ou clipe visual com áudio feito pelo Claude, ou quiser alterar o "Corte da Noite".
 ---
 # Anime por código
+**Leia `direcao.md` antes de animar personagem** (peso, poses, tempo, rosto e o teste quadro a quadro).
+
 Modelos prontos em `Anime Curtas/`. Copie a pasta do mais parecido para `Anime Curtas/<nome>/` e altere; não comece do zero.
 - `corte-da-noite/`: luz de cinema, água, lua, close de olho, espada.
 - `ultima-guarda/`: gibi (retícula, contorno preto), cidade, heróis de corpo inteiro com pose (`pose`, `body`), tiras de quadrinho, título, trilha com metais e bateria.
