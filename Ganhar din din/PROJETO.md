@@ -8,7 +8,7 @@ Listas de negócios locais (São José dos Pinhais e Curitiba) para vender sites
 - `Leads/painel-prospeccao.html`: painel (fica só no PC, tem os dados)
 
 ## Skill
-nenhuma ainda
+`skills/prospeccao-whatsapp-sites`, `skills/prospeccao-visao-computacional`, `skills/estudar-reels`, `skills/leitura-codigos-iso-6346`, `skills/envio-eventos-api-rest`, `skills/instalar-python-windows-server`
 
 ## Estado atual
 Listas levantadas em 09/12/2026.

@@ -9,7 +9,7 @@ Jogo Flash rodando localmente com Ruffle e um servidor Node próprio. Arquivos d
 - `saves/`: saves
 
 ## Skill
-nenhuma ainda
+`skills/rodar-jogo-antigo-no-pc`, `skills/descobrir-jogo-antigo`
 
 ## Estado atual
 Jogável. Backup de 11/12/2026 antes de otimizar.

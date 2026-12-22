@@ -8,7 +8,7 @@ Estudo do APK 1.2.7 do Teeny Titans (archive.org) para rodar localmente. Arquivo
 - `apk/`, `obb/`, `jogar/`, `tools/`
 
 ## Skill
-nenhuma ainda
+`skills/rodar-jogo-antigo-no-pc`, `skills/descobrir-jogo-antigo`
 
 ## Estado atual
 Ver RELATORIO.md na pasta.

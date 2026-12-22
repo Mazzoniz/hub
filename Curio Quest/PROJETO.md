@@ -8,7 +8,7 @@ Engenharia reversa do jogo Curio Quest (Adobe AIR, servidor ElectroServer) para 
 - `jogar/`, `scripts/`, `tools/`: versão jogável e ferramentas
 
 ## Skill
-nenhuma ainda
+`skills/rodar-jogo-antigo-no-pc`, `skills/reviver-jogo-com-servidor-morto`, `skills/descobrir-jogo-antigo`
 
 ## Estado atual
 Ver RELATORIO.md na pasta.

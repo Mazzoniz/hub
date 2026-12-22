@@ -13,13 +13,34 @@ Central de todos os meus projetos. Cada projeto tem a sua pasta e um `PROJETO.md
 | Faculdade (Mecatrônica) | [Faculdade Mecatronica](Faculdade%20Mecatronica/PROJETO.md) | `trabalhos-mecatronica` | contexto |
 | Minecraft ATM10 | [ATM10](ATM10/PROJETO.md) | `atm10-minecraft` | contexto |
 | Reforma do Quarto | [Reforma do Quarto](Reforma%20do%20Quarto/PROJETO.md) | — | contexto |
-| Ganhar din din (prospecção) | [Ganhar din din](Ganhar%20din%20din/PROJETO.md) | — | textos de oferta |
-| Curio Quest | [Curio Quest](Curio%20Quest/PROJETO.md) | — | contexto |
-| Teen Titans Go | [Teen Titans Go](Teen%20Titans%20Go/PROJETO.md) | — | contexto |
-| Chrome Wars Arena | [Chrome Wars Arena](Chrome%20Wars%20Arena/PROJETO.md) | — | contexto |
+| Ganhar din din (prospecção) | [Ganhar din din](Ganhar%20din%20din/PROJETO.md) | `prospeccao-whatsapp-sites`, `prospeccao-visao-computacional`, `estudar-reels`, `leitura-codigos-iso-6346`, `envio-eventos-api-rest`, `instalar-python-windows-server` | textos de oferta |
+| Curio Quest | [Curio Quest](Curio%20Quest/PROJETO.md) | `rodar-jogo-antigo-no-pc`, `reviver-jogo-com-servidor-morto`, `descobrir-jogo-antigo` | contexto |
+| Teen Titans Go | [Teen Titans Go](Teen%20Titans%20Go/PROJETO.md) | `rodar-jogo-antigo-no-pc`, `descobrir-jogo-antigo` | contexto |
+| Chrome Wars Arena | [Chrome Wars Arena](Chrome%20Wars%20Arena/PROJETO.md) | `rodar-jogo-antigo-no-pc`, `descobrir-jogo-antigo` | contexto |
 
 ## Skills
-Todas ficam em [`skills/`](skills). Para instalar no Claude Code deste PC:
+Todas ficam em [`skills/`](skills).
+
+| Skill | Para quê |
+|---|---|
+| `controle-de-gastos` | Programa de gastos |
+| `one-block-supremo` | Mapa de Minecraft |
+| `atm10-minecraft` | Progresso no ATM10 |
+| `clipverse-media` | Canais gamer |
+| `trabalhos-mecatronica` | Trabalhos da faculdade |
+| `rodar-jogo-antigo-no-pc` | Deixar jogo antigo jogável no PC |
+| `reviver-jogo-com-servidor-morto` | Servidor local para jogo online desligado |
+| `descobrir-jogo-antigo` | Achar o nome de um jogo antigo |
+| `prospeccao-whatsapp-sites` | Vender sites pelo WhatsApp |
+| `prospeccao-visao-computacional` | Vender leitura de contêiner |
+| `leitura-codigos-iso-6346` | Ler código de contêiner por câmera |
+| `envio-eventos-api-rest` | Enviar eventos para API |
+| `instalar-python-windows-server` | Instalar programa Python em servidor Windows |
+| `estudar-reels` | Aprender com reels e vídeos |
+
+As 9 últimas já vêm instaladas pelo claude.ai (como plugins). A cópia aqui é o backup e o lugar de editar.
+
+Para instalar no Claude Code deste PC:
 ```powershell
 .\ferramentas\instalar-skills.ps1
 ```
