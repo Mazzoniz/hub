@@ -1,0 +1,122 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Cereja, cardápio</title>
+<!-- Para trocar nome, texto ou preço, edite aqui e rode gera_pdf.py -->
+<style>
+@font-face{font-family:T;src:url(fontes/titulo.woff2)}
+@font-face{font-family:X;src:url(fontes/texto.woff2);font-weight:400 700}
+@page{size:216mm 303mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:400 10.4pt/1.38 X;color:#3a0b14}
+:root{--cereja:#b40f2c;--rosa:#fec1c6;--limao:#fff79a;--choco:#1c0f0d;--pist:#dbe8ae}
+section{position:relative;width:216mm;height:303mm;overflow:hidden;break-after:page}
+section:last-child{break-after:auto}
+img{display:block;object-fit:cover}
+h1,h2,h3,.p{font-family:T;font-weight:400}
+h2{font-size:66pt;line-height:.95;letter-spacing:-.01em}
+h3{font-size:15.5pt;line-height:1.08}
+.p{font-size:15.5pt;line-height:1.08;white-space:nowrap}
+.l{display:flex;justify-content:space-between;gap:4mm;align-items:baseline}
+.i p{margin-top:1.1mm;text-wrap:pretty}
+.i img{border-radius:3mm}
+.abs{position:absolute}
+.g3{display:grid;grid-template-columns:repeat(3,60mm);gap:7mm 6mm}
+.lin{display:grid;gap:5mm;align-items:center}
+/* 1 */
+.capa{background:var(--limao);color:var(--cereja)}
+.capa h1{position:absolute;left:0;right:0;top:19mm;text-align:center;font-size:171pt;line-height:.9;letter-spacing:-.02em}
+.capa img{position:absolute;left:57mm;top:84mm;height:202mm}
+.capa p{position:absolute;font:400 21pt/1.05 T}
+/* 2 */
+.sorv{background:var(--cereja);color:#fff}.sorv h2,.sorv .p{color:var(--rosa)}
+/* 3 */
+.gel{background:var(--limao)}.gel h2,.gel .p,.sal h2,.sal .p{color:var(--cereja)}
+/* 4 */
+.bol{background:var(--choco);color:#f6e4de}.bol h2,.bol .p{color:var(--rosa)}
+/* 5 */
+.doc{background:var(--rosa)}.doc h2,.doc .p,.caf h2,.caf .p{color:var(--cereja)}
+.sal{background:var(--pist)}
+.caf{background:#fff}
+.fim{color:var(--cereja)}
+</style></head><body>
+
+<section class="capa"><h1>Cereja</h1><img src="fotos/casquinha.png" alt="">
+<p style="left:16mm;top:262mm">Sorvete<br>e café</p><p style="right:16mm;top:262mm;text-align:right">Cardápio</p></section>
+
+<section class="sorv"><img class="abs" src="fotos/picole.jpg" style="left:0;top:0;width:216mm;height:100mm" alt="">
+<h2 class="abs" style="left:15mm;top:108mm">Sorvetes</h2>
+<div class="i abs" style="left:134mm;top:109mm;width:67mm"><div class="l"><h3>Picolé de cereja</h3><span class="p">R$ 13</span></div><p>Iogurte cremoso com cerejas inteiras. Leve e pouco doce.</p></div>
+<div class="g3 abs" style="left:12mm;top:140mm">
+<div class="i"><img src="fotos/crocante.jpg" style="width:60mm;height:51mm"><div class="l" style="margin-top:2.5mm"><h3>Bola crocante</h3><span class="p">R$ 24</span></div><p>Sorvete coberto de flocos, calda, chantili e cereja.</p></div>
+<div class="i"><img src="fotos/split.jpg" style="width:60mm;height:51mm"><div class="l" style="margin-top:2.5mm"><h3>Banana split</h3><span class="p">R$ 29</span></div><p>Banana, três bolas, chantili e cereja. Dá para dois.</p></div>
+<div class="i"><img src="fotos/tacachoc.jpg" style="width:60mm;height:51mm"><div class="l" style="margin-top:2.5mm"><h3>Taça chocolate</h3><span class="p">R$ 27</span></div><p>Camadas de creme, chocolate e biscoito, com calda.</p></div>
+<div class="i"><img src="fotos/dupla.jpg" style="width:60mm;height:51mm"><div class="l" style="margin-top:2.5mm"><h3>Casquinha dupla</h3><span class="p">R$ 15</span></div><p>Duas bolas à sua escolha na casquinha crocante.</p></div>
+<div class="i"><img src="fotos/taca.jpg" style="width:60mm;height:51mm"><div class="l" style="margin-top:2.5mm"><h3>Taça colorida</h3><span class="p">R$ 26</span></div><p>Três sabores com confeitos. A preferida das crianças.</p></div>
+<div class="i"><img src="fotos/pistache.jpg" style="width:60mm;height:51mm"><div class="l" style="margin-top:2.5mm"><h3>Copinho</h3><span class="p">R$ 12</span></div><p>Uma bola do sabor do dia. Na foto, pistache.</p></div>
+</div></section>
+
+<section class="gel"><img class="abs" src="fotos/limonada.jpg" style="left:0;top:0;width:88mm;height:303mm" alt="">
+<h2 class="abs" style="left:97mm;top:17mm;font-size:62pt">Gelados</h2>
+<div class="i abs" style="left:98mm;top:46mm;width:103mm"><div class="l"><h3>Limonada com hortelã</h3><span class="p">R$ 12</span></div><p>Limão espremido na hora, hortelã fresca e bastante gelo.</p></div>
+<div class="lin abs" style="left:98mm;top:67mm;width:103mm">
+<div class="i lin" style="grid-template-columns:33mm 1fr"><img src="fotos/morango.jpg" style="width:33mm;height:33mm"><div><div class="l"><h3>Milk-shake de morango</h3><span class="p">R$ 22</span></div><p>Batido na hora com morango. 400 ml.</p></div></div>
+<div class="i lin" style="grid-template-columns:33mm 1fr"><img src="fotos/shakechoc.jpg" style="width:33mm;height:33mm"><div><div class="l"><h3>Milk-shake de chocolate</h3><span class="p">R$ 24</span></div><p>Com calda, chantili de chocolate e biscoito. 400 ml.</p></div></div>
+<div class="i lin" style="grid-template-columns:33mm 1fr"><img src="fotos/gelado.jpg" style="width:33mm;height:33mm"><div><div class="l"><h3>Café gelado</h3><span class="p">R$ 17</span></div><p>Café, leite e muito gelo.</p></div></div>
+<div class="i lin" style="grid-template-columns:33mm 1fr"><img src="fotos/matcha.jpg" style="width:33mm;height:33mm"><div><div class="l"><h3>Matcha gelado</h3><span class="p">R$ 19</span></div><p>Chá verde batido sobre leite gelado.</p></div></div>
+<div class="i lin" style="grid-template-columns:33mm 1fr"><img src="fotos/refresco.jpg" style="width:33mm;height:33mm"><div><div class="l"><h3>Refresco de morango</h3><span class="p">R$ 14</span></div><p>Morango, limão, hortelã e água com gás.</p></div></div>
+<div class="i lin" style="grid-template-columns:33mm 1fr"><img src="fotos/manga.jpg" style="width:33mm;height:33mm"><div><div class="l"><h3>Suco de manga</h3><span class="p">R$ 13</span></div><p>Manga batida com gelo e um toque de limão.</p></div></div>
+</div></section>
+
+<section class="bol"><img class="abs" src="fotos/chocolate.jpg" style="left:0;top:0;width:216mm;height:128mm" alt="">
+<div class="abs" style="left:0;top:98mm;width:216mm;height:31mm;background:linear-gradient(transparent,var(--choco))"></div>
+<h2 class="abs" style="left:15mm;top:117mm">Bolos</h2>
+<div class="i abs" style="left:108mm;top:121mm;width:93mm"><div class="l"><h3>Bolo de chocolate</h3><span class="p">R$ 19</span></div><p>Massa molhadinha e creme de chocolate meio amargo.</p></div>
+<div class="g3 abs" style="left:12mm;top:147mm;row-gap:6mm">
+<div class="i"><img src="fotos/florestaneg.jpg" style="width:60mm;height:46mm"><div class="l" style="margin-top:2.5mm"><h3>Floresta negra</h3><span class="p">R$ 16</span></div><p>Bolinho de chocolate, chantili e cereja fresca.</p></div>
+<div class="i"><img src="fotos/cheesecake.jpg" style="width:60mm;height:46mm"><div class="l" style="margin-top:2.5mm"><h3>Cheesecake</h3><span class="p">R$ 20</span></div><p>Creme de queijo e calda de frutas vermelhas.</p></div>
+<div class="i"><img src="fotos/morangobolo.jpg" style="width:60mm;height:46mm"><div class="l" style="margin-top:2.5mm"><h3>Morango</h3><span class="p">R$ 18</span></div><p>Pão de ló, chantili e morangos frescos.</p></div>
+<div class="i"><img src="fotos/cenoura.jpg" style="width:60mm;height:46mm"><div class="l" style="margin-top:2.5mm"><h3>Cenoura e nozes</h3><span class="p">R$ 18</span></div><p>Três camadas com cobertura de cream cheese.</p></div>
+<div class="i"><img src="fotos/vermelhas.jpg" style="width:60mm;height:46mm"><div class="l" style="margin-top:2.5mm"><h3>Frutas vermelhas</h3><span class="p">R$ 20</span></div><p>Geleia de frutas, creme e raspas de coco.</p></div>
+<div class="i"><img src="fotos/petit.jpg" style="width:60mm;height:46mm"><div class="l" style="margin-top:2.5mm"><h3>Petit gâteau</h3><span class="p">R$ 24</span></div><p>Quentinho, com chocolate derretido por dentro.</p></div>
+</div></section>
+
+<section class="doc"><h2 class="abs" style="left:15mm;top:17mm">Doces</h2>
+<div class="i abs" style="left:15mm;top:47mm;width:62mm"><div class="l"><h3>Rosquinha</h3><span class="p">R$ 11</span></div><p>Massa fofinha com cobertura rosa e granulado de açúcar.</p></div>
+<img class="abs" src="fotos/rosquinhas.png" style="left:86mm;top:17mm;width:119mm" alt="">
+<div class="abs" style="left:15mm;top:95mm;display:grid;grid-template-columns:90mm 90mm;gap:6mm">
+<div class="i"><img src="fotos/cupcereja.jpg" style="width:90mm;height:80mm"><div class="l" style="margin-top:3mm"><h3>Cupcake cereja</h3><span class="p">R$ 12</span></div><p>Baunilha, creme cor-de-rosa, confeitos e a cereja no topo.</p></div>
+<div class="i"><img src="fotos/macarons.jpg" style="width:90mm;height:80mm"><div class="l" style="margin-top:3mm"><h3>Macarons</h3><span class="p">R$ 24</span></div><p>Caixinha com quatro: framboesa, pistache, chocolate e café.</p></div></div>
+<div class="abs" style="left:15mm;top:203mm;display:grid;grid-template-columns:repeat(4,42mm);gap:6mm">
+<div class="i"><img src="fotos/velvet.jpg" style="width:42mm;height:42mm"><h3 style="margin-top:3mm">Cupcake red velvet</h3><span class="p">R$ 14</span><p>Massa vermelha e cream cheese.</p></div>
+<div class="i"><img src="fotos/brownie.jpg" style="width:42mm;height:42mm"><h3 style="margin-top:3mm">Brownie da casa</h3><span class="p">R$ 13</span><p>Casquinha fina e meio molhadinho.</p></div>
+<div class="i"><img src="fotos/cookie.jpg" style="width:42mm;height:42mm"><h3 style="margin-top:3mm">Cookie com gotas</h3><span class="p">R$ 10</span><p>Com gotas grandes de chocolate.</p></div>
+<div class="i"><img src="fotos/waffle.jpg" style="width:42mm;height:42mm"><h3 style="margin-top:3mm">Waffle na chapa</h3><span class="p">R$ 21</span><p>Dois waffles com mel ou calda.</p></div>
+</div></section>
+
+<section class="caf"><img class="abs" src="fotos/latte.jpg" style="left:0;top:0;width:216mm;height:122mm" alt="">
+<h2 class="abs" style="left:15mm;top:128mm">Cafés</h2>
+<div class="i abs" style="left:111mm;top:131mm;width:90mm"><div class="l"><h3>Latte</h3><span class="p">R$ 15</span></div><p>Café com bastante leite vaporizado, bem cremoso.</p></div>
+<div class="abs" style="left:15mm;top:161mm;display:grid;grid-template-columns:90mm 90mm;gap:5mm 6mm">
+<div class="i lin" style="grid-template-columns:38mm 1fr"><img src="fotos/espresso.jpg" style="width:38mm;height:38mm"><div><h3>Espresso</h3><span class="p">R$ 7</span><p>Curto e encorpado.</p></div></div>
+<div class="i lin" style="grid-template-columns:38mm 1fr"><img src="fotos/longo.jpg" style="width:38mm;height:38mm"><div><h3>Café longo</h3><span class="p">R$ 9</span><p>Mais suave, para tomar sem pressa.</p></div></div>
+<div class="i lin" style="grid-template-columns:38mm 1fr"><img src="fotos/cappuccino.jpg" style="width:38mm;height:38mm"><div><h3>Cappuccino</h3><span class="p">R$ 14</span><p>Espuma cremosa e cacau por cima.</p></div></div>
+<div class="i lin" style="grid-template-columns:38mm 1fr"><img src="fotos/comleite.jpg" style="width:38mm;height:38mm"><div><h3>Café com leite</h3><span class="p">R$ 11</span><p>Meio a meio, na xícara grande.</p></div></div>
+<div class="i lin" style="grid-template-columns:38mm 1fr"><img src="fotos/mocha.jpg" style="width:38mm;height:38mm"><div><h3>Mocha</h3><span class="p">R$ 19</span><p>Café, chocolate, leite e chantili.</p></div></div>
+<div class="i lin" style="grid-template-columns:38mm 1fr"><img src="fotos/chocquente.jpg" style="width:38mm;height:38mm"><div><h3>Chocolate quente</h3><span class="p">R$ 18</span><p>Cremoso e feito com chocolate de verdade.</p></div></div>
+</div></section>
+
+<section class="sal"><h2 class="abs" style="left:15mm;top:17mm">Salgados</h2>
+<div class="abs" style="left:15mm;top:50mm;display:grid;grid-template-columns:90mm 90mm;gap:5mm 6mm">
+<div class="i lin" style="grid-template-columns:38mm 1fr"><img src="fotos/misto.jpg" style="width:38mm;height:38mm"><div><h3>Queijo quente</h3><span class="p">R$ 15</span><p>Muito queijo derretido e ervas.</p></div></div>
+<div class="i lin" style="grid-template-columns:38mm 1fr"><img src="fotos/tostado.jpg" style="width:38mm;height:38mm"><div><h3>Tostado</h3><span class="p">R$ 17</span><p>Prensado e crocante, com molhos à parte.</p></div></div>
+<div class="i lin" style="grid-template-columns:38mm 1fr"><img src="fotos/croissant.jpg" style="width:38mm;height:38mm"><div><h3>Croissant</h3><span class="p">R$ 14</span><p>Folhado na manteiga, macio por dentro.</p></div></div>
+<div class="i lin" style="grid-template-columns:38mm 1fr"><img src="fotos/bagel.jpg" style="width:38mm;height:38mm"><div><h3>Bagel</h3><span class="p">R$ 19</span><p>Com gergelim, abacate e folhas.</p></div></div>
+<div class="i lin" style="grid-template-columns:38mm 1fr"><img src="fotos/ovo.jpg" style="width:38mm;height:38mm"><div><h3>Torrada com ovo</h3><span class="p">R$ 21</span><p>Ovo de gema mole, queijo e ervas.</p></div></div>
+<div class="i" style="align-self:center"><div class="l"><h3>Pão de queijo</h3><span class="p">R$ 12</span></div><p>Porção com quatro, bem quentinhos.</p><div class="l" style="margin-top:4mm"><h3>Coxinha</h3><span class="p">R$ 11</span></div><p>Frango temperado e casquinha crocante.</p></div>
+</div>
+<img class="abs" src="fotos/sanduiche.jpg" style="left:0;bottom:0;width:216mm;height:101mm" alt="">
+<div class="i abs" style="left:15mm;top:180mm;width:186mm"><div class="l"><h3>Sanduíche da casa</h3><span class="p">R$ 26</span></div><p>Presunto cru, abobrinha grelhada e rúcula na baguete.</p></div></section>
+
+<section class="fim" style="background:var(--rosa)"><img class="abs" src="fotos/final.jpg" style="left:0;bottom:0;width:216mm;height:205mm" alt="">
+<h2 class="abs" style="left:15mm;top:16mm;line-height:1.12">E a cereja<br>do bolo?</h2>
+<p class="abs" style="left:16mm;top:71mm;width:150mm;font-size:12.5pt;color:#3a0b14">Tem alergia ou não come algum ingrediente? Avise antes de pedir.</p>
+</section></body></html>

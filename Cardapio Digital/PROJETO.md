@@ -14,6 +14,7 @@ Site de cardápio que rola como o TikTok: um produto por tela, em 3D, com visual
 
 - `site/modelos-cafe.js`: mais 17 desenhos (sorvetes, xícaras, bolos, waffle, salgados)
 - `cereja-cafe/`: versão só para ver e escolher, 28 produtos, inspirada no Cherry's Sorvete & Café (@cherryssjp, São José dos Pinhais). Não é o cardápio oficial: nome, produtos e preços são de exemplo
+- `impresso/`: cardápio de papel "Cereja", 8 páginas A4 em PDF. Produtos e preços de exemplo; fotos livres listadas em `CREDITOS.md` (as fotos ficam fora do Git)
 - `sincroniza.sh`: copia melhorias de `site/` para as lojas, sem mexer no `dados.js` delas
 
 ## Dois modos (`modo` no `dados.js` ou no painel)
@@ -21,7 +22,7 @@ Site de cardápio que rola como o TikTok: um produto por tela, em 3D, com visual
 - `pedir`: sacola e pedido pelo WhatsApp
 
 ## Skill
-`skills/cardapio-digital-3d`
+`skills/cardapio-digital-3d` (site) e `skills/cardapio-impresso` (papel)
 
 ## Estado atual
 Pronto nos dois modos, com loja de demonstração ("Boca Cheia"). Testado em telas simuladas de celular e computador; falta testar em celular de verdade.

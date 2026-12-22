@@ -43,6 +43,7 @@ Todas ficam em [`skills/`](skills).
 | `estudar-reels` | Aprender com reels e vídeos |
 | `anime-por-codigo` | Curta animado estilo anime com som, feito por código |
 | `cardapio-digital-3d` | Cardápio que rola como o TikTok, em 3D, com pedido no WhatsApp |
+| `cardapio-impresso` | Cardápio de papel em PDF, com fotos, para gráfica |
 
 As 9 de `rodar-jogo-antigo-no-pc` até `estudar-reels` já vêm instaladas pelo claude.ai (como plugins). A cópia aqui é o backup e o lugar de editar.
 
