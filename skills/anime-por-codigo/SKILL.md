@@ -8,6 +8,8 @@ Modelos prontos em `Anime Curtas/`. Copie a pasta do mais parecido para `Anime C
 - `ultima-guarda/`: gibi (retícula, contorno preto), cidade, heróis de corpo inteiro com pose (`pose`, `body`), tiras de quadrinho, título, trilha com metais e bateria.
 - `ultima-foto/`: mistério noir (traço de gravura, chuva, mural, câmera que entra na foto), jazz.
 - `nao-apague-a-luz/`: terror em 3D de verdade (tudo no sombreador: corredor, criatura com pose, lanterna, sombras, fita VHS), sons de medo.
+- `ultima-ficha/`: história de 30 s com 17 cenas (lista `CE`: tempo e nome), legenda (`LEG`), placar, rosto de anime de frente, corpo articulado que anda, corre e pula, monstro em peças. Melhor base para episódio com história.
+- Pedido de recriar anime ou personagem famoso: fazer um original do mesmo gênero e avisar logo no começo.
 
 Em cada pasta:
 
