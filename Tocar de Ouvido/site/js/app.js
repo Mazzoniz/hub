@@ -6,6 +6,7 @@ import { NOME } from './marca.js';
 import * as P from './progresso.js';
 import * as S from './som.js';
 import { roteiro, marcaEm } from './sessao.js';
+import { criarTeclado, acordar, dormir, soando } from './teclado.js';
 
 const tela = document.getElementById('tela');
 const $ = s => tela.querySelector(s);
@@ -31,10 +32,10 @@ const barra = (volta, meio = '') => `<div class="barra"><button class="leve volt
 const ir = h => { if (location.hash === `#${h}`) rota(); else location.hash = h; };
 
 // Toca e trata os dois problemas possíveis: som bloqueado e falha ao baixar.
-async function tocar(eventos, botao) {
+async function tocar(eventos, botao, aoAndar) {
   $$('.tocando').forEach(b => b.classList.remove('tocando'));
   botao?.classList.add('tocando');
-  try { return await S.tocar(eventos, cfg()); }
+  try { return await S.tocar(eventos, cfg(), aoAndar); }
   catch (e) {
     if (e.name === 'NotAllowedError') avisar('Toque no botão de ouvir para liberar o som.');
     else if (e.name !== 'AbortError') avisar('Não consegui carregar os sons. Confira a internet e toque de novo.');
@@ -61,6 +62,10 @@ function piano(notas, contexto = []) {
   return `<div class="piano" role="img" aria-label="Teclado mostrando ${notas.map(nn).join(', ')}">${h}</div>`;
 }
 
+const LEGENDA = { primeira: 'Tecla marcada: a primeira nota', casa: 'Tecla marcada: a casa', grave: 'Tecla marcada: a nota mais grave' };
+const novoTeclado = (marca, legenda) => criarTeclado({ cfg: cfg(), marca, legenda, aoFalhar: () => avisar('Não consegui carregar os sons. Confira a internet e toque de novo.') });
+const dicaPc = () => (matchMedia('(hover: hover)').matches ? '<p class="suave">No computador, toque também pelas letras: A é o Dó central, W é a tecla preta seguinte, S é o Ré, e assim por diante.</p>' : '');
+
 // ---------- início ----------
 const BRANCAS = [60, 62, 64, 65, 67, 69, 71]; // de cima para baixo no teclado em pé
 function inicio() {
@@ -72,6 +77,7 @@ function inicio() {
     <div class="pilha">
       <button class="b forte" data-ir="treino">Treinar agora<small>Lição atual: ${agora.titulo}</small></button>
       <button class="b" data-ir="maos">Mãos livres<small>Largue o celular e só escute</small></button>
+      <button class="b" data-ir="teclado">Teclado<small>Toque na tela, sem precisar ter um</small></button>
     </div>
     <h2>Lições, do começo ao fim</h2>
     <ol class="teclado">${LICOES.map((l, i) => {
@@ -96,16 +102,36 @@ function licao(id) {
     <h2>Treine esta lição</h2>
     <div class="pilha">
       <button class="b forte" data-ir="treino-${id}">Responder na tela</button>
-      <button class="b" data-ir="revelar-${id}">Pensar e revelar<small>Cante ou ache no seu teclado, depois confira</small></button>
+      <button class="b" data-ir="revelar-${id}">Pensar e revelar<small>Cante ou ache no teclado, depois confira</small></button>
       <button class="b" data-ir="maos-${id}">Mãos livres<small>A resposta vem falada, sem tocar na tela</small></button>
     </div>
+    ${liga('teclado', 'Mostrar um teclado que toca durante o treino')}
     <p class="suave">A lição conta como aprendida quando você acerta ${P.META.acertos} das últimas ${P.META.janela} perguntas, sem chutar.</p>`);
+  ligarCampos();
   S.carregar().catch(() => {});
   $$('[data-op]').forEach(b => b.addEventListener('click', () => {
     let q;
     for (let i = 0; i < 400; i++) { q = criarPergunta(id, r, { tons: cfg().tons }); if (q.resposta === b.dataset.op) break; }
     tocar(q.som, b);
   }));
+}
+
+// ---------- acertou e errou ----------
+const SELO = {
+  certo: '<svg class="selo certo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><path pathLength="1" d="M11 21l6.5 6.5L29.5 14"/></svg>',
+  errado: '<svg class="selo errado" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><path pathLength="1" d="M13.5 13.5l13 13M26.5 13.5l-13 13"/></svg>',
+};
+const FIGURA = '<svg viewBox="0 0 24 32" aria-hidden="true"><ellipse cx="8" cy="26" rx="7" ry="5" transform="rotate(-20 8 26)"/><path d="M13.2 24V2h2.4c.6 5 6 5.4 6 11.5-1.5-3-4-3.8-6-4V24z"/></svg>';
+// Sem efeito sonoro, de propósito: ele se misturaria com as notas que a pessoa está aprendendo.
+function animar(botao, certo) {
+  if (!botao) return;
+  botao.classList.add(certo ? 'acertou' : 'errou');
+  if (!certo) return;
+  const voo = document.createElement('span');
+  voo.className = 'voo';
+  voo.innerHTML = FIGURA.repeat(5);
+  botao.append(voo);
+  setTimeout(() => voo.remove(), 1300);
 }
 
 // ---------- treino na tela ----------
@@ -115,20 +141,40 @@ function treino(id, revelar) {
   const volta = id ? `licao-${id}` : 'inicio';
   let k = 0, certas = 0, comecou = 0;
   const erros = new Map();
+  let vivoT = null;
+  const guardarTeclado = () => { vivoT?.fechar(); vivoT = null; };
+
+  // O teclado ajuda a procurar o som. Quem responde continua sendo o botão.
+  function porTeclado(q) {
+    guardarTeclado();
+    document.body.classList.toggle('com-teclado', cfg().teclado);
+    $('#usar').textContent = cfg().teclado ? 'Esconder teclado' : 'Usar teclado na tela';
+    $('#usar').setAttribute('aria-expanded', cfg().teclado);
+    $('#lugar').replaceChildren();
+    if (!cfg().teclado) return dormir();
+    acordar();
+    vivoT = novoTeclado(q.marca?.[0], LEGENDA[q.marca?.[1]]);
+    $('#lugar').append(vivoT.el);
+    vivoT.centrar(q.marca?.[0] ?? 64);
+  }
 
   function perguntar() {
+    guardarTeclado();
     if (k >= total) return fim();
     const q = proxima();
     const l = licaoPorId(q.licao);
-    const ops = l.opcoes(cfg().estilo);
+    const ops = l.opcoes(cfg().estilo, q);
     const longas = ops.some(o => o.rotulo.length > 21);
     k++;
     desenhar(`${barra(volta, `<div class="trilho" role="progressbar" aria-label="Andamento" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${k - 1}"><i style="width:${(k - 1) / total * 100}%"></i></div><span class="suave">${k} de ${total}</span>`)}
       <div class="pergunta"><h1>${l.pergunta}</h1></div>
       <button class="ouvir" id="ouvir">Ouvir de novo</button>
+      <button class="leve sublinhado" id="usar"></button><div id="lugar"></div>
       <div id="area">${revelar
         ? '<div class="pilha"><button class="b" id="revelar">Revelar resposta</button></div>'
         : `<div class="opcoes${longas ? ' uma' : ''}">${ops.map(o => `<button class="b" data-op="${o.id}">${o.rotulo}</button>`).join('')}</div>`}</div>`, true);
+    porTeclado(q);
+    $('#usar').addEventListener('click', () => { cfg().teclado = !cfg().teclado; P.salvar(); porTeclado(q); });
     comecou = performance.now();
     tocar(q.som, $('#ouvir'));
     $('#ouvir').addEventListener('click', e => tocar(q.som, e.currentTarget));
@@ -144,31 +190,56 @@ function treino(id, revelar) {
       b.disabled = true;
       if (b.dataset.op === q.resposta) b.classList.add('certa');
       else if (b.dataset.op === escolha) b.classList.add('errada');
+      if (b.dataset.op === escolha) animar(b, certo);
+      else if (b.dataset.op === q.resposta) b.classList.add('era-esta');
     });
     const caixa = document.createElement('div');
     caixa.className = 'resposta';
-    caixa.innerHTML = `<h2>${escolha == null ? '' : certo ? 'Isso! ' : 'Ainda não. '}${q.titulo(e)}</h2>
-      <p>${q.detalhe(e)}${q.porque ? `. ${FALAS[q.porque]}` : ''}</p>${piano(q.notas, q.contexto)}
+    caixa.innerHTML = `<h2>${escolha == null ? '' : certo ? SELO.certo : SELO.errado}<span>${escolha == null ? '' : certo ? 'Isso! ' : 'Ainda não. '}${q.titulo(e)}</span></h2>
+      <p>${q.detalhe(e)}${q.porque ? `. ${FALAS[q.porque]}` : ''}</p><div id="lugar2"></div><button class="leve sublinhado" id="rever">Tocar e mostrar de novo</button>
+      ${q.campo ? `<div class="campo"><p class="suave">Compare com os outros acordes do tom</p>${q.campo.map((c, i) => `<button class="b" data-campo="${i}"><b>${c.grau}</b>${c.nome(e)}</button>`).join('')}</div>` : ''}
       <div class="fixo">${escolha == null
         ? '<div class="dupla"><button class="b" data-r="nao">Errei</button><button class="b forte" data-r="sim">Acertei</button></div>'
         : certo ? '<div class="dupla"><button class="b" data-r="chute">Foi no chute</button><button class="b forte" data-r="sim">Próxima</button></div>'
           : '<button class="b forte" style="width:100%" data-r="nao">Próxima</button>'}</div>`;
     if (revelar) $('#area').replaceChildren(caixa); else $('#area').append(caixa);
-    tocar(q.depois, null);
+    $('#usar').hidden = true;
+    acordar();
+    vivoT ??= novoTeclado(q.marca?.[0], LEGENDA[q.marca?.[1]]);
+    const t = vivoT;
+    $('#lugar2').append(t.el);
+    const notas = q.notas.map(n => n.m);
+    t.mostrar(notas, [...notas, ...q.depois.map(e => e.m)]);
+    const demonstrar = () => tocar(q.depois, null, s => t.acender(s == null ? [] : soando(q.depois, s)));
+    $('#rever').addEventListener('click', demonstrar);
+    caixa.querySelectorAll('[data-campo]').forEach(b => b.addEventListener('click', () => {
+      const som = q.campo[b.dataset.campo].ms.map(m => ({ t: 0, m, dur: 1.8 }));
+      tocar(som, b, s => t.acender(s == null ? [] : soando(som, s)));
+    }));
+    demonstrar();
     caixa.scrollIntoView({ block: 'end', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    caixa.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => {
+    let saindo = false;
+    caixa.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', async () => {
+      if (saindo) return;
+      saindo = true;
       const sabe = b.dataset.r !== 'nao';
       P.registrar(q, sabe, b.dataset.r === 'chute', ms);
       if (b.dataset.r === 'sim') certas++;
       else { const t = licaoPorId(q.licao).opcoes(e).find(o => o.id === q.resposta).rotulo; erros.set(t, (erros.get(t) ?? 0) + 1); }
       P.somarTempo(Math.min(90, (performance.now() - comecou) / 1000));
       P.salvar();
+      if (escolha == null) { // no modo revelar, a animação vem na autoavaliação
+        animar(b, sabe);
+        await new Promise(ok => setTimeout(ok, 650));
+        if (!caixa.isConnected) return;
+      }
       perguntar();
     }));
     caixa.querySelector('.forte').focus({ preventScroll: true });
   }
 
   function fim() {
+    guardarTeclado(); dormir();
     S.calar();
     const lista = [...erros].sort((a, b) => b[1] - a[1]).slice(0, 4);
     const feita = id && P.dominada(id);
@@ -184,7 +255,7 @@ function treino(id, revelar) {
 
   desenhar('<p class="espera" id="carga">Preparando o piano…</p>', true);
   let vivo = true;
-  sair = () => { vivo = false; S.calar(); };
+  sair = () => { vivo = false; guardarTeclado(); S.calar(); };
   S.carregar(p => { const c = $('#carga'); if (c) c.textContent = `Preparando o piano… ${Math.round(p * 100)}%`; })
     .then(() => vivo && perguntar()).catch(() => vivo && falhou());
 }
@@ -193,6 +264,23 @@ function falhou() {
   desenhar(`${barra('inicio')}<h1>Os sons não carregaram</h1><p>Confira a internet e tente de novo. Depois da primeira vez, o site instalado funciona sem internet.</p>
     <div class="pilha"><button class="b forte" id="de-novo">Tentar de novo</button></div>`, true);
   $('#de-novo').addEventListener('click', rota);
+}
+
+// ---------- teclado livre ----------
+function tecladoLivre() {
+  desenhar(`${barra('inicio')}<h1>Teclado</h1>
+    <p>Toque com um ou mais dedos. Tente achar o começo de uma música que você sabe de cabeça.</p>
+    <div id="lugar"></div>${liga('nomesTeclas', 'Mostrar o nome das notas')}${dicaPc()}
+    <div class="pilha"><button class="b forte" data-ir="treino">Treinar agora</button></div>`, true);
+  document.body.classList.add('com-teclado');
+  acordar();
+  const t = novoTeclado(60, 'Tecla marcada: o Dó central');
+  $('#lugar').append(t.el);
+  t.centrar(67);
+  ligarCampos();
+  $('[name=nomesTeclas]').addEventListener('change', t.nomes);
+  S.carregar().catch(() => {});
+  sair = () => { t.fechar(); S.calar(); };
 }
 
 // ---------- campos ----------
@@ -411,6 +499,7 @@ function opcoes() {
     ${escolhas('tons', 'Tons usados nos treinos', TONS.maior.map((t, i) => [i, nn(nota(t))]), cfg().tons, 'checkbox')}
     <div class="escolhas"><button class="b" data-tons="0">Só ${nn(nota('C'))}</button><button class="b" data-tons="0,7,5">Três fáceis</button><button class="b" data-tons="${TONS.maior.map((_, i) => i)}">Todos os 12</button></div>
     ${escolhas('estilo', 'Nome das notas', [['nomes', 'Dó, Ré, Mi'], ['cifras', 'C, D, E']], cfg().estilo)}
+    ${liga('teclado', 'Mostrar o teclado durante o treino')}${liga('nomesTeclas', 'Nome das notas nas teclas')}
     ${escolhas('perguntas', 'Perguntas por treino', [5, 10, 20, 30].map(n => [n, n]), cfg().perguntas)}
     ${volumes()}<button class="b" id="provar">Testar o volume</button>
     <h2>Mãos livres</h2>${camposMaos()}`);
@@ -425,7 +514,7 @@ function opcoes() {
 function ajuda() {
   desenhar(`${barra('inicio')}<h1>Ajuda</h1>
     <h2>Como treinar</h2>
-    <p>Dez minutos por dia rendem mais do que uma hora no domingo. Tente cantar a resposta antes de conferir, mesmo baixinho, e depois procure a nota no seu teclado.</p>
+    <p>Dez minutos por dia rendem mais do que uma hora no domingo. Tente cantar a resposta antes de conferir, mesmo baixinho, e depois procure a nota no teclado. Se não tiver um por perto, use o da tela.</p>
     <p>Nenhum exercício sozinho ensina a tocar de ouvido. Junte o treino com músicas simples que você já conhece de cabeça.</p>
     <h2>Guardar na tela do celular</h2>
     <ul class="texto"><li><b>iPhone:</b> abra no Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.</li>
@@ -445,9 +534,11 @@ function ajuda() {
 const existe = id => !id || LICOES.some(l => l.id === id);
 function rota() {
   sair(); sair = () => S.calar();
+  dormir();
+  document.body.classList.remove('com-teclado');
   const h = location.hash.slice(1);
   const [, nome, id] = h.match(/^(\w+)-?(.*)$/) ?? [];
-  const telas = { licao, treino: i => treino(i, false), revelar: i => treino(i, true), maos, progresso, opcoes, ajuda };
+  const telas = { licao, treino: i => treino(i, false), revelar: i => treino(i, true), maos, progresso, opcoes, ajuda, teclado: tecladoLivre };
   if (!telas[nome] || !existe(id) || (nome === 'licao' && !id)) inicio(); else telas[nome](id || undefined);
 }
 

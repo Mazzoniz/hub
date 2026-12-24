@@ -1,7 +1,7 @@
 // Lições e gerador de perguntas. Tudo sai daqui como dados: quem toca e quem desenha são outros módulos.
 import {
   INTERVALOS, tonica, escala, acorde, intervalo, cadencia, transpor, nota, cifra,
-  nomeDaNota, nomeDoAcorde, TONS,
+  nomeDaNota, nomeDoAcorde, TONS, CAMPO, campo, acordeCurto,
 } from './teoria.js';
 
 // Sorteio com semente: a mesma semente gera sempre a mesma sessão.
@@ -49,7 +49,7 @@ function graus(modo, lista) {
         som: [...tocaCadencia(t, modo), ev(FIM_CADENCIA, n.m, 1.6)],
         curto: [ev(0, n.m, 1.6)],
         depois: seguidas(VOLTA[g].map(alt), 0, 0.6, 0.8),
-        notas: [n], contexto: [t],
+        notas: [n], contexto: [t], marca: [t.m, 'casa'],
         titulo: e => `${g} · ${nomeDaNota(n, e)}`,
         detalhe: e => `Tom de ${nomeDoAcorde(t, modo, e)}`,
         falas: [`g.${g}`, `nota.${cifra(n)}`],
@@ -73,7 +73,7 @@ function intervalos(ids, jeitos) {
       return {
         resposta: id, som, curto: som,
         depois: [...seguidas(ms, 0, 0.7, 0.9), ...juntas(ms, 1.7, 1.8)],
-        notas: ordem,
+        notas: ordem, marca: [ordem[0].m, 'primeira'],
         titulo: () => INTERVALOS[id].nome,
         detalhe: e => ordem.map(n => nomeDaNota(n, e)).join(jeito === 'junto' ? ' + ' : ' → '),
         falas: [`i.${id}`, `n1.${cifra(ordem[0])}`, `n2.${cifra(ordem[1])}`],
@@ -106,7 +106,7 @@ function acordes({ tipos, inversoes, perguntaInversao, fala, aberto }) {
       return {
         resposta: perguntaInversao ? item : tipo, som, curto: som,
         depois: [...seguidas(ms, 0, 0.5, 0.8), ...juntas(ms, 1.6, 1.9)],
-        notas: ns, raiz,
+        notas: ns, raiz, marca: perguntaInversao ? null : [ms[0], 'grave'],
         titulo: e => nomeDoAcorde(raiz, tipo, e),
         detalhe: e => `${INV[inv]}: ${ns.map(n => nomeDaNota(n, e)).join(' ')}`,
         falas: [`ac.${cifra(raiz)}.${tipo}`, ...(perguntaInversao ? [`inv.${inv}`, `baixo.${cifra(ns[0])}`] : [])],
@@ -128,7 +128,7 @@ function duasNotas({ itens, opcoes, fala, regra }) {
       if (Math.abs(ns[1].a) > 1) ns[1] = { ...nota(TONS.maior[ms[1] % 12]), m: ms[1] };
       const som = seguidas(ms, 0, 1, 1.2);
       return {
-        resposta, som, curto: som, depois: som, notas: ns,
+        resposta, som, curto: som, depois: som, notas: ns, marca: [base.m, 'primeira'],
         titulo: () => opcoes.find(o => o.id === resposta).rotulo,
         detalhe: e => ns.map(n => nomeDaNota(n, e)).join(' → '),
         falas: [`r.${resposta}`], porque,
@@ -157,14 +157,42 @@ const casa = {
       resposta: item,
       som: [...tocaCadencia(t, 'maior'), ...melodia.map(e => ({ ...e, t: e.t + FIM_CADENCIA }))],
       curto: melodia,
-      depois: seguidas(volta.map(alt), 0, 0.6, 1),
-      notas: [n], contexto: [t],
+      // Repete a melodia. Se ficou no ar, mostra o caminho até a casa.
+      depois: item === 'casa' ? melodia : [...melodia, ...seguidas(volta.slice(1).map(alt), 3.6, 0.7, 1.1)],
+      notas: [n], contexto: [t], marca: [t.m, 'casa'],
       titulo: () => (item === 'casa' ? 'Chegou em casa' : 'Ficou no ar'),
-      detalhe: e => `Última nota: ${nomeDaNota(n, e)}. Casa: ${nomeDaNota(t, e)}`,
+      detalhe: e => `Melodia: ${frase.map(g => nomeDaNota(esc[(g - 1) % 7], e)).join(' ')}. A casa é ${nomeDaNota(t, e)}`,
       falas: [`r.${item}`], porque: `pq.${item}`,
     };
   },
 };
+
+const COR = ['casa', 'menor', 'menor', 'sai de casa', 'puxa para casa', 'menor', 'tenso'];
+function campoHarmonico(graus) {
+  return {
+    itens: graus.map(g => `c${g}`), fala: 'campo.pergunta',
+    // Com a pergunta em mãos, mostra os acordes do tom sorteado; sem ela, só o papel de cada um.
+    opcoes: (e, q) => graus.map(g => op(`c${g}`, `${CAMPO[g - 1].grau} · ${q ? q.campo[g - 1].nome(e) : COR[g - 1]}`)),
+    gerar(r, item, pc) {
+      const g = Number(item.slice(1));
+      const t = tonica(pc, 'maior', 57);
+      const cs = campo(t).map(c => ({ ...c, ms: c.notas.map(n => n.m), nome: e => acordeCurto(c.notas[0], c.tipo, e) }));
+      const c = cs[g - 1];
+      const comBaixo = x => [x.ms[0] - 12, ...x.ms];
+      const curto = juntas(comBaixo(c), 0, 2.2);
+      return {
+        resposta: item,
+        som: [...tocaCadencia(t, 'maior'), ...curto.map(x => ({ ...x, t: x.t + FIM_CADENCIA + 0.3 }))],
+        curto,
+        depois: [...seguidas(c.ms, 0, 0.5, 0.7), ...juntas(c.ms, 1.6, 1.4), ...(g === 1 ? [] : juntas(cs[0].ms, 3.2, 1.8))],
+        notas: c.notas, contexto: [t], marca: [t.m, 'casa'], campo: cs,
+        titulo: e => `${c.grau} · ${c.nome(e)}`,
+        detalhe: e => `Tom de ${nomeDoAcorde(t, 'maior', e)}. Notas: ${c.notas.map(n => nomeDaNota(n, e)).join(' ')}`,
+        falas: [`campo.g${g}`, `campo.ac.${cifra(c.notas[0])}.${c.tipo}`], porque: `campo.pq${g}`,
+      };
+    },
+  };
+}
 
 const TODAS12 = TONS.maior.map((_, pc) => pc);
 function nomes(pcs) {
@@ -181,7 +209,7 @@ function nomes(pcs) {
         resposta: item,
         som: [ev(0, 60, 1.3), ev(1.7, n.m, 1.7)], curto: [ev(0, 60, 1.3), ev(1.7, n.m, 1.7)],
         depois: pc ? seguidas([60, n.m], 0, 0.8, 1.2) : [ev(0, 60, 1.4)],
-        notas: [n], contexto: [nota('C')],
+        notas: [n], contexto: [nota('C')], marca: [60, 'primeira'],
         titulo: e => nomeDaNota(n, e),
         detalhe: e => `Referência: ${nomeDaNota(nota('C'), e)}`,
         falas: [`nota.${cifra(n)}`], porque: null,
@@ -225,6 +253,10 @@ export const LICOES = [
     pergunta: 'A melodia chegou em casa ou ficou no ar?',
     explica: 'Toda música tem uma nota que soa como chegada. Ela se chama tônica, e aqui vamos chamar de casa. Primeiro tocam quatro acordes que mostram o tom, depois uma melodia curta.',
     ...casa },
+  { id: 'campo-3', titulo: 'Campo harmônico: I, IV e V', modulo: 'Dentro do tom',
+    pergunta: 'Qual acorde do tom você ouviu?',
+    explica: 'Os acordes também têm casa. Cada tom tem sete acordes que combinam entre si, e esse grupo se chama campo harmônico. Comece pelos três maiores: o I é a casa, o IV sai de casa e o V puxa de volta. Muita música usa só esses três.',
+    ...campoHarmonico([1, 4, 5]) },
   { id: 'graus-135', titulo: 'Notas 1, 3 e 5', modulo: 'Dentro do tom',
     pergunta: 'Qual nota do tom você ouviu?',
     explica: 'Contamos as notas a partir da casa: a casa é 1, a próxima é 2, e assim por diante. O número vale em qualquer tom, por isso ajuda tanto a tocar de ouvido. Comece pelas três mais firmes.',
@@ -245,6 +277,10 @@ export const LICOES = [
     pergunta: 'Qual nota do tom você ouviu?',
     explica: 'A escala maior completa. A 7 é a mais inquieta: fica colada na casa e puxa para ela.',
     ...graus('maior', [1, 2, 3, 4, 5, 6, 7]) },
+  { id: 'campo-7', titulo: 'Campo harmônico completo', modulo: 'Dentro do tom',
+    pergunta: 'Qual acorde do tom você ouviu?',
+    explica: 'Agora os sete acordes. I, IV e V são maiores. ii, iii e vi são menores, por isso levam letra minúscula. O vii é diminuto, o mais tenso. Primeiro decida se é maior, menor ou tenso, depois compare com a casa.',
+    ...campoHarmonico([1, 2, 3, 4, 5, 6, 7]) },
   { id: 'inversoes', titulo: 'Inversões do acorde maior', modulo: 'Acordes',
     pergunta: 'Qual é a posição do acorde?',
     explica: 'As mesmas três notas podem ficar em outra ordem. O que muda é a nota mais grave: a primeira, a terça ou a quinta do acorde. O nome do acorde continua o mesmo.',

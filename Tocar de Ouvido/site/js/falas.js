@@ -1,6 +1,6 @@
 // Todas as frases faladas. O texto é o mesmo que aparece na tela.
 // Mudou uma frase? Rode ferramentas/gerar-voz.py para gravar de novo.
-import { NOMES, LETRAS, TONS, INTERVALOS, nota, nomeFalado } from './teoria.js';
+import { NOMES, LETRAS, TONS, INTERVALOS, CAMPO, campo, cifra, nota, nomeFalado } from './teoria.js';
 
 const F = {
   'p.igual': 'As duas notas são iguais ou diferentes?',
@@ -82,5 +82,21 @@ for (const l of LETRAS) for (const a of ['b', '', '#']) {
   F[`baixo.${l}${a}`] = `No baixo está a nota ${n}.`;
 }
 for (const tipo of ['maior', 'menor']) for (const t of TONS[tipo]) F[`ac.${t}.${tipo}`] = `O acorde é ${nomeFalado(nota(t))} ${tipo}.`;
+
+F['campo.pergunta'] = 'Qual acorde do campo harmônico você ouviu?';
+['primeiro', 'segundo', 'terceiro', 'quarto', 'quinto', 'sexto', 'sétimo'].forEach((n, i) => { F[`campo.g${i + 1}`] = `É o ${n} grau.`; });
+[
+  'É o acorde da casa. Tudo descansa nele.',
+  'É menor, e costuma levar para o quinto grau.',
+  'É menor, e tem duas notas do acorde da casa.',
+  'É maior, e dá a sensação de sair de casa.',
+  'É maior, e é o que mais puxa de volta para a casa.',
+  'É menor, e tem duas notas do acorde da casa.',
+  'É diminuto, o mais tenso do campo.',
+].forEach((t, i) => { F[`campo.pq${i + 1}`] = t; });
+for (const t of TONS.maior) campo(nota(t)).forEach((c, i) => {
+  const raiz = c.notas[0];
+  F[`campo.ac.${cifra(raiz)}.${CAMPO[i].tipo}`] = `O acorde é ${nomeFalado(raiz)} ${CAMPO[i].tipo}.`;
+});
 
 export const FALAS = F;

@@ -8,7 +8,7 @@ export const META = { janela: 12, acertos: 10 };
 
 export const PADRAO = {
   tons: [0, 7, 5], estilo: 'nomes', perguntas: 10, minutos: 10, pensar: 5,
-  repetir: true, explicar: true, falarSempre: false, volPiano: 1, volVoz: 1,
+  repetir: true, explicar: true, falarSempre: false, teclado: false, nomesTeclas: true, volPiano: 1, volVoz: 1,
 };
 const novo = () => ({ v: 1, itens: {}, licoes: {}, dias: {}, telaApagada: null, cfg: { ...PADRAO } });
 
@@ -39,7 +39,7 @@ export function conferir(bruto) {
   e.cfg.pensar = num(c.pensar, 2, 20, PADRAO.pensar);
   e.cfg.volPiano = num(c.volPiano, 0.1, 1.3, 1);
   e.cfg.volVoz = num(c.volVoz, 0, 1.3, 1);
-  for (const k of ['repetir', 'explicar', 'falarSempre']) if (typeof c[k] === 'boolean') e.cfg[k] = c[k];
+  for (const k of ['repetir', 'explicar', 'falarSempre', 'teclado', 'nomesTeclas']) if (typeof c[k] === 'boolean') e.cfg[k] = c[k];
   if (['sim', 'nao'].includes(bruto.telaApagada)) e.telaApagada = bruto.telaApagada;
   return e;
 }

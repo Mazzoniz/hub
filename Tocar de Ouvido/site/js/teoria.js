@@ -83,6 +83,21 @@ export function acorde(raiz, tipo = 'maior', inversao = 0) {
 export const nomeDoAcorde = (raiz, tipo, estilo = 'nomes') =>
   estilo === 'cifras' ? nomeDaNota(raiz, 'cifras') + ACORDES[tipo].sufixo : `${nomeDaNota(raiz)} ${ACORDES[tipo].nome}`;
 
+// Campo harmônico maior: um acorde de três notas sobre cada grau da escala, só com notas dela.
+export const CAMPO = [
+  { grau: 'I', tipo: 'maior' }, { grau: 'ii', tipo: 'menor' }, { grau: 'iii', tipo: 'menor' }, { grau: 'IV', tipo: 'maior' },
+  { grau: 'V', tipo: 'maior' }, { grau: 'vi', tipo: 'menor' }, { grau: 'vii°', tipo: 'diminuto' },
+];
+export function campo(t) {
+  const e = escala(t, 'maior');
+  const nota = i => oitavar(e[i % 7], Math.floor(i / 7));
+  // Do V em diante o acorde desce uma oitava, para todos ficarem na mesma região.
+  return CAMPO.map((c, i) => ({ ...c, notas: [i, i + 2, i + 4].map(nota).map(n => oitavar(n, i >= 4 ? -1 : 0)) }));
+}
+// Com nomes, por extenso: "Sim" e "Mim" pareceriam palavras, não Si menor e Mi menor.
+export const acordeCurto = (raiz, tipo, estilo) => nomeDaNota(raiz, estilo) + (estilo === 'cifras'
+  ? { maior: '', menor: 'm', diminuto: '°' } : { maior: '', menor: ' menor', diminuto: ' dim' })[tipo];
+
 // Escolhe a grafia da primeira nota que deixa as duas com menos acidentes.
 export function intervalo(m, id) {
   const { semis, passos } = INTERVALOS[id];

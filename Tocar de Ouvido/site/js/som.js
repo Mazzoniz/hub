@@ -14,9 +14,11 @@ function somar(saida, i, v) {
   saida[i] = s > 32767 ? 32767 : s < -32768 ? -32768 : s;
 }
 
+const maisPerto = m => AMOSTRAS.reduce((b, a) => (Math.abs(a - m) < Math.abs(b - m) ? a : b));
+export const amostraDe = m => { const base = maisPerto(m); return { base, dados: banco.piano.get(base) }; };
+
 export function misturarNota(saida, { t, m, dur, vel = 1 }, piano, volume = 1) {
-  let base = AMOSTRAS[0];
-  for (const a of AMOSTRAS) if (Math.abs(a - m) < Math.abs(base - m)) base = a;
+  const base = maisPerto(m);
   const f = piano.get(base);
   const passo = 2 ** ((m - base) / 12);
   const ini = Math.round(t * SR);
@@ -86,7 +88,7 @@ export function carregar(aoAndar) {
     const Ctx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     const ctx = new Ctx(1, 1, SR);
     let feitos = 0;
-    const total = AMOSTRAS.length + 2;
+    const total = AMOSTRAS.length + 3;
     const abrir = async url => {
       const r = await fetch(url);
       if (!r.ok) throw new Error(url);
@@ -95,13 +97,13 @@ export function carregar(aoAndar) {
       ouvintes.forEach(f => f(++feitos / total));
       return paraInt16(b);
     };
-    const [indice, frases, notas] = await Promise.all([
+    const [indice, frases, notas, campo] = await Promise.all([
       fetch('audio/voz/indice.json').then(r => r.json()),
-      abrir('audio/voz/frases.mp3'), abrir('audio/voz/notas.mp3'),
+      abrir('audio/voz/frases.mp3'), abrir('audio/voz/notas.mp3'), abrir('audio/voz/campo.mp3'),
       ...AMOSTRAS.map(async m => banco.piano.set(m, await abrir(`audio/piano/${m}.mp3`))),
     ]);
     banco.indice = indice;
-    banco.voz = { frases, notas };
+    banco.voz = { frases, notas, campo };
   })().catch(e => { carregando = null; throw e; });
   return carregando.finally(() => ouvintes.delete(aoAndar));
 }
@@ -110,6 +112,8 @@ export function carregar(aoAndar) {
 
 export const audio = typeof Audio === 'undefined' ? null : new Audio();
 if (audio) { audio.preload = 'auto'; audio.setAttribute('playsinline', ''); }
+// No iPhone, faz o som sair mesmo com a chave de silencioso ligada (onde o Safari permite).
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* não existe aqui */ }
 let endereco;
 
 export function usar(blob) {
@@ -130,7 +134,8 @@ export function destravar() {
 
 let vez = 0;
 // Devolve true se tocou até o fim, false se foi interrompido. Lança erro se o celular bloquear.
-export async function tocar(eventos, cfg) {
+// aoAndar(segundos) é chamado a cada quadro enquanto toca, e com null no fim.
+export async function tocar(eventos, cfg, aoAndar) {
   const minha = ++vez;
   await carregar();
   const dur = eventos.reduce((x, e) => Math.max(x, e.t + (e.id ? duracaoDaFala(e.id) : e.dur + 0.3)), 0) + 0.15;
@@ -138,8 +143,11 @@ export async function tocar(eventos, cfg) {
   if (minha !== vez) return false;
   usar(paraWav(pcm));
   await audio.play();
+  let andando = !!aoAndar;
+  const quadro = () => { if (!andando) return; aoAndar(audio.currentTime); requestAnimationFrame(quadro); };
+  quadro();
   return new Promise(ok => {
-    const fim = () => { audio.removeEventListener('ended', fim); audio.removeEventListener('emptied', fim); ok(minha === vez && audio.ended); };
+    const fim = () => { if (andando) { andando = false; aoAndar(null); } audio.removeEventListener('ended', fim); audio.removeEventListener('emptied', fim); ok(minha === vez && audio.ended); };
     audio.addEventListener('ended', fim);
     audio.addEventListener('emptied', fim);
   });

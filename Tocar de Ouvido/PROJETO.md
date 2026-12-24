@@ -6,11 +6,12 @@ Site de treino de ouvido para teclado, para quem começa do zero. Funciona em iP
 ## Arquivos
 - `site/`: o site inteiro, sem etapa de montagem. Precisa de um servidor (não abre com dois cliques): `npx http-server site`
 - `site/js/teoria.js`: notas, intervalos, escalas e acordes nos 12 tons
-- `site/js/licoes.js`: as 16 lições e o sorteio das perguntas
+- `site/js/licoes.js`: as 18 lições e o sorteio das perguntas
 - `site/js/falas.js`: tudo o que a voz diz. Mudou uma frase, rode `ferramentas/gerar-voz.py`
 - `site/js/som.js`: junta piano e voz em um áudio só e toca
 - `site/js/sessao.js`: monta o treino de mãos livres
 - `site/js/progresso.js`: progresso, revisão e ajustes salvos no aparelho
+- `site/js/teclado.js`: teclado que toca na tela (som ao vivo, vários dedos, letras do computador)
 - `site/js/app.js`, `site/estilo.css`: telas e visual
 - `site/sw.js`: funcionamento sem internet. Aumente a `VERSAO` a cada publicação
 - `ferramentas/`: gravar a voz, preparar o piano, trocar o nome do site
@@ -20,7 +21,7 @@ Site de treino de ouvido para teclado, para quem começa do zero. Funciona em iP
 `skills/site-audio-maos-livres`
 
 ## Estado atual
-Primeira versão pronta: notas, dentro do tom, intervalos, acordes maiores e menores com inversões, mãos livres, download do treino em áudio. Testado em navegador e tela de celular simulada. Falta testar em iPhone e Android de verdade, principalmente com a tela apagada.
+Primeira versão pronta: notas, dentro do tom, intervalos, acordes maiores e menores com inversões, campo harmônico (I, IV, V e depois os sete), teclado na tela, teclas que acendem com o som, animações de acerto e erro, mãos livres, download do treino em áudio. Testado em navegador e tela de celular simulada. Falta testar em iPhone e Android de verdade, principalmente com a tela apagada.
 
 ## Limites
 - Ninguém pode garantir som com a tela apagada: depende do celular. O site avisa se funcionou naquele aparelho.

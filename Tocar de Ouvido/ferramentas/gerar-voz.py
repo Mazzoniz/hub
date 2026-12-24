@@ -1,6 +1,7 @@
 """Grava as falas do site com o Kokoro (Apache 2.0, uso comercial livre).
 
-Uso: python gerar-voz.py PASTA_DO_MODELO [voz]
+Uso: python gerar-voz.py PASTA_DO_MODELO [voz] [pacote]
+Com o nome de um pacote (frases, notas ou campo), regrava só ele.
 A pasta precisa ter kokoro-v1.0.onnx e voices-v1.0.bin, de
 https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
 Precisa de: pip install kokoro-onnx soundfile, mais node e ffmpeg.
@@ -14,6 +15,7 @@ AQUI = Path(__file__).resolve().parent
 SAIDA = AQUI.parent / "site" / "audio" / "voz"
 modelo = Path(sys.argv[1])
 voz = sys.argv[2] if len(sys.argv) > 2 else "pf_dora"
+so = sys.argv[3] if len(sys.argv) > 3 else None
 SR = 24000
 FOLGA = int(0.25 * SR)
 
@@ -22,6 +24,7 @@ k = Kokoro(str(modelo / "kokoro-v1.0.onnx"), str(modelo / "voices-v1.0.bin"))
 
 def pacote(chave):
     raiz = chave.split(".")[0]
+    if raiz == "campo": return "campo"
     return "notas" if raiz in ("nota", "n1", "n2", "baixo", "ac") else "frases"
 
 def fim_da_voz(a):
@@ -51,6 +54,10 @@ def limpa(a, texto):
 
 SAIDA.mkdir(parents=True, exist_ok=True)
 trilhas, indice, pos = {}, {}, {}
+if so:
+    antes = json.loads((SAIDA / "indice.json").read_text())
+    indice = {c: v for c, v in antes.items() if v[0] != so and c in falas}
+    falas = {c: t for c, t in falas.items() if pacote(c) == so}
 for chave, texto in falas.items():
     a, sr = k.create(texto, voice=voz, speed=0.92, lang="pt-br")
     assert sr == SR

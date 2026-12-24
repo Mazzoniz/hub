@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from '../site/js/teoria.js';
 import { LICOES, criarPergunta, sorteio } from '../site/js/licoes.js';
+import { soando } from '../site/js/teclado.js';
 import { FALAS } from '../site/js/falas.js';
 
 const cifras = ns => ns.map(T.cifra).join(' ');
@@ -69,6 +70,7 @@ test('toda pergunta de toda lição é válida nos 12 tons', () => {
     for (const e of [...q.som, ...q.curto, ...q.depois]) assert.ok(Number.isInteger(e.m) && e.m >= 40 && e.m <= 86 && e.t >= 0 && e.dur > 0, `${l.id} ${e.m}`);
     q.notas.forEach(n => { assert.ok(coerente(n)); assert.ok(Math.abs(n.a) <= 1); });
     assert.ok(q.titulo('nomes') && q.detalhe('cifras'));
+    for (const m of [...q.notas.map(n => n.m), q.marca?.[0] ?? 60]) assert.ok(m >= 48 && m <= 84, `${l.id}: ${m} fora do teclado da tela`);
     const tocadas = new Set([...q.som, ...q.depois].map(e => e.m));
     q.notas.forEach(n => assert.ok(tocadas.has(n.m), `${l.id}: mostra nota que não tocou`));
   }
@@ -93,4 +95,27 @@ test('o som corresponde à resposta', () => {
 test('mesma semente, mesma sessão', () => {
   const faz = () => { const r = sorteio(42); return JSON.stringify(Array.from({ length: 20 }, () => criarPergunta('interv-3', r, { tons: [0, 5, 7] }))); };
   assert.equal(faz(), faz());
+});
+
+test('teclas acendem junto com o som', () => {
+  const e = [{ t: 0, m: 60, dur: 1 }, { t: 0.6, m: 62, dur: 1 }, { t: 2, m: 60, dur: 1 }, { t: 2, m: 64, dur: 1 }];
+  assert.deepEqual([0.1, 0.55, 0.7, 1.95, 2.1, 3.1].map(t => soando(e, t)), [[60], [], [62], [], [60, 64], []]);
+});
+
+test('achar a casa: a demonstração sempre termina na casa', () => {
+  const r = sorteio(9);
+  for (let i = 0; i < 300; i++) {
+    const q = criarPergunta('casa', r, { tons: [0, 4, 9] });
+    assert.equal((q.depois.at(-1).m - q.contexto[0].m) % 12, 0);
+    assert.deepEqual(q.depois.slice(0, 4).map(e => e.m), q.curto.map(e => e.m));
+  }
+});
+
+test('campo harmônico: qualidades certas nos 12 tons', () => {
+  assert.deepEqual(T.campo(T.nota('G')).map(c => cifras(c.notas)), ['G B D', 'A C E', 'B D F#', 'C E G', 'D F# A', 'E G B', 'F# A C']);
+  const forma = { maior: [4, 3], menor: [3, 4], diminuto: [3, 3] };
+  for (let pc = 0; pc < 12; pc++) for (const c of T.campo(T.tonica(pc, 'maior', 57))) {
+    const [a, b, d] = c.notas.map(n => n.m);
+    assert.deepEqual([b - a, d - b], forma[c.tipo]);
+  }
 });
