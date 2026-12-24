@@ -8,6 +8,8 @@
   --tecla: #fbf8f7; --tinta: #1d1016; --tinta2: #6a4f59; --laca: #1a1015;
   --vivo: #ff8d78; --certo: #9be8c6;
 }
+/* As cores já são escuras. Isto avisa os navegadores que escurecem os sites sozinhos (Samsung e outros) para não mexer nelas. */
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --fundo: #2b0815; } body { background-color: var(--feltro); } }
 * { box-sizing: border-box; min-width: 0; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--feltro); color: var(--texto); font: 17px/1.5 Atkinson, system-ui, sans-serif; min-height: 100dvh; }

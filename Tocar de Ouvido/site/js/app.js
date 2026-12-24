@@ -279,9 +279,11 @@ function treino(id, revelar) {
       const rotulo = l.opcoes(e, q).find(o => o.id === q.resposta).rotulo;
       caixa.innerHTML = `${cabeca(rotulo)}${chips()}<p class="missao"><b>Desafio:</b> ache no teclado ${qual}.</p><div id="lugar2"></div>
         <p class="dica" id="dica" role="status">Cante a nota e procure a tecla.</p>
-        <div class="fixo"><div class="dupla"><button class="b" id="so-ela">Ouvir essa nota</button><button class="b" id="mostrar">${ver}</button></div></div>`;
+        <button class="leve sublinhado" id="so-ela">Ouvir só essa nota</button>
+        <div class="fixo"><div class="dupla"><button class="b" id="mostrar">${ver}</button><button class="b forte" data-r="${certo ? 'sim' : 'nao'}">Próxima</button></div></div>`;
       $('#lugar2').append(t.el);
       t.centrar(65);
+      ligarSaida();
       descer();
       $('#so-ela').addEventListener('click', ev => { ouviu = true; tocar([{ t: 0, m: alvo, dur: 1.6 }], ev.currentTarget); });
       $('#mostrar').addEventListener('click', explicar);
@@ -297,14 +299,7 @@ function treino(id, revelar) {
           t.achou(m);
           $('#dica').textContent = m === alvo ? 'Achou!' : 'Achou! É essa nota, em outra oitava.';
           $('#dica').classList.add('boa');
-          // Achou: a pessoa escolhe entre ver a explicação ou seguir.
-          $('#so-ela').remove();
-          const proximo = document.createElement('button');
-          proximo.className = 'b forte';
-          proximo.dataset.r = certo ? 'sim' : 'nao';
-          proximo.textContent = 'Próxima';
-          $('#mostrar').after(proximo);
-          ligarSaida();
+          $('#so-ela').hidden = true;
           descer();
         } else {
           erradas++;
