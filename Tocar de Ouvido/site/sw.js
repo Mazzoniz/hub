@@ -1,9 +1,9 @@
 // Guarda o site no aparelho para funcionar sem internet.
 // Ao publicar uma mudança, aumente a versão.
-const VERSAO = 'tdo-8';
+const VERSAO = 'tdo-9';
 const AMOSTRAS = [39, 42, 45, 48, 51, 54, 57, 60, 63, 66, 69, 72, 75, 78, 81, 84];
 const ARQUIVOS = ['./', 'estilo.css', 'manifest.webmanifest',
-  ...['app', 'som', 'sessao', 'progresso', 'licoes', 'teoria', 'falas', 'marca', 'teclado', 'hinos'].map(a => `js/${a}.js`),
+  ...['app', 'som', 'sessao', 'progresso', 'licoes', 'teoria', 'falas', 'marca', 'teclado', 'hinos', 'pontos'].map(a => `js/${a}.js`),
   'fontes/gabarito.woff2', 'fontes/atkinson.woff2', 'icones/icone-192.png',
   'audio/voz/indice.json', 'audio/voz/frases.mp3', 'audio/voz/notas.mp3', 'audio/voz/campo.mp3', 'audio/voz/hino.mp3',
   ...AMOSTRAS.map(m => `audio/piano/${m}.mp3`)];

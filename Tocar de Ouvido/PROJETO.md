@@ -7,6 +7,7 @@ Site de treino de ouvido para teclado, para quem começa do zero. Funciona em iP
 - `site/`: o site inteiro, sem etapa de montagem. Precisa de um servidor (não abre com dois cliques): `npx http-server site`
 - `site/js/teoria.js`: notas, intervalos, escalas e acordes nos 12 tons
 - `site/js/licoes.js`: as 20 lições, o sorteio das perguntas e o desafio (`alvos`: a nota que a pessoa procura no teclado depois de responder)
+- `site/js/pontos.js`: pontos de cada tentativa e ranking das cinco melhores rodadas (só no aparelho)
 - `site/js/hinos.js`: seis hinos em domínio público (só melodia e acordes, sem letra), usados nas lições `hino-qual` e `hino-depois`
 - `site/js/falas.js`: tudo o que a voz diz. Mudou uma frase, rode `ferramentas/gerar-voz.py`
 - `site/js/som.js`: junta piano e voz em um áudio só e toca

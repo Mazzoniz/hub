@@ -7,6 +7,7 @@ import * as P from './progresso.js';
 import * as S from './som.js';
 import { roteiro, marcaEm } from './sessao.js';
 import { HINOS, hinoInteiro } from './hinos.js';
+import * as Pontos from './pontos.js';
 import { criarTeclado, acordar, dormir, soando } from './teclado.js';
 
 const tela = document.getElementById('tela');
@@ -31,6 +32,10 @@ function desenhar(html, escuro = false) {
 }
 const barra = (volta, meio = '') => `<div class="barra"><button class="leve voltar" data-ir="${volta}">Voltar</button>${meio}</div>`;
 const ir = h => { if (location.hash === `#${h}`) rota(); else location.hash = h; };
+
+const dataCurta = d => new Date(d).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+const listaRanking = (id, esta = -1) => `<ol class="ranking">${P.ranking(id).map((x, i) => `<li${i === esta ? ' class="esta"' : ''}><b>${i + 1}º</b><span>${Pontos.faixa(x.p, x.max)}<small>${i === esta ? 'esta rodada' : dataCurta(x.d)}</small></span><b>${x.p}<small> de ${x.max}</small></b></li>`).join('')}</ol>`;
+const COMO_PONTUA = 'Acertar vale 10. Ouvindo uma vez só, mais 5. Sem tocar no teclado, mais 3. Sem pedir ajuda, mais 2. Achar a nota do desafio vale até 10, e cada tecla errada diminui.';
 
 // Toca e trata os dois problemas possíveis: som bloqueado e falha ao baixar.
 async function tocar(eventos, botao, aoAndar) {
@@ -112,6 +117,8 @@ function licao(id) {
       <button class="b" data-ir="revelar-${id}">Pensar e revelar<small>Cante ou ache no teclado, depois confira</small></button>
       <button class="b" data-ir="maos-${id}">Mãos livres<small>A resposta vem falada, sem tocar na tela</small></button>
     </div>
+    ${P.ranking(id).length ? `<h2>Suas melhores rodadas</h2>${listaRanking(id)}` : ''}
+    <details class="regras"><summary>Como funcionam os pontos</summary><p>${COMO_PONTUA}</p></details>
     ${liga('teclado', 'Mostrar um teclado que toca durante o treino')}${liga('desafio', 'Desafio: achar a nota no teclado depois de responder')}
     <p class="suave">A lição conta como aprendida quando você acerta ${P.META.acertos} das últimas ${P.META.janela} perguntas, sem chutar.</p>`);
   ligarCampos();
@@ -174,6 +181,7 @@ function treino(id, revelar) {
   let k = 0, certas = 0, comecou = 0;
   const erros = new Map();
   let vivoT = null, aoTocar = null, achadas = 0, desafios = 0;
+  let pontos = 0, maximo = 0, usou = {}; // usou: o que a pessoa precisou nesta pergunta
   const guardarTeclado = () => { vivoT?.fechar(); vivoT = null; aoTocar = null; };
 
   // O teclado ajuda a procurar o som. Quem responde continua sendo o botão.
@@ -189,6 +197,7 @@ function treino(id, revelar) {
     vivoT = novoTeclado(dita ? 60 : null, dita ? LEGENDA.primeira : 'Procure o som nas teclas', m => aoTocar?.(m));
     $('#lugar').append(vivoT.el);
     vivoT.centrar(65);
+    aoTocar = () => { usou.tocou = true; };
   }
 
   function perguntar() {
@@ -199,7 +208,8 @@ function treino(id, revelar) {
     const ops = l.opcoes(cfg().estilo, q);
     const longas = ops.some(o => o.rotulo.length > 21);
     k++;
-    desenhar(`${barra(volta, `<div class="trilho" role="progressbar" aria-label="Andamento" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${k - 1}"><i style="width:${(k - 1) / total * 100}%"></i></div><span class="suave">${k} de ${total}</span>`)}
+    usou = {};
+    desenhar(`${barra(volta, `<div class="trilho" role="progressbar" aria-label="Andamento" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${k - 1}"><i style="width:${(k - 1) / total * 100}%"></i></div><span class="suave">${k} de ${total}</span>${revelar ? '' : `<b class="placar" id="placar">${pontos} pts</b>`}`)}
       <div class="pergunta"><h1>${l.pergunta}</h1></div>
       <button class="ouvir" id="ouvir">Ouvir de novo</button>
       ${q.partes ? `<div class="dupla partes" id="partes">${PARTES}</div>` : ''}
@@ -213,9 +223,12 @@ function treino(id, revelar) {
     comecou = performance.now();
     const inicio = q.tela ?? q.som;
     tocar(inicio, $('#ouvir'));
-    $('#ouvir').addEventListener('click', e => tocar(q.repetir ?? inicio, e.currentTarget));
-    $('#com-casa')?.addEventListener('click', e => tocar(inicio, e.currentTarget));
-    $$('[data-parte]').forEach(b => b.addEventListener('click', () => tocar(q.partes[b.dataset.parte], b)));
+    $('#ouvir').addEventListener('click', e => {
+      if (!e.currentTarget.classList.contains('tocando')) usou.repetiu = true;
+      tocar(q.repetir ?? inicio, e.currentTarget);
+    });
+    $('#com-casa')?.addEventListener('click', e => { usou.ajuda = true; tocar(inicio, e.currentTarget); });
+    $$('[data-parte]').forEach(b => b.addEventListener('click', () => { usou.ajuda = true; tocar(q.partes[b.dataset.parte], b); }));
     if (revelar) $('#revelar').addEventListener('click', () => mostrar(q, null));
     else $$('[data-op]').forEach(b => b.addEventListener('click', () => mostrar(q, b.dataset.op)));
   }
@@ -231,6 +244,14 @@ function treino(id, revelar) {
       if (b.dataset.op === escolha) animar(b, certo);
       else if (b.dataset.op === q.resposta) b.classList.add('era-esta');
     });
+    // Os pontos entram no placar já; "Foi no chute" devolve os da pergunta.
+    const ganhos = escolha == null ? [] : Pontos.daPergunta({ certo, ...usou });
+    const daPergunta = Pontos.soma(ganhos);
+    pontos += daPergunta;
+    if (escolha != null) maximo += Pontos.MAX_PERGUNTA;
+    const placar = () => { if ($('#placar')) $('#placar').textContent = `${pontos} pts`; };
+    placar();
+    const chips = () => ganhos.length ? `<ul class="ganhos" id="ganhos" aria-label="Pontos desta tentativa">${ganhos.map(([p, m]) => `<li><b>+${p}</b> ${m}</li>`).join('')}</ul>` : '<ul class="ganhos" id="ganhos"></ul>';
     const caixa = document.createElement('div');
     caixa.className = 'resposta';
     $('#usar').hidden = true;
@@ -251,22 +272,28 @@ function treino(id, revelar) {
       const [qual, alvo] = q.desafio;
       const l = licaoPorId(q.licao);
       desafios++;
+      maximo += Pontos.MAX_DESAFIO;
+      let erradas = 0, ouviu = false;
       const ver = /acorde|hino/i.test(l.pergunta + l.modulo) || q.partes?.junto?.length > 2 ? 'Ver o acorde' : q.notas.length > 1 ? 'Ver as notas' : 'Ver a nota';
       S.calar();
       const rotulo = l.opcoes(e, q).find(o => o.id === q.resposta).rotulo;
-      caixa.innerHTML = `${cabeca(rotulo)}<p class="missao"><b>Desafio:</b> ache no teclado ${qual}.</p><div id="lugar2"></div>
+      caixa.innerHTML = `${cabeca(rotulo)}${chips()}<p class="missao"><b>Desafio:</b> ache no teclado ${qual}.</p><div id="lugar2"></div>
         <p class="dica" id="dica" role="status">Cante a nota e procure a tecla.</p>
         <div class="fixo"><div class="dupla"><button class="b" id="so-ela">Ouvir essa nota</button><button class="b" id="mostrar">${ver}</button></div></div>`;
       $('#lugar2').append(t.el);
       t.centrar(65);
       descer();
-      $('#so-ela').addEventListener('click', ev => tocar([{ t: 0, m: alvo, dur: 1.6 }], ev.currentTarget));
+      $('#so-ela').addEventListener('click', ev => { ouviu = true; tocar([{ t: 0, m: alvo, dur: 1.6 }], ev.currentTarget); });
       $('#mostrar').addEventListener('click', explicar);
       let achei = false;
       aoTocar = m => {
         if (achei) return;
         if ((m - alvo) % 12 === 0) {
           achei = true; achadas++;
+          ganhos.push(Pontos.doDesafio(erradas, ouviu));
+          pontos += ganhos.at(-1)[0];
+          placar();
+          $('#ganhos').outerHTML = chips();
           t.achou(m);
           $('#dica').textContent = m === alvo ? 'Achou!' : 'Achou! É essa nota, em outra oitava.';
           $('#dica').classList.add('boa');
@@ -278,13 +305,17 @@ function treino(id, revelar) {
           proximo.textContent = 'Próxima';
           $('#mostrar').after(proximo);
           ligarSaida();
-        } else $('#dica').textContent = m < alvo ? 'É mais aguda. Vá para a direita.' : 'É mais grave. Vá para a esquerda.';
+          descer();
+        } else {
+          erradas++;
+          $('#dica').textContent = m < alvo ? 'É mais aguda. Vá para a direita.' : 'É mais grave. Vá para a esquerda.';
+        }
       };
     }
 
     function explicar() {
     aoTocar = null;
-    caixa.innerHTML = `${cabeca(q.titulo(e))}
+    caixa.innerHTML = `${cabeca(q.titulo(e))}${chips()}
       <p>${q.detalhe(e)}${q.porque ? `. ${FALAS[q.porque]}` : ''}</p><div id="lugar2"></div><button class="leve sublinhado" id="rever">${!q.breve ? 'Tocar e mostrar de novo' : licaoPorId(q.licao).hinos ? 'Ouvir o trecho com esse acorde' : 'Ouvir a explicação completa'}</button>
       ${q.partes ? `<div class="dupla partes">${PARTES}</div>` : ''}
       ${q.comparar ? `<div class="campo${q.comparar.lista.length < 4 ? ' tres' : ''}"><p class="suave">${q.comparar.titulo}</p>${q.comparar.lista.map((c, i) => `<button class="b" data-campo="${i}"><b>${c.rotulo}</b>${c.nome(e)}</button>`).join('')}</div>` : ''}
@@ -315,6 +346,7 @@ function treino(id, revelar) {
       saindo = true;
       const sabe = b.dataset.r !== 'nao';
       P.registrar(q, sabe, b.dataset.r === 'chute', ms);
+      if (b.dataset.r === 'chute') pontos -= daPergunta - Pontos.NO_CHUTE;
       if (b.dataset.r === 'sim') certas++;
       else { const t = licaoPorId(q.licao).opcoes(e).find(o => o.id === q.resposta).rotulo; erros.set(t, (erros.get(t) ?? 0) + 1); }
       P.somarTempo(Math.min(90, (performance.now() - comecou) / 1000));
@@ -335,9 +367,11 @@ function treino(id, revelar) {
     const lista = [...erros].sort((a, b) => b[1] - a[1]).slice(0, 4);
     const feita = id && P.dominada(id);
     const seguinte = id && LICOES[LICOES.findIndex(l => l.id === id) + 1];
-    desenhar(`${barra(volta)}<h1>${certas} de ${total} reconhecidas</h1>
+    const lugar = maximo ? P.guardarRodada(id, pontos, maximo) : -1;
+    desenhar(`${barra(volta)}${maximo ? `<div class="total"><b>${pontos}</b><span>de ${maximo} pontos<small>${Pontos.faixa(pontos, maximo)}</small></span></div>` : ''}<h1>${certas} de ${total} reconhecidas</h1>
       ${desafios ? `<p>No desafio, você achou ${achadas} de ${desafios} notas no teclado.</p>` : ''}
       <p>${feita ? 'Você já reconhece bem os sons desta lição.' : lista.length ? 'O que mais escapou vai voltar com mais frequência nos próximos treinos.' : 'Tudo certo desta vez.'}</p>
+      ${maximo ? `<h2>Ranking ${id ? 'desta lição' : 'do treino geral'}</h2>${lugar === 0 && P.ranking(id).length > 1 ? '<p>É a sua melhor rodada até agora!</p>' : ''}${listaRanking(id, lugar)}` : ''}
       ${lista.length ? `<h2>Vale ouvir de novo</h2><ul class="linhas">${lista.map(([t, n]) => `<li><span>${t}</span><span class="suave">${n} ${n > 1 ? 'vezes' : 'vez'}</span></li>`).join('')}</ul>` : ''}
       <div class="pilha">${feita && seguinte ? `<button class="b forte" data-ir="licao-${seguinte.id}">Próxima lição<small>${seguinte.titulo}</small></button>` : ''}
       <button class="b${feita && seguinte ? '' : ' forte'}" id="mais">Treinar mais ${total}</button>
@@ -608,6 +642,8 @@ function ajuda() {
     <h2>Como treinar</h2>
     <p>Dez minutos por dia rendem mais do que uma hora no domingo. Tente cantar a resposta antes de conferir, mesmo baixinho, e depois procure a nota no teclado. Se não tiver um por perto, use o da tela.</p>
     <p>Nenhum exercício sozinho ensina a tocar de ouvido. Junte o treino com músicas simples que você já conhece de cabeça.</p>
+    <h2>Pontos</h2>
+    <p>${COMO_PONTUA} Se marcar “Foi no chute”, a pergunta vale só 2. O ranking guarda as suas cinco melhores rodadas de cada lição, só neste aparelho.</p>
     <h2>Guardar na tela do celular</h2>
     <ul class="texto"><li><b>iPhone:</b> abra no Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.</li>
     <li><b>Android:</b> abra no Chrome, toque nos três pontos e depois em Instalar app ou Adicionar à tela inicial.</li></ul>

@@ -201,3 +201,21 @@ ol, ul.texto { padding-left: 1.2em; } li { margin: 5px 0; } .teclado li, .linhas
 .dica.boa { color: var(--certo); font-weight: 700; }
 .teclas .achou { background: var(--certo); color: #0c2c20; animation: tecla .42s ease-out; }
 .acorde-agora { font: 700 1.5rem Gabarito, system-ui, sans-serif; min-height: 2.4rem; margin: 12px 0 0; }
+
+/* ---- pontos ---- */
+.placar { color: var(--certo); font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 3.6em; text-align: right; }
+.ganhos { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 8px 0; }
+.ganhos:empty { display: none; }
+.ganhos li { background: var(--painel); border-radius: 8px; padding: 4px 10px; font-size: .92rem; }
+.ganhos b { color: var(--certo); }
+.total { display: flex; align-items: center; gap: 14px; margin: 8px 0 18px; }
+.total > b { font: 700 4rem/1 Gabarito, system-ui, sans-serif; color: var(--certo); }
+.total small { display: block; color: var(--texto); font-size: 1.1rem; font-weight: 700; }
+.ranking { list-style: none; padding: 0; margin: 12px 0 20px; }
+.ranking li { display: grid; grid-template-columns: 2.4em 1fr auto; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 8px; }
+.ranking li:nth-child(odd) { background: var(--painel); }
+.ranking li.esta { background: var(--certo); color: #0c2c20; }
+.ranking span small { display: block; font-size: .88rem; opacity: .85; }
+.ranking b small { font-weight: 400; }
+.regras { margin: 14px 0; }
+.regras summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }

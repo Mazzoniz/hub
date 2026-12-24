@@ -1,5 +1,6 @@
 // Progresso salvo só no aparelho, com revisão espaçada dos pontos fracos.
 import { LICOES, licaoPorId, criarPergunta } from './licoes.js';
+import { classificar } from './pontos.js';
 
 const CHAVE = 'tocar-de-ouvido';
 const DIA = 864e5;
@@ -10,7 +11,7 @@ export const PADRAO = {
   tons: [0, 7, 5], estilo: 'nomes', perguntas: 10, minutos: 10, pensar: 5,
   repetir: true, explicar: true, falarSempre: false, teclado: false, desafio: true, nomesTeclas: true, volPiano: 1, volVoz: 1,
 };
-const novo = () => ({ v: 1, itens: {}, licoes: {}, dias: {}, telaApagada: null, cfg: { ...PADRAO } });
+const novo = () => ({ v: 1, itens: {}, licoes: {}, dias: {}, rodadas: {}, telaApagada: null, cfg: { ...PADRAO } });
 
 const num = (x, min, max, p) => (Number.isFinite(x) ? Math.min(max, Math.max(min, x)) : p);
 
@@ -26,6 +27,11 @@ export function conferir(bruto) {
       const s = bruto.itens?.[k];
       if (s) e.itens[k] = { n: num(s.n, 0, 1e6, 0), ok: num(s.ok, 0, 1e6, 0), caixa: Math.round(num(s.caixa, 0, 6, 0)), vence: num(s.vence, 0, 1e14, 0), ms: num(s.ms, 0, 1e6, 0) };
     }
+  }
+  for (const k of ['geral', ...LICOES.map(l => l.id)]) {
+    const u = bruto.rodadas?.[k];
+    const boas = Array.isArray(u) ? u.filter(x => [x?.p, x?.max, x?.d].every(Number.isFinite) && x.max > 0 && x.max <= 5000 && x.p >= 0 && x.p <= x.max && x.d >= 0 && x.d < 1e14) : [];
+    if (boas.length) e.rodadas[k] = boas.reduce((l, { p, max, d }) => classificar(l, { p, max, d }), []);
   }
   for (const [d, x] of Object.entries(bruto.dias ?? {})) {
     if (/^\d{4}-\d\d-\d\d$/.test(d)) e.dias[d] = { seg: num(x?.seg, 0, 86400, 0), n: num(x?.n, 0, 1e5, 0), ok: num(x?.ok, 0, 1e5, 0) };
@@ -74,6 +80,15 @@ export function registrar(q, certo, chute, ms, agora = Date.now()) {
   const d = doDia(); d.n++; if (sabe) d.ok++;
   salvar();
 }
+
+// Devolve a posição da rodada no ranking da lição (0 é a melhor) ou -1 se ficou fora.
+export function guardarRodada(id, p, max, d = Date.now()) {
+  const rodada = { p, max, d };
+  const lista = (estado.rodadas[id ?? 'geral'] = classificar(ranking(id), rodada));
+  salvar();
+  return lista.indexOf(rodada);
+}
+export const ranking = id => estado.rodadas[id ?? 'geral'] ?? [];
 
 export const acertosRecentes = id => (estado.licoes[id] ?? []).reduce((a, b) => a + b, 0);
 export const dominada = id => acertosRecentes(id) >= META.acertos;
