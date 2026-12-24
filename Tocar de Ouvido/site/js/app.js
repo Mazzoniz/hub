@@ -34,6 +34,8 @@ const ir = h => { if (location.hash === `#${h}`) rota(); else location.hash = h;
 
 // Toca e trata os dois problemas possíveis: som bloqueado e falha ao baixar.
 async function tocar(eventos, botao, aoAndar) {
+  // Cliques repetidos no mesmo botão não recomeçam o som: a pessoa ouviria notas a mais.
+  if (botao?.classList.contains('tocando')) return false;
   $$('.tocando').forEach(b => b.classList.remove('tocando'));
   botao?.classList.add('tocando');
   try { return await S.tocar(eventos, cfg(), aoAndar); }
@@ -243,19 +245,19 @@ function treino(id, revelar) {
     // Antes de mostrar as notas: achar uma delas no teclado, só de ouvido.
     function desafiar() {
       const [qual, alvo] = q.desafio;
+      const l = licaoPorId(q.licao);
       desafios++;
-      let feito = false;
+      const ver = /acorde|hino/i.test(l.pergunta + l.modulo) || q.partes?.junto?.length > 2 ? 'Ver o acorde' : q.notas.length > 1 ? 'Ver as notas' : 'Ver a nota';
       S.calar();
-      const rotulo = licaoPorId(q.licao).opcoes(e, q).find(o => o.id === q.resposta).rotulo;
+      const rotulo = l.opcoes(e, q).find(o => o.id === q.resposta).rotulo;
       caixa.innerHTML = `${cabeca(rotulo)}<p class="missao"><b>Desafio:</b> ache no teclado ${qual}.</p><div id="lugar2"></div>
         <p class="dica" id="dica" role="status">Cante a nota e procure a tecla.</p>
-        <div class="fixo"><div class="dupla"><button class="b" id="so-ela">Ouvir essa nota</button><button class="b forte" id="mostrar">Mostrar resposta</button></div></div>`;
+        <div class="fixo"><div class="dupla"><button class="b" id="so-ela">Ouvir essa nota</button><button class="b" id="mostrar">${ver}</button></div></div>`;
       $('#lugar2').append(t.el);
       t.centrar(65);
       descer();
       $('#so-ela').addEventListener('click', ev => tocar([{ t: 0, m: alvo, dur: 1.6 }], ev.currentTarget));
-      const seguir = () => { if (feito) return; feito = true; aoTocar = null; if (caixa.isConnected) explicar(); };
-      $('#mostrar').addEventListener('click', seguir);
+      $('#mostrar').addEventListener('click', explicar);
       let achei = false;
       aoTocar = m => {
         if (achei) return;
@@ -264,7 +266,14 @@ function treino(id, revelar) {
           t.achou(m);
           $('#dica').textContent = m === alvo ? 'Achou!' : 'Achou! É essa nota, em outra oitava.';
           $('#dica').classList.add('boa');
-          setTimeout(seguir, 1100);
+          // Achou: a pessoa escolhe entre ver a explicação ou seguir.
+          $('#so-ela').remove();
+          const proximo = document.createElement('button');
+          proximo.className = 'b forte';
+          proximo.dataset.r = certo ? 'sim' : 'nao';
+          proximo.textContent = 'Próxima';
+          $('#mostrar').after(proximo);
+          ligarSaida();
         } else $('#dica').textContent = m < alvo ? 'É mais aguda. Vá para a direita.' : 'É mais grave. Vá para a esquerda.';
       };
     }
@@ -283,13 +292,18 @@ function treino(id, revelar) {
     if (q.marca) t.marcar(q.marca[0], LEGENDA[q.marca[1]]);
     const notas = q.notas.map(n => n.m);
     t.mostrar(notas, [...notas, ...q.depois.filter(x => !x.livre || x.vel === 1).map(x => x.m)]);
-    const demonstrar = () => tocarAcendendo(t, q.depois, null);
+    const demonstrar = () => tocarAcendendo(t, q.depois, $('#rever'));
     $('#rever').addEventListener('click', demonstrar);
     caixa.querySelectorAll('[data-campo]').forEach(b => b.addEventListener('click', () =>
       tocarAcendendo(t, q.comparar.lista[b.dataset.campo].ms.map(m => ({ t: 0, m, dur: 1.8 })), b)));
     caixa.querySelectorAll('[data-parte]').forEach(b => b.addEventListener('click', () => tocarAcendendo(t, q.partes[b.dataset.parte], b)));
     demonstrar();
     descer();
+    ligarSaida();
+    caixa.querySelector('.forte').focus({ preventScroll: true });
+    }
+
+    function ligarSaida() {
     let saindo = false;
     caixa.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', async () => {
       if (saindo) return;
@@ -307,7 +321,6 @@ function treino(id, revelar) {
       }
       perguntar();
     }));
-    caixa.querySelector('.forte').focus({ preventScroll: true });
     }
   }
 

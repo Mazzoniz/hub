@@ -147,10 +147,9 @@ export async function tocar(eventos, cfg, aoAndar) {
   const quadro = () => { if (!andando) return; aoAndar(audio.currentTime); requestAnimationFrame(quadro); };
   quadro();
   return new Promise(ok => {
-    const fim = () => { if (encerrar === fim) encerrar = null; if (andando) { andando = false; aoAndar(null); } audio.removeEventListener('ended', fim); audio.removeEventListener('emptied', fim); ok(minha === vez && audio.ended); };
+    const fim = () => { if (encerrar === fim) encerrar = null; if (andando) { andando = false; aoAndar(null); } ['ended', 'emptied', 'pause'].forEach(x => audio.removeEventListener(x, fim)); ok(minha === vez && audio.ended); };
     encerrar = fim;
-    audio.addEventListener('ended', fim);
-    audio.addEventListener('emptied', fim);
+    ['ended', 'emptied', 'pause'].forEach(x => audio.addEventListener(x, fim)); // pause: o aparelho interrompeu
   });
 }
 
