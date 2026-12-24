@@ -124,7 +124,7 @@ export function sequencia(r, licaoId, agora = Date.now()) {
     if (chave === ultima && ++repetidas > 1) chave = r.de(chavesDe(bloco).filter(k => k !== ultima));
     if (chave !== ultima) repetidas = 0;
     ultima = chave;
-    const q = criarPergunta(bloco.id, r, { tons: estado.cfg.tons, item: chave.slice(chave.indexOf('/') + 1), evitar: tom });
+    const q = criarPergunta(bloco.id, r, { tons: bloco.tons ?? estado.cfg.tons, item: chave.slice(chave.indexOf('/') + 1), evitar: tom });
     tom = q.tom;
     return q;
   };

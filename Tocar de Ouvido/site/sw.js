@@ -1,12 +1,13 @@
 // Guarda o site no aparelho para funcionar sem internet.
 // Ao publicar uma mudança, aumente a versão.
-const VERSAO = 'tdo-11';
+const VERSAO = 'tdo-12';
 const AMOSTRAS = [39, 42, 45, 48, 51, 54, 57, 60, 63, 66, 69, 72, 75, 78, 81, 84];
 const ARQUIVOS = ['./', 'estilo.css', 'manifest.webmanifest',
-  ...['app', 'som', 'sessao', 'progresso', 'licoes', 'teoria', 'falas', 'marca', 'teclado', 'hinos', 'pontos'].map(a => `js/${a}.js`),
+  ...['app', 'som', 'sessao', 'progresso', 'licoes', 'teoria', 'falas', 'marca', 'teclado', 'hinos', 'pontos', 'coro', 'vozes'].map(a => `js/${a}.js`),
   'fontes/gabarito.woff2', 'fontes/atkinson.woff2', 'icones/icone-192.png',
   'audio/voz/indice.json', 'audio/voz/frases.mp3', 'audio/voz/notas.mp3', 'audio/voz/campo.mp3', 'audio/voz/hino.mp3',
-  ...AMOSTRAS.map(m => `audio/piano/${m}.mp3`)];
+  ...AMOSTRAS.map(m => `audio/piano/${m}.mp3`),
+  ...[40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80].map(m => `audio/coro/${m}.mp3`)];
 
 self.addEventListener('install', e => e.waitUntil(
   caches.open(VERSAO).then(c => c.addAll(ARQUIVOS.map(a => new Request(a, { cache: 'reload' })))).then(() => self.skipWaiting())));

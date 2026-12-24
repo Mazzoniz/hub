@@ -7,6 +7,7 @@ import * as P from './progresso.js';
 import * as S from './som.js';
 import { roteiro, marcaEm } from './sessao.js';
 import { HINOS, hinoInteiro } from './hinos.js';
+import { coral, tonicaDoCoro } from './coro.js';
 import * as Pontos from './pontos.js';
 import { criarTeclado, acordar, dormir, soando } from './teclado.js';
 
@@ -82,21 +83,19 @@ function inicio() {
   const agora = P.atual();
   desenhar(`
     <div class="barra"><nav><button class="leve" data-ir="progresso">Progresso</button><button class="leve" data-ir="opcoes">Ajustes</button><button class="leve" data-ir="ajuda">Ajuda</button></nav></div>
-    <div class="abre"><h1>${NOME}</h1>
-    <p>Treine o ouvido para tocar teclado. Ouça, pense ou cante, e só depois confira. Fones ajudam bastante.</p></div>
-    <div class="pilha">
-      <button class="b forte" data-ir="treino">Treinar agora<small>Lição atual: ${agora.titulo}</small></button>
-      <button class="b" data-ir="maos">Mãos livres<small>Largue o celular e só escute</small></button>
-      <button class="b" data-ir="teclado">Teclado<small>Toque na tela, sem precisar ter um</small></button>
-    </div>
-    <h2>Lições, do começo ao fim</h2>
-    <ol class="teclado">${LICOES.map((l, i) => {
-      const ok = P.acertosRecentes(l.id);
-      const estado = P.dominada(l.id) ? 'aprendida' : P.estado.licoes[l.id] ? `${ok} de ${P.META.acertos}` : '';
-      const temPreta = ![2, 6].includes(i % 7) && i < LICOES.length - 1;
-      return `<li><button class="tecla${l === agora ? ' agora' : ''}" data-ir="licao-${l.id}"><span><b>${l.titulo}</b>${l.modulo}</span><span class="pontos">${estado}</span></button>${temPreta ? `<button class="preta" data-som="${BRANCAS[i % 7] + 12 * Math.floor(i / 7) + 1}" tabindex="-1" aria-hidden="true"></button>` : ''}</li>`;
-    }).join('')}</ol>
-    <p class="rodape suave">Todas as lições estão abertas. A tecla colorida é a sugestão para você agora.</p>`);
+    <div class="abre"><h1>${NOME}</h1><p>Treine o ouvido para tocar teclado.</p></div>
+    <button class="b forte largo" data-ir="treino">Treinar agora<small>${agora.titulo}</small></button>
+    <div class="tres"><button class="b" data-ir="hinos">Hinos</button><button class="b" data-ir="maos">Mãos livres</button><button class="b" data-ir="teclado">Teclado</button></div>
+    <h2>Lições</h2>
+    ${[...new Set(LICOES.map(l => l.modulo))].map(m => {
+      const ls = LICOES.filter(l => l.modulo === m);
+      return `<details class="modulo" name="modulo"${ls.includes(agora) ? ' open' : ''}><summary><b>${m}</b><span>${ls.filter(l => P.dominada(l.id)).length} de ${ls.length}</span></summary>
+      <ol class="teclado">${ls.map((l, i) => {
+        const estado = P.dominada(l.id) ? 'aprendida' : P.estado.licoes[l.id] ? `${P.acertosRecentes(l.id)} de ${P.META.acertos}` : '';
+        const temPreta = ![2, 6].includes(i % 7) && i < ls.length - 1;
+        return `<li><button class="tecla${l === agora ? ' agora' : ''}" data-ir="licao-${l.id}"><span><b>${l.titulo}</b></span><span class="pontos">${estado}</span></button>${temPreta ? `<button class="preta" data-som="${BRANCAS[i % 7] + 12 * Math.floor(i / 7) + 1}" tabindex="-1" aria-hidden="true"></button>` : ''}</li>`;
+      }).join('')}</ol></details>`;
+    }).join('')}`);
   $$('[data-som]').forEach(b => b.addEventListener('click', () => tocar([{ t: 0, m: +b.dataset.som, dur: 1.2 }])));
 }
 
@@ -106,21 +105,18 @@ function licao(id) {
   const r = novoSorteio();
   const ops = l.opcoes(cfg().estilo);
   desenhar(`${barra('inicio')}
-    <h1>${l.titulo}</h1><p class="suave">${l.modulo}</p><p>${l.explica}</p>
-    <h2>Ouça os exemplos</h2>
-    <div class="amostras">${ops.map(o => `<button class="b" data-op="${o.id}">${o.rotulo}</button>`).join('')}</div>
+    <h1>${l.titulo}</h1><p>${l.explica}</p>
+    <button class="b forte largo" data-ir="treino-${id}">Treinar</button>
+    ${l.semExemplos ? '' : `<h2>Exemplos</h2><div class="amostras">${ops.map(o => `<button class="b" data-op="${o.id}">${o.rotulo}</button>`).join('')}</div>`}
     <div id="lugar"></div>
-    ${l.hinos ? `<h2>Ouça o hino inteiro</h2><div class="amostras">${HINOS.map(h => `<button class="b" data-hino="${h.id}">${h.nome}</button>`).join('')}</div><p class="acorde-agora" id="agora" aria-live="off">Os acordes aparecem aqui enquanto toca.</p>` : ''}
-    <h2>Treine esta lição</h2>
-    <div class="pilha">
-      <button class="b forte" data-ir="treino-${id}">Responder na tela</button>
+    ${l.modulo === 'Hinos' ? '<button class="b largo" data-ir="hinos">Ouvir os hinos inteiros</button>' : ''}
+    <details class="mais"><summary>Outros jeitos de treinar</summary><div class="pilha">
       <button class="b" data-ir="revelar-${id}">Pensar e revelar<small>Cante ou ache no teclado, depois confira</small></button>
-      <button class="b" data-ir="maos-${id}">Mãos livres<small>A resposta vem falada, sem tocar na tela</small></button>
-    </div>
-    ${P.ranking(id).length ? `<h2>Suas melhores rodadas</h2>${listaRanking(id)}` : ''}
-    <details class="regras"><summary>Como funcionam os pontos</summary><p>${COMO_PONTUA}</p></details>
-    ${liga('teclado', 'Mostrar um teclado que toca durante o treino')}${liga('desafio', 'Desafio: achar a nota no teclado depois de responder')}
-    <p class="suave">A lição conta como aprendida quando você acerta ${P.META.acertos} das últimas ${P.META.janela} perguntas, sem chutar.</p>`);
+      <button class="b" data-ir="maos-${id}">Mãos livres<small>A resposta vem falada, sem tocar na tela</small></button></div></details>
+    ${P.ranking(id).length ? `<details class="mais"><summary>Suas melhores rodadas</summary>${listaRanking(id)}</details>` : ''}
+    <details class="mais"><summary>Pontos e ajustes</summary><p>${COMO_PONTUA}</p>
+    <p>A lição conta como aprendida com ${P.META.acertos} acertos nas últimas ${P.META.janela} perguntas, sem chutar.</p>
+    ${liga('teclado', 'Mostrar um teclado que toca durante o treino')}${liga('desafio', 'Desafio: achar a nota no teclado depois de responder')}</details>`);
   ligarCampos();
   S.carregar().catch(() => {});
   // Os exemplos usam sempre o mesmo tom e tocam só o som em questão: assim dá para comparar um com o outro.
@@ -136,21 +132,54 @@ function licao(id) {
     t.mostrar([], som.map(e => e.m).filter(m => m >= 48));
     tocarAcendendo(t, som, b);
   }));
-  $$('[data-hino]').forEach(b => b.addEventListener('click', () => {
+}
+
+// ---------- hinos inteiros ----------
+const TONS_DOS_HINOS = [0, 2, 3, 5, 7, 9, 10];
+function hinos() {
+  let hino = HINOS[0].id, pc = 7;
+  desenhar(`${barra('inicio')}
+    <h1>Hinos</h1><p>Ouça só as vozes, cante junto e procure as notas no teclado. Depois confira com o piano.</p>
+    <div class="amostras" role="group" aria-label="Escolha o hino">${HINOS.map(h => `<button class="b" data-hino="${h.id}">${h.nome}</button>`).join('')}</div>
+    <div class="linha-tons" role="group" aria-label="Escolha o tom"><span>Tom</span>${TONS_DOS_HINOS.map(x => `<button class="b" data-tom="${x}">${nomeDaNota(nota(TONS.maior[x]), cfg().estilo)}</button>`).join('')}</div>
+    <div class="tres partes"><button class="b" data-modo="vozes">Vozes</button><button class="b" data-modo="melodia">Só melodia</button><button class="b" data-modo="piano">Com piano</button></div>
+    <p class="acorde-agora" id="agora"></p><div id="lugar"></div>
+    <button class="b forte largo" data-ir="licao-hino-tom">Treinar: descobrir o tom</button>`);
+  S.carregar().catch(() => {});
+  S.carregarCoro().catch(() => {});
+  const t = novoTeclado(null, 'As teclas acendem na melodia');
+  $('#lugar').append(t.el);
+  sair = () => { t.fechar(); S.calar(); };
+  const escolher = () => {
+    S.calar();
+    $$('[data-hino]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hino === hino));
+    $$('[data-tom]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.tom === pc));
+    $('#agora').textContent = '';
+    t.mostrar([], coral(hino, tonicaDoCoro(hino, pc), { soMelodia: true }).map(e => e.m));
+  };
+  $$('[data-hino]').forEach(b => b.addEventListener('click', () => { hino = b.dataset.hino; escolher(); }));
+  $$('[data-tom]').forEach(b => b.addEventListener('click', () => { pc = +b.dataset.tom; escolher(); }));
+  $$('[data-modo]').forEach(b => b.addEventListener('click', () => {
     if (b.classList.contains('tocando')) return S.calar();
-    const h = hinoInteiro(b.dataset.hino, tom[0]);
+    if (b.dataset.modo !== 'piano') {
+      $('#agora').textContent = '';
+      const som = coral(hino, tonicaDoCoro(hino, pc), { soMelodia: b.dataset.modo === 'melodia' });
+      const melodia = som.filter(e => e.vel === 1);
+      return tocar(som, b, x => t.acender(x == null ? [] : soando(melodia, x)));
+    }
+    const h = hinoInteiro(hino, pc);
     const cs = campo(h.tom);
-    t.mostrar([], h.som.filter(e => e.vel === 1).map(e => e.m));
     let antes;
-    tocar(h.som, b, s => {
-      t.acender(s == null ? [] : soando(h.som, s));
-      const a = s != null && h.acordes.find(x => s >= x.t && s < x.t + x.dur);
+    tocar(h.som, b, x => {
+      t.acender(x == null ? [] : soando(h.som, x));
+      const a = x != null && h.acordes.find(y => x >= y.t && x < y.t + y.dur);
       if (a === antes || !$('#agora')) return;
       antes = a;
-      const c = a && cs.find(x => x.grau === a.grau);
-      $('#agora').textContent = c ? `${c.grau} · ${acordeCurto(c.notas[0], c.tipo, cfg().estilo)}` : `${h.hino.nome}: ${h.hino.autor}`;
+      const c = a && cs.find(y => y.grau === a.grau);
+      $('#agora').textContent = c ? `${c.grau} · ${acordeCurto(c.notas[0], c.tipo, cfg().estilo)}` : '';
     });
   }));
+  escolher();
 }
 
 const PARTES = '<button class="b" data-parte="junto">Acorde junto</button><button class="b" data-parte="separado">Nota por nota</button>';
@@ -187,11 +216,14 @@ function treino(id, revelar) {
   // O teclado ajuda a procurar o som. Quem responde continua sendo o botão.
   function porTeclado(q) {
     guardarTeclado();
-    document.body.classList.toggle('com-teclado', cfg().teclado);
-    $('#usar').textContent = cfg().teclado ? 'Esconder teclado' : 'Usar teclado na tela';
-    $('#usar').setAttribute('aria-expanded', cfg().teclado);
+    const fixo = licaoPorId(q.licao).teclado; // achar a nota faz parte da pergunta
+    const ver = fixo || cfg().teclado;
+    document.body.classList.toggle('com-teclado', ver);
+    $('#usar').hidden = !!fixo;
+    $('#usar').textContent = ver ? 'Esconder teclado' : 'Teclado';
+    $('#usar').setAttribute('aria-expanded', ver);
     $('#lugar').replaceChildren();
-    if (!cfg().teclado) return dormir();
+    if (!ver) return dormir();
     acordar();
     const dita = licaoPorId(q.licao).semTom; // aqui a própria pergunta já diz qual é a primeira nota
     vivoT = novoTeclado(dita ? 60 : null, dita ? LEGENDA.primeira : 'Procure o som nas teclas', m => aoTocar?.(m));
@@ -211,10 +243,9 @@ function treino(id, revelar) {
     usou = {};
     desenhar(`${barra(volta, `<div class="trilho" role="progressbar" aria-label="Andamento" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${k - 1}"><i style="width:${(k - 1) / total * 100}%"></i></div><span class="suave">${k} de ${total}</span>${revelar ? '' : `<b class="placar" id="placar">${pontos} pts</b>`}`)}
       <div class="pergunta"><h1>${l.pergunta}</h1></div>
-      <button class="ouvir" id="ouvir">Ouvir de novo</button>
-      ${q.partes ? `<div class="dupla partes" id="partes">${PARTES}</div>` : ''}
-      ${q.repetir ? '<button class="leve sublinhado" id="com-casa">Ouvir com a casa antes</button>' : ''}
-      <button class="leve sublinhado" id="usar"></button><div id="lugar"></div>
+      <button class="ouvir${q.trechos ? ' para' : ''}" id="ouvir">Ouvir de novo</button>
+      <div class="atalhos partes" id="partes">${q.partes ? '<button class="b" data-parte="separado">Nota por nota</button>' : ''}${q.repetir ? '<button class="b" id="com-casa">Com a casa antes</button>' : ''}${(q.trechos ?? []).map(([nome], i) => `<button class="b" data-trecho="${i}">${nome}</button>`).join('')}<button class="b" id="usar"></button></div>
+      <div id="lugar"></div>
       <div id="area">${revelar
         ? '<div class="pilha"><button class="b" id="revelar">Revelar resposta</button></div>'
         : `<div class="opcoes${longas ? ' uma' : ''}">${ops.map(o => `<button class="b" data-op="${o.id}">${o.rotulo}</button>`).join('')}</div>`}</div>`, true);
@@ -224,11 +255,13 @@ function treino(id, revelar) {
     const inicio = q.tela ?? q.som;
     tocar(inicio, $('#ouvir'));
     $('#ouvir').addEventListener('click', e => {
+      if (q.trechos && e.currentTarget.classList.contains('tocando')) return S.calar(); // trecho longo: dá para parar
       if (!e.currentTarget.classList.contains('tocando')) usou.repetiu = true;
       tocar(q.repetir ?? inicio, e.currentTarget);
     });
     $('#com-casa')?.addEventListener('click', e => { usou.ajuda = true; tocar(inicio, e.currentTarget); });
     $$('[data-parte]').forEach(b => b.addEventListener('click', () => { usou.ajuda = true; tocar(q.partes[b.dataset.parte], b); }));
+    $$('[data-trecho]').forEach(b => b.addEventListener('click', () => { usou.ajuda = true; tocar(q.trechos[b.dataset.trecho][1], b); }));
     if (revelar) $('#revelar').addEventListener('click', () => mostrar(q, null));
     else $$('[data-op]').forEach(b => b.addEventListener('click', () => mostrar(q, b.dataset.op)));
   }
@@ -245,18 +278,17 @@ function treino(id, revelar) {
       else if (b.dataset.op === q.resposta) b.classList.add('era-esta');
     });
     // Os pontos entram no placar já; "Foi no chute" devolve os da pergunta.
-    const ganhos = escolha == null ? [] : Pontos.daPergunta({ certo, ...usou });
+    const ganhos = escolha == null ? [] : Pontos.daPergunta({ certo, ...usou, livre: licaoPorId(q.licao).teclado });
     const daPergunta = Pontos.soma(ganhos);
     pontos += daPergunta;
     if (escolha != null) maximo += Pontos.MAX_PERGUNTA;
     const placar = () => { if ($('#placar')) $('#placar').textContent = `${pontos} pts`; };
     placar();
-    const chips = () => ganhos.length ? `<ul class="ganhos" id="ganhos" aria-label="Pontos desta tentativa">${ganhos.map(([p, m]) => `<li><b>+${p}</b> ${m}</li>`).join('')}</ul>` : '<ul class="ganhos" id="ganhos"></ul>';
+    const chips = () => `<details class="ganhos" id="ganhos"${ganhos.length ? '' : ' hidden'}><summary>+${Pontos.soma(ganhos)} pontos</summary><ul>${ganhos.map(([p, m]) => `<li><b>+${p}</b> ${m}</li>`).join('')}</ul></details>`;
     const caixa = document.createElement('div');
     caixa.className = 'resposta';
-    $('#usar').hidden = true;
-    if ($('#partes')) $('#partes').hidden = true;
-    if ($('#com-casa')) $('#com-casa').hidden = true;
+    $('#partes').hidden = true;
+    $('.opcoes')?.classList.add('respondida');
     acordar();
     vivoT ??= novoTeclado(null, '', m => aoTocar?.(m));
     const t = vivoT;
@@ -311,9 +343,9 @@ function treino(id, revelar) {
     function explicar() {
     aoTocar = null;
     caixa.innerHTML = `${cabeca(q.titulo(e))}${chips()}
-      <p>${q.detalhe(e)}${q.porque ? `. ${FALAS[q.porque]}` : ''}</p><div id="lugar2"></div><button class="leve sublinhado" id="rever">${!q.breve ? 'Tocar e mostrar de novo' : licaoPorId(q.licao).hinos ? 'Ouvir o trecho com esse acorde' : 'Ouvir a explicação completa'}</button>
+      <p>${q.detalhe(e)}${q.porque ? `. ${FALAS[q.porque]}` : ''}</p><div id="lugar2"></div><button class="leve sublinhado" id="rever">${q.rever ?? (!q.breve ? 'Tocar e mostrar de novo' : licaoPorId(q.licao).hinos ? 'Ouvir o trecho com esse acorde' : 'Ouvir a explicação completa')}</button>
       ${q.partes ? `<div class="dupla partes">${PARTES}</div>` : ''}
-      ${q.comparar ? `<div class="campo${q.comparar.lista.length < 4 ? ' tres' : ''}"><p class="suave">${q.comparar.titulo}</p>${q.comparar.lista.map((c, i) => `<button class="b" data-campo="${i}"><b>${c.rotulo}</b>${c.nome(e)}</button>`).join('')}</div>` : ''}
+      ${q.comparar ? `<details class="mais"><summary>${q.comparar.titulo}</summary><div class="campo${q.comparar.lista.length < 4 ? ' tres' : ''}">${q.comparar.lista.map((c, i) => `<button class="b" data-campo="${i}"><b>${c.rotulo}</b>${c.nome(e)}</button>`).join('')}</div></details>` : ''}
       <div class="fixo">${escolha == null
         ? '<div class="dupla"><button class="b" data-r="nao">Errei</button><button class="b forte" data-r="sim">Acertei</button></div>'
         : certo ? '<div class="dupla"><button class="b" data-r="chute">Foi no chute</button><button class="b forte" data-r="sim">Próxima</button></div>'
@@ -459,6 +491,7 @@ async function player(id) {
     await S.carregar(p => { const c = $('#carga'); if (c) c.textContent = `Preparando o piano… ${Math.round(p * 100)}%`; });
     if (!vivo) return;
     x = roteiro(P.sequencia(novoSorteio(), id), cfg(), S.duracaoDaFala);
+    if (S.temCoro(x.eventos)) await S.carregarCoro();
     const pcm = await S.renderizar(x.eventos, x.duracao, cfg(), undefined, p => { const c = $('#carga'); if (c) c.textContent = `Montando o seu treino… ${Math.round(p * 100)}%`; });
     blob = S.paraWav(pcm);
   } catch { if (vivo) falhou(); return; }
@@ -651,7 +684,7 @@ function ajuda() {
     <h2>Créditos</h2>
     <p>Piano: <a href="https://sfzinstruments.github.io/pianos/salamander" target="_blank" rel="noopener">Salamander Grand Piano</a>, de Alexander Holm, licença <a href="https://creativecommons.org/licenses/by/3.0/deed.pt-br" target="_blank" rel="noopener">CC BY 3.0</a>. As gravações foram encurtadas, convertidas e igualadas em volume.</p>
     <p>Voz: feita por computador com <a href="https://github.com/hexgrad/kokoro" target="_blank" rel="noopener">Kokoro</a>, licença Apache 2.0. Letras: Gabarito e Atkinson Hyperlegible Next, licença OFL.</p>
-    <p>Hinos: músicas em domínio público, conferidas nas partituras do <a href="http://openhymnal.org" target="_blank" rel="noopener">Open Hymnal Project</a>. Os acordes foram simplificados para o treino.</p>`);
+    <p>Hinos: músicas em domínio público, conferidas nas partituras do <a href="http://openhymnal.org" target="_blank" rel="noopener">Open Hymnal Project</a>. Os acordes foram simplificados para o treino. Vozes: coro da FluidR3, de Frank Wen, licença <a href="https://creativecommons.org/licenses/by/3.0/deed.pt-br" target="_blank" rel="noopener">CC BY 3.0</a>, afinadas e encurtadas para este site.</p>`);
 }
 
 // ---------- caminhos ----------
@@ -662,7 +695,7 @@ function rota() {
   document.body.classList.remove('com-teclado');
   const h = location.hash.slice(1);
   const [, nome, id] = h.match(/^(\w+)-?(.*)$/) ?? [];
-  const telas = { licao, treino: i => treino(i, false), revelar: i => treino(i, true), maos, progresso, opcoes, ajuda, teclado: tecladoLivre };
+  const telas = { licao, treino: i => treino(i, false), revelar: i => treino(i, true), maos, progresso, opcoes, ajuda, hinos, teclado: tecladoLivre };
   if (!telas[nome] || !existe(id) || (nome === 'licao' && !id)) inicio(); else telas[nome](id || undefined);
 }
 

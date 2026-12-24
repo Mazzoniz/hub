@@ -5,9 +5,10 @@ export const NO_CHUTE = 2;
 const POR_TENTATIVA = [10, 6, 4, 2];
 
 // Devolve a lista de ganhos: [pontos, motivo].
-export function daPergunta({ certo, repetiu, tocou, ajuda }) {
+// livre: na lição em que achar a nota no teclado faz parte da tarefa, tocar não tira pontos.
+export function daPergunta({ certo, repetiu, tocou, ajuda, livre }) {
   if (!certo) return [];
-  return [[10, 'acertou'], !repetiu && [5, 'ouviu uma vez só'], !tocou && [3, 'sem tocar no teclado'], !ajuda && [2, 'sem ajuda']].filter(Boolean);
+  return [[10, 'acertou'], !repetiu && [5, 'ouviu uma vez só'], livre ? [3, 'teclado liberado'] : !tocou && [3, 'sem tocar no teclado'], !ajuda && [2, 'sem ajuda']].filter(Boolean);
 }
 
 // erros: teclas erradas antes de achar. Ouvir a nota pedida vale metade.

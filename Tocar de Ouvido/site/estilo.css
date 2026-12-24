@@ -221,3 +221,42 @@ ol, ul.texto { padding-left: 1.2em; } li { margin: 5px 0; } .teclado li, .linhas
 .ranking b small { font-weight: 400; }
 .regras { margin: 14px 0; }
 .regras summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---- telas mais curtas ---- */
+.abre { margin: 0 0 14px; }
+.abre h1 { font-size: clamp(3.6rem, 19vw, 5.2rem); }
+.largo { width: 100%; margin: 12px 0 0; }
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.tres .b { padding: 8px 4px; }
+.modulo { margin: 0 -16px; border-top: 1px solid var(--linha); }
+.modulo:last-child { border-bottom: 1px solid var(--linha); }
+.modulo summary, .mais summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 54px; cursor: pointer; list-style: none; }
+.modulo summary { padding: 0 16px; }
+.modulo summary b { font: 700 1.2rem Gabarito, system-ui, sans-serif; }
+.modulo summary span { color: var(--suave); }
+.modulo summary::-webkit-details-marker, .mais summary::-webkit-details-marker, .ganhos summary::-webkit-details-marker { display: none; }
+.mais summary::after { content: '+'; font-size: 1.4rem; color: var(--suave); }
+.mais[open] summary::after { content: '−'; }
+.modulo .teclado { margin: 0; }
+.modulo .tecla { min-height: 64px; }
+.mais { border-top: 1px solid var(--linha); margin-top: 14px; }
+.mais + .mais { margin-top: 0; }
+.mais .pilha { margin-top: 0; }
+.atalhos { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.atalhos[hidden] { display: none; }
+.atalhos .b { flex: 1 1 auto; }
+.atalhos [hidden] { display: none; }
+.opcoes.respondida .b:not(.certa):not(.errada) { display: none; }
+.pergunta { min-height: 5.4rem; }
+.ouvir { min-height: 84px; }
+.opcoes { margin-top: 18px; }
+details.ganhos { display: block; margin: 4px 0; color: var(--certo); }
+details.ganhos[hidden] { display: none; }
+.ganhos summary { min-height: 36px; display: flex; align-items: center; font-weight: 700; cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: 4px; }
+.ganhos ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0 0 8px; color: var(--texto); }
+.linha-tons { display: flex; align-items: center; gap: 6px; margin-top: 14px; }
+.linha-tons .b { flex: 1; padding: 6px 0; min-height: 44px; }
+.linha-tons span { color: var(--suave); }
+[aria-pressed=true].b { background: var(--certo); color: #0c2c20; }
+.acorde-agora { min-height: 2rem; margin: 8px 0 2px; }
+.ouvir.para.tocando::after { content: 'Toque para parar'; display: block; font: 400 .9rem Atkinson, system-ui, sans-serif; }

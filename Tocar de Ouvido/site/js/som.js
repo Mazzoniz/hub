@@ -4,7 +4,9 @@
 export const SR = 24000;
 const AMOSTRAS = [39, 42, 45, 48, 51, 54, 57, 60, 63, 66, 69, 72, 75, 78, 81, 84];
 
-const banco = { piano: new Map(), voz: {}, indice: null };
+const CORO = [40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80];
+
+const banco = { piano: new Map(), coro: new Map(), voz: {}, indice: null };
 export const duracaoDaFala = id => banco.indice[id][2];
 
 // ---------- mistura (funções puras, testadas fora do navegador) ----------
@@ -14,18 +16,18 @@ function somar(saida, i, v) {
   saida[i] = s > 32767 ? 32767 : s < -32768 ? -32768 : s;
 }
 
-const maisPerto = m => AMOSTRAS.reduce((b, a) => (Math.abs(a - m) < Math.abs(b - m) ? a : b));
+const maisPerto = (m, lista = AMOSTRAS) => lista.reduce((b, a) => (Math.abs(a - m) < Math.abs(b - m) ? a : b));
 export const amostraDe = m => { const base = maisPerto(m); return { base, dados: banco.piano.get(base) }; };
 
-export function misturarNota(saida, { t, m, dur, vel = 1 }, piano, volume = 1) {
-  const base = maisPerto(m);
+export function misturarNota(saida, { t, m, dur, vel = 1, coro }, piano, volume = 1) {
+  const base = maisPerto(m, coro ? CORO : AMOSTRAS);
   const f = piano.get(base);
   const passo = 2 ** ((m - base) / 12);
   const ini = Math.round(t * SR);
   const corpo = Math.round(dur * SR);
   const soltura = Math.round(0.28 * SR);
   const fim = Math.min(corpo + soltura, Math.floor((f.length - 2) / passo), saida.length - ini);
-  const g = 0.85 * vel * volume;
+  const g = (coro ? 1.3 : 0.85) * vel * volume;
   for (let i = 0; i < fim; i++) {
     const p = i * passo;
     const k = p | 0;
@@ -63,7 +65,7 @@ export async function renderizar(eventos, duracao, { volPiano = 1, volVoz = 1 } 
   for (let i = 0; i < eventos.length; i++) {
     const e = eventos[i];
     if (e.id) misturarFala(saida, e, fonte.voz, fonte.indice, volVoz);
-    else misturarNota(saida, e, fonte.piano, volPiano);
+    else misturarNota(saida, e, e.coro ? fonte.coro : fonte.piano, volPiano);
     if (i % 60 === 59) { aoAndar?.(i / eventos.length); await respirar(); }
   }
   return saida;
@@ -79,6 +81,21 @@ function paraInt16(buffer) {
   for (let i = 0; i < f.length; i++) s[i] = Math.max(-1, Math.min(1, f[i])) * 32767;
   return s;
 }
+
+// As vozes do coro só são baixadas quando um hino cantado vai tocar.
+let carregandoCoro;
+export function carregarCoro() {
+  carregandoCoro ??= Promise.all(CORO.map(async m => {
+    const Ctx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    const ctx = new Ctx(1, 1, SR);
+    const r = await fetch(`audio/coro/${m}.mp3`);
+    if (!r.ok) throw new Error(`coro ${r.status}`);
+    const dados = await r.arrayBuffer();
+    banco.coro.set(m, paraInt16(await new Promise((ok, erro) => ctx.decodeAudioData(dados, ok, erro)?.catch?.(erro))));
+  })).catch(e => { carregandoCoro = null; throw e; });
+  return carregandoCoro;
+}
+export const temCoro = eventos => eventos.some(e => e.coro);
 
 let carregando;
 const ouvintes = new Set();
@@ -137,7 +154,8 @@ let vez = 0, encerrar = null;
 // aoAndar(segundos) é chamado a cada quadro enquanto toca, e com null no fim.
 export async function tocar(eventos, cfg, aoAndar) {
   const minha = ++vez;
-  await carregar();
+  await Promise.all([carregar(), temCoro(eventos) && carregarCoro()]);
+  if (minha !== vez) return false;
   const dur = eventos.reduce((x, e) => Math.max(x, e.t + (e.id ? duracaoDaFala(e.id) : e.dur + 0.3)), 0) + 0.15;
   const pcm = await renderizar(eventos, dur, cfg);
   if (minha !== vez) return false;

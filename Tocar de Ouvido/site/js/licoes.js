@@ -3,7 +3,8 @@ import {
   INTERVALOS, tonica, escala, acorde, intervalo, cadencia, transpor, nota, cifra,
   nomeDaNota, nomeDoAcorde, TONS, CAMPO, campo, acordeCurto,
 } from './teoria.js';
-import { PARTES, trecho } from './hinos.js';
+import { HINOS, PARTES, trecho } from './hinos.js';
+import { coral, inicioDoFinal, temposDe, tonicaDoCoro } from './coro.js';
 
 // Sorteio com semente: a mesma semente gera sempre a mesma sessão.
 export function sorteio(semente) {
@@ -266,6 +267,40 @@ function hinos(depois) {
   };
 }
 
+// Só vozes: a pessoa canta a última nota, acha no teclado e descobre o tom.
+const VIZINHOS = [5, 7, 2, 10, 9]; // tons que mais se confundem com o certo
+function tomDoHino() {
+  const nome = (pc, e) => nomeDoAcorde(tonica(pc, 'maior', 55), 'maior', e);
+  return {
+    itens: HINOS.map(h => h.id), fala: 'hino.tom', tons: [0, 2, 3, 5, 7, 9, 10], teclado: true, semExemplos: true,
+    opcoes: (e, q) => (q ? q.opcoesDeTom : Array.from({ length: 12 }, (_, i) => i)).map(pc => op(`t${pc}`, nome(pc, e))),
+    gerar(r, item, pc) {
+      const t = tonicaDoCoro(item, pc);
+      const ns = acorde(t, 'maior', 0);
+      const ms = ns.map(n => n.m);
+      const outros = [...VIZINHOS];
+      while (outros.length > 3) outros.splice(Math.floor(r() * outros.length), 1);
+      const opcoesDeTom = [pc, ...outros.map(x => (pc + x) % 12)].sort((a, b) => a - b);
+      const som = coral(item, t, { de: inicioDoFinal(item) });
+      const melodia = coral(item, t, { de: inicioDoFinal(item), soMelodia: true });
+      const final = coral(item, t, { de: temposDe(item) - 5 });
+      const breve = juntas(ms, 0, 2.2);
+      return {
+        resposta: `t${pc}`, som, curto: final, breve, opcoesDeTom,
+        depois: [...som, ...breve.map(x => ({ ...x, t: x.t + duracao(som) + 0.3, livre: true }))],
+        rever: 'Ouvir as vozes de novo',
+        trechos: [['Só a melodia', melodia], ['Só o final', final]],
+        comparar: { titulo: 'O acorde da casa em cada tom', lista: opcoesDeTom.map(x => variante(nome(x), acorde(tonica(x, 'maior', 55), 'maior'))) },
+        notas: ns, contexto: [t], marca: [t.m, 'casa'],
+        alvos: [['a primeira nota da melodia', melodia[0].m]],
+        titulo: e => nome(pc, e),
+        detalhe: e => `${HINOS.find(h => h.id === item).nome}. A última nota da melodia é ${nomeDaNota(t, e)}, a casa, e é ela que dá nome ao tom`,
+        falas: [`hino.${item}`, `ac.${cifra(t)}.maior`],
+      };
+    },
+  };
+}
+
 const TODAS12 = TONS.maior.map((_, pc) => pc);
 function nomes(pcs) {
   return {
@@ -323,11 +358,11 @@ export const LICOES = [
       } }) },
   { id: 'casa', titulo: 'Achar a casa', modulo: 'Dentro do tom',
     pergunta: 'A melodia chegou em casa ou ficou no ar?',
-    explica: 'Toda música tem uma nota que soa como chegada. Ela se chama tônica, e aqui vamos chamar de casa. Primeiro tocam quatro acordes que mostram o tom, depois uma melodia curta.',
+    explica: 'Toda música tem uma nota que soa como chegada: a tônica, que aqui chamamos de casa. Você ouve quatro acordes que mostram o tom e depois uma melodia curta.',
     ...casa },
   { id: 'campo-3', titulo: 'Campo harmônico: I, IV e V', modulo: 'Dentro do tom',
     pergunta: 'Qual acorde do tom você ouviu?',
-    explica: 'Os acordes também têm casa. Cada tom tem sete acordes que combinam entre si, e esse grupo se chama campo harmônico. Comece pelos três maiores: o I é a casa, o IV sai de casa e o V puxa de volta. Muita música usa só esses três. No treino, primeiro toca o acorde da casa e depois o acorde da pergunta.',
+    explica: 'Cada tom tem sete acordes que combinam entre si: é o campo harmônico. Comece por três. O I é a casa, o IV sai de casa e o V puxa de volta. No treino, a casa toca primeiro.',
     ...campoHarmonico([1, 4, 5]) },
   { id: 'graus-135', titulo: 'Notas 1, 3 e 5', modulo: 'Dentro do tom',
     pergunta: 'Qual nota do tom você ouviu?',
@@ -341,10 +376,14 @@ export const LICOES = [
     pergunta: 'Qual nota do tom você ouviu?',
     explica: 'Agora entram a 2 e a 4. As duas parecem querer andar: a 2 volta para a casa, a 4 costuma descer para a 3.',
     ...graus('maior', [1, 2, 3, 4, 5]) },
-  { id: 'hino-qual', titulo: 'Hinos: qual acorde tocou?', modulo: 'Músicas',
+  { id: 'hino-qual', titulo: 'Qual acorde tocou?', modulo: 'Hinos',
     pergunta: 'Qual foi o último acorde do trecho?',
     explica: 'Um pedaço de hino conhecido toca e para em um acorde. Primeiro você ouve a casa sozinha, para se situar. Todos os hinos daqui estão em domínio público.',
     ...hinos(false) },
+  { id: 'hino-tom', titulo: 'Descubra o tom pelas vozes', modulo: 'Hinos',
+    pergunta: 'Em que tom as vozes cantam?',
+    explica: 'Um coro canta o final de um hino, sem instrumento. Cante junto a última nota e procure essa nota no teclado: quase sempre ela é a casa, e dá nome ao tom.',
+    ...tomDoHino() },
   { id: 'interv-1', titulo: 'Segunda, quinta e oitava', modulo: 'Intervalos',
     pergunta: 'Qual é a distância entre as notas?',
     explica: 'Intervalo é a distância entre duas notas. A segunda maior é um passo. A quinta é um salto firme. Na oitava, a mesma nota volta mais aguda.',
@@ -353,13 +392,13 @@ export const LICOES = [
     pergunta: 'Qual nota do tom você ouviu?',
     explica: 'A escala maior completa. A 7 é a mais inquieta: fica colada na casa e puxa para ela.',
     ...graus('maior', [1, 2, 3, 4, 5, 6, 7]) },
-  { id: 'hino-depois', titulo: 'Hinos: o que vem depois?', modulo: 'Músicas',
+  { id: 'hino-depois', titulo: 'O que vem depois?', modulo: 'Hinos',
     pergunta: 'O trecho parou. Qual acorde vem depois?',
     explica: 'O hino para um pouco antes de o acorde mudar. Cante a continuação por dentro e diga para onde a música vai. É isso que faz alguém acompanhar uma música sem cifra.',
     ...hinos(true) },
   { id: 'campo-7', titulo: 'Campo harmônico completo', modulo: 'Dentro do tom',
     pergunta: 'Qual acorde do tom você ouviu?',
-    explica: 'Agora os sete acordes. I, IV e V são maiores. ii, iii e vi são menores, por isso levam letra minúscula. O vii é diminuto, o mais tenso. Primeiro decida se é maior, menor ou tenso, depois compare com a casa.',
+    explica: 'Agora os sete acordes. Os de letra minúscula são menores, e o vii é o mais tenso. Decida se é maior, menor ou tenso, e compare com a casa.',
     ...campoHarmonico([1, 2, 3, 4, 5, 6, 7]) },
   { id: 'inversoes', titulo: 'Inversões do acorde maior', modulo: 'Acordes',
     pergunta: 'Qual é a posição do acorde?',

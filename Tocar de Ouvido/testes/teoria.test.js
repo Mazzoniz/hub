@@ -4,6 +4,7 @@ import * as T from '../site/js/teoria.js';
 import { LICOES, criarPergunta, sorteio, duracao } from '../site/js/licoes.js';
 import { soando } from '../site/js/teclado.js';
 import { HINOS, PARTES, hinoInteiro } from '../site/js/hinos.js';
+import { coral, tonicaDoCoro, inicioDoFinal } from '../site/js/coro.js';
 import { FALAS } from '../site/js/falas.js';
 
 const cifras = ns => ns.map(T.cifra).join(' ');
@@ -159,5 +160,32 @@ test('na tela, nenhuma lição de acorde toca sozinha uma versão longa', () => 
     assert.ok(duracao(q.tela) <= 4.5, `${l.id} pergunta`);
     assert.ok(duracao(q.breve) <= 2.6, `${l.id} resposta`);
     assert.equal(new Set(q.breve.map(e => e.t)).size, 1);
+  }
+});
+
+test('coro: quatro vozes no mesmo tamanho, na altura certa, e a melodia termina na casa', () => {
+  for (const h of HINOS) for (let pc = 0; pc < 12; pc++) {
+    const t = tonicaDoCoro(h.id, pc);
+    const som = coral(h.id, t);
+    const mel = coral(h.id, t, { soMelodia: true });
+    assert.equal(t.m % 12, pc);
+    assert.equal(Math.abs(mel.at(-1).m - t.m) % 12, 0, h.id);
+    assert.ok(som.every(e => e.m >= 40 && e.m <= 86 && e.coro), h.id);
+    const fim = Math.max(...som.map(e => e.t + e.dur));
+    const ultimas = som.filter(e => e.t + e.dur > fim - 0.05);
+    assert.equal(ultimas.length, 4, `${h.id}: as quatro vozes terminam juntas`);
+    for (const e of ultimas) assert.ok([0, 4, 7].includes((e.m - t.m + 120) % 12), `${h.id}: acorde final é o da casa`);
+    const comeco = coral(h.id, t, { de: inicioDoFinal(h.id) });
+    assert.equal(comeco.filter(e => e.t < 1e-6).length, 4, `${h.id}: a frase final começa com as quatro vozes`);
+    assert.ok(Math.max(...comeco.map(e => e.t + e.dur)) < 13);
+  }
+});
+
+test('tom do hino: quatro opções diferentes, com a certa entre elas', () => {
+  const r = sorteio(5);
+  for (let i = 0; i < 300; i++) {
+    const q = criarPergunta('hino-tom', r, { tons: [0, 2, 3, 5, 7, 9, 10] });
+    assert.equal(new Set(q.opcoesDeTom).size, 4);
+    assert.ok(q.opcoesDeTom.includes(q.tom) && q.resposta === `t${q.tom}`);
   }
 });
