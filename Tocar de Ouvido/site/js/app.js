@@ -114,9 +114,10 @@ function inicio() {
   desenhar(`
     <div class="barra"><nav><button class="leve" data-ir="progresso">Progresso</button><button class="leve" data-ir="opcoes">Ajustes</button><button class="leve" data-ir="ajuda">Ajuda</button></nav></div>
     <div class="abre"><h1>${NOME}</h1><p>Aprenda a tocar de ouvido.</p></div>
+    ${seletorDeInstrumento()}
     <button class="b forte largo" data-ir="treino">Treinar agora<small>${agora.titulo}</small></button>
     <div class="dupla quatro"><button class="b" data-ir="campos">Campos</button><button class="b" data-ir="hinos">Hinos</button><button class="b" data-ir="maos">Mãos livres</button><button class="b" data-ir="dicas">Dicas</button></div>
-    <button class="b largo" data-ir="teclado">Instrumento: ${inst().nome}</button>
+    <button class="b largo" data-ir="teclado">Tocar livre: ${inst().nome}</button>
     ${ligaDificil()}
     <h2>Lições</h2>
     ${[...new Set(LICOES.map(l => l.modulo))].map(m => {
@@ -129,6 +130,7 @@ function inicio() {
       }).join('')}</ol></details>`;
     }).join('')}`);
   ligarCampos();
+  ligarInstrumento(() => { inicio(); $('#instrumento').focus(); });
   $$('[data-som]').forEach(b => b.addEventListener('click', () => tocar([{ t: 0, m: +b.dataset.som, dur: 1.2 }])));
 }
 
@@ -886,4 +888,16 @@ document.addEventListener('click', e => {
 addEventListener('hashchange', () => { rota(); tela.focus({ preventScroll: true }); });
 addEventListener('pagehide', P.salvar);
 rota();
-if ('serviceWorker' in navigator && location.protocol === 'https:' && !window.claude) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !window.claude) {
+  // Chegou versão nova: recarrega sozinho, mas nunca no meio de um treino.
+  let nova = false;
+  const atualizar = () => {
+    if (!nova || !S.audio.paused || /^(treino|revelar|maos|campos)/.test(location.hash.slice(1))) return;
+    nova = false;
+    P.salvar();
+    location.reload();
+  };
+  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', () => { nova = true; atualizar(); });
+  addEventListener('hashchange', atualizar);
+  navigator.serviceWorker.register('sw.js').then(r => document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); })).catch(() => {});
+}
