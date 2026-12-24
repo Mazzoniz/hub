@@ -1,5 +1,5 @@
 // Telas. Cada endereço (#inicio, #licao-graus-5, #maos...) desenha uma tela.
-import { LICOES, TODAS_AS_LICOES, CAMPOS, nomeDoCampo, acordesDoCampo, licaoPorId, criarPergunta, sorteio, duracao } from './licoes.js';
+import { LICOES, TODAS_AS_LICOES, CAMPOS, nomeDoCampo, acordesDoCampo, JEITOS, licaoPorId, criarPergunta, sorteio, duracao } from './licoes.js';
 import { nomeDaNota, nomeDoAcorde, tonica, nota, TONS, campo, acordeCurto } from './teoria.js';
 import { FALAS } from './falas.js';
 import { NOME } from './marca.js';
@@ -51,12 +51,14 @@ async function tocar(eventos, botao, aoAndar) {
   if (botao?.classList.contains('tocando')) return false;
   $$('.tocando').forEach(b => b.classList.remove('tocando'));
   botao?.classList.add('tocando');
+  const vez = {}; // o som anterior, ao terminar, não pode apagar a marca do novo no mesmo botão
+  if (botao) botao.vez = vez;
   try { return await S.tocar(eventos, cfg(), aoAndar); }
   catch (e) {
     if (e.name === 'NotAllowedError') avisar('Toque no botão de ouvir para liberar o som.');
     else if (e.name !== 'AbortError') avisar('Não consegui carregar os sons. Confira a internet e toque de novo.');
     return false;
-  } finally { botao?.classList.remove('tocando'); }
+  } finally { if (botao?.vez === vez) botao.classList.remove('tocando'); }
 }
 
 const tocarAcendendo = (t, som, botao) => tocar(som, botao, s => t.acender(s == null ? [] : soando(som, s)));
@@ -144,6 +146,7 @@ function licao(id) {
   desenhar(`${barra('inicio')}
     <h1>${l.titulo}</h1><p>${l.explica}</p>
     ${l.semExemplos ? '' : `<h2>Exemplos</h2><div class="amostras">${ops.map(o => `<button class="b" data-op="${o.id}">${o.rotulo}</button>`).join('')}</div>`}
+    ${l.hinos ? comoOuvir() : ''}
     <div id="lugar"></div>
     ${l.modulo === 'Hinos' ? '<button class="b largo" data-ir="hinos">Ouvir os hinos inteiros</button>' : ''}
     <details class="mais"><summary>Outros jeitos de treinar</summary><div class="pilha">
@@ -172,54 +175,70 @@ function licao(id) {
 }
 
 // ---------- hinos inteiros ----------
+const comoOuvir = () => escolhas('ouvirHino', 'Como quer ouvir', JEITOS, cfg().ouvirHino);
 const TONS_DOS_HINOS = [0, 2, 3, 5, 7, 9, 10];
 function hinos() {
   const lista = [...HINOS].sort((a, b) => (b.id === 'bondoso-amigo') - (a.id === 'bondoso-amigo') || a.partes.length - b.partes.length);
-  let hino = lista[0].id, pc = 7;
+  const r = novoSorteio();
+  // O tom é sorteado e fica escondido, sem acender as notas, até a pessoa pedir.
+  let hino = lista[0].id, pc = r.de(TONS_DOS_HINOS), revelado = false;
   desenhar(`${barra('inicio')}
-    <h1>Hinos</h1><p>Ouça as vozes, cante junto e ache as notas ${inst().onde}.</p>
+    <h1>Hinos</h1><p>Ouça, cante junto e descubra o tom ${inst().onde}.</p>
     <label class="rotulo" for="hino">Hino</label><select id="hino">${lista.map(h => `<option value="${h.id}">${h.nome}</option>`).join('')}</select>
-    <p class="rotulo">Tom</p><div class="linha-tons" role="group" aria-label="Escolha o tom">${TONS_DOS_HINOS.map(x => `<button class="b" data-tom="${x}">${nomeDaNota(nota(TONS.maior[x]), cfg().estilo)}</button>`).join('')}</div>
-    <div class="tres partes"><button class="b" data-modo="vozes">Vozes</button><button class="b" data-modo="melodia">Só melodia</button><button class="b" data-modo="piano">No instrumento</button></div>
+    ${comoOuvir()}
+    <button class="ouvir para" id="ouvir">Ouvir</button>
+    <button class="b largo" id="revelar-tom">Mostrar o tom</button>
+    <div id="tons" hidden><p class="rotulo">Tom: <span id="nome-tom"></span></p><div class="linha-tons" role="group" aria-label="Trocar o tom">${TONS_DOS_HINOS.map(x => `<button class="b" data-tom="${x}">${nomeDaNota(nota(TONS.maior[x]), cfg().estilo)}</button>`).join('')}</div></div>
     <p class="acorde-agora" id="agora"></p><div id="lugar"></div>
     <p class="suave">Todos em domínio público, sem letra. Louvores atuais, como os do Get Worship, têm dono e precisam de autorização para entrar aqui.</p>${PE}`);
-  pe('<div class="dupla"><button class="b" id="outro-hino">Próximo hino</button><button class="b forte" data-ir="treino-hino-tom">Descobrir o tom</button></div>');
+  pe('<div class="dupla"><button class="b" id="outro-hino">Próximo hino</button><button class="b forte" data-ir="treino-hino-tom">Treinar o tom</button></div>');
+  ligarCampos();
   S.preparar(cfg()).catch(() => {});
   S.carregarCoro().catch(() => {});
-  const t = novoTeclado(null, 'As notas acendem na melodia');
+  const t = novoTeclado(null, 'Procure o tom aqui');
   $('#lugar').append(t.el);
+  t.centrar(65);
   sair = () => { t.fechar(); S.calar(); };
-  const escolher = () => {
+  const pintar = () => {
     S.calar();
     $('#hino').value = hino;
-    $$('[data-tom]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.tom === pc));
+    $('#tons').hidden = !revelado;
+    $('#revelar-tom').hidden = revelado;
     $('#agora').textContent = '';
+    if (!revelado) return;
+    $('#nome-tom').textContent = nomeDoAcorde(tonica(pc), 'maior', cfg().estilo);
+    $$('[data-tom]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.tom === pc));
     t.mostrar([], coral(hino, tonicaDoCoro(hino, pc), { soMelodia: true }).map(e => e.m));
   };
-  $('#hino').addEventListener('change', e => { hino = e.target.value; escolher(); });
-  $('#outro-hino').addEventListener('click', () => { hino = lista[(lista.findIndex(h => h.id === hino) + 1) % lista.length].id; escolher(); });
-  $$('[data-tom]').forEach(b => b.addEventListener('click', () => { pc = +b.dataset.tom; escolher(); }));
-  $$('[data-modo]').forEach(b => b.addEventListener('click', () => {
+  const trocar = id => { hino = id; pc = r.de(TONS_DOS_HINOS.filter(x => x !== pc)); revelado = false; pintar(); };
+  $('#hino').addEventListener('change', e => trocar(e.target.value));
+  $('#outro-hino').addEventListener('click', () => trocar(lista[(lista.findIndex(h => h.id === hino) + 1) % lista.length].id));
+  $('#revelar-tom').addEventListener('click', () => { revelado = true; pintar(); $('#tons [aria-pressed=true]').focus({ preventScroll: true }); });
+  $$('[data-tom]').forEach(b => b.addEventListener('click', () => { pc = +b.dataset.tom; pintar(); }));
+  const ouvir = () => {
+    const b = $('#ouvir'), modo = cfg().ouvirHino;
     if (b.classList.contains('tocando')) return S.calar();
-    if (b.dataset.modo !== 'piano' || !HINOS.find(h => h.id === hino).partes.length) {
-      $('#agora').textContent = '';
-      const som = coral(hino, tonicaDoCoro(hino, pc), { soMelodia: b.dataset.modo === 'melodia' }).map(x => ({ ...x, coro: b.dataset.modo !== 'piano' }));
+    const acender = (som, x) => { if (revelado) t.acender(x == null ? [] : soando(som, x)); };
+    if (modo !== 'instrumento' || !HINOS.find(h => h.id === hino).partes.length) {
+      const som = coral(hino, tonicaDoCoro(hino, pc), { soMelodia: modo === 'melodia' }).map(x => ({ ...x, coro: modo !== 'instrumento' }));
       const melodia = som.filter(e => e.vel === 1);
-      return tocar(som, b, x => t.acender(x == null ? [] : soando(melodia, x)));
+      return tocar(som, b, x => acender(melodia, x));
     }
     const h = hinoInteiro(hino, pc);
     const cs = campo(h.tom);
     let antes;
     tocar(h.som, b, x => {
-      t.acender(x == null ? [] : soando(h.som, x));
-      const a = x != null && h.acordes.find(y => x >= y.t && x < y.t + y.dur);
+      acender(h.som, x);
+      const a = revelado && x != null && h.acordes.find(y => x >= y.t && x < y.t + y.dur);
       if (a === antes || !$('#agora')) return;
       antes = a;
       const c = a && cs.find(y => y.grau === a.grau);
       $('#agora').textContent = c ? `${c.grau} · ${acordeCurto(c.notas[0], c.tipo, cfg().estilo)}` : '';
     });
-  }));
-  escolher();
+  };
+  $('#ouvir').addEventListener('click', ouvir);
+  $$('[name=ouvirHino]').forEach(i => i.addEventListener('change', () => { S.calar(); $('#ouvir').classList.remove('tocando'); ouvir(); }));
+  pintar();
 }
 
 const PARTES = '<button class="b" data-parte="junto">Acorde junto</button><button class="b" data-parte="separado">Nota por nota</button>';
@@ -298,7 +317,8 @@ function treino(id, revelar) {
     usou = {};
     desenhar(`${barra(volta, `<div class="trilho" role="progressbar" aria-label="Andamento" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${k - 1}"><i style="width:${(k - 1) / total * 100}%"></i></div><span class="suave">${k} de ${total}</span>${revelar ? '' : `<b class="placar" id="placar">${pontos} pts</b>`}`)}
       <div class="pergunta"><h1>${l.pergunta}</h1>${q.aviso ? `<p class="suave">${dificil ? 'Campo escondido' : q.aviso(cfg().estilo)}</p>` : ''}</div>
-      <button class="ouvir${q.trechos ? ' para' : ''}" id="ouvir">Ouvir de novo</button>
+      <button class="ouvir${q.jeitos ? ' para' : ''}" id="ouvir">Ouvir de novo</button>
+      ${q.jeitos ? `<div class="jeitos" role="group" aria-label="Como quer ouvir">${JEITOS.filter(([j]) => q.jeitos[j]).map(([j, nome]) => `<button class="b" data-jeito="${j}">${nome}</button>`).join('')}</div>` : ''}
       <div class="atalhos partes" id="partes">${q.partes ? '<button class="b" data-parte="separado">Nota por nota</button>' : ''}${q.repetir ? '<button class="b" id="com-casa">Com a casa antes</button>' : ''}${(q.trechos ?? []).map(([nome], i) => `<button class="b" data-trecho="${i}">${nome}</button>`).join('')}<button class="b" id="usar"></button></div>
       <div id="lugar"></div>
       <div id="area">${revelar
@@ -313,10 +333,20 @@ function treino(id, revelar) {
     porTeclado(q);
     $('#usar').addEventListener('click', () => { cfg().teclado = !cfg().teclado; P.salvar(); porTeclado(q); });
     comecou = performance.now();
-    const inicio = q.tela ?? q.som;
+    let inicio = q.tela ?? q.som;
+    const pintarJeito = () => $$('[data-jeito]').forEach(b => b.setAttribute('aria-pressed', q.jeitos[b.dataset.jeito] === inicio));
+    pintarJeito();
+    $$('[data-jeito]').forEach(b => b.addEventListener('click', () => {
+      cfg().ouvirHino = b.dataset.jeito; // vale também para os próximos
+      P.salvar();
+      inicio = q.jeitos[b.dataset.jeito];
+      pintarJeito();
+      $('#ouvir').classList.remove('tocando');
+      tocar(inicio, $('#ouvir'));
+    }));
     tocar(inicio, $('#ouvir'));
     $('#ouvir').addEventListener('click', e => {
-      if (q.trechos && e.currentTarget.classList.contains('tocando')) return S.calar(); // trecho longo: dá para parar
+      if (q.jeitos && e.currentTarget.classList.contains('tocando')) return S.calar(); // trecho longo: dá para parar
       if (!e.currentTarget.classList.contains('tocando')) usou.repetiu = true;
       tocar(q.repetir ?? inicio, e.currentTarget);
     });
@@ -384,6 +414,7 @@ function treino(id, revelar) {
     const caixa = document.createElement('div');
     caixa.className = 'resposta';
     $('#partes').hidden = true;
+    if ($('.jeitos')) $('.jeitos').hidden = true;
     $('.opcoes')?.classList.add('respondida');
     acordar();
     vivoT ??= novoTeclado(null, '', m => aoTocar?.(m));
@@ -568,7 +599,7 @@ function ligarCampos() {
       if (!m.length) { i.checked = true; return avisar('Deixe pelo menos um tom marcado.'); }
       c.tons = m;
     } else if (i.type === 'checkbox' && i.name) c[i.name] = i.checked;
-    else c[i.name] = ['estilo', 'sons'].includes(i.name) ? i.value : +i.value;
+    else c[i.name] = ['estilo', 'sons', 'ouvirHino'].includes(i.name) ? i.value : +i.value;
     P.salvar();
   }));
 }
@@ -617,7 +648,7 @@ function maos(id) {
     <p>O site monta um áudio só, com o som, a pausa para pensar e a resposta falada. Você aperta uma vez, larga o celular e escuta.</p>
     <p class="suave">${l ? `Lição: ${l.titulo}` : `Lição atual (${P.atual().titulo}) com revisão do que já viu`}</p>
     <div class="pilha"><button class="b forte" id="comecar">Começar</button>${id ? '' : '<button class="b" data-ir="campos">Escolher os campos</button>'}</div>
-    ${camposMaos()}${volumes()}
+    ${l?.hinos ? comoOuvir() : ''}${camposMaos()}${volumes()}
     <div class="nota"><p><b>Com a tela apagada</b></p><p>${{
       sim: 'Neste aparelho o treino já continuou com a tela apagada.',
       nao: 'Neste aparelho o som já parou com a tela apagada. Use a opção “Manter a tela ligada” durante o treino.',

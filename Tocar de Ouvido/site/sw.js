@@ -1,6 +1,6 @@
 // Guarda o site no aparelho para funcionar sem internet.
 // Ao publicar uma mudança, aumente a versão.
-const VERSAO = 'tdo-16';
+const VERSAO = 'tdo-17';
 const AMOSTRAS = [39, 42, 45, 48, 51, 54, 57, 60, 63, 66, 69, 72, 75, 78, 81, 84];
 const ARQUIVOS = ['./', 'estilo.css', 'manifest.webmanifest',
   ...['app', 'som', 'sessao', 'progresso', 'licoes', 'teoria', 'falas', 'marca', 'teclado', 'hinos', 'pontos', 'coro', 'vozes', 'midi', 'instrumentos', 'escrita', 'dicas'].map(a => `js/${a}.js`),

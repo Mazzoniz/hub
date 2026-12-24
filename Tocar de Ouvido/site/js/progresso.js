@@ -10,7 +10,7 @@ export const META = { janela: 12, acertos: 10 };
 
 export const PADRAO = {
   tons: [0, 7, 5], estilo: 'nomes', perguntas: 10, minutos: 10, pensar: 5,
-  repetir: true, explicar: true, falarSempre: false, instrumento: 'piano', dificil: false, umToque: false, teclado: false, desafio: true, nomesTeclas: true, midi: false, midiSom: true, campos: ['maior:0'], sons: 'acordes', volPiano: 1, volVoz: 1,
+  repetir: true, explicar: true, falarSempre: false, instrumento: 'piano', dificil: false, umToque: false, teclado: false, desafio: true, nomesTeclas: true, midi: false, midiSom: true, campos: ['maior:0'], sons: 'acordes', ouvirHino: 'vozes', volPiano: 1, volVoz: 1,
 };
 const novo = () => ({ v: 1, itens: {}, licoes: {}, dias: {}, rodadas: {}, telaApagada: null, cfg: { ...PADRAO } });
 
@@ -44,6 +44,7 @@ export function conferir(bruto) {
   if (campos.length) e.cfg.campos = campos;
   if (['notas', 'os-dois'].includes(c.sons)) e.cfg.sons = c.sons;
   if (Object.hasOwn(INSTRUMENTOS, c.instrumento)) e.cfg.instrumento = c.instrumento;
+  if (['melodia', 'instrumento'].includes(c.ouvirHino)) e.cfg.ouvirHino = c.ouvirHino;
   if (c.estilo === 'cifras') e.cfg.estilo = 'cifras';
   e.cfg.perguntas = num(c.perguntas, 5, 50, PADRAO.perguntas);
   e.cfg.minutos = num(c.minutos, 1, 20, PADRAO.minutos);
@@ -133,7 +134,7 @@ export function sequencia(r, licaoId, agora = Date.now()) {
     if (chave === ultima && ++repetidas > 1) chave = r.de(chavesDe(bloco).filter(k => k !== ultima));
     if (chave !== ultima) repetidas = 0;
     ultima = chave;
-    const q = criarPergunta(bloco.id, r, { tons: bloco.tons ?? tonsDoInstrumento(bloco) ?? estado.cfg.tons, item: chave.slice(chave.indexOf('/') + 1), evitar: tom });
+    const q = criarPergunta(bloco.id, r, { tons: bloco.tons ?? tonsDoInstrumento(bloco) ?? estado.cfg.tons, item: chave.slice(chave.indexOf('/') + 1), evitar: tom, ouvir: estado.cfg.ouvirHino });
     tom = q.tom;
     return q;
   };

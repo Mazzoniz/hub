@@ -14,6 +14,7 @@ Site de treino de ouvido para teclado e mais 14 instrumentos, para quem começa 
 - `site/js/escrita.js`: entende as respostas escritas do modo difícil (não mostra o campo; a pessoa digita)
 - `site/js/dicas.js`: passo a passo, dicas e caminho de oito semanas da tela `#dicas`
 - `site/js/pontos.js`: pontos de cada tentativa e ranking das cinco melhores rodadas (só no aparelho)
+- Tela `#hinos` e lições de hino: vozes, melodia ou instrumento (`cfg.ouvirHino`). O tom fica escondido até a pessoa pedir
 - `site/js/hinos.js`: 16 hinos em domínio público, sem letra. Seis têm acordes simplificados (lições `hino-qual` e `hino-depois`); os outros entram nas vozes e na lição de achar o tom
 - `site/js/falas.js`: tudo o que a voz diz. Mudou uma frase, rode `ferramentas/gerar-voz.py`
 - `site/js/som.js`: junta piano e voz em um áudio só e toca

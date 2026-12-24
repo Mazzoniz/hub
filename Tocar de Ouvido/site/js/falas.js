@@ -85,7 +85,7 @@ for (const l of LETRAS) for (const a of ['b', '', '#']) {
 for (const tipo of ['maior', 'menor']) for (const t of TONS[tipo]) F[`ac.${t}.${tipo}`] = `O acorde é ${nomeFalado(nota(t))} ${tipo}.`;
 
 F['hino.qual'] = 'Qual foi o último acorde do trecho?';
-F['hino.tom'] = 'Em que tom as vozes estão cantando?';
+F['hino.tom'] = 'Em que tom está o hino?';
 F['hino.depois'] = 'O trecho parou. Qual acorde vem depois?';
 for (const h of HINOS) F[`hino.${h.id}`] = `Você ouviu ${h.nome}.`;
 

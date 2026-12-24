@@ -28,7 +28,7 @@ test('modo difícil: escrever o nome da opção certa é aceito em toda lição'
     for (let i = 0; i < 150; i++) {
       const q = criarPergunta(l.id, r, { tons: [0, 1, 4, 6, 10] });
       const rotulo = l.opcoes('nomes', q).find(o => o.id === q.resposta).rotulo;
-      for (const t of rotulo.split(/ · | \/ /)) if (!/perto de casa|repouso|pede|firme|suave|quase|^casa$/.test(t) || l.id === 'casa') assert.equal(q.escrita(t), q.resposta, `${l.id}: ${t}`);
+      for (const t of rotulo.split(/ · | \/ /)) if (!/perto de casa|repouso|pede|firme|suave|quase|sai de casa|puxa para casa|^casa$/.test(t) || l.id === 'casa') assert.equal(q.escrita(t), q.resposta, `${l.id}: ${t}`);
       assert.equal(q.escrita('zzz'), undefined, l.id);
     }
   }
@@ -75,4 +75,15 @@ test('dicas apontam para lições que existem', () => {
   assert.equal(DICAS.length, 10);
   for (const [, ls] of CAMINHO) for (const l of ls) assert.ok(licaoPorId(l), l);
   assert.equal(CAMPOS.length, 14);
+});
+
+test('hinos: três jeitos de ouvir, sem entregar o tom nas opções', () => {
+  for (const id of ['hino-tom', 'hino-qual', 'hino-depois']) for (const ouvir of ['vozes', 'melodia', 'instrumento']) {
+    const q = criarPergunta(id, sorteio(7), { tons: [2], ouvir });
+    assert.deepEqual(Object.keys(q.jeitos), id === 'hino-qual' ? ['vozes', 'instrumento'] : ['vozes', 'melodia', 'instrumento']);
+    assert.equal(q.som, q.jeitos[ouvir] ?? q.jeitos.vozes);
+    assert.ok(q.jeitos.vozes.some(e => e.coro) && !q.jeitos.instrumento.some(e => e.coro));
+    if (q.jeitos.melodia) assert.ok(q.jeitos.melodia.length < q.jeitos.vozes.length);
+    if (id !== 'hino-tom') for (const o of licaoPorId(id).opcoes('nomes', q)) assert.ok(!/Dó|Ré|Mi|Fá|Sol|Lá|Si\b/.test(o.rotulo), o.rotulo);
+  }
 });

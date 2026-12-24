@@ -269,12 +269,18 @@ const CORTES = PARTES.flatMap(parte => parte.acordes.flatMap((a, k) => {
 }));
 export const cortesDe = grau => CORTES.filter(c => c.grau === grau);
 
+// Os três jeitos de ouvir um hino. No jeito "melodia", só a voz principal, que é a única com força 1.
+export const JEITOS = [['vozes', 'Vozes'], ['melodia', 'Melodia'], ['instrumento', 'Instrumento']];
+const cantado = som => som.map(e => ({ ...e, coro: true }));
+const jeitosDe = som => ({ vozes: cantado(som), melodia: cantado(som.filter(e => e.vel === 1)), instrumento: som.map(e => ({ ...e, coro: false })) });
+
 function hinos(depois) {
   const graus = [1, 4, 5];
   return {
     itens: graus.map(g => `h${g}`), fala: depois ? 'hino.depois' : 'hino.qual', hinos: true, como: COMO.acorde,
-    opcoes: (e, q) => graus.map(g => op(`h${g}`, `${CAMPO[g - 1].grau} · ${q ? q.campo[g - 1].nome(e) : COR[g - 1]}`)),
-    gerar(r, item, pc) {
+    // Só o papel de cada acorde: o nome dele entregaria o tom do hino.
+    opcoes: () => graus.map(g => op(`h${g}`, `${CAMPO[g - 1].grau} · ${COR[g - 1]}`)),
+    gerar(r, item, pc, { ouvir: jeito = 'vozes' } = {}) {
       const g = Number(item.slice(1));
       const { parte, de, corte, ate } = r.de(cortesDe(CAMPO[g - 1].grau));
       const t = tonica(pc, 'maior', parte.hino.piso);
@@ -282,13 +288,15 @@ function hinos(depois) {
       const c = cs[g - 1];
       const casa = juntas(cs[0].ms, 0, 1.1, 0.6);
       const ouvir = trecho(parte, t, de, depois ? corte : ate, 1.5);
+      // Para dizer qual acorde tocou, a melodia sozinha não basta: ela só entra em "o que vem depois".
+      const jeitos = Object.fromEntries(Object.entries(jeitosDe(ouvir.som)).filter(([j]) => depois || j !== 'melodia').map(([j, x]) => [j, [...casa, ...x]]));
       const ultima = parte.melodia.filter(n => n.t < (depois ? corte : ate) - 1e-6).at(-1);
       // Na resposta, volta um acorde e segue até o acorde perguntado terminar.
       const volta = parte.acordes.filter(a => a.t < corte).slice(-2)[0].t;
       const resp = trecho(parte, t, Math.max(de, volta), ate);
       const final = juntas(c.ms, resp.fim + 0.3, 1.8, 0.8).map(x => ({ ...x, livre: true }));
       return {
-        resposta: item, som: [...casa, ...ouvir.som],
+        resposta: item, som: jeitos[jeito] ?? jeitos.vozes, jeitos,
         curto: trecho(parte, t, Math.max(de, volta), depois ? corte : ate).som,
         depois: [...resp.som, ...final], breve: juntas(c.ms, 0, 2.2),
         exemplo: juntas([c.ms[0] - 12, ...c.ms], 0, 2.2),
@@ -310,26 +318,26 @@ const VIZINHOS = [5, 7, 2, 10, 9]; // tons que mais se confundem com o certo
 function tomDoHino() {
   const nome = (pc, e) => nomeDoAcorde(tonica(pc, 'maior', 55), 'maior', e);
   return {
-    itens: HINOS.map(h => h.id), fala: 'hino.tom', tons: [0, 2, 3, 5, 7, 9, 10], teclado: true, semExemplos: true, como: COMO.tom,
+    itens: HINOS.map(h => h.id), fala: 'hino.tom', tons: [0, 2, 3, 5, 7, 9, 10], teclado: true, semExemplos: true, como: COMO.tom, hinos: true,
     opcoes: (e, q) => (q ? q.opcoesDeTom : Array.from({ length: 12 }, (_, i) => i)).map(pc => op(`t${pc}`, nome(pc, e))),
-    gerar(r, item, pc) {
+    gerar(r, item, pc, { ouvir = 'vozes' } = {}) {
       const t = tonicaDoCoro(item, pc);
       const ns = acorde(t, 'maior', 0);
       const ms = ns.map(n => n.m);
       const outros = [...VIZINHOS];
       while (outros.length > 3) outros.splice(Math.floor(r() * outros.length), 1);
       const opcoesDeTom = [pc, ...outros.map(x => (pc + x) % 12)].sort((a, b) => a - b);
-      const som = coral(item, t, { de: inicioDoFinal(item) });
-      const melodia = coral(item, t, { de: inicioDoFinal(item), soMelodia: true });
-      const final = coral(item, t, { de: temposDe(item) - 5 });
+      const jeitos = jeitosDe(coral(item, t, { de: inicioDoFinal(item) }));
+      const { [ouvir]: som, melodia } = jeitos;
+      const final = jeitosDe(coral(item, t, { de: temposDe(item) - 5 }))[ouvir];
       const breve = juntas(ms, 0, 2.2);
       return {
-        resposta: `t${pc}`, som, curto: final, breve, opcoesDeTom,
+        resposta: `t${pc}`, som, jeitos, curto: final, breve, opcoesDeTom,
         depois: [...som, ...breve.map(x => ({ ...x, t: x.t + duracao(som) + 0.3, livre: true }))],
-        rever: 'Ouvir as vozes de novo',
+        rever: 'Ouvir o hino de novo',
         escrita: texto => { const a = lerAcorde(texto); return a ? (a.tipo === 'maior' ? `t${a.pc}` : 'outra') : undefined; },
         amostras: sonsDe(opcoesDeTom.map(x => `t${x}`), id => juntas(acorde(tonica(+id.slice(1), 'maior', 55), 'maior').map(n => n.m), 0, 1.8)),
-        trechos: [['Só a melodia', melodia], ['Só o final', final]],
+        trechos: [['Só o final', final]],
         comparar: { titulo: 'O acorde da casa em cada tom', lista: opcoesDeTom.map(x => variante(nome(x), acorde(tonica(x, 'maior', 55), 'maior'))) },
         notas: ns, contexto: [t], marca: [t.m, 'casa'],
         alvos: [['a primeira nota da melodia', melodia[0].m]],
@@ -421,9 +429,9 @@ export const LICOES = [
     pergunta: 'Qual foi o último acorde do trecho?',
     explica: 'Um pedaço de hino conhecido toca e para em um acorde. Primeiro você ouve a casa sozinha, para se situar. Todos os hinos daqui estão em domínio público.',
     ...hinos(false) },
-  { id: 'hino-tom', titulo: 'Descubra o tom pelas vozes', modulo: 'Hinos',
-    pergunta: 'Em que tom as vozes cantam?',
-    explica: 'Um coro canta o final de um hino, sem instrumento. Cante junto a última nota e procure essa nota no teclado: quase sempre ela é a casa, e dá nome ao tom.',
+  { id: 'hino-tom', titulo: 'Descubra o tom do hino', modulo: 'Hinos',
+    pergunta: 'Em que tom está o hino?',
+    explica: 'Você ouve o final de um hino. Cante junto a última nota e procure essa nota no seu instrumento: quase sempre ela é a casa, e dá nome ao tom.',
     ...tomDoHino() },
   { id: 'interv-1', titulo: 'Segunda, quinta e oitava', modulo: 'Intervalos',
     pergunta: 'Qual é a distância entre as notas?',
