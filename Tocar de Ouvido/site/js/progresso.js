@@ -1,6 +1,7 @@
 // Progresso salvo só no aparelho, com revisão espaçada dos pontos fracos.
 import { LICOES, TODAS_AS_LICOES, CAMPOS, licaoPorId, criarPergunta } from './licoes.js';
 import { classificar } from './pontos.js';
+import { INSTRUMENTOS, instrumento } from './instrumentos.js';
 
 const CHAVE = 'tocar-de-ouvido';
 const DIA = 864e5;
@@ -9,7 +10,7 @@ export const META = { janela: 12, acertos: 10 };
 
 export const PADRAO = {
   tons: [0, 7, 5], estilo: 'nomes', perguntas: 10, minutos: 10, pensar: 5,
-  repetir: true, explicar: true, falarSempre: false, teclado: false, desafio: true, nomesTeclas: true, midi: false, midiSom: true, campos: ['maior:0'], sons: 'acordes', volPiano: 1, volVoz: 1,
+  repetir: true, explicar: true, falarSempre: false, instrumento: 'piano', dificil: false, umToque: false, teclado: false, desafio: true, nomesTeclas: true, midi: false, midiSom: true, campos: ['maior:0'], sons: 'acordes', volPiano: 1, volVoz: 1,
 };
 const novo = () => ({ v: 1, itens: {}, licoes: {}, dias: {}, rodadas: {}, telaApagada: null, cfg: { ...PADRAO } });
 
@@ -42,13 +43,14 @@ export function conferir(bruto) {
   const campos = Array.isArray(c.campos) ? CAMPOS.filter(x => c.campos.includes(x)) : [];
   if (campos.length) e.cfg.campos = campos;
   if (['notas', 'os-dois'].includes(c.sons)) e.cfg.sons = c.sons;
+  if (Object.hasOwn(INSTRUMENTOS, c.instrumento)) e.cfg.instrumento = c.instrumento;
   if (c.estilo === 'cifras') e.cfg.estilo = 'cifras';
   e.cfg.perguntas = num(c.perguntas, 5, 50, PADRAO.perguntas);
   e.cfg.minutos = num(c.minutos, 1, 20, PADRAO.minutos);
   e.cfg.pensar = num(c.pensar, 2, 20, PADRAO.pensar);
   e.cfg.volPiano = num(c.volPiano, 0.1, 1.3, 1);
   e.cfg.volVoz = num(c.volVoz, 0, 1.3, 1);
-  for (const k of ['repetir', 'explicar', 'falarSempre', 'teclado', 'desafio', 'nomesTeclas', 'midi', 'midiSom']) if (typeof c[k] === 'boolean') e.cfg[k] = c[k];
+  for (const k of ['repetir', 'explicar', 'falarSempre', 'teclado', 'desafio', 'nomesTeclas', 'midi', 'midiSom', 'dificil', 'umToque']) if (typeof c[k] === 'boolean') e.cfg[k] = c[k];
   if (['sim', 'nao'].includes(bruto.telaApagada)) e.telaApagada = bruto.telaApagada;
   return e;
 }
@@ -110,6 +112,8 @@ function sortear(r, chaves, agora) {
 }
 const chavesDe = l => l.itens.map(i => `${l.id}/${i}`);
 
+// A gaita em Dó só toca bem em Dó maior e em Lá menor.
+const tonsDoInstrumento = l => { const { tons } = instrumento(estado.cfg.instrumento); return tons && (l.id === 'graus-menor' ? tons.map(t => (t + 9) % 12) : tons); };
 // Sequência de perguntas. Sem lição escolhida, alterna a lição atual com revisão, em blocos de 5.
 export function sequencia(r, licaoId, agora = Date.now()) {
   const propria = licaoId && licaoPorId(licaoId).sequencia;
@@ -129,7 +133,7 @@ export function sequencia(r, licaoId, agora = Date.now()) {
     if (chave === ultima && ++repetidas > 1) chave = r.de(chavesDe(bloco).filter(k => k !== ultima));
     if (chave !== ultima) repetidas = 0;
     ultima = chave;
-    const q = criarPergunta(bloco.id, r, { tons: bloco.tons ?? estado.cfg.tons, item: chave.slice(chave.indexOf('/') + 1), evitar: tom });
+    const q = criarPergunta(bloco.id, r, { tons: bloco.tons ?? tonsDoInstrumento(bloco) ?? estado.cfg.tons, item: chave.slice(chave.indexOf('/') + 1), evitar: tom });
     tom = q.tom;
     return q;
   };

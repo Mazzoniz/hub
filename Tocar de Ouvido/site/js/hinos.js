@@ -3,6 +3,7 @@
 // melodia: distância da tônica em semitons : tempos ("p" é pausa). acordes: grau : tempos.
 import { campo, transpor, tonica } from './teoria.js';
 
+// `partes` traz os acordes simplificados. Sem elas, o hino entra só nas vozes e na lição de achar o tom.
 export const HINOS = [
   { id: 'noite-feliz', nome: 'Noite Feliz', autor: 'Franz Gruber, 1818', bpm: 58, piso: 67, partes: [
     { melodia: '-5:0.75 -3:0.25 -5:0.5 -8:1.5 -5:0.75 -3:0.25 -5:0.5 -8:1.5 2:1 2:0.5 -1:1.5 0:1 0:0.5 -5:1.5',
@@ -15,6 +16,8 @@ export const HINOS = [
   { id: 'santo', nome: 'Santo, Santo, Santo', autor: 'John Dykes, 1861', bpm: 104, piso: 60, partes: [
     { melodia: '0:1 0:1 4:1 4:1 7:2 7:2 9:2 9:1 9:1 7:2 4:2',
       acordes: 'I:2 vi:2 V:2 I:2 IV:4 I:4' },
+    { melodia: '7:1.5 7:0.5 7:1 7:1 12:2 11:1 7:1 2:1 7:1 9:1.5 7:0.5 7:4',
+      acordes: 'V:4 vi:2 V:4 ii:1.5 V:4.5' },
     { melodia: '0:1 0:1 4:1 4:1 7:2 7:2 9:1.5 9:0.5 9:1 9:1 7:2 7:2 12:2 7:1 7:1 9:2 4:2 5:1 2:1 2:1.5 0:0.5 0:4',
       acordes: 'I:2 vi:2 V:2 I:2 IV:4 I:4 vi:2 I:2 IV:2 I:2 ii:2 V:2 I:4' },
   ] },
@@ -54,6 +57,16 @@ export const HINOS = [
     { melodia: '7:1.5 7:0.5 9:0.5 7:0.5 4:0.5 0:0.5 0:2 -3:2 -5:1.5 0:0.5 4:0.5 2:0.5 0:0.5 -1:0.5 0:3 p:1',
       acordes: 'I:4 IV:4 I:2.5 V:1.5 I:4' },
   ] },
+  { id: 'sou-feliz', nome: 'Sou Feliz com Jesus', autor: 'Philip Bliss, 1876', bpm: 92, partes: [] },
+  { id: 'seguranca', nome: 'Que Segurança, Sou de Jesus', autor: 'Phoebe Knapp, 1873', bpm: 96, partes: [] },
+  { id: 'mais-perto', nome: 'Mais Perto Quero Estar', autor: 'Lowell Mason, 1856', bpm: 140, partes: [] },
+  { id: 'deus-velara', nome: 'Deus Velará por Ti', autor: 'Walter Stillman Martin, 1905', bpm: 84, partes: [] },
+  { id: 'rocha-eterna', nome: 'Rocha Eterna', autor: 'Thomas Hastings, 1830', bpm: 140, partes: [] },
+  { id: 'castelo-forte', nome: 'Castelo Forte', autor: 'Martinho Lutero, 1529', bpm: 100, partes: [] },
+  { id: 'demos-gloria', nome: 'A Deus Demos Glória', autor: 'William Doane, 1875', bpm: 120, partes: [] },
+  { id: 'chamada', nome: 'Quando Deus Fizer Chamada', autor: 'James Black, 1893', bpm: 100, partes: [] },
+  { id: 'cristo-me-ama', nome: 'Cristo Tem Amor por Mim', autor: 'William Bradbury, 1862', bpm: 110, partes: [] },
+  { id: 'comigo-habita', nome: 'Comigo Habita', autor: 'William Monk, 1861', bpm: 88, partes: [] },
 ];
 
 const lerParte = p => {

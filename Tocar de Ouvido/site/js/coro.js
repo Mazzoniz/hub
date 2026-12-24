@@ -10,7 +10,8 @@ const CORAIS = Object.fromEntries(HINOS.map(h => {
 }));
 
 // Onde começa a última frase, contando os tempos de trás para a frente.
-const FINAL = { 'noite-feliz': 12, santo: 16, 'preciosa-graca': 12, alegria: 16, doxologia: 13, 'bondoso-amigo': 15 };
+const FINAL = { 'noite-feliz': 12, santo: 16, 'preciosa-graca': 12, alegria: 16, doxologia: 13, 'bondoso-amigo': 15,
+  'sou-feliz': 13, seguranca: 15, 'mais-perto': 23, 'deus-velara': 12, 'rocha-eterna': 24, 'castelo-forte': 17, 'demos-gloria': 24, chamada: 17, 'cristo-me-ama': 16, 'comigo-habita': 16 };
 export const temposDe = id => CORAIS[id].tempos;
 export const inicioDoFinal = id => CORAIS[id].tempos - FINAL[id];
 

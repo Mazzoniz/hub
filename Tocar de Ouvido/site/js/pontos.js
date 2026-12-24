@@ -2,19 +2,20 @@
 export const MAX_PERGUNTA = 20;
 export const MAX_DESAFIO = 10;
 export const NO_CHUTE = 2;
+export const DO_CAMPO = 5; // modo difícil: dizer também qual era o campo
 const POR_TENTATIVA = [10, 6, 4, 2];
 
 // Devolve a lista de ganhos: [pontos, motivo].
 // livre: na lição em que achar a nota no teclado faz parte da tarefa, tocar não tira pontos.
 export function daPergunta({ certo, repetiu, tocou, ajuda, livre }) {
   if (!certo) return [];
-  return [[10, 'acertou'], !repetiu && [5, 'ouviu uma vez só'], livre ? [3, 'teclado liberado'] : !tocou && [3, 'sem tocar no teclado'], !ajuda && [2, 'sem ajuda']].filter(Boolean);
+  return [[10, 'acertou'], !repetiu && [5, 'ouviu uma vez só'], livre ? [3, 'instrumento liberado'] : !tocou && [3, 'sem tocar no instrumento'], !ajuda && [2, 'sem ajuda']].filter(Boolean);
 }
 
 // erros: teclas erradas antes de achar. Ouvir a nota pedida vale metade.
 export function doDesafio(erros, ouviu) {
   const p = POR_TENTATIVA[Math.min(erros, 3)];
-  const como = ['achou de primeira', 'achou na segunda tecla', 'achou na terceira tecla'][erros] ?? 'achou depois de várias teclas';
+  const como = ['achou de primeira', 'achou na segunda tentativa', 'achou na terceira tentativa'][erros] ?? 'achou depois de várias tentativas';
   return [ouviu ? p / 2 : p, ouviu ? `${como}, ouvindo a nota` : como];
 }
 

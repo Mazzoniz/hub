@@ -133,7 +133,7 @@ test('hinos: melodia e acordes têm o mesmo tamanho e combinam', () => {
       if (n) assert.ok(pcs[a.v].includes(((n.v % 12) + 12) % 12), `${p.hino.id} ${a.v} em ${a.t}`);
     }
   }
-  for (const h of HINOS) for (let pc = 0; pc < 12; pc++) {
+  for (const h of HINOS.filter(x => x.partes.length)) for (let pc = 0; pc < 12; pc++) {
     const x = hinoInteiro(h.id, pc);
     assert.equal(Math.abs(x.som.filter(e => e.vel === 1).at(-1).m - x.tom.m) % 12, 0, `${h.id} termina na casa`);
     for (const e of x.som) assert.ok(e.m >= 40 && e.m <= 84, `${h.id} ${e.m}`);

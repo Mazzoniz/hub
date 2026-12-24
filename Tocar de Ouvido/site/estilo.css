@@ -79,7 +79,6 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .resposta { margin-top: 22px; }
 .resposta h2 { margin: 0; font-size: 1.6rem; }
 .resposta p { margin: 4px 0 12px; }
-.fixo { position: sticky; bottom: 0; z-index: 3; padding: 14px 16px 10px; margin: 12px -16px 0; background: linear-gradient(transparent, var(--fundo) 14px); }
 
 .piano { position: relative; height: 104px; margin: 14px 0; background: var(--laca); border-radius: 0 0 8px 8px; padding: 0 2px; user-select: none; }
 .piano i { position: absolute; top: 0; display: flex; align-items: flex-end; justify-content: center; font: 600 .82rem/1 Atkinson, system-ui, sans-serif; border-radius: 0 0 4px 4px; }
@@ -270,3 +269,58 @@ main { overflow-x: clip; }
 .linha-campos .b { padding: 6px 0; min-height: 52px; }
 .midi { margin: 14px 0; }
 .midi #midi[hidden] { display: none; }
+
+/* ---- rodapé do treino ---- */
+.pe { position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; padding: 18px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--fundo) 16px); }
+.pe > * { max-width: 588px; margin-inline: auto; }
+.pe > .b { display: block; }
+.com-pe main { padding-bottom: 124px; }
+.so-uma { grid-template-columns: 1fr; }
+.resposta { scroll-margin-bottom: 96px; }
+.centro { text-align: center; }
+.opcoes [aria-pressed=true].b:not(.certa):not(.errada) { background: var(--tecla); color: var(--tinta); }
+.opcoes.respondida + .centro { display: none; }
+
+/* ---- escrever e escolher ---- */
+input[type=text], select { width: 100%; min-height: 54px; font-size: 1.15rem; padding: 8px 14px; border: 2px solid var(--linha); border-radius: 12px; background: var(--fundo); color: var(--texto); }
+body.escuro input[type=text], body.escuro select { background: var(--painel); }
+#escrever { margin-top: 18px; }
+#escrever[hidden] { display: none; }
+#escrever .rotulo { margin-top: 14px; }
+.rotulo small { font: 400 .92rem Atkinson, system-ui, sans-serif; color: var(--suave); }
+.alerta { color: var(--vivo); font-weight: 600; }
+
+/* ---- braço de cordas e gaita ---- */
+.braco-notas { --cel: 48px; display: grid; width: max-content; height: auto; grid-template-columns: 44px repeat(var(--casas), var(--cel)); grid-template-rows: repeat(var(--cordas), 40px) 24px; background: #3a2620; }
+.braco-notas button { position: relative; top: auto; left: auto; padding: 0; align-items: center; background: linear-gradient(#0000 47%, #d8c7bd 47% 53%, #0000 53%); color: var(--texto); border-right: 3px solid #a58f84; border-radius: 0; }
+.braco-notas button.solta { border-right: 6px solid #f1e6df; background-color: #2a1b17; }
+.braco-notas.liso button:not(.solta) { border-right: 1px solid #5d463d; }
+.braco-notas span { background: #3a2620; border-radius: 9px; padding: 4px 6px; }
+.braco-notas .solta span { background: #2a1b17; }
+.braco-notas b { position: sticky; left: 0; z-index: 2; display: grid; place-items: center; background: var(--laca); color: var(--suave); font-size: .86rem; }
+.braco-notas i { display: grid; place-items: center; font-style: normal; font-size: .82rem; color: var(--suave); background: var(--laca); }
+.braco-notas .marca::before { bottom: 2px; width: 10px; height: 10px; background: var(--certo); }
+.braco-notas .on span, .braco-notas .on { color: #2b0815; }
+.braco-notas .on span { background: var(--vivo); }
+.braco-notas .soa span, .braco-notas .achou span { background: var(--certo); color: #0c2c20; }
+.braco-notas .apertada span { background: #ffc4b8; color: #2b0815; }
+.braco-notas .on, .braco-notas .soa, .braco-notas .apertada, .braco-notas .achou { box-shadow: none; background-color: #6a4334; }
+.sem-nomes .braco-notas span { display: block; width: 22px; height: 22px; font-size: 0; opacity: 0; }
+.sem-nomes .braco-notas :is(.on, .soa, .apertada, .achou) span { opacity: 1; }
+.furos { --cel: 42px; grid-template-columns: 56px repeat(10, var(--cel)); grid-template-rows: 62px 24px 62px; background: #6d7176; }
+.furos button { background: #23262a; border: 3px solid #8f949a; border-radius: 6px; }
+.furos span { background: none; padding: 0; }
+.furos i { background: #6d7176; color: #fff; }
+.passos li { margin: 9px 0; }
+.semana { padding: 12px 0; border-bottom: 1px solid var(--linha); }
+.semana p { margin: 2px 0 8px; }
+h1 + .rotulo { margin-top: 14px; }
+body:not(.escuro) .pe { background: linear-gradient(transparent, var(--feltro) 16px); }
+main:focus-visible, h2:focus-visible { outline: none; }
+#escrever .dupla { align-items: end; }
+.linha-tons { margin-top: 0; }
+p.rotulo { margin: 14px 0 6px; }
+.furos .on { background: var(--vivo); }
+.furos .soa, .furos .achou { background: var(--certo); }
+.furos .apertada { background: #ffc4b8; }
+.furos :is(.on, .soa, .achou, .apertada) span { background: none; }

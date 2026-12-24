@@ -25,7 +25,7 @@ export function roteiro(proxima, cfg, durFala) {
     const mudou = q.licao !== anterior;
     if (mudou && anterior) falar('s.muda');
     if (mudou || cfg.falarSempre) { falar(licaoPorId(q.licao).fala); t += 0.2; }
-    if (q.antes?.length) { falar(...q.antes); t += 0.1; }
+    if (q.antes?.length && !cfg.dificil) { falar(...q.antes); t += 0.1; }
     anterior = q.licao;
     tocar(q.som);
     marcar('pense');
@@ -35,7 +35,7 @@ export function roteiro(proxima, cfg, durFala) {
       t += cfg.pensar / 2;
     } else t += cfg.pensar;
     marcar('resposta');
-    falar(...q.falas, cfg.explicar && q.porque);
+    falar(...q.falas, cfg.dificil && q.falaDoCampo, cfg.explicar && q.porque);
     t += 0.1;
     tocar(q.depois);
     t += 1.2;

@@ -4,6 +4,7 @@ import {
   nomeDaNota, nomeDoAcorde, TONS, CAMPO, campo, acordeCurto,
 } from './teoria.js';
 import { HINOS, PARTES, trecho } from './hinos.js';
+import { lerAcorde, lerNota, lerGrau, lerIntervalo, porPalavra } from './escrita.js';
 import { coral, inicioDoFinal, temposDe, tonicaDoCoro } from './coro.js';
 
 // Sorteio com semente: a mesma semente gera sempre a mesma sessão.
@@ -28,6 +29,30 @@ const FIM_CADENCIA = 4 * 0.62 + 1.1;
 
 const op = (id, rotulo) => ({ id, rotulo });
 
+// Resposta escrita: devolve o id da opção, 'outra' (entendeu, mas não é nenhuma das opções) ou undefined (não entendeu).
+const lerNoCampo = (cs, id) => texto => {
+  const g = lerGrau(texto);
+  if (g) return id(g);
+  const a = lerAcorde(texto);
+  if (!a) return undefined;
+  const i = cs.findIndex(c => c.notas[0].m % 12 === a.pc && (!a.dito || c.tipo === a.tipo)); // dentro do campo, só o nome já diz qual é
+  return i < 0 ? 'outra' : id(i + 1);
+};
+const lerNaEscala = (esc, id) => texto => {
+  const g = lerGrau(texto);
+  if (g) return id(g);
+  const pc = lerNota(texto);
+  if (pc == null) return undefined;
+  const i = esc.findIndex(n => n.m % 12 === pc);
+  return i < 0 ? 'outra' : id(i + 1);
+};
+const sonsDe = (ids, som) => Object.fromEntries(ids.map(id => [id, () => som(id)]));
+const COMO = {
+  grau: 'O número (4) ou o nome (Fá, F).', acorde: 'O grau (4 ou IV) ou o nome (Fá, F, Ré menor, Dm).',
+  intervalo: 'Por exemplo: terça maior, 3M, quinta.', inversao: 'Por exemplo: fundamental, primeira, segunda.',
+  tom: 'Só o tom. Por exemplo: Sol ou G.', nota: 'Por exemplo: Mi, E, Fá#.',
+};
+
 // Desafio depois da resposta: qual nota procurar no teclado.
 const comecoFim = ms => [['a nota que começou', ms[0]], ['a nota que terminou', ms[ms.length - 1]]];
 const graveAguda = ms => [['a nota mais grave do acorde', ms[0]], ['a nota mais aguda do acorde', ms[ms.length - 1]]];
@@ -43,7 +68,7 @@ function graus(modo, lista) {
   return {
     itens: lista.map(g => `${modo}:${g}`),
     opcoes: () => lista.map(g => op(`${modo}:${g}`, `${g} · ${APELIDO[g]}`)),
-    fala: 'p.grau',
+    fala: 'p.grau', como: COMO.grau,
     gerar(r, item, pc) {
       const g = Number(item.split(':')[1]);
       const t = tonica(pc, modo);
@@ -53,7 +78,8 @@ function graus(modo, lista) {
       return {
         resposta: item,
         som: [...tocaCadencia(t, modo), ev(FIM_CADENCIA, n.m, 1.6)],
-        curto: [ev(0, n.m, 1.6)],
+        curto: [ev(0, n.m, 1.6)], campoCerto: { pc: t.m % 12, tipo: modo },
+        escrita: lerNaEscala(esc, k => `${modo}:${k}`), amostras: sonsDe(lista.map(k => `${modo}:${k}`), id => [ev(0, alt(+id.split(':')[1]), 1.4)]),
         depois: seguidas(VOLTA[g].map(alt), 0, 0.6, 0.8),
         notas: [n], contexto: [t], marca: [t.m, 'casa'],
         alvos: [['a última nota', n.m], ['a casa', t.m]],
@@ -70,7 +96,7 @@ function intervalos(ids, jeitos) {
   return {
     itens: jeitos.flatMap(j => ids.map(i => `${i}:${j}`)),
     opcoes: () => ids.map(i => op(i, INTERVALOS[i].nome)),
-    fala: 'p.intervalo',
+    fala: 'p.intervalo', como: COMO.intervalo,
     gerar(r, item, pc) {
       const [id, jeito] = item.split(':');
       const [a, b] = intervalo(55 + ((pc - 55) % 12 + 12) % 12, id);
@@ -78,7 +104,8 @@ function intervalos(ids, jeitos) {
       const ms = ordem.map(n => n.m);
       const som = jeito === 'junto' ? juntas(ms, 0, 2) : seguidas(ms, 0, 0.95, 1.3);
       return {
-        resposta: id, som, curto: som,
+        resposta: id, som, curto: som, escrita: lerIntervalo,
+        amostras: sonsDe(ids, x => { const s = INTERVALOS[x].semis * (jeito === 'desce' ? -1 : 1); const par = [ms[0], ms[0] + s]; return jeito === 'junto' ? juntas(par, 0, 1.8) : seguidas(par, 0, 0.8, 1); }),
         depois: [...seguidas(ms, 0, 0.7, 0.9), ...juntas(ms, 1.7, 1.8)],
         notas: ordem, marca: jeito === 'junto' ? null : [ordem[0].m, 'primeira'],
         alvos: jeito === 'junto' ? [['a nota mais grave', a.m], ['a nota mais aguda', b.m]] : comecoFim(ms),
@@ -105,7 +132,7 @@ function acordes({ tipos, inversoes, perguntaInversao, fala, aberto }) {
     ? (tipos.length > 1 ? `${t === 'maior' ? 'Maior' : 'Menor'}, ${INV[i].toLowerCase()}` : INV[i])
     : (t === 'maior' ? 'Maior' : 'Menor');
   return {
-    itens, fala,
+    itens, fala, como: perguntaInversao ? (tipos.length > 1 ? 'Por exemplo: menor, primeira inversão.' : COMO.inversao) : 'Maior ou menor.',
     opcoes: () => perguntaInversao
       ? itens.map(x => { const [t, i] = x.split(':'); return op(x, rotulo(t, +i)); })
       : tipos.map(t => op(t, rotulo(t, 0))),
@@ -122,6 +149,13 @@ function acordes({ tipos, inversoes, perguntaInversao, fala, aberto }) {
         resposta: perguntaInversao ? item : tipo, som, curto: som, tela: junto, exemplo: junto, breve: junto,
         depois: [...juntas(ms, 0, 1.5), ...seguidas(ms, 1.8, 0.5, 0.8), ...juntas(ms, 3.5, 1.9)],
         partes: partes(ms),
+        amostras: sonsDe(perguntaInversao ? itens : tipos, x => juntas(acorde(raiz, x.split(':')[0], perguntaInversao ? +x.split(':')[1] : inv).map(n => n.m), 0, 1.8)),
+        escrita: texto => {
+          const tp = /^\s*M\b/.test(texto) ? 'maior' : porPalavra(texto, { menor: /\b(menor|m)\b/, maior: /\bmaior\b/ });
+          if (!perguntaInversao) return tp;
+          const i = porPalavra(texto, { 0: /fundamental|\b0\b/, 1: /primeira|\b1/, 2: /segunda|\b2/ });
+          return i == null || (tipos.length > 1 && !tp) ? undefined : `${tipos.length > 1 ? tp : tipos[0]}:${i}`;
+        },
         comparar: perguntaInversao
           ? { titulo: 'Compare as três posições', lista: INV.map((rot, i) => variante(rot, acorde(raiz, tipo, i))) }
           : { titulo: 'Compare os dois', lista: tipos.map(x => variante(rotulo(x, 0), acorde(raiz, x))) },
@@ -136,9 +170,11 @@ function acordes({ tipos, inversoes, perguntaInversao, fala, aberto }) {
   };
 }
 
+const DITO = { igual: /igua|mesm|repet/, diferente: /diferen|mud/, sobe: /sub|sob|agud|cima/, desce: /desc|grave|baixo/, perto: /passo|curto|perto|peque/, longe: /salto|grande|longe/, casa: /casa|cheg/, ar: /\bar\b/ };
+const soEstas = ids => Object.fromEntries(ids.map(id => [id, DITO[id]]));
 function duasNotas({ itens, opcoes, fala, regra }) {
   return {
-    itens, opcoes: () => opcoes, fala,
+    itens, opcoes: () => opcoes, fala, como: opcoes.map(o => o.rotulo).join(' ou '),
     gerar(r, item, pc) {
       const { delta, resposta, porque } = regra(r, item);
       const base = tonica(pc, 'maior', delta < 0 ? 62 : 55);
@@ -148,7 +184,7 @@ function duasNotas({ itens, opcoes, fala, regra }) {
       if (Math.abs(ns[1].a) > 1) ns[1] = { ...nota(TONS.maior[ms[1] % 12]), m: ms[1] };
       const som = seguidas(ms, 0, 1, 1.2);
       return {
-        resposta, som, curto: som, depois: som, notas: ns, marca: [base.m, 'primeira'],
+        resposta, som, curto: som, depois: som, escrita: x => porPalavra(x, soEstas(opcoes.map(o => o.id))), notas: ns, marca: [base.m, 'primeira'],
         alvos: comecoFim(ms),
         titulo: () => opcoes.find(o => o.id === resposta).rotulo,
         detalhe: e => ns.map(n => nomeDaNota(n, e)).join(' → '),
@@ -161,7 +197,7 @@ function duasNotas({ itens, opcoes, fala, regra }) {
 const casa = {
   itens: ['casa', 'ar'],
   opcoes: () => [op('casa', 'Chegou em casa'), op('ar', 'Ficou no ar')],
-  fala: 'p.casa',
+  fala: 'p.casa', como: 'Casa ou ar.',
   gerar(r, item, pc) {
     const t = tonica(pc, 'maior');
     const esc = escala(t);
@@ -177,7 +213,7 @@ const casa = {
     return {
       resposta: item,
       som: [...tocaCadencia(t, 'maior'), ...melodia.map(e => ({ ...e, t: e.t + FIM_CADENCIA }))],
-      curto: melodia,
+      curto: melodia, campoCerto: { pc: t.m % 12, tipo: 'maior' }, escrita: x => porPalavra(x, soEstas(['casa', 'ar'])),
       // Repete a melodia. Se ficou no ar, mostra o caminho até a casa.
       depois: item === 'casa' ? melodia : [...melodia, ...seguidas(volta.slice(1).map(alt), 3.6, 0.7, 1.1)],
       notas: [n], contexto: [t], marca: [t.m, 'casa'],
@@ -192,7 +228,7 @@ const casa = {
 const COR = ['casa', 'menor', 'menor', 'sai de casa', 'puxa para casa', 'menor', 'tenso'];
 function campoHarmonico(graus) {
   return {
-    itens: graus.map(g => `c${g}`), fala: 'campo.pergunta',
+    itens: graus.map(g => `c${g}`), fala: 'campo.pergunta', como: COMO.acorde,
     // Com a pergunta em mãos, mostra os acordes do tom sorteado; sem ela, só o papel de cada um.
     opcoes: (e, q) => graus.map(g => op(`c${g}`, `${CAMPO[g - 1].grau} · ${q ? q.campo[g - 1].nome(e) : COR[g - 1]}`)),
     gerar(r, item, pc) {
@@ -208,7 +244,8 @@ function campoHarmonico(graus) {
         curto, breve: juntas(c.ms, 0, 2.2),
         tela: [...juntas(comBaixo(cs[0]), 0, 1.2, 0.6), ...curto.map(x => ({ ...x, t: x.t + 1.7 }))], repetir: curto,
         depois: [...juntas(c.ms, 0, 1.4), ...seguidas(c.ms, 1.7, 0.5, 0.7), ...juntas(c.ms, 3.3, 1.4), ...(g === 1 ? [] : juntas(cs[0].ms, 5, 1.8))],
-        partes: partes(c.ms),
+        partes: partes(c.ms), campoCerto: { pc: t.m % 12, tipo: 'maior' }, escrita: lerNoCampo(cs, k => `c${k}`),
+        amostras: sonsDe(graus.map(k => `c${k}`), id => juntas(comBaixo(cs[+id.slice(1) - 1]), 0, 1.8)),
         comparar: { titulo: 'Compare com os outros acordes do tom', lista: cs.map(x => ({ rotulo: x.grau, nome: x.nome, ms: x.ms })) },
         notas: c.notas, contexto: [t], marca: [t.m, 'casa'], campo: cs,
         alvos: graveAguda(c.ms),
@@ -235,7 +272,7 @@ export const cortesDe = grau => CORTES.filter(c => c.grau === grau);
 function hinos(depois) {
   const graus = [1, 4, 5];
   return {
-    itens: graus.map(g => `h${g}`), fala: depois ? 'hino.depois' : 'hino.qual', hinos: true,
+    itens: graus.map(g => `h${g}`), fala: depois ? 'hino.depois' : 'hino.qual', hinos: true, como: COMO.acorde,
     opcoes: (e, q) => graus.map(g => op(`h${g}`, `${CAMPO[g - 1].grau} · ${q ? q.campo[g - 1].nome(e) : COR[g - 1]}`)),
     gerar(r, item, pc) {
       const g = Number(item.slice(1));
@@ -255,7 +292,8 @@ function hinos(depois) {
         curto: trecho(parte, t, Math.max(de, volta), depois ? corte : ate).som,
         depois: [...resp.som, ...final], breve: juntas(c.ms, 0, 2.2),
         exemplo: juntas([c.ms[0] - 12, ...c.ms], 0, 2.2),
-        partes: depois ? null : partes(c.ms),
+        partes: depois ? null : partes(c.ms), campoCerto: { pc: t.m % 12, tipo: 'maior' }, escrita: lerNoCampo(cs, k => `h${k}`),
+        amostras: sonsDe(graus.map(k => `h${k}`), id => { const x = cs[+id.slice(1) - 1].ms; return juntas([x[0] - 12, ...x], 0, 1.8); }),
         comparar: { titulo: 'Compare com os outros acordes do tom', lista: cs.map(x => ({ rotulo: x.grau, nome: x.nome, ms: x.ms })) },
         notas: c.notas, contexto: [t], marca: [t.m, 'casa'], campo: cs,
         alvos: [['a última nota da melodia', t.m + ultima.v]],
@@ -272,7 +310,7 @@ const VIZINHOS = [5, 7, 2, 10, 9]; // tons que mais se confundem com o certo
 function tomDoHino() {
   const nome = (pc, e) => nomeDoAcorde(tonica(pc, 'maior', 55), 'maior', e);
   return {
-    itens: HINOS.map(h => h.id), fala: 'hino.tom', tons: [0, 2, 3, 5, 7, 9, 10], teclado: true, semExemplos: true,
+    itens: HINOS.map(h => h.id), fala: 'hino.tom', tons: [0, 2, 3, 5, 7, 9, 10], teclado: true, semExemplos: true, como: COMO.tom,
     opcoes: (e, q) => (q ? q.opcoesDeTom : Array.from({ length: 12 }, (_, i) => i)).map(pc => op(`t${pc}`, nome(pc, e))),
     gerar(r, item, pc) {
       const t = tonicaDoCoro(item, pc);
@@ -289,6 +327,8 @@ function tomDoHino() {
         resposta: `t${pc}`, som, curto: final, breve, opcoesDeTom,
         depois: [...som, ...breve.map(x => ({ ...x, t: x.t + duracao(som) + 0.3, livre: true }))],
         rever: 'Ouvir as vozes de novo',
+        escrita: texto => { const a = lerAcorde(texto); return a ? (a.tipo === 'maior' ? `t${a.pc}` : 'outra') : undefined; },
+        amostras: sonsDe(opcoesDeTom.map(x => `t${x}`), id => juntas(acorde(tonica(+id.slice(1), 'maior', 55), 'maior').map(n => n.m), 0, 1.8)),
         trechos: [['Só a melodia', melodia], ['Só o final', final]],
         comparar: { titulo: 'O acorde da casa em cada tom', lista: opcoesDeTom.map(x => variante(nome(x), acorde(tonica(x, 'maior', 55), 'maior'))) },
         notas: ns, contexto: [t], marca: [t.m, 'casa'],
@@ -304,7 +344,7 @@ function tomDoHino() {
 const TODAS12 = TONS.maior.map((_, pc) => pc);
 function nomes(pcs) {
   return {
-    itens: pcs.map(pc => `n${pc}`), semTom: true, fala: 'p.nome',
+    itens: pcs.map(pc => `n${pc}`), semTom: true, fala: 'p.nome', como: COMO.nota,
     opcoes: e => pcs.map(pc => {
       const [a, b] = [nota(TONS.maior[pc]), nota(TONS.menor[pc])];
       return op(`n${pc}`, cifra(a) === cifra(b) ? nomeDaNota(a, e) : `${nomeDaNota(b, e)} / ${nomeDaNota(a, e)}`);
@@ -315,6 +355,7 @@ function nomes(pcs) {
       return {
         resposta: item,
         som: [ev(0, 60, 1.3), ev(1.7, n.m, 1.7)], curto: [ev(0, 60, 1.3), ev(1.7, n.m, 1.7)], exemplo: [ev(0, n.m, 1.7)],
+        escrita: texto => { const x = lerNota(texto); return x == null ? undefined : `n${x}`; }, amostras: sonsDe(pcs.map(x => `n${x}`), id => [ev(0, 60 + +id.slice(1), 1.4)]),
         depois: pc ? seguidas([60, n.m], 0, 0.8, 1.2) : [ev(0, 60, 1.4)],
         notas: [n], contexto: [nota('C')], marca: [60, 'primeira'],
         titulo: e => nomeDaNota(n, e),
@@ -439,12 +480,13 @@ export const nomeDoCampo = (id, e) => { const { modo, t } = tonicaDoCampo(id); r
 export const acordesDoCampo = (id, e) => { const { modo, t } = tonicaDoCampo(id); return campo(t, modo).map(c => acordeCurto(c.notas[0], c.tipo, e)); };
 
 const MEUS_CAMPOS = {
-  id: 'meus-campos', titulo: 'Campos à sua escolha', modulo: 'Campos', pergunta: 'O que tocou depois da casa?', fala: 'tom.pergunta',
+  id: 'meus-campos', titulo: 'Campos à sua escolha', modulo: 'Campos', pergunta: 'O que tocou depois da casa?', fala: 'tom.pergunta', como: COMO.acorde,
   itens: CAMPOS.flatMap(c => ['a', 'n'].flatMap(tipo => [1, 2, 3, 4, 5, 6, 7].map(g => `${c}:${tipo}:${g}`))),
   opcoes: (e, q) => [1, 2, 3, 4, 5, 6, 7].map(g => op(`g${g}`, q ? q.opcoesDoCampo[g - 1](e) : `${g}º grau`)),
 
   // Passa por um campo de cada vez, com os sete sons embaralhados, antes de ir para o próximo.
-  sequencia(r, { campos, sons }) {
+  // No modo difícil os campos vêm misturados: em bloco, a primeira resposta entregaria o campo das outras.
+  sequencia(r, { campos, sons, dificil }) {
     const embaralhar = l => { const x = [...l]; for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
     const tipos = sons === 'notas' ? ['n'] : sons === 'acordes' ? ['a'] : ['a', 'n'];
     let fila = [], ultimo;
@@ -453,6 +495,17 @@ const MEUS_CAMPOS = {
         let ordem = embaralhar(campos);
         if (ordem.length > 1 && ordem[0] === ultimo) ordem = [...ordem.slice(1), ordem[0]];
         fila = ordem.flatMap(c => tipos.flatMap(t => embaralhar([1, 2, 3, 4, 5, 6, 7]).map(g => `${c}:${t}:${g}`)));
+        if (dificil && ordem.length > 1) {
+          const voltas = tipos.length * 7; // uma volta por todos os campos de cada vez
+          const porCampo = ordem.map((_, i) => embaralhar(fila.slice(i * voltas, (i + 1) * voltas)));
+          let fim = ultimo;
+          fila = Array.from({ length: voltas }, (_, v) => {
+            let o = embaralhar(porCampo.map(l => l[v]));
+            if (o[0].startsWith(`${fim}:`)) o = [...o.slice(1), o[0]];
+            fim = o.at(-1).split(':').slice(0, 2).join(':');
+            return o;
+          }).flat();
+        }
       }
       const item = fila.shift();
       const c = item.split(':').slice(0, 2).join(':');
@@ -478,7 +531,9 @@ const MEUS_CAMPOS = {
     const nomeCampo = e => nomeDoAcorde(t, modo, e);
     return {
       resposta: `g${g}`, tom: +pc, opcoesDoCampo: acordes ? cs.map(x => e => `${x.grau} · ${x.nome(e)}`) : esc.map((x, i) => e => `${i + 1} · ${nomeDaNota(x, e)}`),
-      aviso: e => `Campo de ${nomeCampo(e)}`, antes: novo ? [`tom.${cifra(t)}.${modo}`] : [],
+      aviso: e => `Campo de ${nomeCampo(e)}`, antes: novo ? [`tom.${cifra(t)}.${modo}`] : [], falaDoCampo: `tom.${cifra(t)}.${modo}`,
+      campoCerto: { pc: t.m % 12, tipo: modo }, escrita: acordes ? lerNoCampo(cs, k => `g${k}`) : lerNaEscala(esc, k => `g${k}`),
+      amostras: sonsDe([1, 2, 3, 4, 5, 6, 7].map(k => `g${k}`), id => { const k = +id.slice(1) - 1; return acordes ? juntas([cs[k].ms[0] - 12, ...cs[k].ms], 0, 1.8) : [ev(0, esc[k].m, 1.4)]; }),
       // Ao entrar em um campo, quatro acordes mostram o tom. Depois basta lembrar a casa.
       som: novo ? depoisDe(tocaCadencia(t, modo), FIM_CADENCIA + 0.3) : depoisDe(casa, 1.7),
       tela: depoisDe(casa, 1.7), repetir: alvo, curto: alvo,

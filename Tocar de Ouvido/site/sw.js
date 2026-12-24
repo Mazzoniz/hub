@@ -1,9 +1,9 @@
 // Guarda o site no aparelho para funcionar sem internet.
 // Ao publicar uma mudança, aumente a versão.
-const VERSAO = 'tdo-14';
+const VERSAO = 'tdo-15';
 const AMOSTRAS = [39, 42, 45, 48, 51, 54, 57, 60, 63, 66, 69, 72, 75, 78, 81, 84];
 const ARQUIVOS = ['./', 'estilo.css', 'manifest.webmanifest',
-  ...['app', 'som', 'sessao', 'progresso', 'licoes', 'teoria', 'falas', 'marca', 'teclado', 'hinos', 'pontos', 'coro', 'vozes', 'midi'].map(a => `js/${a}.js`),
+  ...['app', 'som', 'sessao', 'progresso', 'licoes', 'teoria', 'falas', 'marca', 'teclado', 'hinos', 'pontos', 'coro', 'vozes', 'midi', 'instrumentos', 'escrita', 'dicas'].map(a => `js/${a}.js`),
   'fontes/gabarito.woff2', 'fontes/atkinson.woff2', 'icones/icone-192.png',
   'audio/voz/indice.json', 'audio/voz/frases.mp3', 'audio/voz/notas.mp3', 'audio/voz/campo.mp3', 'audio/voz/hino.mp3', 'audio/voz/tom.mp3',
   ...AMOSTRAS.map(m => `audio/piano/${m}.mp3`),
@@ -15,5 +15,13 @@ self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('tdo-') && k !== VERSAO).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(caches.open(VERSAO).then(c => c.match(e.request, { ignoreSearch: true })).then(r => r || fetch(e.request)));
+  // Os sons dos instrumentos são grandes: cada um só é guardado quando a pessoa usa.
+  const guardar = new URL(e.request.url).pathname.includes('/audio/inst/');
+  e.respondWith(caches.open(VERSAO).then(async c => {
+    const r = await c.match(e.request, { ignoreSearch: true });
+    if (r) return r;
+    const novo = await fetch(e.request);
+    if (guardar && novo.status === 200) c.put(e.request, novo.clone());
+    return novo;
+  }));
 });
