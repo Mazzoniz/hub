@@ -260,3 +260,5 @@ details.ganhos[hidden] { display: none; }
 [aria-pressed=true].b { background: var(--certo); color: #0c2c20; }
 .acorde-agora { min-height: 2rem; margin: 8px 0 2px; }
 .ouvir.para.tocando::after { content: 'Toque para parar'; display: block; font: 400 .9rem Atkinson, system-ui, sans-serif; }
+/* A animação do erro balança o botão alguns pontos para fora: não deixa a página andar de lado. */
+main { overflow-x: clip; }
