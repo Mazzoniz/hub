@@ -24,6 +24,10 @@ export function acordar() {
 // Fora do teclado o som ao vivo dorme, para não atrapalhar o mãos livres com a tela apagada.
 export const dormir = () => { if (ctx?.state === 'running') ctx.suspend().catch(() => {}); };
 
+// Teclados abertos na tela: é para eles que vão as notas do teclado de verdade.
+const abertos = new Set();
+export const tocarDeFora = n => abertos.forEach(f => f(n));
+
 function soar(m, volume) {
   const { base, dados } = S.amostraDe(m);
   let b = prontos.get(base);
@@ -80,7 +84,7 @@ export function criarTeclado({ cfg, marca, legenda, aoFalhar, aoTocar }) {
 
   const presas = new Map(); // dedo ou tecla do computador -> { m, soltar }
   let vivo = true;
-  function apertar(id, m) {
+  function apertar(id, m, forca = 1) {
     if (presas.get(id)?.m === m) return;
     soltar(id);
     acordar();
@@ -88,7 +92,7 @@ export function criarTeclado({ cfg, marca, legenda, aoFalhar, aoTocar }) {
     presas.set(id, p);
     botao(m)?.classList.add('apertada');
     S.carregar().then(() => {
-      if (vivo && ctx) p.soltar = soar(m, cfg.volPiano);
+      if (vivo && ctx && forca) p.soltar = soar(m, cfg.volPiano * forca);
       if (presas.get(id) !== p) p.soltar();
     }).catch(() => aoFalhar?.());
   }
@@ -99,6 +103,12 @@ export function criarTeclado({ cfg, marca, legenda, aoFalhar, aoTocar }) {
     p.soltar();
     if (![...presas.values()].some(x => x.m === p.m)) botao(p.m)?.classList.remove('apertada');
   }
+  const deFora = ({ tipo, m, forca }) => {
+    if (tipo === 'sobe') return soltar(`midi${m}`);
+    apertar(`midi${m}`, m, cfg.midiSom ? 0.45 + 0.55 * forca : 0);
+    aoTocar?.(m);
+  };
+  abertos.add(deFora);
   const alvo = e => {
     const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('[data-m]');
     return b && teclas.contains(b) ? +b.dataset.m : null;
@@ -158,6 +168,6 @@ export function criarTeclado({ cfg, marca, legenda, aoFalhar, aoTocar }) {
       teclas.querySelectorAll('.soa').forEach(b => { if (!ms.includes(+b.dataset.m)) b.classList.remove('soa'); });
       ms.forEach(m => botao(m)?.classList.add('soa'));
     },
-    fechar() { tudo(); vivo = false; eventos.forEach(([n, f]) => removeEventListener(n, f)); },
+    fechar() { tudo(); vivo = false; abertos.delete(deFora); eventos.forEach(([n, f]) => removeEventListener(n, f)); },
   };
 }

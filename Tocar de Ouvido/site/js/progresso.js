@@ -1,5 +1,5 @@
 // Progresso salvo só no aparelho, com revisão espaçada dos pontos fracos.
-import { LICOES, licaoPorId, criarPergunta } from './licoes.js';
+import { LICOES, TODAS_AS_LICOES, CAMPOS, licaoPorId, criarPergunta } from './licoes.js';
 import { classificar } from './pontos.js';
 
 const CHAVE = 'tocar-de-ouvido';
@@ -9,7 +9,7 @@ export const META = { janela: 12, acertos: 10 };
 
 export const PADRAO = {
   tons: [0, 7, 5], estilo: 'nomes', perguntas: 10, minutos: 10, pensar: 5,
-  repetir: true, explicar: true, falarSempre: false, teclado: false, desafio: true, nomesTeclas: true, volPiano: 1, volVoz: 1,
+  repetir: true, explicar: true, falarSempre: false, teclado: false, desafio: true, nomesTeclas: true, midi: false, midiSom: true, campos: ['maior:0'], sons: 'acordes', volPiano: 1, volVoz: 1,
 };
 const novo = () => ({ v: 1, itens: {}, licoes: {}, dias: {}, rodadas: {}, telaApagada: null, cfg: { ...PADRAO } });
 
@@ -19,7 +19,7 @@ const num = (x, min, max, p) => (Number.isFinite(x) ? Math.min(max, Math.max(min
 export function conferir(bruto) {
   if (!bruto || typeof bruto !== 'object' || bruto.v !== 1) return null;
   const e = novo();
-  for (const l of LICOES) {
+  for (const l of TODAS_AS_LICOES) {
     const u = bruto.licoes?.[l.id];
     if (Array.isArray(u)) e.licoes[l.id] = u.slice(-META.janela).map(x => (x ? 1 : 0));
     for (const it of l.itens) {
@@ -28,7 +28,7 @@ export function conferir(bruto) {
       if (s) e.itens[k] = { n: num(s.n, 0, 1e6, 0), ok: num(s.ok, 0, 1e6, 0), caixa: Math.round(num(s.caixa, 0, 6, 0)), vence: num(s.vence, 0, 1e14, 0), ms: num(s.ms, 0, 1e6, 0) };
     }
   }
-  for (const k of ['geral', ...LICOES.map(l => l.id)]) {
+  for (const k of ['geral', ...TODAS_AS_LICOES.map(l => l.id)]) {
     const u = bruto.rodadas?.[k];
     const boas = Array.isArray(u) ? u.filter(x => [x?.p, x?.max, x?.d].every(Number.isFinite) && x.max > 0 && x.max <= 5000 && x.p >= 0 && x.p <= x.max && x.d >= 0 && x.d < 1e14) : [];
     if (boas.length) e.rodadas[k] = boas.reduce((l, { p, max, d }) => classificar(l, { p, max, d }), []);
@@ -39,13 +39,16 @@ export function conferir(bruto) {
   const c = bruto.cfg ?? {};
   const tons = Array.isArray(c.tons) ? [...new Set(c.tons.filter(t => Number.isInteger(t) && t >= 0 && t < 12))] : [];
   if (tons.length) e.cfg.tons = tons;
+  const campos = Array.isArray(c.campos) ? CAMPOS.filter(x => c.campos.includes(x)) : [];
+  if (campos.length) e.cfg.campos = campos;
+  if (['notas', 'os-dois'].includes(c.sons)) e.cfg.sons = c.sons;
   if (c.estilo === 'cifras') e.cfg.estilo = 'cifras';
   e.cfg.perguntas = num(c.perguntas, 5, 50, PADRAO.perguntas);
   e.cfg.minutos = num(c.minutos, 1, 20, PADRAO.minutos);
   e.cfg.pensar = num(c.pensar, 2, 20, PADRAO.pensar);
   e.cfg.volPiano = num(c.volPiano, 0.1, 1.3, 1);
   e.cfg.volVoz = num(c.volVoz, 0, 1.3, 1);
-  for (const k of ['repetir', 'explicar', 'falarSempre', 'teclado', 'desafio', 'nomesTeclas']) if (typeof c[k] === 'boolean') e.cfg[k] = c[k];
+  for (const k of ['repetir', 'explicar', 'falarSempre', 'teclado', 'desafio', 'nomesTeclas', 'midi', 'midiSom']) if (typeof c[k] === 'boolean') e.cfg[k] = c[k];
   if (['sim', 'nao'].includes(bruto.telaApagada)) e.telaApagada = bruto.telaApagada;
   return e;
 }
@@ -109,6 +112,8 @@ const chavesDe = l => l.itens.map(i => `${l.id}/${i}`);
 
 // Sequência de perguntas. Sem lição escolhida, alterna a lição atual com revisão, em blocos de 5.
 export function sequencia(r, licaoId, agora = Date.now()) {
+  const propria = licaoId && licaoPorId(licaoId).sequencia;
+  if (propria) return propria(r, estado.cfg);
   let n = 0, bloco, tom, ultima, repetidas = 0;
   return () => {
     if (n % 5 === 0) {

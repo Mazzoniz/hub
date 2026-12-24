@@ -88,11 +88,15 @@ export const CAMPO = [
   { grau: 'I', tipo: 'maior' }, { grau: 'ii', tipo: 'menor' }, { grau: 'iii', tipo: 'menor' }, { grau: 'IV', tipo: 'maior' },
   { grau: 'V', tipo: 'maior' }, { grau: 'vi', tipo: 'menor' }, { grau: 'vii°', tipo: 'diminuto' },
 ];
-export function campo(t) {
-  const e = escala(t, 'maior');
+const CAMPO_MENOR = [
+  { grau: 'i', tipo: 'menor' }, { grau: 'ii°', tipo: 'diminuto' }, { grau: 'III', tipo: 'maior' }, { grau: 'iv', tipo: 'menor' },
+  { grau: 'v', tipo: 'menor' }, { grau: 'VI', tipo: 'maior' }, { grau: 'VII', tipo: 'maior' },
+];
+export function campo(t, modo = 'maior') {
+  const e = escala(t, modo);
   const nota = i => oitavar(e[i % 7], Math.floor(i / 7));
   // Do V em diante o acorde desce uma oitava, para todos ficarem na mesma região.
-  return CAMPO.map((c, i) => ({ ...c, notas: [i, i + 2, i + 4].map(nota).map(n => oitavar(n, i >= 4 ? -1 : 0)) }));
+  return (modo === 'maior' ? CAMPO : CAMPO_MENOR).map((c, i) => ({ ...c, notas: [i, i + 2, i + 4].map(nota).map(n => oitavar(n, i >= 4 ? -1 : 0)) }));
 }
 // Com nomes, por extenso: "Sim" e "Mim" pareceriam palavras, não Si menor e Mi menor.
 export const acordeCurto = (raiz, tipo, estilo) => nomeDaNota(raiz, estilo) + (estilo === 'cifras'

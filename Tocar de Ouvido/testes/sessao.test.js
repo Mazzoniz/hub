@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { roteiro, marcaEm } from '../site/js/sessao.js';
 import * as P from '../site/js/progresso.js';
 import { sorteio, LICOES } from '../site/js/licoes.js';
+import { ler } from '../site/js/midi.js';
 import { misturarNota, renderizar, cabecalhoWav, SR } from '../site/js/som.js';
 
 const cfg = { minutos: 5, pensar: 5, repetir: true, explicar: true, falarSempre: false };
@@ -73,4 +74,20 @@ test('cópia de segurança estragada é recusada ou limpa', () => {
   assert.deepEqual(e.cfg.tons, P.PADRAO.tons);
   assert.equal(Object.keys(e.dias).length, 0);
   assert.equal(e.itens['igual/igual'].n, 0);
+});
+
+test('campos à escolha: sem encostar, o treino passa por todos os campos marcados', () => {
+  P.estado.cfg.campos = ['maior:0', 'maior:2', 'menor:4', 'menor:9'];
+  const x = roteiro(P.sequencia(sorteio(1), 'meus-campos'), { ...cfg, minutos: 1 }, () => 2);
+  assert.equal(x.perguntas.length, 28);
+  assert.equal(new Set(x.perguntas.map(q => q.item)).size, 28);
+  assert.equal(x.eventos.filter(e => e.id?.startsWith('tom.') && e.id !== 'tom.pergunta').length, 4);
+});
+
+test('teclado MIDI: entende tecla apertada, solta e ignora o resto', () => {
+  assert.deepEqual(ler([0x90, 60, 127]), { tipo: 'desce', m: 60, forca: 1 });
+  assert.equal(ler([0x93, 64, 0]).tipo, 'sobe');
+  assert.equal(ler([0x80, 60, 64]).tipo, 'sobe');
+  assert.equal(ler([0xfe]), null);
+  assert.equal(ler([0xb0, 64, 127]), null);
 });

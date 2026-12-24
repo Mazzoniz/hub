@@ -89,6 +89,9 @@ F['hino.tom'] = 'Em que tom as vozes estão cantando?';
 F['hino.depois'] = 'O trecho parou. Qual acorde vem depois?';
 for (const h of HINOS) F[`hino.${h.id}`] = `Você ouviu ${h.nome}.`;
 
+F['tom.pergunta'] = 'Primeiro toca a casa. Depois, descubra o que tocou.';
+for (const modo of ['maior', 'menor']) for (const l of LETRAS) F[`tom.${l}.${modo}`] = `Campo de ${nomeFalado(nota(l))} ${modo}.`;
+
 F['campo.pergunta'] = 'Qual acorde do campo harmônico você ouviu?';
 ['primeiro', 'segundo', 'terceiro', 'quarto', 'quinto', 'sexto', 'sétimo'].forEach((n, i) => { F[`campo.g${i + 1}`] = `É o ${n} grau.`; });
 [

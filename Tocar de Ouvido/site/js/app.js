@@ -1,5 +1,5 @@
 // Telas. Cada endereço (#inicio, #licao-graus-5, #maos...) desenha uma tela.
-import { LICOES, licaoPorId, criarPergunta, sorteio, duracao } from './licoes.js';
+import { LICOES, TODAS_AS_LICOES, CAMPOS, nomeDoCampo, acordesDoCampo, licaoPorId, criarPergunta, sorteio, duracao } from './licoes.js';
 import { nomeDaNota, nota, TONS, campo, acordeCurto } from './teoria.js';
 import { FALAS } from './falas.js';
 import { NOME } from './marca.js';
@@ -9,7 +9,8 @@ import { roteiro, marcaEm } from './sessao.js';
 import { HINOS, hinoInteiro } from './hinos.js';
 import { coral, tonicaDoCoro } from './coro.js';
 import * as Pontos from './pontos.js';
-import { criarTeclado, acordar, dormir, soando } from './teclado.js';
+import * as Midi from './midi.js';
+import { criarTeclado, tocarDeFora, acordar, dormir, soando } from './teclado.js';
 
 const tela = document.getElementById('tela');
 const $ = s => tela.querySelector(s);
@@ -32,6 +33,7 @@ function desenhar(html, escuro = false) {
   scrollTo(0, 0);
 }
 const barra = (volta, meio = '') => `<div class="barra"><button class="leve voltar" data-ir="${volta}">Voltar</button>${meio}</div>`;
+const telaDaLicao = id => (!id ? 'inicio' : id === 'meus-campos' ? 'campos' : `licao-${id}`);
 const ir = h => { if (location.hash === `#${h}`) rota(); else location.hash = h; };
 
 const dataCurta = d => new Date(d).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
@@ -77,6 +79,28 @@ const LEGENDA = { primeira: 'Tecla marcada: a primeira nota', casa: 'Tecla marca
 const novoTeclado = (marca, legenda, aoTocar) => criarTeclado({ cfg: cfg(), marca, legenda, aoTocar, aoFalhar: () => avisar('Não consegui carregar os sons. Confira a internet e toque de novo.') });
 const dicaPc = () => (matchMedia('(hover: hover)').matches ? '<p class="suave">No computador, toque também pelas letras: A é o Dó central, W é a tecla preta seguinte, S é o Ré, e assim por diante.</p>' : '');
 
+// ---------- teclado de verdade ----------
+const caixaMidi = () => `<div class="midi"><button class="b largo" id="midi">Conectar um teclado (MIDI)</button><p class="suave" id="midi-estado" role="status"></p>${liga('midiSom', 'O som do teclado conectado sai pelo site')}</div>`;
+function pintarMidi() {
+  const e = $('#midi-estado');
+  if (!e) return;
+  const n = Midi.nomes();
+  e.textContent = n.length ? `Conectado: ${n.join(', ')}` : cfg().midi ? 'Nenhum teclado encontrado. Ligue o cabo e ligue o teclado: ele aparece sozinho.' : 'Para teclados com saída USB ou Bluetooth.';
+  $('#midi').hidden = n.length > 0;
+}
+function ligarMidi() {
+  pintarMidi();
+  $('#midi').addEventListener('click', async () => {
+    if (!Midi.existe()) return avisar('Este navegador não aceita teclado MIDI. Use o Chrome no computador ou no Android. No iPhone não funciona.');
+    try { cfg().midi = true; await Midi.conectar(); P.salvar(); } catch {
+      cfg().midi = false;
+      avisar(window.claude ? 'Aqui dentro a conexão é bloqueada. Abra o Near pelo endereço próprio dele.' : 'O navegador não liberou o teclado. Permita o acesso a MIDI e tente de novo.');
+    }
+    pintarMidi();
+  });
+}
+Midi.quando(n => { if (n.tipo === 'desce') S.destravar(); tocarDeFora(n); }, pintarMidi);
+
 // ---------- início ----------
 const BRANCAS = [60, 62, 64, 65, 67, 69, 71]; // de cima para baixo no teclado em pé
 function inicio() {
@@ -85,7 +109,7 @@ function inicio() {
     <div class="barra"><nav><button class="leve" data-ir="progresso">Progresso</button><button class="leve" data-ir="opcoes">Ajustes</button><button class="leve" data-ir="ajuda">Ajuda</button></nav></div>
     <div class="abre"><h1>${NOME}</h1><p>Treine o ouvido para tocar teclado.</p></div>
     <button class="b forte largo" data-ir="treino">Treinar agora<small>${agora.titulo}</small></button>
-    <div class="tres"><button class="b" data-ir="hinos">Hinos</button><button class="b" data-ir="maos">Mãos livres</button><button class="b" data-ir="teclado">Teclado</button></div>
+    <div class="dupla quatro"><button class="b" data-ir="campos">Campos</button><button class="b" data-ir="hinos">Hinos</button><button class="b" data-ir="maos">Mãos livres</button><button class="b" data-ir="teclado">Teclado</button></div>
     <h2>Lições</h2>
     ${[...new Set(LICOES.map(l => l.modulo))].map(m => {
       const ls = LICOES.filter(l => l.modulo === m);
@@ -206,7 +230,7 @@ function animar(botao, certo) {
 function treino(id, revelar) {
   const total = cfg().perguntas;
   const proxima = P.sequencia(novoSorteio(), id);
-  const volta = id ? `licao-${id}` : 'inicio';
+  const volta = telaDaLicao(id);
   let k = 0, certas = 0, comecou = 0;
   const erros = new Map();
   let vivoT = null, aoTocar = null, achadas = 0, desafios = 0;
@@ -217,7 +241,7 @@ function treino(id, revelar) {
   function porTeclado(q) {
     guardarTeclado();
     const fixo = licaoPorId(q.licao).teclado; // achar a nota faz parte da pergunta
-    const ver = fixo || cfg().teclado;
+    const ver = fixo || cfg().teclado || Midi.conectado();
     document.body.classList.toggle('com-teclado', ver);
     $('#usar').hidden = !!fixo;
     $('#usar').textContent = ver ? 'Esconder teclado' : 'Teclado';
@@ -242,7 +266,7 @@ function treino(id, revelar) {
     k++;
     usou = {};
     desenhar(`${barra(volta, `<div class="trilho" role="progressbar" aria-label="Andamento" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${k - 1}"><i style="width:${(k - 1) / total * 100}%"></i></div><span class="suave">${k} de ${total}</span>${revelar ? '' : `<b class="placar" id="placar">${pontos} pts</b>`}`)}
-      <div class="pergunta"><h1>${l.pergunta}</h1></div>
+      <div class="pergunta"><h1>${l.pergunta}</h1>${q.aviso ? `<p class="suave">${q.aviso(cfg().estilo)}</p>` : ''}</div>
       <button class="ouvir${q.trechos ? ' para' : ''}" id="ouvir">Ouvir de novo</button>
       <div class="atalhos partes" id="partes">${q.partes ? '<button class="b" data-parte="separado">Nota por nota</button>' : ''}${q.repetir ? '<button class="b" id="com-casa">Com a casa antes</button>' : ''}${(q.trechos ?? []).map(([nome], i) => `<button class="b" data-trecho="${i}">${nome}</button>`).join('')}<button class="b" id="usar"></button></div>
       <div id="lugar"></div>
@@ -393,7 +417,8 @@ function treino(id, revelar) {
     S.calar();
     const lista = [...erros].sort((a, b) => b[1] - a[1]).slice(0, 4);
     const feita = id && P.dominada(id);
-    const seguinte = id && LICOES[LICOES.findIndex(l => l.id === id) + 1];
+    const posicao = LICOES.findIndex(l => l.id === id);
+    const seguinte = posicao >= 0 && LICOES[posicao + 1];
     const lugar = maximo ? P.guardarRodada(id, pontos, maximo) : -1;
     desenhar(`${barra(volta)}${maximo ? `<div class="total"><b>${pontos}</b><span>de ${maximo} pontos<small>${Pontos.faixa(pontos, maximo)}</small></span></div>` : ''}<h1>${certas} de ${total} reconhecidas</h1>
       ${desafios ? `<p>No desafio, você achou ${achadas} de ${desafios} notas no teclado.</p>` : ''}
@@ -423,7 +448,7 @@ function falhou() {
 function tecladoLivre() {
   desenhar(`${barra('inicio')}<h1>Teclado</h1>
     <p>Toque com um ou mais dedos. Tente achar o começo de uma música que você sabe de cabeça.</p>
-    <div id="lugar"></div>${liga('nomesTeclas', 'Mostrar o nome das notas')}${dicaPc()}
+    <div id="lugar"></div>${liga('nomesTeclas', 'Mostrar o nome das notas')}${caixaMidi()}${dicaPc()}
     <div class="pilha"><button class="b forte" data-ir="treino">Treinar agora</button></div>`, true);
   document.body.classList.add('com-teclado');
   acordar();
@@ -431,6 +456,7 @@ function tecladoLivre() {
   $('#lugar').append(t.el);
   t.centrar(67);
   ligarCampos();
+  ligarMidi();
   $('[name=nomesTeclas]').addEventListener('change', t.nomes);
   S.carregar().catch(() => {});
   sair = () => { t.fechar(); S.calar(); };
@@ -455,19 +481,54 @@ function ligarCampos() {
       if (!m.length) { i.checked = true; return avisar('Deixe pelo menos um tom marcado.'); }
       c.tons = m;
     } else if (i.type === 'checkbox') c[i.name] = i.checked;
-    else c[i.name] = i.name === 'estilo' ? i.value : +i.value;
+    else c[i.name] = ['estilo', 'sons'].includes(i.name) ? i.value : +i.value;
     P.salvar();
   }));
 }
 
 // ---------- mãos livres ----------
+// Escolha dos campos: até 14, sete maiores e sete menores. O treino passa por cada um.
+function campos() {
+  const marcar = modo => `<div class="linha-campos" role="group" aria-label="Campos de tom ${modo}"><p>${modo === 'maior' ? 'Maiores' : 'Menores'}</p>${CAMPOS.filter(c => c.startsWith(modo)).map(c => `<button class="b" data-campo-id="${c}" aria-label="${nomeDoCampo(c, 'nomes')}">${nomeDoCampo(c, cfg().estilo).split(' ')[0]}</button>`).join('')}</div>`;
+  desenhar(`${barra('inicio')}
+    <h1>Escolha os campos</h1><p>O Near passa por cada campo marcado. Você descobre o que tocou, e a voz diz a resposta.</p>
+    ${marcar('maior')}${marcar('menor')}
+    <div class="dupla"><button class="b" id="todos">Marcar os 14</button><button class="b" id="limpar">Deixar só um</button></div>
+    ${escolhas('sons', 'O que vai tocar', [['acordes', 'Acordes'], ['notas', 'Notas'], ['os-dois', 'Os dois']], cfg().sons)}
+    <p class="suave" id="resumo" role="status"></p>
+    <button class="b forte largo" id="comecar">Começar sem encostar</button>
+    <button class="b largo" data-ir="treino-meus-campos">Responder na tela</button>
+    <details class="mais"><summary>Acordes de cada campo</summary><ul class="linhas" id="lista-campos"></ul></details>
+    <details class="mais"><summary>Tempo e voz</summary>${camposMaos()}${volumes()}</details>`);
+  ligarCampos();
+  S.carregar().catch(() => {});
+  const pintar = () => {
+    const c = cfg();
+    $$('[data-campo-id]').forEach(b => b.setAttribute('aria-pressed', c.campos.includes(b.dataset.campoId)));
+    const sons = c.campos.length * (c.sons === 'os-dois' ? 14 : 7);
+    $('#resumo').textContent = `${c.campos.length} ${c.campos.length > 1 ? 'campos' : 'campo'}, ${sons} sons para passar por ${c.campos.length > 1 ? 'todos' : 'ele'}.`;
+    $('#lista-campos').innerHTML = c.campos.map(x => `<li><span><b>${nomeDoCampo(x, c.estilo)}</b><br>${acordesDoCampo(x, c.estilo).join(', ')}</span></li>`).join('');
+  };
+  const mudar = lista => { cfg().campos = CAMPOS.filter(c => lista.includes(c)); P.salvar(); pintar(); };
+  $$('[data-campo-id]').forEach(b => b.addEventListener('click', () => {
+    const atuais = cfg().campos, c = b.dataset.campoId;
+    if (atuais.length === 1 && atuais[0] === c) return avisar('Deixe pelo menos um campo marcado.');
+    mudar(atuais.includes(c) ? atuais.filter(x => x !== c) : [...atuais, c]);
+  }));
+  $('#todos').addEventListener('click', () => mudar(CAMPOS));
+  $('#limpar').addEventListener('click', () => mudar([cfg().campos[0]]));
+  $$('input[name=sons]').forEach(i => i.addEventListener('change', pintar));
+  $('#comecar').addEventListener('click', () => player('meus-campos'));
+  pintar();
+}
+
 function maos(id) {
   const l = id && licaoPorId(id);
-  desenhar(`${barra(l ? `licao-${id}` : 'inicio')}
+  desenhar(`${barra(telaDaLicao(id))}
     <h1>Mãos livres</h1>
     <p>O site monta um áudio só, com o som, a pausa para pensar e a resposta falada. Você aperta uma vez, larga o celular e escuta.</p>
     <p class="suave">${l ? `Lição: ${l.titulo}` : `Lição atual (${P.atual().titulo}) com revisão do que já viu`}</p>
-    <div class="pilha"><button class="b forte" id="comecar">Começar</button></div>
+    <div class="pilha"><button class="b forte" id="comecar">Começar</button>${id ? '' : '<button class="b" data-ir="campos">Escolher os campos</button>'}</div>
     ${camposMaos()}${volumes()}
     <div class="nota"><p><b>Com a tela apagada</b></p><p>${{
       sim: 'Neste aparelho o treino já continuou com a tela apagada.',
@@ -481,7 +542,7 @@ function maos(id) {
 const relogio = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 async function player(id) {
-  const volta = id ? `licao-${id}` : 'inicio';
+  const volta = telaDaLicao(id);
   let vivo = true;
   const soltar = [];
   sair(); sair = () => { vivo = false; S.calar(); soltar.forEach(f => f()); };
@@ -530,8 +591,8 @@ async function player(id) {
     else {
       const q = x.perguntas[m.i];
       const l = licaoPorId(q.licao);
-      if (m.fase === 'ouca') f.innerHTML = `<p class="suave">Som ${m.i + 1} de ${x.perguntas.length}</p><h1>Ouça</h1><p>${l.pergunta}</p>`;
-      if (m.fase === 'pense') f.innerHTML = `<p class="suave">${l.pergunta}</p><div class="conta">${Math.ceil(x.marcas[k + 1].t - t)}</div><p>Pense, cante ou ache no teclado</p>`;
+      if (m.fase === 'ouca') f.innerHTML = `<p class="suave">Som ${m.i + 1} de ${x.perguntas.length}</p><h1>${q.aviso ? q.aviso(cfg().estilo) : 'Ouça'}</h1><p>${l.pergunta}</p>`;
+      if (m.fase === 'pense') f.innerHTML = `<p class="suave">${q.aviso ? q.aviso(cfg().estilo) : l.pergunta}</p><div class="conta">${Math.ceil(x.marcas[k + 1].t - t)}</div><p>Pense, cante ou ache no teclado</p>`;
       if (m.fase === 'resposta') f.innerHTML = `<h1>${q.titulo(cfg().estilo)}</h1><p>${q.detalhe(cfg().estilo)}</p>${piano(q.notas, q.contexto)}`;
       if ('mediaSession' in navigator && m.fase === 'ouca') navigator.mediaSession.metadata = new MediaMetadata({
         title: `Som ${m.i + 1} de ${x.perguntas.length}`, artist: l.titulo, album: NOME,
@@ -654,10 +715,12 @@ function opcoes() {
     <div class="escolhas"><button class="b" data-tons="0">Só ${nn(nota('C'))}</button><button class="b" data-tons="0,7,5">Três fáceis</button><button class="b" data-tons="${TONS.maior.map((_, i) => i)}">Todos os 12</button></div>
     ${escolhas('estilo', 'Nome das notas', [['nomes', 'Dó, Ré, Mi'], ['cifras', 'C, D, E']], cfg().estilo)}
     ${liga('teclado', 'Mostrar o teclado durante o treino')}${liga('desafio', 'Desafio: achar a nota no teclado depois de responder')}${liga('nomesTeclas', 'Nome das notas nas teclas')}
+    ${caixaMidi()}
     ${escolhas('perguntas', 'Perguntas por treino', [5, 10, 20, 30].map(n => [n, n]), cfg().perguntas)}
     ${volumes()}<button class="b" id="provar">Testar o volume</button>
     <h2>Mãos livres</h2>${camposMaos()}`);
   ligarCampos();
+  ligarMidi();
   $$('[name=estilo]').forEach(i => i.addEventListener('change', opcoes));
   $$('[data-tons]').forEach(b => b.addEventListener('click', () => { cfg().tons = b.dataset.tons.split(',').map(Number); P.salvar(); opcoes(); }));
   $('#provar').addEventListener('click', e => { const q = criarPergunta('maior-menor', sorteio(2), { tons: [0], item: 'maior:0' });
@@ -670,6 +733,8 @@ function ajuda() {
     <h2>Como treinar</h2>
     <p>Dez minutos por dia rendem mais do que uma hora no domingo. Tente cantar a resposta antes de conferir, mesmo baixinho, e depois procure a nota no teclado. Se não tiver um por perto, use o da tela.</p>
     <p>Nenhum exercício sozinho ensina a tocar de ouvido. Junte o treino com músicas simples que você já conhece de cabeça.</p>
+    <h2>Teclado de verdade</h2>
+    <p>Ligue o teclado por USB ou Bluetooth e toque em “Conectar um teclado (MIDI)”, na tela Teclado. Funciona no Chrome, Edge e Firefox do computador e no Chrome do Android. O iPhone e o Safari não permitem.</p>
     <h2>Pontos</h2>
     <p>${COMO_PONTUA} Se marcar “Foi no chute”, a pergunta vale só 2. O ranking guarda as suas cinco melhores rodadas de cada lição, só neste aparelho.</p>
     <h2>Guardar na tela do celular</h2>
@@ -688,18 +753,19 @@ function ajuda() {
 }
 
 // ---------- caminhos ----------
-const existe = id => !id || LICOES.some(l => l.id === id);
+const existe = id => !id || TODAS_AS_LICOES.some(l => l.id === id);
 function rota() {
   sair(); sair = () => S.calar();
   dormir();
   document.body.classList.remove('com-teclado');
   const h = location.hash.slice(1);
   const [, nome, id] = h.match(/^(\w+)-?(.*)$/) ?? [];
-  const telas = { licao, treino: i => treino(i, false), revelar: i => treino(i, true), maos, progresso, opcoes, ajuda, hinos, teclado: tecladoLivre };
-  if (!telas[nome] || !existe(id) || (nome === 'licao' && !id)) inicio(); else telas[nome](id || undefined);
+  const telas = { licao, treino: i => treino(i, false), revelar: i => treino(i, true), maos: i => (i === 'meus-campos' ? campos() : maos(i)), progresso, opcoes, ajuda, hinos, campos, teclado: tecladoLivre };
+  if (!telas[nome] || !existe(id) || (nome === 'licao' && (!id || id === 'meus-campos'))) inicio(); else telas[nome](id || undefined);
 }
 
 P.abrir();
+if (cfg().midi && Midi.existe()) Midi.conectar().catch(() => {});
 document.addEventListener('click', e => {
   S.destravar();
   const b = e.target.closest('[data-ir]');

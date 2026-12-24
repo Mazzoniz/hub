@@ -105,7 +105,7 @@ export function carregar(aoAndar) {
     const Ctx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     const ctx = new Ctx(1, 1, SR);
     let feitos = 0;
-    const total = AMOSTRAS.length + 4;
+    const total = AMOSTRAS.length + 5;
     const abrir = async url => {
       const r = await fetch(url);
       if (!r.ok) throw new Error(url);
@@ -114,13 +114,13 @@ export function carregar(aoAndar) {
       ouvintes.forEach(f => f(++feitos / total));
       return paraInt16(b);
     };
-    const [indice, frases, notas, campo, hino] = await Promise.all([
+    const [indice, frases, notas, campo, hino, tom] = await Promise.all([
       fetch('audio/voz/indice.json').then(r => r.json()),
-      abrir('audio/voz/frases.mp3'), abrir('audio/voz/notas.mp3'), abrir('audio/voz/campo.mp3'), abrir('audio/voz/hino.mp3'),
+      abrir('audio/voz/frases.mp3'), abrir('audio/voz/notas.mp3'), abrir('audio/voz/campo.mp3'), abrir('audio/voz/hino.mp3'), abrir('audio/voz/tom.mp3'),
       ...AMOSTRAS.map(async m => banco.piano.set(m, await abrir(`audio/piano/${m}.mp3`))),
     ]);
     banco.indice = indice;
-    banco.voz = { frases, notas, campo, hino };
+    banco.voz = { frases, notas, campo, hino, tom };
   })().catch(e => { carregando = null; throw e; });
   return carregando.finally(() => ouvintes.delete(aoAndar));
 }

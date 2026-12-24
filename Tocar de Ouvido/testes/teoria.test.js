@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from '../site/js/teoria.js';
-import { LICOES, criarPergunta, sorteio, duracao } from '../site/js/licoes.js';
+import { LICOES, CAMPOS, licaoPorId, criarPergunta, sorteio, duracao } from '../site/js/licoes.js';
 import { soando } from '../site/js/teclado.js';
 import { HINOS, PARTES, hinoInteiro } from '../site/js/hinos.js';
 import { coral, tonicaDoCoro, inicioDoFinal } from '../site/js/coro.js';
@@ -188,4 +188,40 @@ test('tom do hino: quatro opções diferentes, com a certa entre elas', () => {
     assert.equal(new Set(q.opcoesDeTom).size, 4);
     assert.ok(q.opcoesDeTom.includes(q.tom) && q.resposta === `t${q.tom}`);
   }
+});
+
+test('campos à escolha: os 14 campos têm os acordes certos, com fala para tudo', () => {
+  const nomes = (t, modo) => T.campo(T.nota(t), modo).map(c => T.cifra(c.notas[0]) + { maior: '', menor: 'm', diminuto: '°' }[c.tipo]).join(' ');
+  assert.equal(nomes('G', 'maior'), 'G Am Bm C D Em F#°');
+  assert.equal(nomes('A', 'menor'), 'Am B° C Dm Em F G');
+  assert.equal(nomes('D', 'menor'), 'Dm E° F Gm Am Bb C');
+  assert.equal(nomes('B', 'menor'), 'Bm C#° D Em F#m G A');
+  assert.equal(CAMPOS.length, 14);
+  const l = licaoPorId('meus-campos');
+  const tercas = { maior: [4, 7], menor: [3, 7], diminuto: [3, 6] };
+  for (const item of l.itens) for (const novo of [true, false]) {
+    const q = criarPergunta(l.id, sorteio(1), { item, novo });
+    for (const f of [l.fala, ...q.antes, ...q.falas]) assert.ok(FALAS[f], `sem fala: ${f}`);
+    for (const e of [...q.som, ...q.tela, ...q.curto, ...q.depois]) assert.ok(e.m >= 40 && e.m <= 86, `${item} ${e.m}`);
+    for (const n of q.notas) assert.ok(coerente(n) && n.m >= 48 && n.m <= 84, item);
+    assert.equal(new Set(l.opcoes('nomes', q).map(o => o.rotulo)).size, 7);
+    if (item.includes(':a:')) {
+      const [a, b, c] = q.notas.map(n => n.m);
+      assert.deepEqual([b - a, c - a], tercas[q.falas[0].split('.')[3]], item);
+    }
+  }
+});
+
+test('campos à escolha: passa por todos os sons de um campo antes do próximo', () => {
+  const campos = ['maior:0', 'menor:9', 'maior:7'];
+  const proxima = licaoPorId('meus-campos').sequencia(sorteio(2), { campos, sons: 'acordes' });
+  assert.equal(proxima.passada, 21);
+  const itens = Array.from({ length: 42 }, () => proxima());
+  for (let k = 0; k < 42; k += 7) {
+    const bloco = itens.slice(k, k + 7);
+    assert.equal(new Set(bloco.map(q => q.item)).size, 7);
+    assert.equal(new Set(bloco.map(q => q.item.split(':').slice(0, 2).join(':'))).size, 1);
+    assert.deepEqual(bloco.map(q => q.antes.length), [1, 0, 0, 0, 0, 0, 0]);
+  }
+  assert.equal(new Set(itens.slice(0, 21).map(q => q.item)).size, 21);
 });

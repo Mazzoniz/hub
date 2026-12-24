@@ -430,14 +430,83 @@ export const LICOES = [
     ...nomes(TODAS12) },
 ];
 
-export const licaoPorId = id => LICOES.find(l => l.id === id);
+// ---------- campos à escolha ----------
+// Os 14 campos das teclas brancas: sete maiores e sete menores.
+const BRANCAS = [0, 2, 4, 5, 7, 9, 11];
+export const CAMPOS = ['maior', 'menor'].flatMap(modo => BRANCAS.map(pc => `${modo}:${pc}`));
+export const tonicaDoCampo = id => { const [modo, pc] = id.split(':'); return { modo, t: tonica(+pc, modo, 57) }; };
+export const nomeDoCampo = (id, e) => { const { modo, t } = tonicaDoCampo(id); return nomeDoAcorde(t, modo, e); };
+export const acordesDoCampo = (id, e) => { const { modo, t } = tonicaDoCampo(id); return campo(t, modo).map(c => acordeCurto(c.notas[0], c.tipo, e)); };
 
-export function criarPergunta(licaoId, r, { tons = [0], item, evitar } = {}) {
+const MEUS_CAMPOS = {
+  id: 'meus-campos', titulo: 'Campos à sua escolha', modulo: 'Campos', pergunta: 'O que tocou depois da casa?', fala: 'tom.pergunta',
+  itens: CAMPOS.flatMap(c => ['a', 'n'].flatMap(tipo => [1, 2, 3, 4, 5, 6, 7].map(g => `${c}:${tipo}:${g}`))),
+  opcoes: (e, q) => [1, 2, 3, 4, 5, 6, 7].map(g => op(`g${g}`, q ? q.opcoesDoCampo[g - 1](e) : `${g}º grau`)),
+
+  // Passa por um campo de cada vez, com os sete sons embaralhados, antes de ir para o próximo.
+  sequencia(r, { campos, sons }) {
+    const embaralhar = l => { const x = [...l]; for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
+    const tipos = sons === 'notas' ? ['n'] : sons === 'acordes' ? ['a'] : ['a', 'n'];
+    let fila = [], ultimo;
+    const proxima = () => {
+      if (!fila.length) {
+        let ordem = embaralhar(campos);
+        if (ordem.length > 1 && ordem[0] === ultimo) ordem = [...ordem.slice(1), ordem[0]];
+        fila = ordem.flatMap(c => tipos.flatMap(t => embaralhar([1, 2, 3, 4, 5, 6, 7]).map(g => `${c}:${t}:${g}`)));
+      }
+      const item = fila.shift();
+      const c = item.split(':').slice(0, 2).join(':');
+      const q = criarPergunta('meus-campos', r, { item, novo: c !== ultimo });
+      ultimo = c;
+      return q;
+    };
+    proxima.passada = campos.length * tipos.length * 7;
+    return proxima;
+  },
+
+  gerar(r, item, _pc, { novo = true } = {}) {
+    const [modo, pc, tipo, grau] = item.split(':');
+    const g = +grau;
+    const t = tonica(+pc, modo, 57);
+    const cs = campo(t, modo).map(c => ({ ...c, ms: c.notas.map(n => n.m), nome: e => acordeCurto(c.notas[0], c.tipo, e) }));
+    const esc = escala(t, modo);
+    const c = cs[g - 1], n = esc[g - 1];
+    const acordes = tipo === 'a';
+    const alvo = acordes ? juntas([c.ms[0] - 12, ...c.ms], 0, 2.2) : [ev(0, n.m, 1.8)];
+    const casa = juntas([cs[0].ms[0] - 12, ...cs[0].ms], 0, 1.2, 0.6);
+    const depoisDe = (antes, pausa) => [...antes, ...alvo.map(x => ({ ...x, t: x.t + pausa }))];
+    const nomeCampo = e => nomeDoAcorde(t, modo, e);
+    return {
+      resposta: `g${g}`, tom: +pc, opcoesDoCampo: acordes ? cs.map(x => e => `${x.grau} · ${x.nome(e)}`) : esc.map((x, i) => e => `${i + 1} · ${nomeDaNota(x, e)}`),
+      aviso: e => `Campo de ${nomeCampo(e)}`, antes: novo ? [`tom.${cifra(t)}.${modo}`] : [],
+      // Ao entrar em um campo, quatro acordes mostram o tom. Depois basta lembrar a casa.
+      som: novo ? depoisDe(tocaCadencia(t, modo), FIM_CADENCIA + 0.3) : depoisDe(casa, 1.7),
+      tela: depoisDe(casa, 1.7), repetir: alvo, curto: alvo,
+      breve: acordes ? juntas(c.ms, 0, 2.2) : alvo,
+      depois: acordes ? juntas(c.ms, 0, 1.8) : [ev(0, n.m, 1), ev(1.1, t.m, 1.4)],
+      rever: acordes ? 'Ouvir o acorde de novo' : 'Ouvir a nota e a casa',
+      partes: acordes ? partes(c.ms) : null,
+      comparar: acordes ? { titulo: 'Os sete acordes do campo', lista: cs.map(x => ({ rotulo: x.grau, nome: x.nome, ms: x.ms })) }
+        : { titulo: 'As sete notas do campo', lista: esc.map((x, i) => ({ rotulo: `${i + 1}`, nome: e => nomeDaNota(x, e), ms: [x.m] })) },
+      notas: acordes ? c.notas : [n], contexto: [t], marca: [t.m, 'casa'],
+      alvos: acordes ? graveAguda(c.ms) : null,
+      titulo: e => (acordes ? `${c.grau} · ${c.nome(e)}` : `${g} · ${nomeDaNota(n, e)}`),
+      detalhe: e => `Campo de ${nomeCampo(e)}${acordes ? `. Notas: ${c.notas.map(x => nomeDaNota(x, e)).join(' ')}` : ''}`,
+      falas: acordes ? [`campo.ac.${cifra(c.notas[0])}.${c.tipo}`, `campo.g${g}`] : [`nota.${cifra(n)}`, `g.${g}`],
+    };
+  },
+};
+
+// Todas as lições, inclusive a que não faz parte da trilha.
+export const TODAS_AS_LICOES = [...LICOES, MEUS_CAMPOS];
+export const licaoPorId = id => TODAS_AS_LICOES.find(l => l.id === id);
+
+export function criarPergunta(licaoId, r, { tons = [0], item, evitar, ...resto } = {}) {
   const licao = licaoPorId(licaoId);
   const it = item ?? r.de(licao.itens);
   const pcs = tons.length > 1 && evitar != null ? tons.filter(t => t !== evitar) : tons;
   const pc = r.de(pcs);
-  const q = { licao: licaoId, item: it, tom: pc, chave: `${licaoId}/${it}`, ...licao.gerar(r, it, pc) };
+  const q = { licao: licaoId, item: it, tom: pc, chave: `${licaoId}/${it}`, ...licao.gerar(r, it, pc, resto) };
   if (q.alvos) q.desafio = r.de(q.alvos);
   return q;
 }

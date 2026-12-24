@@ -7,6 +7,8 @@ Site de treino de ouvido para teclado, para quem começa do zero. Funciona em iP
 - `site/`: o site inteiro, sem etapa de montagem. Precisa de um servidor (não abre com dois cliques): `npx http-server site`
 - `site/js/teoria.js`: notas, intervalos, escalas e acordes nos 12 tons
 - `site/js/licoes.js`: as 21 lições, o sorteio das perguntas e o desafio (`alvos`: a nota que a pessoa procura no teclado depois de responder)
+- Tela `#campos`: até 14 campos harmônicos (sete maiores, sete menores), com acordes ou notas. É a lição `meus-campos`, fora da trilha, com sequência própria: um campo de cada vez
+- `site/js/midi.js`: teclado de verdade por USB ou Bluetooth. Não existe no iPhone nem no Safari
 - `site/js/coro.js` e `vozes.js`: hinos a quatro vozes, sem instrumento (`ferramentas/gerar-coro.py` prepara partituras e sons). Vozes da FluidR3, CC BY 3.0: o crédito na Ajuda é obrigatório
 - `site/js/pontos.js`: pontos de cada tentativa e ranking das cinco melhores rodadas (só no aparelho)
 - `site/js/hinos.js`: seis hinos em domínio público (só melodia e acordes, sem letra), usados nas lições `hino-qual` e `hino-depois`

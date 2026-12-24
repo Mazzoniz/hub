@@ -262,3 +262,11 @@ details.ganhos[hidden] { display: none; }
 .ouvir.para.tocando::after { content: 'Toque para parar'; display: block; font: 400 .9rem Atkinson, system-ui, sans-serif; }
 /* A animação do erro balança o botão alguns pontos para fora: não deixa a página andar de lado. */
 main { overflow-x: clip; }
+
+/* ---- campos à escolha ---- */
+.quatro { margin-top: 10px; }
+.linha-campos { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 12px 0; }
+.linha-campos p { grid-column: 1 / -1; margin: 0; font-weight: 700; }
+.linha-campos .b { padding: 6px 0; min-height: 52px; }
+.midi { margin: 14px 0; }
+.midi #midi[hidden] { display: none; }

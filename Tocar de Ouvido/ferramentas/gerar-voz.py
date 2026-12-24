@@ -1,7 +1,7 @@
 """Grava as falas do site com o Kokoro (Apache 2.0, uso comercial livre).
 
 Uso: python gerar-voz.py PASTA_DO_MODELO [voz] [pacote]
-Com o nome de um pacote (frases, notas, campo ou hino), regrava só ele.
+Com o nome de um pacote (frases, notas, campo, hino ou tom), regrava só ele.
 A pasta precisa ter kokoro-v1.0.onnx e voices-v1.0.bin, de
 https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
 Precisa de: pip install kokoro-onnx soundfile, mais node e ffmpeg.
@@ -24,7 +24,7 @@ k = Kokoro(str(modelo / "kokoro-v1.0.onnx"), str(modelo / "voices-v1.0.bin"))
 
 def pacote(chave):
     raiz = chave.split(".")[0]
-    if raiz in ("campo", "hino"): return raiz
+    if raiz in ("campo", "hino", "tom"): return raiz
     return "notas" if raiz in ("nota", "n1", "n2", "baixo", "ac") else "frases"
 
 def fim_da_voz(a):
