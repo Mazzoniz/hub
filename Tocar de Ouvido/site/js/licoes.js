@@ -1,0 +1,288 @@
+// Lições e gerador de perguntas. Tudo sai daqui como dados: quem toca e quem desenha são outros módulos.
+import {
+  INTERVALOS, tonica, escala, acorde, intervalo, cadencia, transpor, nota, cifra,
+  nomeDaNota, nomeDoAcorde, TONS,
+} from './teoria.js';
+
+// Sorteio com semente: a mesma semente gera sempre a mesma sessão.
+export function sorteio(semente) {
+  let s = semente >>> 0;
+  const r = () => {
+    s = (s + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  r.de = lista => lista[Math.floor(r() * lista.length)];
+  r.entre = (a, b) => a + Math.floor(r() * (b - a + 1));
+  return r;
+}
+
+const ev = (t, m, dur, vel = 1) => ({ t, m, dur, vel });
+const seguidas = (ms, t = 0, passo = 0.9, dur = 1) => ms.map((m, i) => ev(t + i * passo, m, dur));
+const juntas = (ms, t = 0, dur = 2, vel = 1) => ms.map(m => ev(t, m, dur, vel));
+const tocaCadencia = (ton, modo) => cadencia(ton, modo).flatMap((a, i) => juntas(a, i * 0.62, i === 3 ? 1.1 : 0.6, 0.62));
+const FIM_CADENCIA = 4 * 0.62 + 1.1;
+
+const op = (id, rotulo) => ({ id, rotulo });
+
+const APELIDO = {
+  1: 'casa', 2: 'perto de casa', 3: 'repouso doce', 4: 'pede para descer',
+  5: 'firme e aberta', 6: 'suave', 7: 'quase chegando',
+};
+// Caminho de volta até a tônica, tocado depois da resposta.
+const VOLTA = { 1: [1], 2: [2, 1], 3: [3, 2, 1], 4: [4, 3, 2, 1], 5: [5, 6, 7, 8], 6: [6, 7, 8], 7: [7, 8] };
+
+function graus(modo, lista) {
+  return {
+    itens: lista.map(g => `${modo}:${g}`),
+    opcoes: () => lista.map(g => op(`${modo}:${g}`, `${g} · ${APELIDO[g]}`)),
+    fala: 'p.grau',
+    gerar(r, item, pc) {
+      const g = Number(item.split(':')[1]);
+      const t = tonica(pc, modo);
+      const esc = escala(t, modo);
+      const n = esc[g - 1];
+      const alt = k => (k === 8 ? t.m + 12 : esc[k - 1].m);
+      return {
+        resposta: item,
+        som: [...tocaCadencia(t, modo), ev(FIM_CADENCIA, n.m, 1.6)],
+        curto: [ev(0, n.m, 1.6)],
+        depois: seguidas(VOLTA[g].map(alt), 0, 0.6, 0.8),
+        notas: [n], contexto: [t],
+        titulo: e => `${g} · ${nomeDaNota(n, e)}`,
+        detalhe: e => `Tom de ${nomeDoAcorde(t, modo, e)}`,
+        falas: [`g.${g}`, `nota.${cifra(n)}`],
+        porque: `pq.g.${modo === 'menor' && [3, 6, 7].includes(g) ? 'm' : ''}${g}`,
+      };
+    },
+  };
+}
+
+function intervalos(ids, jeitos) {
+  return {
+    itens: jeitos.flatMap(j => ids.map(i => `${i}:${j}`)),
+    opcoes: () => ids.map(i => op(i, INTERVALOS[i].nome)),
+    fala: 'p.intervalo',
+    gerar(r, item, pc) {
+      const [id, jeito] = item.split(':');
+      const [a, b] = intervalo(55 + ((pc - 55) % 12 + 12) % 12, id);
+      const ordem = jeito === 'desce' ? [b, a] : [a, b];
+      const ms = ordem.map(n => n.m);
+      const som = jeito === 'junto' ? juntas(ms, 0, 2) : seguidas(ms, 0, 0.95, 1.3);
+      return {
+        resposta: id, som, curto: som,
+        depois: [...seguidas(ms, 0, 0.7, 0.9), ...juntas(ms, 1.7, 1.8)],
+        notas: ordem,
+        titulo: () => INTERVALOS[id].nome,
+        detalhe: e => ordem.map(n => nomeDaNota(n, e)).join(jeito === 'junto' ? ' + ' : ' → '),
+        falas: [`i.${id}`, `n1.${cifra(ordem[0])}`, `n2.${cifra(ordem[1])}`],
+        porque: `pq.i.${id}`,
+      };
+    },
+  };
+}
+
+const INV = ['Posição fundamental', 'Primeira inversão', 'Segunda inversão'];
+
+function acordes({ tipos, inversoes, perguntaInversao, fala, aberto }) {
+  const itens = tipos.flatMap(t => inversoes.map(i => `${t}:${i}`));
+  const rotulo = (t, i) => perguntaInversao
+    ? (tipos.length > 1 ? `${t === 'maior' ? 'Maior' : 'Menor'}, ${INV[i].toLowerCase()}` : INV[i])
+    : (t === 'maior' ? 'Maior' : 'Menor');
+  return {
+    itens, fala,
+    opcoes: () => perguntaInversao
+      ? itens.map(x => { const [t, i] = x.split(':'); return op(x, rotulo(t, +i)); })
+      : tipos.map(t => op(t, rotulo(t, 0))),
+    gerar(r, item, pc) {
+      const [tipo, inv] = [item.split(':')[0], Number(item.split(':')[1])];
+      const raiz = tonica(pc, tipo, 52);
+      const ns = acorde(raiz, tipo, inv);
+      const ms = ns.map(n => n.m);
+      const som = aberto
+        ? [...juntas(ms, 0, 1.5), ...seguidas(ms, 1.7, 0.55, 0.9)]
+        : juntas(ms, 0, 2.2);
+      return {
+        resposta: perguntaInversao ? item : tipo, som, curto: som,
+        depois: [...seguidas(ms, 0, 0.5, 0.8), ...juntas(ms, 1.6, 1.9)],
+        notas: ns, raiz,
+        titulo: e => nomeDoAcorde(raiz, tipo, e),
+        detalhe: e => `${INV[inv]}: ${ns.map(n => nomeDaNota(n, e)).join(' ')}`,
+        falas: [`ac.${cifra(raiz)}.${tipo}`, ...(perguntaInversao ? [`inv.${inv}`, `baixo.${cifra(ns[0])}`] : [])],
+        porque: perguntaInversao ? `pq.inv.${inv}` : `pq.ac.${tipo}`,
+      };
+    },
+  };
+}
+
+function duasNotas({ itens, opcoes, fala, regra }) {
+  return {
+    itens, opcoes: () => opcoes, fala,
+    gerar(r, item, pc) {
+      const { delta, resposta, porque } = regra(r, item);
+      const base = tonica(pc, 'maior', delta < 0 ? 62 : 55);
+      const ms = [base.m, base.m + delta];
+      const passos = [0, 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6, 7][Math.abs(delta)] * Math.sign(delta);
+      const ns = [base, transpor(base, delta, passos)];
+      if (Math.abs(ns[1].a) > 1) ns[1] = { ...nota(TONS.maior[ms[1] % 12]), m: ms[1] };
+      const som = seguidas(ms, 0, 1, 1.2);
+      return {
+        resposta, som, curto: som, depois: som, notas: ns,
+        titulo: () => opcoes.find(o => o.id === resposta).rotulo,
+        detalhe: e => ns.map(n => nomeDaNota(n, e)).join(' → '),
+        falas: [`r.${resposta}`], porque,
+      };
+    },
+  };
+}
+
+const casa = {
+  itens: ['casa', 'ar'],
+  opcoes: () => [op('casa', 'Chegou em casa'), op('ar', 'Ficou no ar')],
+  fala: 'p.casa',
+  gerar(r, item, pc) {
+    const t = tonica(pc, 'maior');
+    const esc = escala(t);
+    const alt = g => (g === 8 ? t.m + 12 : esc[g - 1].m);
+    const frase = item === 'casa'
+      ? r.de([[5, 4, 2, 1], [3, 4, 2, 1], [3, 2, 2, 1], [5, 6, 7, 8], [5, 3, 2, 1]])
+      : r.de([[1, 3, 4, 2], [5, 4, 3, 2], [1, 2, 3, 4], [5, 6, 5, 7], [3, 5, 4, 2]]);
+    const ultimo = frase[3];
+    const volta = { 1: [1], 8: [8], 2: [2, 1], 4: [4, 3, 2, 1], 7: [7, 8] }[ultimo];
+    const n = ultimo === 8 ? { ...t, m: t.m + 12 } : esc[ultimo - 1];
+    const melodia = seguidas(frase.map(alt), 0, 0.6, 0.75);
+    melodia[3].dur = 1.6;
+    return {
+      resposta: item,
+      som: [...tocaCadencia(t, 'maior'), ...melodia.map(e => ({ ...e, t: e.t + FIM_CADENCIA }))],
+      curto: melodia,
+      depois: seguidas(volta.map(alt), 0, 0.6, 1),
+      notas: [n], contexto: [t],
+      titulo: () => (item === 'casa' ? 'Chegou em casa' : 'Ficou no ar'),
+      detalhe: e => `Última nota: ${nomeDaNota(n, e)}. Casa: ${nomeDaNota(t, e)}`,
+      falas: [`r.${item}`], porque: `pq.${item}`,
+    };
+  },
+};
+
+const TODAS12 = TONS.maior.map((_, pc) => pc);
+function nomes(pcs) {
+  return {
+    itens: pcs.map(pc => `n${pc}`), semTom: true, fala: 'p.nome',
+    opcoes: e => pcs.map(pc => {
+      const [a, b] = [nota(TONS.maior[pc]), nota(TONS.menor[pc])];
+      return op(`n${pc}`, cifra(a) === cifra(b) ? nomeDaNota(a, e) : `${nomeDaNota(b, e)} / ${nomeDaNota(a, e)}`);
+    }),
+    gerar(r, item) {
+      const pc = Number(item.slice(1));
+      const n = nota(TONS.maior[pc]);
+      return {
+        resposta: item,
+        som: [ev(0, 60, 1.3), ev(1.7, n.m, 1.7)], curto: [ev(0, 60, 1.3), ev(1.7, n.m, 1.7)],
+        depois: pc ? seguidas([60, n.m], 0, 0.8, 1.2) : [ev(0, 60, 1.4)],
+        notas: [n], contexto: [nota('C')],
+        titulo: e => nomeDaNota(n, e),
+        detalhe: e => `Referência: ${nomeDaNota(nota('C'), e)}`,
+        falas: [`nota.${cifra(n)}`], porque: null,
+      };
+    },
+  };
+}
+
+const IGUAL = [op('igual', 'Iguais'), op('diferente', 'Diferentes')];
+const DIRECAO = [op('sobe', 'Subiu'), op('desce', 'Desceu')];
+const TAMANHO = [op('perto', 'Passo curto'), op('longe', 'Salto grande')];
+
+export const LICOES = [
+  { id: 'igual', titulo: 'Iguais ou diferentes?', modulo: 'Primeiros sons',
+    pergunta: 'As duas notas são iguais ou diferentes?',
+    explica: 'Você vai ouvir duas notas, uma depois da outra. Só precisa notar se o som se repetiu ou mudou.',
+    pesos: { igual: 2 },
+    ...duasNotas({ itens: ['igual', 'dif-longe', 'dif-perto'], opcoes: IGUAL, fala: 'p.igual',
+      regra: (r, item) => item === 'igual'
+        ? { delta: 0, resposta: 'igual', porque: 'pq.igual' }
+        : { delta: r.de(item === 'dif-longe' ? [5, 7, 9, 12, -5, -7] : [1, 2, -1, -2]), resposta: 'diferente', porque: 'pq.diferente' } }) },
+  { id: 'direcao', titulo: 'Subiu ou desceu?', modulo: 'Primeiros sons',
+    pergunta: 'A segunda nota subiu ou desceu?',
+    explica: 'No teclado, ir para a direita sobe: o som fica mais agudo, mais fino. Ir para a esquerda desce: o som fica mais grave, mais grosso.',
+    ...duasNotas({ itens: ['sobe-longe', 'desce-longe', 'sobe-perto', 'desce-perto'], opcoes: DIRECAO, fala: 'p.direcao',
+      regra: (r, item) => {
+        const [dir, dist] = item.split('-');
+        const d = r.de(dist === 'longe' ? [5, 7, 8, 9, 12] : [1, 2, 3]);
+        return { delta: dir === 'sobe' ? d : -d, resposta: dir, porque: `pq.${dir}` };
+      } }) },
+  { id: 'tamanho', titulo: 'Passo ou salto?', modulo: 'Primeiros sons',
+    pergunta: 'Foi um passo curto ou um salto grande?',
+    explica: 'Passo curto é ir para uma tecla vizinha. Salto grande é pular várias teclas. Quem percebe essa distância acha a próxima nota muito mais rápido.',
+    ...duasNotas({ itens: ['perto-sobe', 'longe-sobe', 'perto-desce', 'longe-desce'], opcoes: TAMANHO, fala: 'p.tamanho',
+      regra: (r, item) => {
+        const [tam, dir] = item.split('-');
+        const d = r.de(tam === 'perto' ? [1, 2] : [7, 8, 9, 12]);
+        return { delta: dir === 'sobe' ? d : -d, resposta: tam, porque: `pq.${tam}` };
+      } }) },
+  { id: 'casa', titulo: 'Achar a casa', modulo: 'Dentro do tom',
+    pergunta: 'A melodia chegou em casa ou ficou no ar?',
+    explica: 'Toda música tem uma nota que soa como chegada. Ela se chama tônica, e aqui vamos chamar de casa. Primeiro tocam quatro acordes que mostram o tom, depois uma melodia curta.',
+    ...casa },
+  { id: 'graus-135', titulo: 'Notas 1, 3 e 5', modulo: 'Dentro do tom',
+    pergunta: 'Qual nota do tom você ouviu?',
+    explica: 'Contamos as notas a partir da casa: a casa é 1, a próxima é 2, e assim por diante. O número vale em qualquer tom, por isso ajuda tanto a tocar de ouvido. Comece pelas três mais firmes.',
+    ...graus('maior', [1, 3, 5]) },
+  { id: 'maior-menor', titulo: 'Acorde maior ou menor?', modulo: 'Acordes',
+    pergunta: 'O acorde é maior ou menor?',
+    explica: 'Acorde são três ou mais notas juntas. O maior costuma soar mais aberto, o menor mais fechado. Só a nota do meio muda, e por uma tecla.',
+    ...acordes({ tipos: ['maior', 'menor'], inversoes: [0], fala: 'p.maiormenor' }) },
+  { id: 'graus-5', titulo: 'Notas de 1 a 5', modulo: 'Dentro do tom',
+    pergunta: 'Qual nota do tom você ouviu?',
+    explica: 'Agora entram a 2 e a 4. As duas parecem querer andar: a 2 volta para a casa, a 4 costuma descer para a 3.',
+    ...graus('maior', [1, 2, 3, 4, 5]) },
+  { id: 'interv-1', titulo: 'Segunda, quinta e oitava', modulo: 'Intervalos',
+    pergunta: 'Qual é a distância entre as notas?',
+    explica: 'Intervalo é a distância entre duas notas. A segunda maior é um passo. A quinta é um salto firme. Na oitava, a mesma nota volta mais aguda.',
+    ...intervalos(['2M', '5J', '8J'], ['sobe']) },
+  { id: 'graus-7', titulo: 'As sete notas do tom', modulo: 'Dentro do tom',
+    pergunta: 'Qual nota do tom você ouviu?',
+    explica: 'A escala maior completa. A 7 é a mais inquieta: fica colada na casa e puxa para ela.',
+    ...graus('maior', [1, 2, 3, 4, 5, 6, 7]) },
+  { id: 'inversoes', titulo: 'Inversões do acorde maior', modulo: 'Acordes',
+    pergunta: 'Qual é a posição do acorde?',
+    explica: 'As mesmas três notas podem ficar em outra ordem. O que muda é a nota mais grave: a primeira, a terça ou a quinta do acorde. O nome do acorde continua o mesmo.',
+    ...acordes({ tipos: ['maior'], inversoes: [0, 1, 2], perguntaInversao: true, aberto: true, fala: 'p.inversao' }) },
+  { id: 'interv-2', titulo: 'Intervalos até a quinta', modulo: 'Intervalos',
+    pergunta: 'Qual é a distância entre as notas?',
+    explica: 'Entram a segunda menor, as terças e a quarta. A terça menor e a terça maior são as que decidem se um acorde é menor ou maior.',
+    ...intervalos(['2m', '2M', '3m', '3M', '4J', '5J', '8J'], ['sobe', 'desce']) },
+  { id: 'graus-menor', titulo: 'As notas do tom menor', modulo: 'Dentro do tom',
+    pergunta: 'Qual nota do tom você ouviu?',
+    explica: 'No tom menor, as notas 3, 6 e 7 ficam uma tecla mais graves. A casa continua sendo a casa.',
+    ...graus('menor', [1, 2, 3, 4, 5, 6, 7]) },
+  { id: 'inv-todas', titulo: 'Acorde e inversão juntos', modulo: 'Acordes',
+    pergunta: 'O acorde é maior ou menor, e em qual posição?',
+    explica: 'Ouça em duas etapas. Primeiro decida se é maior ou menor. Depois preste atenção só na nota mais grave.',
+    ...acordes({ tipos: ['maior', 'menor'], inversoes: [0, 1, 2], perguntaInversao: true, aberto: true, fala: 'p.acordeinv' }) },
+  { id: 'interv-3', titulo: 'Todos os intervalos', modulo: 'Intervalos',
+    pergunta: 'Qual é a distância entre as notas?',
+    explica: 'Os doze intervalos dentro da oitava, subindo, descendo e com as notas juntas.',
+    ...intervalos(Object.keys(INTERVALOS).filter(i => i !== '1J'), ['sobe', 'desce', 'junto']) },
+  { id: 'nomes', titulo: 'Nome da nota, teclas brancas', modulo: 'Nome das notas',
+    pergunta: 'A primeira nota é Dó. Qual é a segunda?',
+    explica: 'O Dó toca sempre antes, como referência. Compare a segunda nota com ele. Ninguém precisa adivinhar o nome de uma nota sozinha para tocar bem de ouvido.',
+    ...nomes([0, 2, 4, 5, 7, 9, 11]) },
+  { id: 'nomes-12', titulo: 'Nome da nota, todas as teclas', modulo: 'Nome das notas',
+    pergunta: 'A primeira nota é Dó. Qual é a segunda?',
+    explica: 'Agora com as teclas pretas. Cada uma tem dois nomes: Dó sustenido e Ré bemol são a mesma tecla.',
+    ...nomes(TODAS12) },
+];
+
+export const licaoPorId = id => LICOES.find(l => l.id === id);
+
+export function criarPergunta(licaoId, r, { tons = [0], item, evitar } = {}) {
+  const licao = licaoPorId(licaoId);
+  const it = item ?? r.de(licao.itens);
+  const pcs = tons.length > 1 && evitar != null ? tons.filter(t => t !== evitar) : tons;
+  const pc = r.de(pcs);
+  return { licao: licaoId, item: it, tom: pc, chave: `${licaoId}/${it}`, ...licao.gerar(r, it, pc) };
+}
+
+export const duracao = som => som.reduce((m, e) => Math.max(m, e.t + e.dur), 0);

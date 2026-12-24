@@ -21,6 +21,7 @@ Central de todos os meus projetos. Cada projeto tem a sua pasta e um `PROJETO.md
 | PromTech | [PromTech](PromTech/PROJETO.md) | `instalar-python-windows-server`, `envio-eventos-api-rest`, `leitura-codigos-iso-6346` | contexto |
 | Anime Curtas | [Anime Curtas](Anime%20Curtas/PROJETO.md) | `anime-por-codigo` | código |
 | Cardápio Digital | [Cardapio Digital](Cardapio%20Digital/PROJETO.md) | `cardapio-digital-3d` | código |
+| Tocar de Ouvido (site Near) | [Tocar de Ouvido](Tocar%20de%20Ouvido/PROJETO.md) | `site-audio-maos-livres` | código |
 
 ## Skills
 Todas ficam em [`skills/`](skills).
@@ -63,3 +64,4 @@ Para gerar os arquivos `.skill` e subir no claude.ai:
 | `ferramentas/instalar-skills.ps1` | Copia as skills do hub para o Claude Code |
 | `ferramentas/empacotar-skills.ps1` | Gera um `.skill` de cada skill (em `ferramentas/pacotes`, fora do Git) |
 | `ferramentas/mensagem-padrao-claude.md` | Texto para colar nas instruções do claude.ai e dos Projetos |
+| `site-audio-maos-livres` | Site de treino por áudio com voz e tela apagada |

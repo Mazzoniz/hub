@@ -1,0 +1,96 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as T from '../site/js/teoria.js';
+import { LICOES, criarPergunta, sorteio } from '../site/js/licoes.js';
+import { FALAS } from '../site/js/falas.js';
+
+const cifras = ns => ns.map(T.cifra).join(' ');
+const NAT = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+const coerente = n => ((NAT[T.LETRAS[n.l]] + n.a - n.m) % 12 + 12) % 12 === 0;
+
+test('acordes e inversões conhecidos', () => {
+  const D = T.nota('D');
+  assert.equal(cifras(T.acorde(D, 'maior', 0)), 'D F# A');
+  assert.equal(cifras(T.acorde(D, 'maior', 1)), 'F# A D');
+  assert.equal(cifras(T.acorde(D, 'maior', 2)), 'A D F#');
+  assert.equal(cifras(T.acorde(T.nota('C'), 'menor')), 'C Eb G');
+  assert.equal(cifras(T.acorde(T.nota('F#'), 'maior')), 'F# A# C#');
+  assert.equal(cifras(T.acorde(T.nota('Ab'), 'maior')), 'Ab C Eb');
+});
+
+test('tríades nos 12 tons: fórmula, ordem e grafia', () => {
+  for (const [tipo, terca] of [['maior', 4], ['menor', 3]]) for (let pc = 0; pc < 12; pc++) for (let inv = 0; inv < 3; inv++) {
+    const r = T.tonica(pc, tipo, 52);
+    assert.equal(r.m % 12, pc);
+    const ns = T.acorde(r, tipo, inv);
+    const alvo = [r.m, r.m + terca, r.m + 7, r.m + 12, r.m + 12 + terca].slice(inv, inv + 3);
+    assert.deepEqual(ns.map(n => n.m), alvo);
+    for (const n of ns) { assert.ok(coerente(n)); assert.ok(Math.abs(n.a) <= 1, cifras(ns)); }
+  }
+});
+
+test('escalas nos 12 tons usam as sete letras, uma vez cada', () => {
+  for (const modo of ['maior', 'menor']) for (let pc = 0; pc < 12; pc++) {
+    const e = T.escala(T.tonica(pc, modo), modo);
+    assert.equal(new Set(e.map(n => n.l)).size, 7);
+    e.forEach(n => { assert.ok(coerente(n)); assert.ok(Math.abs(n.a) <= 1); });
+  }
+  assert.equal(cifras(T.escala(T.nota('F#'), 'maior')), 'F# G# A# B C# D# E#');
+  assert.equal(cifras(T.escala(T.nota('A'), 'menor')), 'A B C D E F G');
+});
+
+test('intervalos em todas as alturas', () => {
+  for (const id of Object.keys(T.INTERVALOS)) for (let m = 55; m < 67; m++) {
+    const [a, b] = T.intervalo(m, id);
+    assert.equal(b.m - a.m, T.INTERVALOS[id].semis);
+    assert.equal((b.l - a.l + 7) % 7, T.INTERVALOS[id].passos % 7);
+    for (const n of [a, b]) { assert.ok(coerente(n)); assert.ok(Math.abs(n.a) <= 1, `${id} ${m}`); }
+  }
+});
+
+test('afinação', () => {
+  assert.equal(T.frequencia(69), 440);
+  assert.ok(Math.abs(T.frequencia(60) - 261.6256) < 0.001);
+});
+
+test('cadência: acordes certos nos dois modos', () => {
+  const pcs = a => [...new Set(a.map(m => m % 12))].sort((x, y) => x - y);
+  assert.deepEqual(T.cadencia(T.nota('C'), 'maior').map(pcs), [[0, 4, 7], [0, 5, 9], [2, 7, 11], [0, 4, 7]]);
+  assert.deepEqual(T.cadencia(T.nota('C'), 'menor').map(pcs), [[0, 3, 7], [0, 5, 8], [2, 7, 11], [0, 3, 7]]);
+});
+
+test('toda pergunta de toda lição é válida nos 12 tons', () => {
+  const r = sorteio(7);
+  const usadas = new Set();
+  for (const l of LICOES) for (const item of l.itens) for (let pc = 0; pc < 12; pc++) for (let k = 0; k < 6; k++) {
+    const q = criarPergunta(l.id, r, { tons: [pc], item });
+    assert.ok(l.opcoes('nomes').some(o => o.id === q.resposta), `${l.id} ${item}`);
+    for (const f of [l.fala, ...q.falas, q.porque].filter(Boolean)) { assert.ok(FALAS[f], `sem fala: ${f}`); usadas.add(f); }
+    for (const e of [...q.som, ...q.curto, ...q.depois]) assert.ok(Number.isInteger(e.m) && e.m >= 40 && e.m <= 86 && e.t >= 0 && e.dur > 0, `${l.id} ${e.m}`);
+    q.notas.forEach(n => { assert.ok(coerente(n)); assert.ok(Math.abs(n.a) <= 1); });
+    assert.ok(q.titulo('nomes') && q.detalhe('cifras'));
+    const tocadas = new Set([...q.som, ...q.depois].map(e => e.m));
+    q.notas.forEach(n => assert.ok(tocadas.has(n.m), `${l.id}: mostra nota que não tocou`));
+  }
+  const fora = Object.keys(FALAS).filter(f => !usadas.has(f) && !f.startsWith('s.'));
+  console.log('falas:', Object.keys(FALAS).length, 'sem uso:', fora.join(' '));
+});
+
+test('o som corresponde à resposta', () => {
+  const r = sorteio(3);
+  for (let i = 0; i < 3000; i++) {
+    const l = r.de(LICOES);
+    const q = criarPergunta(l.id, r, { tons: [0, 3, 6, 8, 11] });
+    const [a, b] = q.som.slice(-2).map(e => e.m);
+    if (l.id === 'igual') assert.equal(a === b, q.resposta === 'igual');
+    if (l.id === 'direcao') assert.equal(b > a, q.resposta === 'sobe');
+    if (l.id === 'tamanho') assert.equal(Math.abs(a - b) <= 2, q.resposta === 'perto');
+    if (l.id === 'casa') assert.equal((b - q.contexto[0].m) % 12 === 0, q.resposta === 'casa');
+    if (l.id.startsWith('interv')) assert.equal(Math.abs(a - b), T.INTERVALOS[q.resposta].semis);
+  }
+});
+
+test('mesma semente, mesma sessão', () => {
+  const faz = () => { const r = sorteio(42); return JSON.stringify(Array.from({ length: 20 }, () => criarPergunta('interv-3', r, { tons: [0, 5, 7] }))); };
+  assert.equal(faz(), faz());
+});

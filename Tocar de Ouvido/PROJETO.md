@@ -1,0 +1,38 @@
+# Tocar de Ouvido (site "Near")
+
+## O que é
+Site de treino de ouvido para teclado, para quem começa do zero. Funciona em iPhone e Android, sem ligar o teclado ao celular e sem mensalidade. Para várias pessoas usarem; venda talvez bem mais à frente. O pedido completo do Mazoni é a visão final; aqui está a primeira versão.
+
+## Arquivos
+- `site/`: o site inteiro, sem etapa de montagem. Precisa de um servidor (não abre com dois cliques): `npx http-server site`
+- `site/js/teoria.js`: notas, intervalos, escalas e acordes nos 12 tons
+- `site/js/licoes.js`: as 16 lições e o sorteio das perguntas
+- `site/js/falas.js`: tudo o que a voz diz. Mudou uma frase, rode `ferramentas/gerar-voz.py`
+- `site/js/som.js`: junta piano e voz em um áudio só e toca
+- `site/js/sessao.js`: monta o treino de mãos livres
+- `site/js/progresso.js`: progresso, revisão e ajustes salvos no aparelho
+- `site/js/app.js`, `site/estilo.css`: telas e visual
+- `site/sw.js`: funcionamento sem internet. Aumente a `VERSAO` a cada publicação
+- `ferramentas/`: gravar a voz, preparar o piano, trocar o nome do site
+- `testes/`: `npm test`
+
+## Skill
+`skills/site-audio-maos-livres`
+
+## Estado atual
+Primeira versão pronta: notas, dentro do tom, intervalos, acordes maiores e menores com inversões, mãos livres, download do treino em áudio. Testado em navegador e tela de celular simulada. Falta testar em iPhone e Android de verdade, principalmente com a tela apagada.
+
+## Limites
+- Ninguém pode garantir som com a tela apagada: depende do celular. O site avisa se funcionou naquele aparelho.
+- Botão de volume só muda o volume.
+
+## Próximos passos
+- Teste no celular e ajustes
+- Endereço próprio, para instalar na tela inicial e outras pessoas usarem
+- Depois: baixo trocado (D/F#), progressões, sétimas, melodia, ritmo, técnica, teste de nível, outros timbres
+- Por último: responder cantando
+
+## Créditos e licenças (permitem venda)
+- Piano: Salamander Grand Piano, de Alexander Holm, CC BY 3.0. O crédito na tela de Ajuda é obrigatório
+- Voz: Kokoro, voz `pf_dora`, Apache 2.0
+- Letras: Gabarito e Atkinson Hyperlegible Next, OFL
