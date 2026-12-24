@@ -203,6 +203,7 @@ function treino(id, revelar) {
       <div class="pergunta"><h1>${l.pergunta}</h1></div>
       <button class="ouvir" id="ouvir">Ouvir de novo</button>
       ${q.partes ? `<div class="dupla partes" id="partes">${PARTES}</div>` : ''}
+      ${q.repetir ? '<button class="leve sublinhado" id="com-casa">Ouvir com a casa antes</button>' : ''}
       <button class="leve sublinhado" id="usar"></button><div id="lugar"></div>
       <div id="area">${revelar
         ? '<div class="pilha"><button class="b" id="revelar">Revelar resposta</button></div>'
@@ -210,15 +211,17 @@ function treino(id, revelar) {
     porTeclado(q);
     $('#usar').addEventListener('click', () => { cfg().teclado = !cfg().teclado; P.salvar(); porTeclado(q); });
     comecou = performance.now();
-    tocar(q.som, $('#ouvir'));
-    $('#ouvir').addEventListener('click', e => tocar(q.som, e.currentTarget));
+    const inicio = q.tela ?? q.som;
+    tocar(inicio, $('#ouvir'));
+    $('#ouvir').addEventListener('click', e => tocar(q.repetir ?? inicio, e.currentTarget));
+    $('#com-casa')?.addEventListener('click', e => tocar(inicio, e.currentTarget));
     $$('[data-parte]').forEach(b => b.addEventListener('click', () => tocar(q.partes[b.dataset.parte], b)));
     if (revelar) $('#revelar').addEventListener('click', () => mostrar(q, null));
     else $$('[data-op]').forEach(b => b.addEventListener('click', () => mostrar(q, b.dataset.op)));
   }
 
   function mostrar(q, escolha) {
-    const ms = Math.max(0, performance.now() - comecou - duracao(q.som) * 1000);
+    const ms = Math.max(0, performance.now() - comecou - duracao(q.tela ?? q.som) * 1000);
     const certo = escolha === q.resposta;
     const e = cfg().estilo;
     $$('[data-op]').forEach(b => {
@@ -232,6 +235,7 @@ function treino(id, revelar) {
     caixa.className = 'resposta';
     $('#usar').hidden = true;
     if ($('#partes')) $('#partes').hidden = true;
+    if ($('#com-casa')) $('#com-casa').hidden = true;
     acordar();
     vivoT ??= novoTeclado(null, '', m => aoTocar?.(m));
     const t = vivoT;
@@ -281,7 +285,7 @@ function treino(id, revelar) {
     function explicar() {
     aoTocar = null;
     caixa.innerHTML = `${cabeca(q.titulo(e))}
-      <p>${q.detalhe(e)}${q.porque ? `. ${FALAS[q.porque]}` : ''}</p><div id="lugar2"></div><button class="leve sublinhado" id="rever">Tocar e mostrar de novo</button>
+      <p>${q.detalhe(e)}${q.porque ? `. ${FALAS[q.porque]}` : ''}</p><div id="lugar2"></div><button class="leve sublinhado" id="rever">${!q.breve ? 'Tocar e mostrar de novo' : licaoPorId(q.licao).hinos ? 'Ouvir o trecho com esse acorde' : 'Ouvir a explicação completa'}</button>
       ${q.partes ? `<div class="dupla partes">${PARTES}</div>` : ''}
       ${q.comparar ? `<div class="campo${q.comparar.lista.length < 4 ? ' tres' : ''}"><p class="suave">${q.comparar.titulo}</p>${q.comparar.lista.map((c, i) => `<button class="b" data-campo="${i}"><b>${c.rotulo}</b>${c.nome(e)}</button>`).join('')}</div>` : ''}
       <div class="fixo">${escolha == null
@@ -297,7 +301,8 @@ function treino(id, revelar) {
     caixa.querySelectorAll('[data-campo]').forEach(b => b.addEventListener('click', () =>
       tocarAcendendo(t, q.comparar.lista[b.dataset.campo].ms.map(m => ({ t: 0, m, dur: 1.8 })), b)));
     caixa.querySelectorAll('[data-parte]').forEach(b => b.addEventListener('click', () => tocarAcendendo(t, q.partes[b.dataset.parte], b)));
-    demonstrar();
+    // Sozinho, só o acorde uma vez. A versão longa espera a pessoa pedir.
+    if (q.breve) tocarAcendendo(t, q.breve, null); else demonstrar();
     descer();
     ligarSaida();
     caixa.querySelector('.forte').focus({ preventScroll: true });

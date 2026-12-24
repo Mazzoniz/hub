@@ -96,6 +96,8 @@ const variante = (rotulo, notas) => ({ rotulo, nome: e => notas.map(n => nomeDaN
 
 const INV = ['Posição fundamental', 'Primeira inversão', 'Segunda inversão'];
 
+// Sons de uma pergunta: `som` é a versão completa (mãos livres); na tela tocam as versões curtas,
+// `tela` (ao abrir), `repetir` (Ouvir de novo) e `breve` (ao mostrar a resposta). `depois` só toca se a pessoa pedir.
 function acordes({ tipos, inversoes, perguntaInversao, fala, aberto }) {
   const itens = tipos.flatMap(t => inversoes.map(i => `${t}:${i}`));
   const rotulo = (t, i) => perguntaInversao
@@ -114,8 +116,9 @@ function acordes({ tipos, inversoes, perguntaInversao, fala, aberto }) {
       const som = aberto
         ? [...juntas(ms, 0, 1.5), ...seguidas(ms, 1.7, 0.55, 0.9)]
         : juntas(ms, 0, 2.2);
+      const junto = juntas(ms, 0, 2.2);
       return {
-        resposta: perguntaInversao ? item : tipo, som, curto: som,
+        resposta: perguntaInversao ? item : tipo, som, curto: som, tela: junto, exemplo: junto, breve: junto,
         depois: [...juntas(ms, 0, 1.5), ...seguidas(ms, 1.8, 0.5, 0.8), ...juntas(ms, 3.5, 1.9)],
         partes: partes(ms),
         comparar: perguntaInversao
@@ -201,7 +204,8 @@ function campoHarmonico(graus) {
       return {
         resposta: item,
         som: [...tocaCadencia(t, 'maior'), ...curto.map(x => ({ ...x, t: x.t + FIM_CADENCIA + 0.3 }))],
-        curto,
+        curto, breve: juntas(c.ms, 0, 2.2),
+        tela: [...juntas(comBaixo(cs[0]), 0, 1.2, 0.6), ...curto.map(x => ({ ...x, t: x.t + 1.7 }))], repetir: curto,
         depois: [...juntas(c.ms, 0, 1.4), ...seguidas(c.ms, 1.7, 0.5, 0.7), ...juntas(c.ms, 3.3, 1.4), ...(g === 1 ? [] : juntas(cs[0].ms, 5, 1.8))],
         partes: partes(c.ms),
         comparar: { titulo: 'Compare com os outros acordes do tom', lista: cs.map(x => ({ rotulo: x.grau, nome: x.nome, ms: x.ms })) },
@@ -248,7 +252,7 @@ function hinos(depois) {
       return {
         resposta: item, som: [...casa, ...ouvir.som],
         curto: trecho(parte, t, Math.max(de, volta), depois ? corte : ate).som,
-        depois: [...resp.som, ...final],
+        depois: [...resp.som, ...final], breve: juntas(c.ms, 0, 2.2),
         exemplo: juntas([c.ms[0] - 12, ...c.ms], 0, 2.2),
         partes: depois ? null : partes(c.ms),
         comparar: { titulo: 'Compare com os outros acordes do tom', lista: cs.map(x => ({ rotulo: x.grau, nome: x.nome, ms: x.ms })) },
@@ -323,7 +327,7 @@ export const LICOES = [
     ...casa },
   { id: 'campo-3', titulo: 'Campo harmônico: I, IV e V', modulo: 'Dentro do tom',
     pergunta: 'Qual acorde do tom você ouviu?',
-    explica: 'Os acordes também têm casa. Cada tom tem sete acordes que combinam entre si, e esse grupo se chama campo harmônico. Comece pelos três maiores: o I é a casa, o IV sai de casa e o V puxa de volta. Muita música usa só esses três.',
+    explica: 'Os acordes também têm casa. Cada tom tem sete acordes que combinam entre si, e esse grupo se chama campo harmônico. Comece pelos três maiores: o I é a casa, o IV sai de casa e o V puxa de volta. Muita música usa só esses três. No treino, primeiro toca o acorde da casa e depois o acorde da pergunta.',
     ...campoHarmonico([1, 4, 5]) },
   { id: 'graus-135', titulo: 'Notas 1, 3 e 5', modulo: 'Dentro do tom',
     pergunta: 'Qual nota do tom você ouviu?',

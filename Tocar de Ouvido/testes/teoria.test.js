@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from '../site/js/teoria.js';
-import { LICOES, criarPergunta, sorteio } from '../site/js/licoes.js';
+import { LICOES, criarPergunta, sorteio, duracao } from '../site/js/licoes.js';
 import { soando } from '../site/js/teclado.js';
 import { HINOS, PARTES, hinoInteiro } from '../site/js/hinos.js';
 import { FALAS } from '../site/js/falas.js';
@@ -149,5 +149,15 @@ test('desafio: a nota pedida foi mesmo tocada e cabe no teclado', () => {
     assert.ok(m >= 48 && m <= 84);
     if (texto.includes('começou')) assert.equal(q.curto[0].m, m);
     if (texto.includes('terminou')) assert.equal(q.curto.at(-1).m, m);
+  }
+});
+
+test('na tela, nenhuma lição de acorde toca sozinha uma versão longa', () => {
+  const r = sorteio(9);
+  for (const l of LICOES.filter(x => /^(campo|inv|maior)/.test(x.id))) for (let i = 0; i < 60; i++) {
+    const q = criarPergunta(l.id, r, { tons: [0, 5, 7] });
+    assert.ok(duracao(q.tela) <= 4.5, `${l.id} pergunta`);
+    assert.ok(duracao(q.breve) <= 2.6, `${l.id} resposta`);
+    assert.equal(new Set(q.breve.map(e => e.t)).size, 1);
   }
 });
