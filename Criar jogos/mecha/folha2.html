@@ -1,0 +1,18 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>RPG de robôs: 6 robôs, 6 desenhos</title>
+<link rel="stylesheet" href="node_modules/@fontsource/saira-condensed/700.css"><link rel="stylesheet" href="node_modules/@fontsource/saira/400.css">
+<style>@page{size:297mm 210mm;margin:0}*{box-sizing:border-box;margin:0}body{font-family:Saira;-webkit-print-color-adjust:exact}
+section{width:297mm;height:210mm;overflow:hidden;break-after:page;position:relative}section:last-child{break-after:auto}img{display:block;width:100%;object-fit:cover}
+h1,h2,b{font-family:'Saira Condensed';font-weight:700}
+.g{background:#16181b;color:#f2efe6;padding:7mm 9mm}.g h1{font-size:23pt;line-height:1;margin-bottom:5mm}.q{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}.q img{height:78mm}.q p{font-size:12.5pt;margin-top:1.5mm}.q b{font-size:17pt;margin-right:2mm}
+.p img{height:174mm}.p .t{height:36mm;padding:0 11mm;display:grid;grid-template-columns:auto 62mm 1fr;gap:8mm;align-items:center}.p .t>b{font-size:62pt;line-height:1}.p h2{font-size:27pt;line-height:1}.p h2+p{margin-top:1.5mm}.p p{font-size:12pt;line-height:1.4}</style>
+<body><script>
+const E = [
+  ['britador', 'Britador', 'Escavadeira', 'Quadrinho colorido', 'Pesado e lento. Segura pancada e quebra a defesa do inimigo com os punhos.', '#f0a020', '#1d1410', '50% 60%'],
+  ['navalha', 'Navalha', 'Moto', 'Cartaz de poucas cores', 'Ataca primeiro e some. Bate pouco por golpe, mas bate várias vezes.', '#14213a', '#f3e8d2', '38% 50%'],
+  ['maquinista', 'Maquinista', 'Trem a vapor', 'Pintura a pincel', 'Junta pressão a cada rodada e solta tudo em uma marretada.', '#1b2740', '#f6d9a0', '47% 50%'],
+  ['ventania', 'Ventania', 'Aeronave', 'Desenho japonês', 'Fica no ar, fora do alcance de quem luta no chão, e atira de longe.', '#0f6f78', '#ffffff', '52% 50%'],
+  ['vigia', 'Vigia', 'Guarda de ruínas', 'Pixel', 'Prende o inimigo com as pernas e descobre o ponto fraco com o olho.', '#214a42', '#f0efb0', '48% 50%'],
+  ['pistoleiro', 'Pistoleiro', 'Robô do deserto', 'Revista impressa antiga', 'Espera a hora certa. Um tiro só, muito forte, se ninguém o acertar antes.', '#c8432c', '#fff1d6', '70% 50%']];
+document.body.innerHTML = `<section class="g"><h1>Qual destes combina com o seu jogo?</h1><div class="q">${E.map((e, i) => `<div><img src="img/${e[0]}.jpg" style="object-position:${e[7]}"><p><b>${i + 1}</b>${e[1]}: ${e[3].toLowerCase()}</p></div>`).join('')}</div></section>`
+  + E.map((e, i) => `<section class="p" style="background:${e[5]};color:${e[6]}"><img src="img/${e[0]}.jpg"><div class="t"><b>${i + 1}</b><div><h2>${e[1]}</h2><p>${e[2]}</p></div><div><p>${e[4]}</p><p>Estilo: ${e[3].toLowerCase()}.</p></div></div></section>`).join('');
+</script></body></html>

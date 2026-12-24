@@ -1,8 +1,8 @@
-// node gerar.js imagem <estilo> <saida.jpg>   |   node gerar.js pdf <saida.pdf>   (CHROME=<navegador>)
+// node gerar.js imagem <estilo|robô> <saida.jpg>   |   node gerar.js pdf <saida.pdf> [folha.html|folha2.html]   (CHROME=<navegador>)
 import http from 'http'; import fs from 'fs'; import path from 'path'; import { chromium } from 'playwright-core';
 const dir = import.meta.dirname, [, , modo, a, b0] = process.argv, tipos = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.woff2': 'font/woff2', '.jpg': 'image/jpeg' };
 const srv = http.createServer((q, r) => { const f = path.join(dir, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(dir) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': tipos[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0, '127.0.0.1'); await new Promise(o => srv.once('listening', o));
 const b = await chromium.launch({ executablePath: process.env.CHROME, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage(), url = `http://127.0.0.1:${srv.address().port}/`; p.on('pageerror', e => console.log('ERRO', e.message));
-if (modo === 'imagem') { await p.goto(url + 'teste.html'); await p.waitForFunction('window.pronto'); const d = await p.evaluate(n => n === 'chefao' ? S.chefao(2200, 1360) : S.ESTILO[n](1120, 1400), a); fs.writeFileSync(b0, Buffer.from(d.split(',')[1], 'base64')); }
-else { await p.goto(url + 'folha.html', { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready); await p.pdf({ path: a, preferCSSPageSize: true, printBackground: true }); }
+if (modo === 'imagem') { await p.goto(url + 'teste.html'); await p.waitForFunction('window.pronto'); const d = await p.evaluate(n => window.VER[n] ? VER[n](1800, 1080) : n === 'chefao' ? S.chefao(2200, 1360) : S.ESTILO[n](1120, 1400), a); fs.writeFileSync(b0, Buffer.from(d.split(',')[1], 'base64')); }
+else { await p.goto(url + (b0 || 'folha.html'), { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready); await p.pdf({ path: a, preferCSSPageSize: true, printBackground: true }); }
 await b.close(); srv.close();

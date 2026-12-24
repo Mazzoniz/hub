@@ -7,8 +7,10 @@ RPG original no estilo de Curio Quest e Teeny Titans: andar pela cidade, colecio
 Nada de diabo: sem demônio, chifre, inferno, caveira ou parecido. Nada infantil: sem olhão, sorriso, luva, forma arredondada ou traço de desenho antigo.
 
 ## Arquivos
-- `rpg-robos-6-estilos.pdf`: VERSÃO ATUAL, o mesmo robô sério em 6 estilos e a cena do chefão
-- `mecha/`: código dessa versão. `robo.js` (robô, caminhão e chefão em 3D, prontos para usar no jogo), `estilos.js` (os 6 acabamentos), `gerar.js` (imagens e PDF)
+- `rpg-robos-meio-termo.pdf`: VERSÃO ATUAL, 6 robôs diferentes, cada um com seu cenário e seu desenho
+- `mecha/turma.js` (os 6 robôs), `mecha/versoes.js` (cenário e desenho de cada um), `mecha/folha2.html` (páginas; gerar com `node gerar.js pdf saida.pdf folha2.html`)
+- `rpg-robos-6-estilos.pdf`: versão anterior, o mesmo robô sério em 6 estilos ("foi tudo igual")
+- `mecha/`: código das duas. `robo.js` (robô, caminhão e chefão em 3D, prontos para usar no jogo), `estilos.js` (os 6 acabamentos), `gerar.js` (imagens e PDF)
 - `rpg-robos.pdf`: recusada por ser infantil, robôs que se transformam (código em `anos30/robos.html`, `robos.js`, `cenarios2.js`; gerar com `node gerar.js saida.pdf robos.html`)
 - `rpg-6-versoes.pdf`: versão anterior, 6 visuais (código em `anos30/versoes.html` e `anos30/turma.js`; gerar com `node gerar.js saida.pdf versoes.html`)
 - `rpg-estilo-anos-30.pdf`: versão anterior, tem personagens que saíram. Elenco, evolução e telas em estilo de desenho dos anos 30, clima adulto
@@ -20,7 +22,7 @@ Nada de diabo: sem demônio, chifre, inferno, caveira ou parecido. Nada infantil
 nenhuma ainda
 
 ## Estado atual
-Tema decidido: robôs originais que viram máquina, com chefões gigantes. Esperando Mazoni escolher o estilo: 1 Guerra realista, 2 Quadrinho noir, 3 Anime de robô gigante, 4 Cidade neon, 5 Pintura de capa, 6 Pixel sombrio. Sugestão: 1.
+Tema decidido: robôs originais que viram máquina, com chefões gigantes. Visual no meio-termo: nem infantil, nem robô de guerra. Esperando Mazoni escolher: 1 Britador (quadrinho colorido), 2 Navalha (cartaz), 3 Maquinista (pintura), 4 Ventania (desenho japonês), 5 Vigia (pixel), 6 Pistoleiro (revista antiga). Sugestão: 1.
 - Ideia de luta: trocar de forma gasta a vez. Robô bate forte, máquina é rápida e desvia.
 
 ## Evolução dos personagens
