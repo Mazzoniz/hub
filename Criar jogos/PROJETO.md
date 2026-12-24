@@ -7,7 +7,8 @@ RPG original no estilo de Curio Quest e Teeny Titans: andar pela cidade, colecio
 Nada de diabo: sem demônio, chifre, inferno, caveira ou parecido.
 
 ## Arquivos
-- `rpg-6-versoes.pdf`: versão atual, 6 visuais para escolher (código em `anos30/versoes.html` e `anos30/turma.js`; gerar com `node gerar.js saida.pdf versoes.html`)
+- `rpg-robos.pdf`: VERSÃO ATUAL, robôs que se transformam (código em `anos30/robos.html`, `robos.js`, `cenarios2.js`; gerar com `node gerar.js saida.pdf robos.html`)
+- `rpg-6-versoes.pdf`: versão anterior, 6 visuais (código em `anos30/versoes.html` e `anos30/turma.js`; gerar com `node gerar.js saida.pdf versoes.html`)
 - `rpg-estilo-anos-30.pdf`: versão anterior, tem personagens que saíram. Elenco, evolução e telas em estilo de desenho dos anos 30, clima adulto
 - `anos30/`: código dessa versão. `tinta.js` (traço), `elenco.js` (personagens), `cenarios.js` (fundos), `gerar.js` (monta o PDF)
 - `estilos-e-ideias-rpg.pdf` (primeira versão, recusada por ser infantil): 6 estilos, 4 temas e telas de exemplo
@@ -17,7 +18,10 @@ Nada de diabo: sem demônio, chifre, inferno, caveira ou parecido.
 nenhuma ainda
 
 ## Estado atual
-Esperando Mazoni escolher 1 das 6 versões: 1 Beco Preto e Branco, 2 Porto Afundado, 3 Poeira e Chumbo, 4 Fábrica Trovão, 5 Bichos de Rua, 6 Planeta Sucata. Sugestão: 5. Quer traço tipo Cuphead, menos infantil, e evolução igual a Curio Quest e Laboratz.
+Tema decidido: robôs originais que viram máquina, com chefões gigantes, traço dos anos 30. Esperando Mazoni aprovar os desenhos.
+- Time: Carreta (caminhão), Expresso (trem), Rasante (avião), Escava (escavadeira). Chefão: Sucatão, 3 fases.
+- Evolução da Carreta: Calhambeque, Carreta, depois Blindado ou Corredor.
+- Trocar de forma na luta gasta a vez: robô bate forte, máquina é rápida e desvia.
 
 ## Evolução dos personagens
 - Do Curio Quest: tirar amostra (DNA) na vitória, pagar moedas para copiar (pode falhar), pontos de golpe a cada nível, 4 golpes, vantagem entre elementos.
