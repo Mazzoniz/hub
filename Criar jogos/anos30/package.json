@@ -1,1 +1,1 @@
-{"name":"rpg-anos30","private":true,"type":"module","dependencies":{"@fontsource/averia-serif-libre":"^5.3.1","@fontsource/ranchers":"^5.3.1","playwright-core":"^1.66.1"}}
+{"name":"rpg-anos30","private":true,"type":"module","dependencies":{"@fontsource/averia-serif-libre":"^5.3.1","@fontsource/bangers":"^5.3.1","@fontsource/bowlby-one":"^5.3.1","@fontsource/chango":"^5.3.1","@fontsource/limelight":"^5.3.1","@fontsource/ranchers":"^5.3.1","@fontsource/rye":"^5.3.1","@fontsource/stardos-stencil":"^5.3.1","playwright-core":"^1.66.1"}}
