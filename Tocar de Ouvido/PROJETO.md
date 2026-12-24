@@ -39,3 +39,6 @@ Primeira versão pronta: notas, dentro do tom, intervalos, acordes maiores e men
 - Piano: Salamander Grand Piano, de Alexander Holm, CC BY 3.0. O crédito na tela de Ajuda é obrigatório
 - Voz: Kokoro, voz `pf_dora`, Apache 2.0
 - Letras: Gabarito e Atkinson Hyperlegible Next, OFL
+
+## No ar
+https://mazzoniz.github.io/demos/near/ (cópia de `site/` na pasta `near/` do repositório `demos`). Para atualizar: `ferramentas/por-no-ar.sh <pasta do demos>`, depois commit e push lá.

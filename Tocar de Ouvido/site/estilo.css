@@ -77,7 +77,7 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .resposta { margin-top: 22px; }
 .resposta h2 { margin: 0; font-size: 1.6rem; }
 .resposta p { margin: 4px 0 12px; }
-.fixo { position: sticky; bottom: 0; padding: 14px 0 10px; margin-top: 12px; background: linear-gradient(transparent, var(--fundo) 22%); }
+.fixo { position: sticky; bottom: 0; z-index: 3; padding: 14px 16px 10px; margin: 12px -16px 0; background: linear-gradient(transparent, var(--fundo) 14px); }
 
 .piano { position: relative; height: 104px; margin: 14px 0; background: var(--laca); border-radius: 0 0 8px 8px; padding: 0 2px; user-select: none; }
 .piano i { position: absolute; top: 0; display: flex; align-items: flex-end; justify-content: center; font: 600 .82rem/1 Atkinson, system-ui, sans-serif; border-radius: 0 0 4px 4px; }
