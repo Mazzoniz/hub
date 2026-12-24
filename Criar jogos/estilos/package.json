@@ -1,0 +1,1 @@
+{"name":"estilos-rpg","private":true,"type":"module","scripts":{"pdf":"node gerar.js"},"dependencies":{"@fontsource/grandstander":"^5.3.1","playwright-core":"^1.66.1","three":"^0.188.0"}}
