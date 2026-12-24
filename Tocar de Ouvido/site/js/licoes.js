@@ -3,6 +3,7 @@ import {
   INTERVALOS, tonica, escala, acorde, intervalo, cadencia, transpor, nota, cifra,
   nomeDaNota, nomeDoAcorde, TONS, CAMPO, campo, acordeCurto,
 } from './teoria.js';
+import { PARTES, trecho } from './hinos.js';
 
 // Sorteio com semente: a mesma semente gera sempre a mesma sessão.
 export function sorteio(semente) {
@@ -25,6 +26,10 @@ const tocaCadencia = (ton, modo) => cadencia(ton, modo).flatMap((a, i) => juntas
 const FIM_CADENCIA = 4 * 0.62 + 1.1;
 
 const op = (id, rotulo) => ({ id, rotulo });
+
+// Desafio depois da resposta: qual nota procurar no teclado.
+const comecoFim = ms => [['a nota que começou', ms[0]], ['a nota que terminou', ms[ms.length - 1]]];
+const graveAguda = ms => [['a nota mais grave do acorde', ms[0]], ['a nota mais aguda do acorde', ms[ms.length - 1]]];
 
 const APELIDO = {
   1: 'casa', 2: 'perto de casa', 3: 'repouso doce', 4: 'pede para descer',
@@ -50,6 +55,7 @@ function graus(modo, lista) {
         curto: [ev(0, n.m, 1.6)],
         depois: seguidas(VOLTA[g].map(alt), 0, 0.6, 0.8),
         notas: [n], contexto: [t], marca: [t.m, 'casa'],
+        alvos: [['a última nota', n.m], ['a casa', t.m]],
         titulo: e => `${g} · ${nomeDaNota(n, e)}`,
         detalhe: e => `Tom de ${nomeDoAcorde(t, modo, e)}`,
         falas: [`g.${g}`, `nota.${cifra(n)}`],
@@ -73,7 +79,8 @@ function intervalos(ids, jeitos) {
       return {
         resposta: id, som, curto: som,
         depois: [...seguidas(ms, 0, 0.7, 0.9), ...juntas(ms, 1.7, 1.8)],
-        notas: ordem, marca: [ordem[0].m, 'primeira'],
+        notas: ordem, marca: jeito === 'junto' ? null : [ordem[0].m, 'primeira'],
+        alvos: jeito === 'junto' ? [['a nota mais grave', a.m], ['a nota mais aguda', b.m]] : comecoFim(ms),
         titulo: () => INTERVALOS[id].nome,
         detalhe: e => ordem.map(n => nomeDaNota(n, e)).join(jeito === 'junto' ? ' + ' : ' → '),
         falas: [`i.${id}`, `n1.${cifra(ordem[0])}`, `n2.${cifra(ordem[1])}`],
@@ -82,6 +89,10 @@ function intervalos(ids, jeitos) {
     },
   };
 }
+
+// O acorde inteiro de uma vez, ou desmontado.
+const partes = ms => ({ junto: juntas(ms, 0, 2.4), separado: seguidas(ms, 0, 0.65, 0.95) });
+const variante = (rotulo, notas) => ({ rotulo, nome: e => notas.map(n => nomeDaNota(n, e)).join(' '), ms: notas.map(n => n.m) });
 
 const INV = ['Posição fundamental', 'Primeira inversão', 'Segunda inversão'];
 
@@ -105,7 +116,12 @@ function acordes({ tipos, inversoes, perguntaInversao, fala, aberto }) {
         : juntas(ms, 0, 2.2);
       return {
         resposta: perguntaInversao ? item : tipo, som, curto: som,
-        depois: [...seguidas(ms, 0, 0.5, 0.8), ...juntas(ms, 1.6, 1.9)],
+        depois: [...juntas(ms, 0, 1.5), ...seguidas(ms, 1.8, 0.5, 0.8), ...juntas(ms, 3.5, 1.9)],
+        partes: partes(ms),
+        comparar: perguntaInversao
+          ? { titulo: 'Compare as três posições', lista: INV.map((rot, i) => variante(rot, acorde(raiz, tipo, i))) }
+          : { titulo: 'Compare os dois', lista: tipos.map(x => variante(rotulo(x, 0), acorde(raiz, x))) },
+        alvos: graveAguda(ms),
         notas: ns, raiz, marca: perguntaInversao ? null : [ms[0], 'grave'],
         titulo: e => nomeDoAcorde(raiz, tipo, e),
         detalhe: e => `${INV[inv]}: ${ns.map(n => nomeDaNota(n, e)).join(' ')}`,
@@ -129,6 +145,7 @@ function duasNotas({ itens, opcoes, fala, regra }) {
       const som = seguidas(ms, 0, 1, 1.2);
       return {
         resposta, som, curto: som, depois: som, notas: ns, marca: [base.m, 'primeira'],
+        alvos: comecoFim(ms),
         titulo: () => opcoes.find(o => o.id === resposta).rotulo,
         detalhe: e => ns.map(n => nomeDaNota(n, e)).join(' → '),
         falas: [`r.${resposta}`], porque,
@@ -160,6 +177,7 @@ const casa = {
       // Repete a melodia. Se ficou no ar, mostra o caminho até a casa.
       depois: item === 'casa' ? melodia : [...melodia, ...seguidas(volta.slice(1).map(alt), 3.6, 0.7, 1.1)],
       notas: [n], contexto: [t], marca: [t.m, 'casa'],
+      alvos: comecoFim([melodia[0].m, melodia[3].m]),
       titulo: () => (item === 'casa' ? 'Chegou em casa' : 'Ficou no ar'),
       detalhe: e => `Melodia: ${frase.map(g => nomeDaNota(esc[(g - 1) % 7], e)).join(' ')}. A casa é ${nomeDaNota(t, e)}`,
       falas: [`r.${item}`], porque: `pq.${item}`,
@@ -184,11 +202,61 @@ function campoHarmonico(graus) {
         resposta: item,
         som: [...tocaCadencia(t, 'maior'), ...curto.map(x => ({ ...x, t: x.t + FIM_CADENCIA + 0.3 }))],
         curto,
-        depois: [...seguidas(c.ms, 0, 0.5, 0.7), ...juntas(c.ms, 1.6, 1.4), ...(g === 1 ? [] : juntas(cs[0].ms, 3.2, 1.8))],
+        depois: [...juntas(c.ms, 0, 1.4), ...seguidas(c.ms, 1.7, 0.5, 0.7), ...juntas(c.ms, 3.3, 1.4), ...(g === 1 ? [] : juntas(cs[0].ms, 5, 1.8))],
+        partes: partes(c.ms),
+        comparar: { titulo: 'Compare com os outros acordes do tom', lista: cs.map(x => ({ rotulo: x.grau, nome: x.nome, ms: x.ms })) },
         notas: c.notas, contexto: [t], marca: [t.m, 'casa'], campo: cs,
+        alvos: graveAguda(c.ms),
         titulo: e => `${c.grau} · ${c.nome(e)}`,
         detalhe: e => `Tom de ${nomeDoAcorde(t, 'maior', e)}. Notas: ${c.notas.map(n => nomeDaNota(n, e)).join(' ')}`,
         falas: [`campo.g${g}`, `campo.ac.${cifra(c.notas[0])}.${c.tipo}`], porque: `campo.pq${g}`,
+      };
+    },
+  };
+}
+
+// ---------- hinos ----------
+// Um corte é um ponto em que o acorde muda para I, IV ou V, com música suficiente antes.
+const MAX_ANTES = 11; // segundos
+const CORTES = PARTES.flatMap(parte => parte.acordes.flatMap((a, k) => {
+  const antes = parte.acordes[k - 1];
+  if (!antes || antes.v === a.v || !['I', 'IV', 'V'].includes(a.v) || a.d < 1.5 || a.t < 4) return [];
+  const seg = 60 / parte.hino.bpm;
+  const inicio = parte.acordes.find(x => (a.t - x.t) * seg <= MAX_ANTES);
+  return [{ parte, k, de: inicio.t, corte: a.t, ate: a.t + a.d, grau: a.v }];
+}));
+export const cortesDe = grau => CORTES.filter(c => c.grau === grau);
+
+function hinos(depois) {
+  const graus = [1, 4, 5];
+  return {
+    itens: graus.map(g => `h${g}`), fala: depois ? 'hino.depois' : 'hino.qual', hinos: true,
+    opcoes: (e, q) => graus.map(g => op(`h${g}`, `${CAMPO[g - 1].grau} · ${q ? q.campo[g - 1].nome(e) : COR[g - 1]}`)),
+    gerar(r, item, pc) {
+      const g = Number(item.slice(1));
+      const { parte, de, corte, ate } = r.de(cortesDe(CAMPO[g - 1].grau));
+      const t = tonica(pc, 'maior', parte.hino.piso);
+      const cs = campo(tonica(pc, 'maior', 57)).map(c => ({ ...c, ms: c.notas.map(n => n.m), nome: e => acordeCurto(c.notas[0], c.tipo, e) }));
+      const c = cs[g - 1];
+      const casa = juntas(cs[0].ms, 0, 1.1, 0.6);
+      const ouvir = trecho(parte, t, de, depois ? corte : ate, 1.5);
+      const ultima = parte.melodia.filter(n => n.t < (depois ? corte : ate) - 1e-6).at(-1);
+      // Na resposta, volta um acorde e segue até o acorde perguntado terminar.
+      const volta = parte.acordes.filter(a => a.t < corte).slice(-2)[0].t;
+      const resp = trecho(parte, t, Math.max(de, volta), ate);
+      const final = juntas(c.ms, resp.fim + 0.3, 1.8, 0.8).map(x => ({ ...x, livre: true }));
+      return {
+        resposta: item, som: [...casa, ...ouvir.som],
+        curto: trecho(parte, t, Math.max(de, volta), depois ? corte : ate).som,
+        depois: [...resp.som, ...final],
+        exemplo: juntas([c.ms[0] - 12, ...c.ms], 0, 2.2),
+        partes: depois ? null : partes(c.ms),
+        comparar: { titulo: 'Compare com os outros acordes do tom', lista: cs.map(x => ({ rotulo: x.grau, nome: x.nome, ms: x.ms })) },
+        notas: c.notas, contexto: [t], marca: [t.m, 'casa'], campo: cs,
+        alvos: [['a última nota da melodia', t.m + ultima.v]],
+        titulo: e => `${c.grau} · ${c.nome(e)}`,
+        detalhe: e => `${parte.hino.nome}, em ${nomeDoAcorde(t, 'maior', e)}`,
+        falas: [`hino.${parte.hino.id}`, `campo.g${g}`, `campo.ac.${cifra(c.notas[0])}.${c.tipo}`], porque: `campo.pq${g}`,
       };
     },
   };
@@ -207,7 +275,7 @@ function nomes(pcs) {
       const n = nota(TONS.maior[pc]);
       return {
         resposta: item,
-        som: [ev(0, 60, 1.3), ev(1.7, n.m, 1.7)], curto: [ev(0, 60, 1.3), ev(1.7, n.m, 1.7)],
+        som: [ev(0, 60, 1.3), ev(1.7, n.m, 1.7)], curto: [ev(0, 60, 1.3), ev(1.7, n.m, 1.7)], exemplo: [ev(0, n.m, 1.7)],
         depois: pc ? seguidas([60, n.m], 0, 0.8, 1.2) : [ev(0, 60, 1.4)],
         notas: [n], contexto: [nota('C')], marca: [60, 'primeira'],
         titulo: e => nomeDaNota(n, e),
@@ -269,6 +337,10 @@ export const LICOES = [
     pergunta: 'Qual nota do tom você ouviu?',
     explica: 'Agora entram a 2 e a 4. As duas parecem querer andar: a 2 volta para a casa, a 4 costuma descer para a 3.',
     ...graus('maior', [1, 2, 3, 4, 5]) },
+  { id: 'hino-qual', titulo: 'Hinos: qual acorde tocou?', modulo: 'Músicas',
+    pergunta: 'Qual foi o último acorde do trecho?',
+    explica: 'Um pedaço de hino conhecido toca e para em um acorde. Primeiro você ouve a casa sozinha, para se situar. Todos os hinos daqui estão em domínio público.',
+    ...hinos(false) },
   { id: 'interv-1', titulo: 'Segunda, quinta e oitava', modulo: 'Intervalos',
     pergunta: 'Qual é a distância entre as notas?',
     explica: 'Intervalo é a distância entre duas notas. A segunda maior é um passo. A quinta é um salto firme. Na oitava, a mesma nota volta mais aguda.',
@@ -277,6 +349,10 @@ export const LICOES = [
     pergunta: 'Qual nota do tom você ouviu?',
     explica: 'A escala maior completa. A 7 é a mais inquieta: fica colada na casa e puxa para ela.',
     ...graus('maior', [1, 2, 3, 4, 5, 6, 7]) },
+  { id: 'hino-depois', titulo: 'Hinos: o que vem depois?', modulo: 'Músicas',
+    pergunta: 'O trecho parou. Qual acorde vem depois?',
+    explica: 'O hino para um pouco antes de o acorde mudar. Cante a continuação por dentro e diga para onde a música vai. É isso que faz alguém acompanhar uma música sem cifra.',
+    ...hinos(true) },
   { id: 'campo-7', titulo: 'Campo harmônico completo', modulo: 'Dentro do tom',
     pergunta: 'Qual acorde do tom você ouviu?',
     explica: 'Agora os sete acordes. I, IV e V são maiores. ii, iii e vi são menores, por isso levam letra minúscula. O vii é diminuto, o mais tenso. Primeiro decida se é maior, menor ou tenso, depois compare com a casa.',
@@ -318,7 +394,9 @@ export function criarPergunta(licaoId, r, { tons = [0], item, evitar } = {}) {
   const it = item ?? r.de(licao.itens);
   const pcs = tons.length > 1 && evitar != null ? tons.filter(t => t !== evitar) : tons;
   const pc = r.de(pcs);
-  return { licao: licaoId, item: it, tom: pc, chave: `${licaoId}/${it}`, ...licao.gerar(r, it, pc) };
+  const q = { licao: licaoId, item: it, tom: pc, chave: `${licaoId}/${it}`, ...licao.gerar(r, it, pc) };
+  if (q.alvos) q.desafio = r.de(q.alvos);
+  return q;
 }
 
 export const duracao = som => som.reduce((m, e) => Math.max(m, e.t + e.dur), 0);

@@ -88,7 +88,7 @@ export function carregar(aoAndar) {
     const Ctx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     const ctx = new Ctx(1, 1, SR);
     let feitos = 0;
-    const total = AMOSTRAS.length + 3;
+    const total = AMOSTRAS.length + 4;
     const abrir = async url => {
       const r = await fetch(url);
       if (!r.ok) throw new Error(url);
@@ -97,13 +97,13 @@ export function carregar(aoAndar) {
       ouvintes.forEach(f => f(++feitos / total));
       return paraInt16(b);
     };
-    const [indice, frases, notas, campo] = await Promise.all([
+    const [indice, frases, notas, campo, hino] = await Promise.all([
       fetch('audio/voz/indice.json').then(r => r.json()),
-      abrir('audio/voz/frases.mp3'), abrir('audio/voz/notas.mp3'), abrir('audio/voz/campo.mp3'),
+      abrir('audio/voz/frases.mp3'), abrir('audio/voz/notas.mp3'), abrir('audio/voz/campo.mp3'), abrir('audio/voz/hino.mp3'),
       ...AMOSTRAS.map(async m => banco.piano.set(m, await abrir(`audio/piano/${m}.mp3`))),
     ]);
     banco.indice = indice;
-    banco.voz = { frases, notas, campo };
+    banco.voz = { frases, notas, campo, hino };
   })().catch(e => { carregando = null; throw e; });
   return carregando.finally(() => ouvintes.delete(aoAndar));
 }
@@ -132,7 +132,7 @@ export function destravar() {
   audio.play().catch(() => { liberado = false; });
 }
 
-let vez = 0;
+let vez = 0, encerrar = null;
 // Devolve true se tocou até o fim, false se foi interrompido. Lança erro se o celular bloquear.
 // aoAndar(segundos) é chamado a cada quadro enquanto toca, e com null no fim.
 export async function tocar(eventos, cfg, aoAndar) {
@@ -147,10 +147,11 @@ export async function tocar(eventos, cfg, aoAndar) {
   const quadro = () => { if (!andando) return; aoAndar(audio.currentTime); requestAnimationFrame(quadro); };
   quadro();
   return new Promise(ok => {
-    const fim = () => { if (andando) { andando = false; aoAndar(null); } audio.removeEventListener('ended', fim); audio.removeEventListener('emptied', fim); ok(minha === vez && audio.ended); };
+    const fim = () => { if (encerrar === fim) encerrar = null; if (andando) { andando = false; aoAndar(null); } audio.removeEventListener('ended', fim); audio.removeEventListener('emptied', fim); ok(minha === vez && audio.ended); };
+    encerrar = fim;
     audio.addEventListener('ended', fim);
     audio.addEventListener('emptied', fim);
   });
 }
 
-export function calar() { vez++; audio.pause(); }
+export function calar() { vez++; audio.pause(); encerrar?.(); }

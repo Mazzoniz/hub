@@ -1,5 +1,6 @@
 // Todas as frases faladas. O texto é o mesmo que aparece na tela.
 // Mudou uma frase? Rode ferramentas/gerar-voz.py para gravar de novo.
+import { HINOS } from './hinos.js';
 import { NOMES, LETRAS, TONS, INTERVALOS, CAMPO, campo, cifra, nota, nomeFalado } from './teoria.js';
 
 const F = {
@@ -82,6 +83,10 @@ for (const l of LETRAS) for (const a of ['b', '', '#']) {
   F[`baixo.${l}${a}`] = `No baixo está a nota ${n}.`;
 }
 for (const tipo of ['maior', 'menor']) for (const t of TONS[tipo]) F[`ac.${t}.${tipo}`] = `O acorde é ${nomeFalado(nota(t))} ${tipo}.`;
+
+F['hino.qual'] = 'Qual foi o último acorde do trecho?';
+F['hino.depois'] = 'O trecho parou. Qual acorde vem depois?';
+for (const h of HINOS) F[`hino.${h.id}`] = `Você ouviu ${h.nome}.`;
 
 F['campo.pergunta'] = 'Qual acorde do campo harmônico você ouviu?';
 ['primeiro', 'segundo', 'terceiro', 'quarto', 'quinto', 'sexto', 'sétimo'].forEach((n, i) => { F[`campo.g${i + 1}`] = `É o ${n} grau.`; });

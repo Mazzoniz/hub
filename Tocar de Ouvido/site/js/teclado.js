@@ -48,16 +48,17 @@ function soar(m, volume) {
   };
 }
 
-// opções: { cfg, marca (nota MIDI de referência), legenda }
+// opções: { cfg, marca (nota MIDI de referência), legenda, aoTocar(m) }
 // Quais notas estão soando em um instante. Notas seguidas não se misturam, acordes acendem juntos.
 export function soando(eventos, t) {
   return eventos.filter(e => {
+    if (e.livre) return t >= e.t && t < e.t + e.dur; // hinos: melodia e acorde têm durações próprias
     const seguinte = Math.min(...eventos.filter(x => x.t > e.t).map(x => x.t));
     return t >= e.t && t < Math.min(e.t + e.dur, seguinte - 0.07);
   }).map(e => e.m);
 }
 
-export function criarTeclado({ cfg, marca, legenda, aoFalhar }) {
+export function criarTeclado({ cfg, marca, legenda, aoFalhar, aoTocar }) {
   const caixa = document.createElement('div');
   caixa.className = 'vivo';
   const brancas = [];
@@ -107,7 +108,7 @@ export function criarTeclado({ cfg, marca, legenda, aoFalhar }) {
     if (e.button) return;
     e.preventDefault();
     const m = alvo(e);
-    if (m != null) apertar(e.pointerId, m);
+    if (m != null) { apertar(e.pointerId, m); aoTocar?.(m); }
   });
   const mover = e => { // escorregar o dedo toca as vizinhas
     if (!presas.has(e.pointerId)) return;
@@ -118,7 +119,7 @@ export function criarTeclado({ cfg, marca, legenda, aoFalhar }) {
   // Leitor de tela ativa a tecla por "click" sem dedo.
   teclas.addEventListener('click', e => {
     const b = e.target.closest('[data-m]');
-    if (b && e.detail === 0) { apertar('leitor', +b.dataset.m); setTimeout(() => soltar('leitor'), 700); }
+    if (b && e.detail === 0) { aoTocar?.(+b.dataset.m); apertar('leitor', +b.dataset.m); setTimeout(() => soltar('leitor'), 700); }
   });
   teclas.addEventListener('contextmenu', e => e.preventDefault());
 
@@ -127,7 +128,7 @@ export function criarTeclado({ cfg, marca, legenda, aoFalhar }) {
     const i = TECLAS_PC.indexOf(e.key.toLowerCase());
     return i < 0 || e.key.length > 1 ? null : 60 + i;
   };
-  const desce = e => { const m = doPc(e); if (m != null && !e.repeat) apertar(`pc${m}`, m); };
+  const desce = e => { const m = doPc(e); if (m != null && !e.repeat) { apertar(`pc${m}`, m); aoTocar?.(m); } };
   const sobe = e => { const i = TECLAS_PC.indexOf(e.key.toLowerCase()); if (i >= 0) soltar(`pc${60 + i}`); };
   const tudo = () => [...presas.keys()].forEach(soltar);
   const eventos = [['pointermove', mover], ['pointerup', fim], ['pointercancel', fim], ['keydown', desce], ['keyup', sobe], ['blur', tudo]];
@@ -143,6 +144,11 @@ export function criarTeclado({ cfg, marca, legenda, aoFalhar }) {
 
   return {
     el: caixa, centrar, nomes,
+    marcar(m, texto) {
+      botao(m)?.classList.add('marca');
+      caixa.querySelector('.mover span').textContent = texto ?? '';
+    },
+    achou(m) { botao(m)?.classList.add('achou'); },
     // Pinta a resposta e deixa à vista tudo o que vai tocar.
     mostrar(ms, todas = ms) {
       ms.forEach(m => botao(m)?.classList.add('on'));

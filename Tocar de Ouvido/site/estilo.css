@@ -188,3 +188,16 @@ ol, ul.texto { padding-left: 1.2em; } li { margin: 5px 0; } .teclado li, .linhas
 .campo .b { padding: 8px 4px; min-height: 60px; font-weight: 400; font-size: .9rem; line-height: 1.2; }
 .campo .b b { display: block; font: 700 1.1rem Gabarito, system-ui, sans-serif; }
 .campo .tocando { background: var(--tecla); color: var(--tinta); }
+.campo.tres { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+.campo.tres .b b { font-size: 1rem; line-height: 1.1; margin-bottom: 4px; }
+.partes { margin-top: 12px; }
+.partes[hidden] { display: none; }
+.partes .b { min-height: 48px; padding: 8px; font-weight: 500; }
+.partes .tocando { background: var(--tecla); color: var(--tinta); }
+
+/* ---- desafio e hinos ---- */
+.missao { font-size: 1.1rem; }
+.dica { text-align: center; min-height: 1.5em; margin: 8px auto; }
+.dica.boa { color: var(--certo); font-weight: 700; }
+.teclas .achou { background: var(--certo); color: #0c2c20; animation: tecla .42s ease-out; }
+.acorde-agora { font: 700 1.5rem Gabarito, system-ui, sans-serif; min-height: 2.4rem; margin: 12px 0 0; }

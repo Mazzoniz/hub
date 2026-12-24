@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import * as T from '../site/js/teoria.js';
 import { LICOES, criarPergunta, sorteio } from '../site/js/licoes.js';
 import { soando } from '../site/js/teclado.js';
+import { HINOS, PARTES, hinoInteiro } from '../site/js/hinos.js';
 import { FALAS } from '../site/js/falas.js';
 
 const cifras = ns => ns.map(T.cifra).join(' ');
@@ -117,5 +118,36 @@ test('campo harmônico: qualidades certas nos 12 tons', () => {
   for (let pc = 0; pc < 12; pc++) for (const c of T.campo(T.tonica(pc, 'maior', 57))) {
     const [a, b, d] = c.notas.map(n => n.m);
     assert.deepEqual([b - a, d - b], forma[c.tipo]);
+  }
+});
+
+test('hinos: melodia e acordes têm o mesmo tamanho e combinam', () => {
+  const pcs = { I: [0, 4, 7], ii: [2, 5, 9], IV: [5, 9, 0], V: [7, 11, 2], vi: [9, 0, 4] };
+  for (const p of PARTES) {
+    const soma = p.acordes.reduce((s, a) => s + a.d, 0);
+    const ult = p.melodia.at(-1);
+    assert.ok(ult.t + ult.d <= soma + 1e-6 && ult.t + ult.d >= soma - 1.001, p.hino.id);
+    for (const a of p.acordes) {
+      const n = p.melodia.find(x => x.t <= a.t + 1e-6 && x.t + x.d > a.t + 1e-6);
+      if (n) assert.ok(pcs[a.v].includes(((n.v % 12) + 12) % 12), `${p.hino.id} ${a.v} em ${a.t}`);
+    }
+  }
+  for (const h of HINOS) for (let pc = 0; pc < 12; pc++) {
+    const x = hinoInteiro(h.id, pc);
+    assert.equal(Math.abs(x.som.filter(e => e.vel === 1).at(-1).m - x.tom.m) % 12, 0, `${h.id} termina na casa`);
+    for (const e of x.som) assert.ok(e.m >= 40 && e.m <= 84, `${h.id} ${e.m}`);
+  }
+});
+
+test('desafio: a nota pedida foi mesmo tocada e cabe no teclado', () => {
+  const r = sorteio(4);
+  for (const l of LICOES) for (let i = 0; i < 200; i++) {
+    const q = criarPergunta(l.id, r, { tons: [0, 3, 6, 11] });
+    if (l.id.startsWith('nomes')) { assert.equal(q.desafio, undefined); continue; }
+    const [texto, m] = q.desafio;
+    assert.ok(q.som.some(e => e.m === m), `${l.id}: ${texto}`);
+    assert.ok(m >= 48 && m <= 84);
+    if (texto.includes('começou')) assert.equal(q.curto[0].m, m);
+    if (texto.includes('terminou')) assert.equal(q.curto.at(-1).m, m);
   }
 });
