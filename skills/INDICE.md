@@ -19,6 +19,7 @@ Abra só a que servir: `skills/<nome>/SKILL.md`.
 - cardapio-digital-3d: Cardápio que rola como o TikTok, em 3D, com pedido no WhatsApp
 - cardapio-impresso: Cardápio de papel em PDF, com fotos, para gráfica
 - site-audio-maos-livres: Site de treino por áudio com voz gravada e tela apagada
+- site-de-matematica: Site de matemática, da base ao ENEM e ITA
 - ferramentas/novo-projeto.ps1: Cria a pasta de um projeto novo com o `PROJETO.md`
 - ferramentas/instalar-skills.ps1: Copia as skills do hub para o Claude Code
 - ferramentas/empacotar-skills.ps1: Gera um `.skill` de cada skill (em `ferramentas/pacotes`, fora do Git)

@@ -50,6 +50,9 @@
 # Tocar de Ouvido (Near): site completo, com sons de licença livre
 !/Tocar de Ouvido/**
 
+# Site de Matematica: plano, pesquisa e, depois, o site
+!/Site de Matematica/**
+
 # Criar jogos: RPG original, código e PDF de ideias
 !/Criar jogos/**
 

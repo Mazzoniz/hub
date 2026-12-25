@@ -23,6 +23,7 @@ Central de todos os meus projetos. Cada projeto tem a sua pasta e um `PROJETO.md
 | Anime Curtas | [Anime Curtas](Anime%20Curtas/PROJETO.md) | `anime-por-codigo` | código |
 | Cardápio Digital | [Cardapio Digital](Cardapio%20Digital/PROJETO.md) | `cardapio-digital-3d` | código |
 | Tocar de Ouvido (site Near) | [Tocar de Ouvido](Tocar%20de%20Ouvido/PROJETO.md) | `site-audio-maos-livres` | código |
+| Site de Matemática | [Site de Matematica](Site%20de%20Matematica/PROJETO.md) | `site-de-matematica` | plano e pesquisa |
 
 ## Skills
 Todas ficam em [`skills/`](skills).
@@ -46,6 +47,7 @@ Todas ficam em [`skills/`](skills).
 | `anime-por-codigo` | Curta animado estilo anime com som, feito por código |
 | `cardapio-digital-3d` | Cardápio que rola como o TikTok, em 3D, com pedido no WhatsApp |
 | `cardapio-impresso` | Cardápio de papel em PDF, com fotos, para gráfica |
+| `site-de-matematica` | Site de matemática, da base ao ENEM e ITA |
 
 As 9 de `rodar-jogo-antigo-no-pc` até `estudar-reels` já vêm instaladas pelo claude.ai (como plugins). A cópia aqui é o backup e o lugar de editar.
 

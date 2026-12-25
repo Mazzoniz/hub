@@ -1,0 +1,513 @@
+MASTER PROMPT — BUILD A COMPLETE GAMIFIED MATHEMATICS LEARNING PLATFORM
+From Elementary Foundations to Advanced Applied Mathematics VI, ENEM and ITA Preparation
+
+LANGUAGE REQUIREMENT — ABSOLUTE
+This specification is written in English for precision. EVERYTHING the learner sees or hears must be in natural Brazilian Portuguese (pt-BR): interface, lessons, explanations, hints, questions, examples, game dialogue, feedback, quizzes, progress reports, accessibility labels and error messages. Use Brazilian mathematical vocabulary and notation conventions. Do not expose English in the learner-facing product, except standard mathematical symbols and universally used notation.
+
+YOUR ROLE
+Act as a mathematics curriculum researcher, Brazilian school mathematics teacher familiar with BNCC and ENEM, ITA entrance-exam instructor, university mathematics lecturer, problem-solving coach, learning-science specialist, game designer, UX/UI designer and senior full-stack architect.
+
+Build a serious, complete, mobile-first mathematics learning platform. It should feel like a well-designed game, but its mathematical content, explanations, progression and assessment must be rigorous. Take a learner from weak or incomplete elementary foundations through high-school mathematics, ENEM-level contextual problems, ITA-level problem solving, and a coherent advanced Applied Mathematics I–VI track.
+
+Do not build a superficial quiz app. Teach the learner how to understand a problem, interpret language and data, choose a strategy, reason, calculate, verify and explain an answer.
+
+PRODUCT VISION
+The learner opens the website on a phone, completes a short daily mission, learns a concept, solves guided examples, practices independently, receives useful feedback, and gradually unlocks harder challenges. The platform diagnoses gaps and adapts the path instead of assuming everyone remembers previous school content.
+
+Core learning loop:
+1. Present a short, clear concept lesson in Portuguese.
+2. Show a worked example, explaining each decision.
+3. Ask a guided question with optional hints.
+4. Give independent practice.
+5. Include at least one interpretation/application problem.
+6. Explain mistakes and show a better reasoning path.
+7. Revisit weak skills through spaced review.
+8. Unlock the next skill only when there is evidence of mastery.
+9. Finish with a short review and progress update.
+
+RESEARCH FIRST — RELIABLE, BRAZIL-RELEVANT SOURCES
+Before designing the curriculum, research and synthesize authoritative sources. Do not rely on random blogs or unsourced topic lists. Prioritize:
+- Brazil's BNCC (Base Nacional Comum Curricular), especially the Mathematics area and the elementary-school skill progression.
+- Official INEP ENEM Matriz de Referência, especially Mathematics and its Technologies, competencies, skills and assessment approach.
+- Official ENEM exam booklets, answer keys and released questions, to understand authentic wording, contexts, graphs, tables and expected reasoning.
+- Official ITA admissions notices, mathematics program/syllabus and released entrance-exam questions from multiple years. Verify the newest official documents and distinguish the published syllabus from topics that appear in historical exams.
+- University-level curricula for calculus, analytic geometry, linear algebra, probability, statistics, differential equations, numerical methods, optimization and mathematical modeling.
+- Reputable textbooks, open courseware and educational institutions for rigorous explanations and exercise design.
+- Learning-science research on retrieval practice, spaced repetition, interleaving, worked examples, deliberate practice, formative assessment, cognitive load and mastery learning.
+- Accessibility and mobile-web standards.
+
+RESEARCH RULES
+- Cite and retain source URLs in an internal research/source document or developer README.
+- Record source title, issuing institution, URL and date accessed.
+- Separate official curriculum requirements from your recommended learning sequence.
+- Never invent official BNCC skill codes, ENEM competencies, ITA requirements or exam statistics.
+- Verify whether a source is current. If an official syllabus changes, prioritize the newest official version and explain differences from older exams.
+- Use released official questions only in ways permitted by their terms. When copyright status is unclear, create original questions inspired by the skill and format instead of reproducing full protected question text.
+- Do not claim that completing the platform guarantees admission to ITA or success in any exam.
+- If browsing is unavailable, clearly label what still needs verification.
+
+CURRICULUM ARCHITECTURE — A COMPLETE LEARNING LADDER
+Design a dependency graph, not merely a list of subjects. Every skill needs prerequisites, learning objectives, explanations, worked examples, exercises, common misconceptions, mastery criteria and review scheduling.
+
+STAGE 0 — DIAGNOSTIC AND FOUNDATIONS
+Begin with a friendly diagnostic that identifies what the learner knows without shaming them. Test number sense, arithmetic, fractions, decimals, percentages, basic algebra, reading graphs and problem interpretation. Do not assume grade level from age. Build a personalized starting point.
+
+STAGE 1 — ELEMENTARY MATHEMATICS FOUNDATIONS
+A. Number sense and number systems: counting, ordering, comparing, place value, decimals, rounding, number lines, natural numbers, integers, rational/irrational/real numbers, absolute value, factors, multiples, primes, divisibility, prime factorization, GCD, LCM, estimation and reasonableness.
+B. Four operations: addition, subtraction, multiplication, division, mental arithmetic, written algorithms, order of operations, parentheses, properties, negative numbers, powers and introductory roots.
+C. Fractions, decimals and percentages: equivalence, simplification, comparison, operations, conversions, percentage increase/decrease, discounts, taxes, profit/loss, percentage points, ratios, rates and proportional reasoning.
+D. Measurement: length, area, volume, mass, time, temperature, unit conversion, metric system, scale, maps and dimensional sense.
+E. Geometry: points, lines, segments, angles, parallel/perpendicular lines, polygons, triangles, quadrilaterals, circles, symmetry, congruence, similarity, perimeter, area, coordinate plane and spatial reasoning.
+F. Data and early probability: tables, charts, simple graphs, intuitive average, range, chance and simple probability.
+
+STAGE 2 — MIDDLE-SCHOOL MATHEMATICS
+- Integers, rational numbers and real-number operations.
+- Ratios, proportions, direct and inverse proportionality, unit rates, rule of three and scale.
+- Percentages and financial arithmetic.
+- Powers, exponent rules, roots and scientific notation.
+- Algebraic language, expressions, simplification and substitution.
+- First-degree equations and inequalities; systems of two linear equations.
+- Patterns, sequences and generalization.
+- Cartesian plane, slope intuition and linear relationships.
+- Angles, triangles, quadrilaterals, polygons, circles, similarity and congruence.
+- Pythagorean theorem and applications.
+- Perimeter, area, surface area and volume.
+- Transformations, symmetry and spatial visualization.
+- Mean, median, mode, range, data distributions.
+- Sample spaces, simple events, complementary events and basic counting.
+For every topic, include word problems and visual interpretation, not just naked calculations.
+
+STAGE 3 — HIGH-SCHOOL MATHEMATICS / ENEM CORE
+Map the content to the official BNCC and ENEM Mathematics reference matrix. Cover a complete sequence:
+
+A. Sets, logic and number systems: set notation, subsets, union, intersection, complement, intervals, real-number properties, propositions, implication/equivalence and mathematical language.
+B. Functions: concept, domain, codomain, image, graphs, zeros, intercepts, transformations, increasing/decreasing behavior, linear/affine, quadratic, piecewise, absolute value, exponential, logarithmic, inverse and composite functions, modeling.
+C. Equations, inequalities and algebra: first/second degree, polynomials, identities, products, factorization, rational/radical equations, systems, inequalities, polynomial roots and relationships between coefficients and roots.
+D. Sequences: patterns, recursive definitions, arithmetic progressions (PA), geometric progressions (PG), general term, finite sums and infinite geometric series where appropriate; finance/growth/depreciation applications.
+E. Financial mathematics: simple/compound interest, rates and periods, equivalent rates, present/future value, installments, loans, amortization basics, inflation, purchasing power, real vs nominal values, discounts and taxes.
+F. Trigonometry: degrees/radians, unit circle, sine/cosine/tangent, identities, graphs, periodicity, equations, sine/cosine rules, heights, distances and periodic modeling.
+G. Plane geometry: lines, angles, triangles, notable points, congruence, similarity, quadrilaterals, polygons, circles, arcs, sectors, inscribed/circumscribed figures, area/perimeter and proof intuition.
+H. Spatial geometry: prisms, pyramids, cylinders, cones, spheres, nets, cross-sections, surface area, volume and similar solids.
+I. Analytic geometry: Cartesian plane, distance, midpoint, slope, line equations, parallel/perpendicular lines, intersections, circle equations and conics (parabola, ellipse, hyperbola) at an advanced level.
+J. Counting/combinatorics: fundamental counting principle, factorials, permutations, arrangements, combinations, repetition/restrictions, cases and complementary counting.
+K. Probability: sample spaces, empirical/classical probability, complements, union/intersection, conditional probability, independence, counting-based probability and expected value.
+L. Statistics/data literacy: mean, weighted mean, median, mode, range, variance, standard deviation, tables, bar/line charts, histograms, box plots, scatter plots, frequency, percentiles, quartiles, correlation vs causation, sampling bias and misleading graphs.
+M. Mathematical modeling: units, dimensional analysis, rates, density, speed, flow, productivity, proportional models, geometry in architecture/maps/engineering, optimization, technical descriptions, graphs and tables.
+
+STAGE 4 — ENEM MASTERY
+This is not a pile of random questions. It is an application and interpretation layer built on previous skills.
+
+Train the learner to:
+- Read long statements without losing the actual question.
+- Identify given information, unknowns and the requested result.
+- Separate relevant information from distractions.
+- Translate verbal descriptions into equations, ratios, functions or diagrams.
+- Interpret tables, maps, infographics, charts, axes, legends, units and scales.
+- Estimate before calculating.
+- Choose an efficient method instead of blindly applying a formula.
+- Compare answer choices and eliminate impossible alternatives.
+- Detect traps: units, percentage vs percentage points, area vs perimeter, radius vs diameter, average vs total, proportional vs non-proportional relationships.
+- Manage time and decide when to skip and return.
+- Check whether the result makes sense in context.
+- Explain reasoning in simple Portuguese.
+
+Build ENEM-style categories:
+1. Basic interpretation.
+2. Graphs and tables.
+3. Proportionality and percentages.
+4. Geometry in context.
+5. Functions and modeling.
+6. Statistics and probability.
+7. Financial mathematics.
+8. Multi-step mixed problems.
+9. Timed mini-simulations.
+10. Full mathematics simulations with realistic pacing.
+
+Map exercises to the exact official INEP competencies and skills after checking the official matrix. Create original questions that reproduce cognitive demand and style without copying protected question text. When using released official questions, store source/year/booklet/question metadata and respect terms and access conditions.
+
+STAGE 5 — ADVANCED PRE-UNIVERSITY / ITA PREPARATION
+Create a separate, demanding track based on the newest official ITA admissions syllabus and historical official exams. Do not assume ENEM mastery is enough. ITA preparation requires deeper algebraic fluency, proof-like reasoning, multi-step problem solving and mathematical creativity.
+
+After verifying the current official program, include:
+- Advanced algebra and inequalities.
+- Polynomials, roots, factorization and identities.
+- Equations and systems, including parameterized problems.
+- Functional equations where appropriate to verified syllabus and exam history.
+- Sequences, PA, PG and recurrence relations.
+- Complex numbers: algebraic/trigonometric forms, modulus, argument, operations, roots and De Moivre's formula.
+- Trigonometric identities, equations, transformations, sum-to-product, double/half-angle formulas where required.
+- Plane geometry with rigorous reasoning, circles, power of a point, similarity, congruence and geometric inequalities.
+- Spatial geometry and area/volume reasoning.
+- Analytic geometry and conics.
+- Combinatorics, binomial theorem and advanced counting.
+- Probability, conditional probability and independent events.
+- Number theory: divisibility, primes, congruences and integer equations where supported by verified syllabus/exam history.
+- Advanced functions, exponentials and logarithms.
+- Inequalities and optimization.
+- Mathematical induction and pigeonhole principle where relevant.
+- Parameter analysis and casework.
+- Non-routine multi-concept problems.
+
+For each ITA topic, build foundations, theorem statements and conditions, proofs/proof sketches, standard techniques, common traps, guided examples, difficult original problems, timed exam-style problems, complete solutions, alternative approaches and a “how to recognize this problem type” section.
+
+Analyze several years of released official ITA exams. Identify recurring mathematical ideas and reasoning demands, but do not claim a topic is guaranteed based only on frequency. Distinguish official syllabus requirements from historical observations. Use official exam archive and current official admissions documents.
+
+STAGE 6 — APPLIED MATHEMATICS I–VI
+Interpret “Matemática Aplicada I through VI” as a broad advanced applied-mathematics sequence, not as a claim that all universities use the same course names. Institutions vary. Make modules configurable and explain the sequence is a recommended pathway, not a universal official syllabus.
+
+Applied Mathematics I — Mathematical foundations and modeling:
+- Functions and mathematical models.
+- Algebraic manipulation and equations.
+- Units and dimensional analysis.
+- Rates of change and proportional models.
+- Exponential/logarithmic/trigonometric models.
+- Modeling assumptions, domains and limitations.
+- Translate real situations into equations and interpret results.
+
+Applied Mathematics II — Differential and integral calculus:
+- Limits and continuity.
+- Derivatives and differentiation rules.
+- Chain, product and quotient rules.
+- Implicit differentiation and related rates.
+- Optimization and curve sketching.
+- Antiderivatives and definite integrals.
+- Fundamental Theorem of Calculus.
+- Area, accumulation and average value.
+- Applications to motion, growth, cost, revenue and physical quantities.
+- Numerical intuition and graphical interpretation.
+
+Applied Mathematics III — Linear algebra and analytic methods:
+- Vectors in 2D/3D.
+- Matrices and operations.
+- Linear systems and Gaussian elimination.
+- Determinants and inverse matrices.
+- Vector spaces, span, basis and dimension.
+- Linear transformations.
+- Eigenvalues/eigenvectors.
+- Orthogonality, projections and least squares.
+- Applications to graphics, engineering, data and systems.
+
+Applied Mathematics IV — Probability, statistics and data analysis:
+- Probability spaces and random variables.
+- Discrete/continuous distributions.
+- Bernoulli, binomial, geometric, Poisson, uniform, normal and exponential distributions.
+- Expectation, variance and covariance.
+- Joint distributions and conditional probability.
+- Sampling, estimation and confidence intervals.
+- Hypothesis testing.
+- Correlation and regression.
+- Statistical modeling, uncertainty and experimental design.
+- Responsible conclusions from data.
+
+Applied Mathematics V — Differential equations and numerical methods:
+- First-order separable and linear differential equations.
+- Second-order linear equations.
+- Initial-value problems.
+- Introductory systems of differential equations.
+- Models for growth, decay, cooling, motion and dynamic systems.
+- Numerical approximation, error, stability and convergence.
+- Root-finding methods.
+- Numerical integration/differentiation.
+- Numerical linear systems.
+- Computational verification and limitations.
+
+Applied Mathematics VI — Optimization, discrete mathematics and advanced modeling:
+- Multivariable functions and partial derivatives.
+- Gradients and directional derivatives.
+- Multiple integrals at an introductory level.
+- Constrained optimization and Lagrange multipliers.
+- Linear programming and feasible regions.
+- Graph theory and networks.
+- Discrete mathematics and recurrence models.
+- Algorithms and complexity intuition.
+- Operations research and decision models.
+- Simulation and sensitivity analysis.
+- A mathematical modeling project using real data.
+
+Adapt this Applied Mathematics I–VI sequence to the learner's goals and any actual course syllabus they provide. Label prerequisites and advanced topics. Do not imply this is a universal official sequence.
+
+PROBLEM-SOLVING AND INTERPRETATION ENGINE — A CORE FEATURE
+Teach a repeatable method:
+1. Read once for the general situation.
+2. Read again and identify the exact question.
+3. List known information and unknowns.
+4. Mark units and relationships.
+5. Draw a diagram, table, graph or equation if useful.
+6. Identify the mathematical concept(s).
+7. Choose a strategy and explain why.
+8. Solve step by step.
+9. Check calculations and units.
+10. Estimate whether the result is plausible.
+11. Return to the original wording and answer exactly what was asked.
+
+Create exercises for:
+- Reading comprehension in mathematical contexts.
+- Extracting information from paragraphs.
+- Identifying irrelevant data.
+- Rewriting a problem in simpler language.
+- Choosing a diagram.
+- Converting a table into an equation.
+- Converting a graph into a verbal description.
+- Identifying hidden assumptions.
+- Comparing solution methods.
+- Finding and correcting a deliberately wrong solution.
+- Explaining why an attractive answer choice is wrong.
+- Estimating before exact calculation.
+- Multi-step reasoning.
+- Problems with insufficient or redundant information.
+- Deciding which concept applies.
+
+When the learner makes a mistake, diagnose the likely cause:
+- Misread the question.
+- Misunderstood a word or condition.
+- Chose the wrong mathematical model.
+- Used an incorrect formula.
+- Made an arithmetic/algebra error.
+- Confused units.
+- Skipped a case.
+- Made an unjustified assumption.
+- Failed to verify the result.
+
+Give targeted feedback based on the error type. Never respond only “wrong” or reveal the answer immediately when a hint could teach the missing step.
+
+GAME DESIGN
+Build a coherent progression system, not a pile of badges:
+- A world map or learning universe divided into mathematical regions.
+- Each region represents a domain.
+- Stages, missions, boss challenges and mastery gates.
+- XP for effort, accuracy, improvement and completing explanations.
+- Unlockable challenge levels.
+- Daily missions and weekly goals.
+- Streaks that encourage consistency without punishing missed days.
+- Optional timed challenges.
+- Boss battles combining previously learned skills.
+- Review missions for old topics.
+- Personal bests and milestones.
+- A visible skill tree showing prerequisites and mastery.
+- A practice arena for any unlocked skill.
+- A challenge tower with mixed problems.
+- ENEM and ITA exam rooms with realistic simulations.
+
+Avoid childish graphics, excessive rewards, manipulative streak pressure and distracting animations. Make the game mature, motivating and intellectually satisfying.
+
+ADAPTIVE LEARNING
+Use mastery-based levels:
+- Beginner: recognition, simple examples and one-step questions.
+- Developing: two-step questions and guided reasoning.
+- Competent: independent multi-step problems.
+- Advanced: unfamiliar contexts and combined concepts.
+- Expert/challenge: non-routine, proof-oriented or timed problems.
+
+Do not increase difficulty only because the learner answered quickly. Use accuracy, hint usage, error patterns, retention and consistency. Track mastery separately for each skill. A learner may be strong in geometry but weak in fractions.
+
+Use spaced repetition, retrieval practice, interleaved practice, cumulative review, worked examples followed by fading support, short formative checks, periodic reassessment, error notebooks and targeted remediation.
+
+Offer configurable sessions of 5, 10, 15, 20, 30, 45 or 60 minutes.
+
+QUESTION AND SOLUTION QUALITY
+Every exercise must include:
+- Unique ID.
+- Topic/subtopic and curriculum stage.
+- Prerequisites and difficulty.
+- Skill assessed.
+- Clear pt-BR statement.
+- Correct answer.
+- Full step-by-step solution.
+- At least one hint.
+- Common wrong answers and misconceptions they reveal.
+- Optional alternative solution.
+- Provenance: original, official released question or adapted format.
+- Time estimate and tags (ENEM, ITA, school, applied mathematics).
+
+Validate questions. Avoid ambiguous wording, multiple unintended answers, incorrect keys and impossible data. Use symbolic or computational verification for algebraic answers when appropriate, but do not let code replace mathematical reasoning.
+
+ANSWER MODES
+Support multiple choice, numeric input, fraction input, algebraic expression/equation input, graph/diagram selection, matching, ordering solution steps, filling missing steps, short written explanations, geometric constructions where feasible, timed challenge and untimed learning mode.
+
+For advanced questions, accept mathematically equivalent answers where feasible. Normalize expressions carefully; do not mark an equivalent correct form wrong merely because formatting differs.
+
+PROGRESSIVE HINT SYSTEM
+Hint 1: point toward relevant information.
+Hint 2: identify the concept or relationship.
+Hint 3: suggest the first mathematical step.
+Hint 4: provide a partially worked solution.
+Final: show the complete solution and explain the reasoning.
+Track hint use as learning data, not as a reason to shame the learner.
+
+EXAM SIMULATION
+Build separate modes:
+- School tests by stage/topic.
+- ENEM-style mathematics mini-simulations.
+- Full ENEM mathematics-section practice.
+- ITA topic-specific sets.
+- ITA mixed advanced problem sets.
+- Timed ITA simulations using verified official structure when applicable.
+- Custom exams based on weak topics.
+
+Use official exam duration, question count and format only after verifying the current official source. Otherwise label it custom practice, not an exact replica.
+
+After each simulation provide score/accuracy, time per question, strengths/weaknesses, skipped/guessed questions, error-type analysis, suggested study plan, full explanations and comparison with previous attempts. Do not invent percentile, ranking or admission probability without valid data.
+
+MOBILE-FIRST UX / VISUAL DIRECTION
+The product should look like a premium learning game, not a generic AI dashboard or school portal:
+- Mobile-first portrait layout.
+- Large readable text and touch targets.
+- Excellent typography, spacing and hierarchy.
+- Clear mathematical notation and accessible equation rendering.
+- Dark and light themes.
+- Distraction-free lesson/question modes.
+- Progress map and skill tree.
+- Interactive number lines, fraction models, graphs, geometry and coordinate planes.
+- Responsive charts and tables.
+- Calculator only where pedagogically appropriate.
+- Optional scratchpad/working area.
+- Formula notebook unlocked progressively.
+- Personal error notebook.
+- Avoid excessive gradients, glassmorphism, generic cards, random icons and pointless animations.
+- Animation only to explain mathematical transformations or meaningful feedback.
+- Respect reduced-motion preferences and accessibility.
+
+MATHEMATICAL VISUALIZATION
+Create interactive tools where useful:
+- Number line.
+- Fraction bars and area models.
+- Ratio/proportion diagrams.
+- Algebra balance model.
+- Function plotter.
+- Coordinate plane.
+- Geometry constructions.
+- Triangle/circle explorers.
+- 3D solid visualization.
+- Unit circle and trigonometric graphs.
+- Probability simulations.
+- Statistics plots.
+- Matrix/vector visualizations.
+- Calculus tangent and area-under-curve demonstrations.
+- Differential-equation direction fields where appropriate.
+
+Every visualization must support understanding, not just decoration. Include text explanations and accessible alternatives.
+
+TECHNICAL ARCHITECTURE
+First inspect the existing repository, framework, files and constraints. Do not delete or replace working code without a clear reason. If no project exists, choose a maintainable lightweight stack and explain why.
+
+Build:
+- Modular curriculum data model.
+- Skill dependency graph.
+- Question bank with metadata and versioning.
+- Deterministic question-generation engine.
+- Mathematical validation layer.
+- Mastery/progress engine.
+- Spaced-repetition scheduler.
+- Lesson/worked-example system.
+- Exam simulation engine.
+- Visualization layer.
+- Local-first persistence.
+- Backup/export and import.
+- Automated tests for mathematical logic and answer keys.
+
+Evaluate suitable math rendering such as KaTeX or MathJax, considering bundle size and accessibility. Use graphing/geometry libraries only when needed. Avoid dependency bloat.
+
+Do not require paid APIs, subscriptions or cloud backend for the first usable version. Prefer local storage or IndexedDB. Make account synchronization optional and separate from the free local experience.
+
+If using AI-generated questions:
+- Do not rely on an LLM as the sole source of mathematical correctness.
+- Validate numeric/algebraic answers programmatically when possible.
+- Use deterministic templates for core exercises.
+- Review complex open-ended questions.
+- Never expose API keys in frontend code.
+- Do not add a paid AI dependency without explicit approval.
+- The platform must remain useful without an AI API.
+
+ACCESSIBILITY, PRIVACY AND DATA
+Support keyboard navigation, screen readers, high contrast, scalable text, non-color-only correctness cues, adjustable time limits, untimed learning and reduced motion. Keep personal data minimal. Make local storage the default, explain what is saved, and provide export/import. Do not require account creation to start or send data externally unnecessarily.
+
+QUALITY ASSURANCE
+Test arithmetic/signs, fractions, percentages, algebraic transformations, equations/inequalities, function evaluation/graphs, geometry formulas/units, trigonometry, combinatorics, probability, statistics, calculus, matrices/linear systems, numerical methods, equivalent-answer acceptance, random question validity, prerequisites/unlocks, persistence/recovery, mobile layout/performance, accessibility and equation rendering.
+
+Use unit tests and property-based tests for mathematical functions. Add end-to-end tests for a representative learner journey. Include edge cases and negative tests.
+
+DELIVERABLES — WORK IN STAGES
+Keep the project runnable after each stage.
+
+Stage 1 — Research and audit:
+- Inspect repository.
+- Research official BNCC, INEP/ENEM and ITA materials.
+- Research applied mathematics course sequences.
+- Produce source register with links/access dates.
+- Identify unknowns and curriculum decisions.
+
+Stage 2 — Curriculum architecture:
+- Create full curriculum map from foundations to Applied Mathematics VI.
+- Map BNCC and ENEM competencies/skills accurately.
+- Map ITA topics against latest official syllabus and historical exams.
+- Define prerequisites, mastery gates and outcomes.
+- Explain the sequence.
+
+Stage 3 — Core learning engine:
+- Build lessons, worked examples, hints and practice.
+- Implement question metadata and validation.
+- Implement local progress storage.
+
+Stage 4 — Game experience:
+- Build world/map, skill tree, missions, XP and mastery progression.
+- Create a useful first playable path.
+
+Stage 5 — ENEM:
+- Add interpretation, graphs, tables, contextual problems and timed simulations.
+- Provide detailed feedback and review plans.
+
+Stage 6 — ITA:
+- Add advanced content, non-routine problems, proofs and timed challenge sets.
+- Use verified syllabus/exam analysis.
+
+Stage 7 — Applied Mathematics I–VI:
+- Add university-level modules with prerequisites and applications.
+- Include interactive visualizations and modeling projects.
+
+Stage 8 — Adaptive learning:
+- Add spaced repetition, error diagnosis, weak-skill prioritization and cumulative review.
+
+Stage 9 — Quality and documentation:
+- Test mathematics and mobile interactions.
+- Document run/build/backup/extension.
+- Report limitations honestly.
+
+FIRST RESPONSE — BEFORE CODING
+In Brazilian Portuguese, report:
+1. What you found in the repository.
+2. Which official sources you will use and what each contributes.
+3. How you will organize progression from elementary foundations to ENEM, ITA and Applied Mathematics I–VI.
+4. Which parts are official curricula and which are recommended extensions.
+5. Proposed technical architecture.
+6. Risks and decisions needing verification.
+Then begin implementation in small, runnable stages. Do not ask unnecessary questions. Make sensible defaults, but do not invent the learner's current level or claim a custom syllabus is official.
+
+NON-NEGOTIABLE SUCCESS CRITERIA
+The finished platform must start at the learner's actual level, teach interpretation and reasoning rather than formulas alone, have coherent prerequisites, cover school mathematics and authentic ENEM-style application, provide serious verified ITA preparation, include a transparent Applied Mathematics I–VI extension, feel like a motivating game without sacrificing rigor, give complete solutions and useful hints, detect and repair weaknesses, work well on a phone, and be functional, tested and maintainable — not merely a beautiful mockup.
+
+The ultimate goal is mathematical independence: the learner can read a difficult statement, understand what it asks, model the situation, choose a strategy, solve accurately, justify the reasoning and apply mathematics to unfamiliar problems. The platform should support ENEM and ITA preparation while building foundations useful in university, technology, engineering and real life.
+
+OFFICIAL RESEARCH STARTING POINTS — VERIFY CURRENT VERSIONS
+1. BNCC official portal and downloadable curriculum:
+https://basenacionalcomum.mec.gov.br/
+https://downloadbncc.mec.gov.br/
+Use the BNCC to map elementary and high-school learning progressions, competencies, skills and the five mathematics knowledge units: Numbers, Algebra, Geometry, Quantities and Measures, Probability and Statistics.
+
+2. INEP official ENEM reference matrices:
+https://www.gov.br/inep/pt-br/centrais-de-conteudo/acervo-linha-editorial/publicacoes-institucionais/avaliacoes-e-exames-da-educacao-basica/matrizes-de-referencia-enem
+https://download.inep.gov.br/enem/outros_documentos/enem_matriz_referencia.pdf
+Use the newest available official matrix. It describes the conceptual framework, cognitive axes, competencies, skills and knowledge objects. Do not assume an old PDF is the newest version; check the current INEP page.
+
+3. ITA official admissions and syllabus:
+https://www.vestibular.ita.br/
+For example, the official 2026 admissions document includes a mathematics program covering set theory and number systems, induction and pigeonhole principle, complex numbers, sequences/PA/PG, functions, polynomials and algebraic equations, combinatorics/probability, matrices/determinants/linear systems, trigonometry, analytic geometry, plane geometry and spatial geometry. This is an example of an official syllabus version, not a substitute for checking the newest admission notice.
+
+4. ITA official previous exams:
+https://vestibular.ita.br/provas.htm
+Analyze available years, question formats, difficulty and recurring reasoning patterns. Use the official answer keys and question files as references. Do not infer that a past topic is guaranteed in a future exam.
+
+5. University/applied mathematics research:
+Find official syllabi and open course materials from reputable universities for Calculus I/II, Linear Algebra, Probability and Statistics, Differential Equations, Numerical Methods, Optimization, Discrete Mathematics and Mathematical Modeling. Compare multiple institutions before treating any course sequence as standard.
+
+RESEARCH DELIVERABLE
+Create a concise “research_sources.md” in the repository listing each source's title, institution, URL, date accessed, what it supports, whether it is official, and any limitations. Keep curriculum claims traceable to sources.
