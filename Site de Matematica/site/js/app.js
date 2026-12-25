@@ -1,0 +1,302 @@
+// Telas do site.
+import { HABS, habPorId, PROVAS } from './conteudo.js';
+import { MODELOS, gerar } from './questoes.js';
+import * as A from './aprende.js';
+import { texto, tex, esc } from './formula.js';
+import { ler, fr, mostra, decimal } from './conta.js';
+import { montarMexe } from './mexe.js';
+
+const CHAVE = 'degrau.v1';
+const tela = document.getElementById('tela'), abas = document.getElementById('abas'), resumo = document.getElementById('resumo');
+const agora = () => Date.now();
+let salvou = true;
+
+function abrir() { try { return A.validar(JSON.parse(localStorage.getItem(CHAVE))) || A.novo(); } catch { return A.novo(); } }
+let est = abrir();
+function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(est)); salvou = true; } catch { salvou = false; } }
+
+const semente = () => { est.conta += 1; return (est.conta * 2654435 + (agora() % 1e6)) % 2147483647; };
+const FORMATO = Object.fromEntries(Object.entries(MODELOS).map(([h, ms]) => [h, Object.fromEntries(Object.keys(ms).map(m => [m, gerar(h, m, 1).tipo]))]));
+const NOME_ST = { nova: '', praticando: 'praticando', provavel: 'parece que já sabe', aprendida: 'aprendida', firme: 'firme' };
+const $ = s => tela.querySelector(s);
+const plural = (n, um, mais) => `${n} ${n === 1 ? um : mais}`;
+
+function mostrar(html, estudando = false, foco) {
+  document.body.classList.toggle('estudando', estudando);
+  tela.innerHTML = html; scrollTo(0, 0);
+  const n = A.feitasNaSemana(est, agora()); resumo.textContent = `${Math.min(n, 99)} de ${est.meta} missões na semana`;
+  if (foco !== false) (foco ? $(foco) : tela)?.focus({ preventScroll: true });
+}
+const ao = (s, f) => tela.querySelectorAll(s).forEach(b => b.addEventListener('click', () => f(b)));
+
+/* ---------- Caminho ---------- */
+function unidades(h, n) {
+  const st = est.hab[h.id]?.st || 'nova';
+  if (st === 'aprendida' || st === 'firme') return Array(n).fill('on');
+  if (st === 'provavel') return Array(n).fill('talvez');
+  const ok = Math.min(3, (est.hab[h.id]?.t || []).slice(-5).filter(x => x.ok).length);
+  return Array.from({ length: n }, (_, i) => i < Math.round(n * ok / 4) || (i === 0 && ok > 0) ? 'on' : '');
+}
+const FRASE = {
+  diagnostico: ['Vamos achar o seu ponto de partida', 'São até 10 perguntas, sem nota. Se não souber, é só dizer.', 'Começar o teste'],
+  revisao: ['Hora de lembrar', 'Rever um pouco depois é o que faz o conteúdo ficar.', 'Fazer a revisão'],
+  enem: ['Você completou os 10 degraus', 'Agora misture tudo em problemas maiores.', 'Treinar no estilo do ENEM'],
+};
+function mapa() {
+  const p = A.proximo(est, agora()), h = p.id && habPorId[p.id];
+  const [t, s, b] = h ? [h.nome, est.hab[h.id]?.visto ? 'Continue de onde parou.' : 'Uma aula curta e depois prática.', est.hab[h.id]?.visto ? 'Continuar' : 'Começar'] : FRASE[p.tipo];
+  mostrar(`<div class="campo"><div class="dentro">
+    <h1>${esc(t)}</h1><p>${esc(s)}</p>
+    <button class="principal" id="ir">${esc(b)}</button>
+    ${p.tipo === 'diagnostico' ? '<button class="simples" id="zero">Quero começar do zero, sem teste</button>' : ''}
+    <ol class="escada" aria-label="Os 10 degraus">${HABS.map((x, i) => { const st = est.hab[x.id]?.st || 'nova'; return `<li><button class="degrau c${i + 1} ${p.id === x.id ? 'agora' : ''}" data-h="${x.id}"><span class="nome"><b>${esc(x.nome)}</b><small>${NOME_ST[st]}</small></span><span class="vara" style="--n:${i + 1}" aria-hidden="true">${unidades(x, i + 1).map(c => `<i class="${c}"></i>`).join('')}</span></button></li>`; }).join('')}</ol>
+    </div></div>`, false, false);
+  ao('#ir', () => ({ diagnostico, revisao: () => revisar(p.habs), habilidade: () => est.hab[p.id]?.visto ? praticar(p.id) : aula(p.id), enem: treinoEnem })[p.tipo]());
+  ao('#zero', () => { est.diag = true; salvar(); aula(HABS[0].id); });
+  ao('.degrau', b => habilidade(b.dataset.h));
+}
+const EXPLICA_ST = {
+  nova: 'Você ainda não começou este degrau.', praticando: 'Para completar: 4 acertos nas últimas 5, sem dica, digitando e escolhendo.',
+  provavel: 'Você acertou no teste inicial. A revisão vai confirmar.', aprendida: 'Aprendida. Fica firme quando você acertar de novo depois de uma semana.', firme: 'Firme: você lembrou depois de uma semana.',
+};
+function habilidade(id) {
+  const h = habPorId[id], st = est.hab[id]?.st || 'nova', falta = A.faltaAntes(est, id);
+  mostrar(`<div class="dentro"><button class="simples" id="volta" style="justify-self:start">Voltar ao caminho</button><h1>${esc(h.nome)}</h1><p>${EXPLICA_ST[st]}</p>
+    ${falta.length ? `<p class="aviso">Este degrau usa <strong>${falta.map(f => esc(habPorId[f].nome)).join('</strong> e <strong>')}</strong>. Vale passar por lá antes, mas você pode tentar.</p>` : ''}
+    <button class="principal" id="a">${st === 'nova' ? 'Começar a aula' : 'Praticar'}</button><button class="segundo" id="b">${st === 'nova' ? 'Já sei, quero praticar' : 'Ver a aula de novo'}</button>
+    ${h.bncc.length ? `<p class="fonte">Habilidade da BNCC: ${h.bncc.join(', ')}</p>` : ''}</div>`);
+  ao('#volta', ir); ao('#a', () => st === 'nova' ? aula(id) : praticar(id)); ao('#b', () => st === 'nova' ? praticar(id) : aula(id));
+}
+
+/* ---------- Moldura do estudo ---------- */
+const topo = (rot, i, n) => `<div class="barra-topo"><button class="simples" id="sair">Sair</button><progress max="${n}" value="${i}" aria-label="${esc(rot)}"></progress><span class="suave">${i}/${n}</span></div>`;
+
+/* ---------- Aula ---------- */
+function aula(id) {
+  const h = habPorId[id]; let p = 0;
+  const partes = [
+    () => {
+      mostrar(`${topo('Aula', 1, 3)}<div class="dentro"><h1>${esc(h.nome)}</h1><div class="texto">${h.aula.map(t => `<p>${texto(t)}</p>`).join('')}</div><div class="mexe"></div><button class="principal" id="vai">Ver um exemplo</button></div>`, true);
+      montarMexe($('.mexe'), h.brinca, h.mexa);
+    },
+    () => {
+      let k = 0; const e = h.exemplo;
+      mostrar(`${topo('Aula', 2, 3)}<div class="dentro"><h1>Exemplo resolvido</h1><p class="enun">${texto(e.enun)}</p><ol class="passos" aria-live="polite"></ol><button class="principal" id="mais">Mostrar o primeiro passo</button><button class="principal" id="vai" hidden>Agora é comigo</button></div>`, true);
+      ao('#mais', b => {
+        const [t, q] = e.passos[k++], li = document.createElement('li'); li.innerHTML = `${texto(t)}<small>${texto(q)}</small>`; $('.passos').append(li);
+        b.textContent = 'Mostrar o próximo passo'; if (k === e.passos.length) { b.hidden = true; $('#vai').hidden = false; $('#vai').focus({ preventScroll: true }); }
+      });
+    },
+    () => {
+      const c = h.completar, resp = Array.isArray(c.resp) ? fr(...c.resp) : fr(c.resp);
+      est.diag = true; A.doHab(est, id).visto = true; salvar();
+      const q = { id: 'completar', tipo: 'digitar', enun: `${c.enun}`, passosDados: c.passos, pede: c.pede, resp, irredutivel: c.irredutivel, pct: c.pct, unid: c.unid, dicas: ['Leia os passos já feitos. Eles param logo antes do fim.', 'Volte ao exemplo: qual foi o último passo dele?'], passos: [...c.passos, `Resposta: ${c.unid === 'R$' ? 'R$ ' : ''}${mostra(resp)}${c.unid && c.unid !== 'R$' ? (c.unid === '%' ? '%' : ' ' + c.unid) : ''}.`], erros: [] };
+      questao(q, { topo: topo('Aula', 3, 3), titulo: 'Complete o exemplo', botao: 'Ir para a prática', fim: () => praticar(id) });
+    }];
+  const abre = () => { partes[p](); ao('#sair', ir); ao('#vai', () => { p++; abre(); }); };
+  abre();
+}
+
+/* ---------- Questão ---------- */
+// fim({ ok: de primeira e sem dica, certo, dicas })
+function questao(q, o) {
+  let dicas = 0, tent = 0, acabou = false, marcada = null;
+  const op = q.tipo === 'escolher';
+  mostrar(`${o.topo}<div class="dentro">
+    ${o.titulo ? `<h2>${esc(o.titulo)}</h2>` : ''}
+    <div class="enun" tabindex="-1">${texto(q.enun)}</div>
+    ${q.passosDados ? `<ol class="passos">${q.passosDados.map(t => `<li>${texto(t)}</li>`).join('')}</ol><p>${texto(q.pede)}</p>` : ''}
+    ${q.formula ? `<div class="formula">${tex(q.formula)}</div>` : ''}${q.fig || ''}
+    ${op ? `<div class="ops" role="group" aria-label="Alternativas">${q.ops.map((x, i) => `<button class="op" data-i="${i}" aria-pressed="false"><span>${texto(x.t)}</span></button>`).join('')}</div>`
+      : `<form id="f"><div class="campo-resp"><input id="r" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16" aria-label="Sua resposta${q.unid ? ` (${q.unid})` : ''}" placeholder="Resposta"><span class="previa" aria-hidden="true">${esc(q.unid || '')}</span></div></form>
+         <div class="teclas">${['7', '8', '9', '⌫', '4', '5', '6', '/', '1', '2', '3', ',', '0', '%', 'Limpar'].map(t => `<button type="button" class="${t === 'Limpar' ? 'larga' : ''}" data-t="${t}" ${{ '⌫': 'aria-label="Apagar"', '/': 'aria-label="Barra de fração"', ',': 'aria-label="Vírgula"' }[t] || ''}>${t}</button>`).join('')}</div>`}
+    <div id="dicas" aria-live="polite" style="display:grid;gap:10px"></div><div id="ret" aria-live="polite"></div>
+    <button class="principal" id="ok" disabled>Conferir</button>
+    <div class="fila" id="ajuda">${o.teste ? '<button class="segundo" id="ns">Não sei</button>' : '<button class="segundo" id="dica">Preciso de uma dica</button><button class="simples" id="ver" hidden>Ver a solução</button>'}</div>
+    ${q.link ? `<p class="fonte">Baseada na questão ${q.n} de Matemática, ${esc(q.nome)}. Enunciado reescrito. <a href="${q.link}" target="_blank" rel="noopener">Abrir a prova original</a></p>` : ''}
+    ${q.matriz ? `<p class="fonte">Questão criada para este site. Habilidade ${q.matriz} da Matriz de Referência do Enem (Inep).</p>` : ''}
+  </div>`, true, '.enun');
+  const ok = $('#ok'), ret = $('#ret'), r = $('#r');
+  const limpaRet = () => { if (!acabou) ret.innerHTML = ''; };
+  function digitou() {
+    limpaRet(); ok.disabled = !r.value.trim();
+    const l = ler(r.value), m = r.value.match(/^(\d+)\/(\d+)$/);
+    $('.previa').innerHTML = l && m ? tex(`\\frac{${m[1]}}{${m[2]}}`) + (q.unid ? ' ' + esc(q.unid) : '') : esc(q.unid || '');
+  }
+  if (op) ao('.op', b => {
+    if (acabou || b.classList.contains('nao')) return;
+    limpaRet(); marcada = +b.dataset.i; tela.querySelectorAll('.op').forEach(x => x.setAttribute('aria-pressed', x === b)); ok.disabled = false;
+  });
+  else {
+    r.addEventListener('input', digitou);
+    $('#f').addEventListener('submit', e => { e.preventDefault(); if (!ok.disabled) ok.click(); });
+    ao('.teclas button', b => { if (acabou) return; const t = b.dataset.t; r.value = t === 'Limpar' ? '' : t === '⌫' ? r.value.slice(0, -1) : (r.value + t).slice(0, 16); digitou(); });
+  }
+  const solucao = () => `<ol class="passos">${q.passos.map(t => `<li>${texto(t)}</li>`).join('')}</ol>${q.reconhecer ? `<p><strong>Como reconhecer:</strong> ${texto(q.reconhecer)}</p>` : ''}`;
+  function encerra(certo, html) {
+    acabou = true; ret.innerHTML = html;
+    if (op) tela.querySelectorAll('.op').forEach((b, i) => { b.disabled = true; if (q.ops[i].ok) { b.classList.add('sim'); b.insertAdjacentHTML('beforeend', '<em>Certa</em>'); } });
+    else { r.readOnly = true; $('.teclas').hidden = true; }
+    $('#ajuda').hidden = true; ok.disabled = false; ok.textContent = o.botao || 'Continuar'; ok.focus({ preventScroll: true }); ret.scrollIntoView({ block: 'nearest' });
+    ok.onclick = () => o.fim({ ok: certo && tent === 1 && dicas === 0, certo, dicas });
+  }
+  ok.onclick = () => {
+    const c = op ? { ok: !!q.ops[marcada].ok, msg: q.ops[marcada].msg } : A.corrigir(q, r.value);
+    if (c.nada || c.quase) { ret.innerHTML = `<div class="ret meio"><strong>${c.quase ? 'Quase lá' : 'Confira o que digitou'}</strong><p>${esc(c.nada || c.quase)}</p></div>`; return; }
+    tent++;
+    if (o.teste) return o.fim({ ok: c.ok, certo: c.ok });
+    if (c.ok) return encerra(true, `<div class="ret sim"><strong>✓ Certo</strong>${tent > 1 || dicas ? '<p>Você corrigiu o caminho. Isso também é aprender.</p>' : ''}<details><summary>Ver a solução passo a passo</summary>${solucao()}</details>${q.reconhecer ? `<p><strong>Como reconhecer:</strong> ${texto(q.reconhecer)}</p>` : ''}</div>`);
+    const msg = c.msg ? texto(c.msg) : dicas < q.dicas.length ? 'Releia a pergunta com calma. Uma dica pode ajudar.' : 'Refaça a conta seguindo as dicas.';
+    if (tent >= 2) return encerra(false, `<div class="ret nao"><strong>✕ Ainda não</strong>${c.msg ? `<p>${texto(c.msg)}</p>` : ''}<p>Veja um caminho:</p>${solucao()}</div>`);
+    if (op) { const b = tela.querySelectorAll('.op')[marcada]; b.classList.add('nao'); b.setAttribute('aria-pressed', 'false'); b.insertAdjacentHTML('beforeend', '<em>✕ Não é esta</em>'); marcada = null; ok.disabled = true; }
+    ret.innerHTML = `<div class="ret nao"><strong>✕ Ainda não</strong><p>${msg}</p><p>Tente mais uma vez.</p></div>`; $('#ver').hidden = false; ret.scrollIntoView({ block: 'nearest' });
+  };
+  ao('#dica', b => {
+    $('#dicas').insertAdjacentHTML('beforeend', `<p class="dica">${texto(q.dicas[dicas++])}</p>`);
+    b.textContent = 'Mais uma dica'; if (dicas === q.dicas.length) { b.hidden = true; $('#ver').hidden = false; }
+  });
+  ao('#ver', () => { tent = Math.max(tent, 1); encerra(false, `<div class="ret meio"><strong>Um caminho possível</strong>${solucao()}</div>`); });
+  ao('#ns', () => o.fim({ ok: false, certo: false }));
+  ao('#sair', ir);
+}
+
+function anotarErro(q) {
+  if (!q.modelo) return;
+  est.erros = est.erros.filter(x => !(x.hab === q.hab && x.modelo === q.modelo));
+  est.erros.unshift({ hab: q.hab, modelo: q.modelo, semente: q.semente, d: agora() }); est.erros = est.erros.slice(0, 60);
+}
+function pontuar(r, revisao) { const p = r.ok ? (revisao ? 15 : 10) : r.certo ? 5 : 0; est.pontos += p; return p; }
+
+/* ---------- Teste inicial ---------- */
+function diagnostico() {
+  const certos = []; let i = 0, seguidas = 0;
+  const abre = () => {
+    const h = HABS[i], ms = Object.keys(MODELOS[h.id]).filter(m => FORMATO[h.id][m] === 'digitar');
+    questao(gerar(h.id, ms[est.conta % ms.length], semente()), {
+      teste: true, topo: topo('Teste inicial', i + 1, HABS.length), fim: r => {
+        if (r.ok) { certos.push(h.id); seguidas = 0; } else seguidas++;
+        if (++i >= HABS.length || seguidas >= 3) return fecha(); abre();
+      },
+    });
+  };
+  const fecha = () => {
+    A.aplicarDiagnostico(est, certos, agora()); est.missoes.push(agora()); salvar();
+    const p = HABS.find(h => !A.sabe(est, h.id));
+    mostrar(`<div class="dentro"><h1>${p ? `Seu ponto de partida: ${esc(p.nome)}` : 'Você já conhece os 10 degraus'}</h1>
+      <p>${certos.length ? `Você acertou ${plural(certos.length, 'pergunta', 'perguntas')}. Esses degraus já aparecem marcados, e uma revisão em 2 dias vai confirmar.` : 'Vamos construir desde o começo, sem pressa.'}</p>
+      <p>Este resultado é só um começo: ele muda conforme você pratica.</p><button class="principal" id="v">Ver o meu caminho</button></div>`);
+    ao('#v', ir);
+  };
+  abre();
+}
+
+/* ---------- Prática, revisão e treinos ---------- */
+function resultado(titulo, frase, acertos, total, pts, extra = '') {
+  est.missoes.push(agora()); est.missoes = est.missoes.slice(-400); salvar();
+  const n = A.feitasNaSemana(est, agora());
+  mostrar(`<div class="dentro"><h1>${esc(titulo)}</h1><p>${esc(frase)}</p>
+    <p><span class="grande">${acertos} de ${total}</span><br>${total === 1 ? 'certa' : 'certas'} de primeira e sem dica</p>
+    <p>+${pts} pontos. ${n >= est.meta ? `Meta da semana cumprida: ${plural(n, 'missão', 'missões')}.` : `Missões na semana: ${n} de ${est.meta}.`}</p>
+    ${salvou ? '' : '<p class="aviso">Este navegador não deixou salvar o progresso. Se a página fechar, ele se perde.</p>'}
+    <p class="suave">Bom ponto para parar. Se quiser seguir, o próximo passo está no caminho.</p>
+    <button class="principal" id="v">Voltar ao caminho</button>${extra}</div>`);
+  ao('#v', () => { location.hash === '#mapa' ? ir() : location.hash = 'mapa'; });
+}
+function praticar(id) {
+  const usados = [], jaSabia = ['aprendida', 'firme'].includes(est.hab[id]?.st); let i = 0, certas = 0, pts = 0;
+  const max = jaSabia ? 5 : 8;
+  est.diag = true; A.doHab(est, id).visto = true; salvar();
+  const abre = () => {
+    const m = A.escolherModelo(id, usados, FORMATO[id]); usados.push(m);
+    const q = gerar(id, m, semente());
+    questao(q, { topo: topo('Prática', i + 1, max), fim: r => {
+      i++; if (r.ok) certas++; else anotarErro(q); pts += pontuar(r);
+      A.registrar(est, id, { ok: r.ok, f: q.tipo }, agora()); salvar();
+      const pronto = !jaSabia && A.sabe(est, id) && est.hab[id].st !== 'provavel';
+      if (pronto) return resultado(`Degrau completo: ${habPorId[id].nome}`, 'Você mostrou que sabe, de dois jeitos diferentes. A primeira revisão é em 2 dias.', certas, i, pts);
+      if (i >= max) return resultado(jaSabia ? 'Prática feita' : 'Boa prática', jaSabia ? 'Praticar o que já sabe também conta.' : 'Este degrau ainda não fechou, e tudo bem. Reveja a aula ou volte outro dia.', certas, i, pts);
+      abre();
+    } });
+  };
+  abre();
+}
+function sequencia(rotulo, fila, cada, fim) {
+  let i = 0, certas = 0, pts = 0;
+  const abre = () => questao(fila[i], { topo: topo(rotulo, i + 1, fila.length), fim: r => {
+    const q = fila[i]; i++; if (r.ok) certas++; else anotarErro(q); pts += pontuar(r, rotulo === 'Revisão'); cada?.(q, r); salvar();
+    i < fila.length ? abre() : fim(certas, i, pts);
+  } });
+  abre();
+}
+function revisar(habs) {
+  const l = habs.slice(0, 8), fila = l.map(id => { const ms = Object.keys(MODELOS[id]); return gerar(id, ms[Math.floor(Math.random() * ms.length)], semente()); });
+  for (let i = fila.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [fila[i], fila[j]] = [fila[j], fila[i]]; }
+  sequencia('Revisão', fila, (q, r) => A.registrar(est, q.hab, { ok: r.ok, f: q.tipo, revisao: true }, agora()),
+    (c, n, p) => resultado('Revisão feita', c === n ? 'Você lembrou de tudo. A próxima revisão fica mais distante.' : 'O que escapou volta amanhã, com outra questão. Misturar assuntos é mais difícil, e é assim mesmo.', c, n, p));
+}
+function treinoEnem() {
+  const ms = Object.keys(MODELOS.enem), ini = est.conta, fila = [0, 1, 2, 3, 4].map(k => gerar('enem', ms[(ini + k) % ms.length], semente()));
+  sequencia('Treino', fila, null, (c, n, p) => resultado('Treino feito', 'São problemas com mais de um passo. Leia a solução dos que escaparam na aba Erros.', c, n, p));
+}
+function treinarErros() {
+  const l = est.erros.slice(0, 6);
+  sequencia('Erros', l.map(x => gerar(x.hab, x.modelo, semente())), (q, r) => { if (r.ok) est.erros = est.erros.filter(x => !(x.hab === q.hab && x.modelo === q.modelo)); },
+    (c, n, p) => resultado('Erros revistos', c ? 'As que você acertou saíram da lista.' : 'Elas continuam na lista para outro dia.', c, n, p));
+}
+
+/* ---------- Provas ---------- */
+function provas() {
+  const lista = p => `<ul class="lista">${PROVAS.filter(q => q.prova === p).map(q => `<li><button data-q="${q.id}"><span>${esc(q.tema)}</span><small>${q.id in est.provas ? est.provas[q.id] ? '✓ resolvida' : 'tentar de novo' : 'questão ' + q.n}</small></button></li>`).join('')}</ul>`;
+  mostrar(`<div class="dentro"><h1>Provas</h1>
+    <section class="texto"><h2>Estilo do ENEM</h2><p>Cinco problemas com texto, dados que sobram e mais de um passo. Mudam a cada treino.</p><button class="principal" id="e">Treinar 5 problemas</button></section>
+    <section class="texto"><h2>ESA</h2><p>Conteúdo do ensino médio, baseado na prova do concurso de 2024.</p>${lista('ESA')}</section>
+    <section class="texto"><h2>ITA</h2><p>Nível alto, baseado na 1ª fase de 2025. Cada uma ensina como reconhecer o tipo de problema.</p>${lista('ITA')}</section></div>`, false, false);
+  ao('#e', treinoEnem);
+  ao('[data-q]', b => { const q = PROVAS.find(x => x.id === b.dataset.q); questao(q, { topo: topo(q.prova, 1, 1), titulo: q.tema, botao: 'Voltar às provas', fim: r => { est.provas[q.id] = r.certo ? 1 : 0; pontuar(r); salvar(); ir(); } }); });
+}
+
+/* ---------- Erros ---------- */
+function erros() {
+  const nome = id => habPorId[id]?.nome || 'Estilo do ENEM';
+  const itens = est.erros.slice(0, 30).map(x => gerar(x.hab, x.modelo, x.semente));
+  mostrar(`<div class="dentro"><h1>Caderno de erros</h1>${itens.length ? `<p>Aqui fica o que ainda pede atenção. Ao acertar uma parecida, sem dica, ela sai da lista.</p><button class="principal" id="t">Treinar ${plural(Math.min(6, itens.length), 'questão parecida', 'questões parecidas')}</button>
+    <ul class="lista">${itens.map(q => `<li><details><summary><strong>${esc(nome(q.hab))}.</strong> ${texto(q.enun.split('\n')[0])}</summary>${q.enun.includes('\n') ? `<p class="enun">${texto(q.enun.split('\n').slice(1).join('\n'))}</p>` : ''}${q.formula ? `<div class="formula">${tex(q.formula)}</div>` : ''}${q.fig || ''}<p><strong>Um caminho:</strong></p><ol class="passos">${q.passos.map(t => `<li>${texto(t)}</li>`).join('')}</ol></details></li>`).join('')}</ul>`
+    : '<p>Nada por aqui ainda. Quando uma questão escapar, ela aparece com a solução, para você treinar uma parecida.</p>'}</div>`, false, false);
+  ao('#t', treinarErros);
+}
+
+/* ---------- Progresso ---------- */
+function progresso() {
+  const n = A.feitasNaSemana(est, agora()), sabe = HABS.filter(h => ['aprendida', 'firme'].includes(est.hab[h.id]?.st)).length;
+  const quando = h => { const x = est.hab[h.id]; if (!x || !A.sabe(est, h.id)) return ''; const d = Math.round((A.dia(x.prox) - A.dia(agora())) / A.DIA); return d <= 0 ? 'rever hoje' : d === 1 ? 'rever amanhã' : `rever em ${d} dias`; };
+  mostrar(`<div class="dentro"><h1>Progresso</h1>
+    <section class="texto"><h2>Esta semana</h2><div class="semana" role="img" aria-label="${n} de ${est.meta} missões feitas">${Array.from({ length: Math.max(est.meta, Math.min(n, 14)) }, (_, i) => `<i class="${i < n ? 'on' : ''}">${i < n ? '✓' : ''}</i>`).join('')}</div>
+      <p>A meta recomeça toda segunda. Semana sem estudar não tira nada de você.</p>
+      <div class="fila"><span>Missões por semana</span><span class="conta"><button id="me" aria-label="Diminuir a meta">−</button><strong aria-live="polite">${est.meta}</strong><button id="ma" aria-label="Aumentar a meta">+</button></span></div></section>
+    <section class="texto"><h2>Degraus</h2><p><span class="grande">${sabe} de 10</span><br>aprendidos. Você tem ${decimal(fr(est.pontos))} pontos.</p>
+      <ul class="lista">${HABS.filter(h => est.hab[h.id] && est.hab[h.id].st !== 'nova').map(h => `<li class="fila" style="justify-content:space-between;padding:10px 0"><span>${esc(h.nome)}</span><small>${[NOME_ST[est.hab[h.id].st], quando(h)].filter(Boolean).join(', ')}</small></li>`).join('')}</ul></section>
+    <section class="texto"><h2>Cópia de segurança</h2><p>Seu progresso fica só neste navegador, sem cadastro. O navegador pode apagá-lo, principalmente no iPhone. Copie este código e guarde em um lugar seu, como uma mensagem para você.</p>
+      <textarea id="cod" readonly aria-label="Código da cópia de segurança">${A.exportar(est)}</textarea><div class="fila"><button class="segundo" id="cop">Copiar o código</button><span id="copr" role="status"></span></div>
+      <details><summary>Trazer de volta uma cópia</summary><div class="texto"><textarea id="ent" aria-label="Cole aqui o código guardado" placeholder="Cole aqui o código guardado"></textarea><p id="entr" role="status">O progresso atual deste aparelho será trocado pelo da cópia.</p><button class="segundo" id="tra">Trocar pelo progresso da cópia</button></div></details></section>
+    <section class="texto"><h2>Sobre</h2><p>As questões dos degraus e do estilo ENEM foram criadas para este site e têm a resposta conferida por programa. As de ITA e ESA são baseadas nas provas citadas em cada uma, com enunciado reescrito.</p>
+      <p>A ordem dos degraus e as regras de revisão são sugestão do site. Usar o Degrau não garante aprovação em nenhuma prova, e o site não tem ligação com Inep, ITA ou Exército.</p>
+      <p>Para usar como aplicativo, abra o menu do navegador e escolha adicionar à tela inicial.</p></section></div>`, false, false);
+  ao('#me', () => { est.meta = Math.max(1, est.meta - 1); salvar(); progresso(); $('#me').focus({ preventScroll: true }); });
+  ao('#ma', () => { est.meta = Math.min(7, est.meta + 1); salvar(); progresso(); $('#ma').focus({ preventScroll: true }); });
+  ao('#cop', async () => { try { await navigator.clipboard.writeText($('#cod').value); $('#copr').textContent = 'Copiado.'; } catch { $('#cod').select(); $('#copr').textContent = 'Código selecionado. Copie pelo menu do aparelho.'; } });
+  ao('#tra', () => { const n2 = A.importar($('#ent').value); if (!n2) { $('#entr').textContent = 'Esse código não funcionou. Confira se copiou tudo, do começo ao fim.'; return; } est = n2; salvar(); location.hash = 'mapa'; });
+}
+
+/* ---------- Abas ---------- */
+const TELAS = { mapa, provas, erros, progresso };
+function ir() {
+  const t = TELAS[location.hash.slice(1)] ? location.hash.slice(1) : 'mapa';
+  abas.querySelectorAll('a').forEach(a => a.hash === '#' + t ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  TELAS[t]();
+}
+addEventListener('hashchange', ir);
+// Outra aba do navegador salvou: usa o progresso mais novo, sem atrapalhar uma questão aberta.
+addEventListener('storage', e => { if (e.key === CHAVE && !document.body.classList.contains('estudando')) { est = abrir(); ir(); } });
+ir();
+navigator.storage?.persist?.().catch(() => {});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

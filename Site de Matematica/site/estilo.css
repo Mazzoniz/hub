@@ -1,0 +1,104 @@
+/* As cores do caminho são as das barrinhas de Cuisenaire: cada tamanho tem a sua, e juntas formam uma escada. */
+@font-face{font-family:Lexend;src:url(fontes/lexend.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;
+  --papel:light-dark(#fff,#17122a);--tinta:light-dark(#1d1633,#f1ecfb);--suave:light-dark(#5a5273,#b9aed4);
+  --campo:light-dark(#d9cff2,#251d3d);--linha:light-dark(#cfc8e0,#463b66);--caixa:light-dark(#f3effb,#221b38);
+  --acao:light-dark(#43259f,#c9b6ff);--naacao:light-dark(#fff,#1d1633);
+  --certo:light-dark(#17693c,#7fdca4);--fcerto:light-dark(#dcf5e5,#14382a);--errado:light-dark(#a3231a,#ffb0a6);--ferrado:light-dark(#fde6e2,#45201f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;min-height:100dvh;display:flex;flex-direction:column}
+h1,h2,h3{line-height:1.2;font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.6rem,6vw,2.1rem)}h2{font-size:1.25rem}h3{font-size:1.05rem}
+p{margin:0}a{color:var(--acao)}
+:focus-visible{outline:3px solid var(--acao);outline-offset:2px}
+#tela:focus,h1:focus{outline:none}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;border-radius:10px;border:0;background:none;touch-action:manipulation}
+[hidden]{display:none!important}
+
+#topo{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(16px,calc(50vw - 320px));background:var(--campo)}
+#topo strong{font-size:1.2rem;font-weight:700}
+#topo span{font-size:.9rem}
+#tela{flex:1;width:100%}
+.dentro{max-width:672px;margin:0 auto;padding:20px 16px 40px;display:grid;gap:20px;align-content:start}
+#abas{position:sticky;bottom:0;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);background:var(--papel);border-top:1px solid var(--linha);padding:0 max(0px,calc(50vw - 336px)) env(safe-area-inset-bottom)}
+#abas a{display:grid;place-items:center;min-height:56px;text-decoration:none;color:var(--suave);font-size:.9rem;border-top:4px solid transparent}
+#abas a[aria-current]{color:var(--tinta);font-weight:600;border-color:var(--acao)}
+.estudando #abas,.estudando #topo{display:none}
+
+.principal{background:var(--acao);color:var(--naacao);font-weight:600;padding:12px 20px;width:100%;font-size:1.05rem;min-height:54px}
+.principal:disabled{opacity:.45;cursor:default}
+.segundo{border:2px solid var(--acao);color:var(--acao);font-weight:500;padding:9px 16px}
+.simples{color:var(--acao);padding:8px 4px;text-decoration:underline;text-underline-offset:3px}
+.fila{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.suave{color:var(--suave)}
+
+/* Caminho */
+.campo{background:var(--campo);min-height:100%}
+.campo .segundo{background:var(--papel)}
+.campo .suave{color:light-dark(#463d63,#c5bbdf)}
+.escada{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.degrau{width:100%;text-align:left;padding:6px 0 8px;display:grid;gap:4px;border-radius:6px}
+.degrau .nome{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.degrau b{font-weight:500}.degrau small{font-size:.85rem;flex:none}
+.agora b{font-weight:700}
+.vara{height:26px;width:calc(var(--n)*10%);display:grid;grid-template-columns:repeat(var(--n),1fr);border:2px solid var(--tinta);border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--cor) 24%,light-dark(#f6f2fe,#1a142e))}
+.vara i+i{border-left:1px solid color-mix(in srgb,var(--tinta) 45%,transparent)}
+.vara i.on{background:var(--cor)}
+.vara i.talvez{background:repeating-linear-gradient(135deg,var(--cor) 0 5px,transparent 5px 9px)}
+.c1{--cor:#fff}.c2{--cor:#d9342b}.c3{--cor:#8fcf4a}.c4{--cor:#b04fa8}.c5{--cor:#f7d21e}.c6{--cor:#1e7a43}.c7{--cor:light-dark(#1a1a1a,#77738a)}.c8{--cor:#8a5130}.c9{--cor:#2a62c9}.c10{--cor:#f0801f}
+
+/* Aula e questão */
+.barra-topo{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;max-width:672px;margin:0 auto;padding:8px 16px}
+.barra-topo progress{width:100%;height:12px;appearance:none;border:0;border-radius:6px;overflow:hidden;background:var(--campo)}
+progress::-webkit-progress-bar{background:var(--campo)}progress::-webkit-progress-value{background:var(--acao)}progress::-moz-progress-bar{background:var(--acao)}
+.enun{font-size:1.15rem;line-height:1.6;white-space:pre-line}
+.enun:focus{outline:none}
+math{font-family:Lexend,math;font-size:1.06em}
+.formula{text-align:center;font-size:1.9rem;padding:8px 0;overflow-x:auto}
+.fig{width:100%;max-width:440px;margin:0 auto;display:block;overflow:visible}
+.fig text{fill:currentColor;font-size:14px}.fig .forte{font-weight:700}
+.fig .risco{stroke:currentColor;stroke-width:1.5}.fig .ponto{fill:#d9342b;stroke:var(--papel);stroke-width:2}
+.fig rect{stroke:var(--tinta);stroke-width:1.5}.cheia{fill:#f0801f}.b2 .cheia{fill:#2a62c9}.vazia{fill:var(--papel)}
+.ops{display:grid;gap:10px}
+.op{border:2px solid var(--linha);background:var(--papel);text-align:left;padding:10px 14px;min-height:54px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:1.05rem}
+.op[aria-pressed=true]{border-color:var(--acao);background:var(--caixa)}
+.op.nao{border-style:dashed;color:var(--suave)}.op.sim{border-color:var(--certo);background:var(--fcerto)}
+.op em{font-style:normal;font-size:.85rem;font-weight:600;flex:none}
+.campo-resp{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.campo-resp input{width:100%;min-height:58px;border:2px solid var(--acao);border-radius:10px;background:var(--papel);padding:8px 14px;font-size:1.5rem}
+.previa{font-size:1.5rem;min-width:52px;text-align:center}
+.teclas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.teclas button{background:var(--caixa);font-size:1.25rem;min-height:50px}
+.teclas .larga{grid-column:span 2}
+.dica{background:light-dark(#fff3c4,#3d3413);padding:12px 14px;border-radius:10px}
+.ret{padding:14px;border-radius:10px;display:grid;gap:8px}
+.ret.sim{background:var(--fcerto)}.ret.nao{background:var(--ferrado)}.ret.meio{background:light-dark(#fff3c4,#3d3413)}
+.ret strong:first-child{font-size:1.1rem}.ret.sim>strong{color:var(--certo)}.ret.nao>strong{color:var(--errado)}
+.passos{margin:0;padding-left:1.4em;display:grid;gap:10px}
+.passos small{display:block;font-size:.92rem;color:var(--suave)}
+.mexe{background:var(--caixa);padding:16px;display:grid;gap:14px;border-radius:10px}
+.mexe label{display:grid;gap:4px}.mexe input{width:100%;height:32px;accent-color:var(--acao)}
+.mexe output{font-size:1.15rem;display:block}
+.texto{display:grid;gap:12px;font-size:1.05rem}
+.fonte{font-size:.9rem;color:var(--suave)}
+
+/* Listas */
+.lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha)}
+.lista>li{border-bottom:1px solid var(--linha)}
+.lista button{width:100%;display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left;padding:10px 0;border-radius:0}
+.lista small{color:var(--suave);font-size:.88rem;flex:none}
+details summary{cursor:pointer;padding:12px 0;min-height:48px}
+details .passos{padding-bottom:16px}
+.grande{font-size:2.6rem;font-weight:700;line-height:1}
+.semana{display:flex;gap:8px;flex-wrap:wrap}
+.semana i{width:34px;height:34px;border:2px solid var(--tinta);border-radius:5px;display:grid;place-items:center;font-style:normal}
+.semana i.on{background:#f0801f;color:#1d1633}
+.conta{display:inline-flex;align-items:center;gap:8px}.conta button{width:48px;background:var(--caixa);font-size:1.3rem}
+textarea{width:100%;min-height:96px;border:2px solid var(--linha);border-radius:10px;background:var(--papel);padding:10px;font-size:16px}
+.aviso{background:light-dark(#fff3c4,#3d3413);padding:12px 14px;border-radius:10px}
+.carregando{padding:40px 16px;text-align:center}
+@media(prefers-reduced-motion:no-preference){.vara i.on{transition:background .4s}.barra-topo progress::-webkit-progress-value{transition:width .3s}}
+@media(forced-colors:active){.vara i.on{background:Highlight;forced-color-adjust:none}}

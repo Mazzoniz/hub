@@ -14,9 +14,16 @@ Pasta: `Site de Matematica/`. Leia o resumo de `pesquisa/relatorio.md` e só a p
 - Nunca invente código da BNCC, habilidade do ENEM ou estatística. Nunca prometa aprovação.
 
 ## Questões
-- Escreva do zero, a partir da habilidade. Não adapte questão do ENEM; use só inteira, com ano, caderno e número. ITA: só link, até haver autorização.
+- Mazoni informou que tem permissão para questões do ENEM, ITA, ESA e parecidas. Use a original inteira, copiada do PDF, com prova, ano e número. Sem o PDF, escreva "baseada em" e diga que foi reescrita; não faça isso com o ENEM.
+- As demais, escreva do zero, a partir da habilidade.
 - Toda questão tem: enunciado, resposta, solução passo a passo, dicas em degraus, erros comuns e o que cada um revela, pré-requisito e origem.
 - Confira a resposta por programa e procure enunciado ambíguo ou alternativa repetida.
+
+## Mudar o site
+- Modelo novo de questão: em `site/js/questoes.js`, devolvendo `digitar(...)` ou `escolher(...)`. Cada habilidade precisa dos dois formatos e de um problema com texto.
+- Some em `testes/questoes.test.js` uma conferência que refaça a conta a partir do enunciado. Rode `npm test`.
+- Veja no navegador com 360 px de largura, claro e escuro. Aumente a `VERSAO` em `site/sw.js`.
+- Não mude `id` de habilidade nem nome de modelo: o progresso salvo das pessoas depende deles.
 
 ## Aulas e revisão (propostas a testar, não resultados provados)
 - Exemplo resolvido, problema para completar, prática sozinho. Quem já domina pula os exemplos.
