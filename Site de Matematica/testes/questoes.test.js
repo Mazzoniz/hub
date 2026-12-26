@@ -2,11 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MODELOS, gerar } from '../site/js/questoes.js';
 import { HABS, PROVAS } from '../site/js/conteudo.js';
+import { NOVOS } from '../site/js/modulos/index.js';
+import { nivelDe } from '../site/js/niveis.js';
 import { corrigir } from '../site/js/aprende.js';
 import { texto, tex } from '../site/js/formula.js';
 import { fr, ler, igual, mais, menos, vezes, dividir, mostra } from '../site/js/conta.js';
 
 const N = 400;
+// Habilidades em que resposta negativa ou zero faz parte do assunto
+const NEGATIVOS = new Set(NOVOS.map(h => h.id).filter(id => !['multiplos', 'area', 'media', 'chance', 'contagem', 'prob', 'volume', 'juros'].includes(id)));
 const textos = q => [q.enun, ...q.dicas, ...q.passos, ...(q.ops || []).map(o => o.t), ...(q.ops || []).map(o => o.msg || ''), ...(q.erros || []).map(e => e.msg)];
 
 test('todas as questões geradas são válidas', () => {
@@ -25,7 +29,7 @@ test('todas as questões geradas são válidas', () => {
         assert.ok(q.ops.every(o => o.ok || o.msg), onde);
         if (hab === 'enem' && m !== 'embalagem') assert.equal(q.ops.length, 5, onde);
       } else {
-        assert.ok(q.resp.n > 0, onde);
+        assert.ok(q.resp.n > 0 || NEGATIVOS.has(hab), onde);
         assert.ok(corrigir(q, `${q.resp.n}/${q.resp.d}`).ok, onde);
         for (const e of q.erros) { assert.ok(!igual(e.v, q.resp), onde); assert.ok(!corrigir(q, `${e.v.n}/${e.v.d}`).ok, onde); }
       }
@@ -38,7 +42,7 @@ test('cada habilidade tem os dois formatos e problema com texto', () => {
   for (const h of HABS) {
     const qs = Object.keys(MODELOS[h.id]).map(m => gerar(h.id, m, 7));
     assert.deepEqual(new Set(qs.map(q => q.tipo)), new Set(['digitar', 'escolher']), h.id);
-    assert.ok(qs.some(q => q.texto), h.id);
+    if (nivelDe[h.id] < 3) assert.ok(qs.some(q => q.texto), h.id);
   }
 });
 

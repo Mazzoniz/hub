@@ -2,27 +2,11 @@
 // Devolver null = sorteio ruim (números repetidos, resposta sem graça); gerar() tenta outro.
 import { fr, mais, menos, vezes, dividir, igual, maior, mdc, mmc, valor, tf, mostra, decimal, reais, sorteio } from './conta.js';
 import { barra, reta } from './figuras.js';
+import { NOMES, digitar, escolher } from './ajuda.js';
+import { NOVOS } from './modulos/index.js';
 
-const NOMES = ['Ana', 'Bruno', 'Caio', 'Dora', 'Elisa', 'Fábio', 'Gabi', 'Heitor', 'Iara', 'João', 'Lara', 'Marcos', 'Nina', 'Otávio', 'Rita', 'Téo'];
 const dois = r => { const a = r.um(NOMES); let b; do b = r.um(NOMES); while (b === a); return [a, b]; };
 
-// Questão de digitar. erros: [[valor, explicação]]
-function digitar(q) {
-  const vistos = [];
-  q.erros = (q.erros || []).filter(([v]) => v && !igual(v, q.resp) && !vistos.some(x => igual(x, v)) && vistos.push(v)).map(([v, msg]) => ({ v, msg }));
-  return { tipo: 'digitar', ...q };
-}
-// Questão de escolher. erradas: [[texto, explicação]]
-function escolher(r, q, certa, erradas, minimo = 3) {
-  const vistos = [certa];
-  const er = erradas.filter(([t]) => !vistos.includes(t) && vistos.push(t)).slice(0, 4);
-  if (er.length < minimo) return null;
-  const ops = [{ t: certa, ok: true }, ...er.map(([t, msg]) => ({ t, msg }))];
-  // Só números: em ordem crescente, como nas provas
-  const num = o => { const m = o.t.match(/^(?:R\$ )?([\d.]+(?:,\d+)?)(?:%| m²| dias)?$/); return m ? +m[1].replaceAll('.', '').replace(',', '.') : NaN; };
-  if (!q.fixa && ops.every(o => !Number.isNaN(num(o)))) return { tipo: 'escolher', ...q, ops: ops.sort((x, y) => num(x) - num(y)) };
-  return { tipo: 'escolher', ...q, ops: q.fixa ? q.fixa.map(t => ops.find(o => o.t === t)) : r.embaralha(ops) };
-}
 // Uma fração própria e já simplificada
 function propria(r, dmin, dmax) { let n, d; do { d = r.int(dmin, dmax); n = r.int(1, d - 1); } while (mdc(n, d) !== 1); return [n, d]; }
 const pc = p => `${decimal(p.d ? p : fr(p))}%`;
@@ -570,6 +554,8 @@ export const MODELOS = {
     },
   },
 };
+
+for (const h of NOVOS) MODELOS[h.id] = h.modelos;
 
 export function gerar(hab, modelo, semente) {
   for (let k = 0; k < 400; k++) {

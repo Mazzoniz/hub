@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <title>Degrau: matemática passo a passo</title>
-<meta name="claude:search" content="Site de estudo de matemática em português, para celular. A pessoa faz um teste curto, segue um caminho de 10 habilidades (frações, porcentagem, proporção e regra de três), aprende com exemplos, pratica com dicas e revisa. Tem treino no estilo do ENEM e questões baseadas em provas do ITA e da ESA. Visual com barras coloridas em forma de escada.">
+<meta name="claude:search" content="Site de estudo de matemática em português, para celular. São seis níveis (Base, Fundamental, Ensino médio, ENEM, ITA e Matemática Aplicada), divididos em módulos, com 55 degraus. A pessoa escolhe o nível ou faz um teste curto, aprende com exemplos, pratica com dicas e revisa. Tem treino no estilo do ENEM e questões baseadas em provas do ITA e da ESA. Cada assunto ocupa a tela com uma cor cheia, nome gigante e um objeto em 3D que se gira com o dedo.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Aprenda matemática desde a base, um degrau de cada vez. Sem cadastro.">
-<meta name="theme-color" content="#d9cff2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#251d3d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#b79cff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icones/icone-192.png">
+<link rel="preload" href="fontes/titulo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<header id="topo"><strong>Degrau</strong><span id="resumo"></span></header>
+<header id="topo"><div><strong>Degrau</strong><span id="resumo"></span></div><a class="redondo" id="lista" href="#mapa" aria-label="Ver os módulos deste nível"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h8M4 12h12M4 18h16"/></svg></a></header>
+<canvas id="palco" aria-hidden="true"></canvas>
 <main id="tela" tabindex="-1"><p class="carregando">Abrindo o seu caminho…</p></main>
 <nav id="abas" aria-label="Seções">
-  <a href="#mapa">Caminho</a><a href="#provas">Provas</a><a href="#erros">Erros</a><a href="#progresso">Progresso</a>
+  <a href="#mapa">Níveis</a><a href="#provas">Provas</a><a href="#erros">Erros</a><a href="#progresso">Progresso</a>
 </nav>
 <noscript>Este site precisa de JavaScript ligado no navegador.</noscript>
 <script type="module" src="js/app.js"></script>

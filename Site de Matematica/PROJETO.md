@@ -5,12 +5,16 @@ Site de matemática em português, pensado para o celular, em forma de jogo: da 
 
 ## Arquivos
 - `site/`: o site inteiro (nome provisório: Degrau), sem etapa de montagem. Precisa de um servidor: `npx http-server site`
-- `site/js/conteudo.js`: as 10 habilidades (aula, exemplo, o que vem antes) e as questões baseadas em ESA e ITA
-- `site/js/questoes.js`: os modelos que sorteiam as questões, com dicas, solução e erros típicos
+- `site/js/niveis.js`: os 6 níveis, os módulos e a ordem dos degraus
+- `site/js/modulos/`: aula, exemplo e questões de cada degrau novo, um arquivo por nível. `ajuda.js`: funções comuns
+- `site/js/conteudo.js` e `questoes.js`: os 10 primeiros degraus, o treino do ENEM e as questões baseadas em ESA e ITA
 - `site/js/aprende.js`: regras de "aprendida", revisão, teste inicial, correção e cópia de segurança
 - `site/js/app.js`: telas. `mexe.js` e `figuras.js`: desenhos. `formula.js`: fórmulas. `conta.js`: contas exatas
-- `site/estilo.css`: visual, com as cores das barrinhas de Cuisenaire em escada
-- `site/sw.js`: uso sem internet. Aumente a `VERSAO` a cada publicação
+- `site/js/visual.js`: cor, objeto e legenda de cada degrau. `objetos.js`: os objetos em 3D. `palco.js`: mostra e gira os objetos
+- `site/lib/`: Three.js (licença MIT) e o kit 3D da skill `cardapio-digital-3d`
+- `site/objetos/`: fotos dos objetos, para as listas e enquanto o 3D carrega. `node ferramentas/gerar-imagens.cjs [nomes]` refaz
+- `site/estilo.css`: visual
+- `site/sw.js`: uso sem internet. Aumente a `VERSAO` e confira a lista de arquivos a cada publicação
 - `testes/`: `npm test` refaz as contas de milhares de questões sorteadas
 - `plano-original.txt`: o pedido completo do Mazoni (em inglês), a visão final
 - `pesquisa/relatorio.md`: conclusões e decisões recomendadas; `research_sources.md`: fontes; `notas/`: por assunto
@@ -19,7 +23,9 @@ Site de matemática em português, pensado para o celular, em forma de jogo: da 
 `skills/site-de-matematica`
 
 ## Estado atual
-Primeira versão pronta em 25/12/2026: teste inicial, 10 habilidades (frações, porcentagem, proporção e regra de três), revisão, caderno de erros, meta semanal, treino no estilo do ENEM, 5 questões baseadas na ESA e 5 no ITA. Testada em navegador com tela de celular simulada, também sem internet. Falta testar em iPhone e Android de verdade e com alunos.
+Segunda versão, 26/12/2026: visual refeito com cores cheias, nomes gigantes e objetos em 3D (Mazoni achou a primeira feia) e tela com todos os níveis e módulos. São 55 degraus: Base 12, Fundamental 9, Ensino médio 13, ITA 7 e Matemática Aplicada 14 (I a VI). O nível ENEM é treino de problemas e mistura. Cada nível tem teste próprio.
+
+Mantém revisão, caderno de erros, meta semanal e as 5 questões baseadas na ESA e 5 no ITA. Testada em navegador com telas de celular simuladas e de computador, também sem internet. Falta testar em iPhone e Android de verdade e com alunos.
 
 Mazoni informou em 25/12/2026 que tem permissão e contrato para usar questões do ENEM, ITA, ESA e provas parecidas. Sempre com crédito.
 
@@ -30,4 +36,4 @@ Mazoni informou em 25/12/2026 que tem permissão e contrato para usar questões 
 ## Próximos passos
 - Receber os PDFs das provas e incluir as questões originais
 - Publicar em endereço próprio, para funcionar sem internet no celular
-- Próximos degraus: negativos, equações, geometria e leitura de gráficos; depois ensino médio, ITA e Matemática Aplicada
+- Aprofundar os módulos: cada um tem de 1 a 5 degraus e não cobre todos os assuntos do plano original (ver a lista em `site/js/niveis.js`)

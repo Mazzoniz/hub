@@ -20,10 +20,16 @@ Pasta: `Site de Matematica/`. Leia o resumo de `pesquisa/relatorio.md` e só a p
 - Confira a resposta por programa e procure enunciado ambíguo ou alternativa repetida.
 
 ## Mudar o site
-- Modelo novo de questão: em `site/js/questoes.js`, devolvendo `digitar(...)` ou `escolher(...)`. Cada habilidade precisa dos dois formatos e de um problema com texto.
-- Some em `testes/questoes.test.js` uma conferência que refaça a conta a partir do enunciado. Rode `npm test`.
+- Degrau novo: aula e modelos em `site/js/modulos/<nível>.js`, lugar em `niveis.js`, cor, objeto e legenda em `visual.js`. Objeto novo em `objetos.js` e foto por `ferramentas/gerar-imagens.cjs`.
+- Modelo novo de questão: devolve `digitar(...)` ou `escolher(...)`. Cada habilidade precisa dos dois formatos e de um problema com texto.
+- Some em `testes/niveis.test.js` uma conferência que refaça a conta a partir do enunciado. Rode `npm test`.
 - Veja no navegador com 360 px de largura, claro e escuro. Aumente a `VERSAO` em `site/sw.js`.
 - Não mude `id` de habilidade nem nome de modelo: o progresso salvo das pessoas depende deles.
+
+## Visual (escolhido por Mazoni, que achou a versão simples feia)
+- Siga a skill `cardapio-digital-3d`: uma cor cheia por degrau, nome gigante e um objeto em 3D que explica o assunto e gira com o dedo.
+- Os níveis e módulos aparecem logo na primeira tela.
+- Textos de aula e questão em folha lisa. Vidro só nos botões flutuantes. Nada que prenda a rolagem.
 
 ## Aulas e revisão (propostas a testar, não resultados provados)
 - Exemplo resolvido, problema para completar, prática sozinho. Quem já domina pula os exemplos.

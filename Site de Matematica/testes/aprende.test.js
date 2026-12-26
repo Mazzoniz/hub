@@ -25,9 +25,9 @@ test('revisões se afastam, e fica firme só depois de 7 dias', () => {
 });
 test('próximo passo: diagnóstico, revisão, habilidade nova e treino', () => {
   const e = A.novo(); assert.equal(A.proximo(e, T0).tipo, 'diagnostico');
-  A.aplicarDiagnostico(e, ['ideia', 'comparar'], T0); assert.deepEqual(A.proximo(e, T0), { tipo: 'habilidade', id: 'equiv' }); assert.deepEqual(A.faltaAntes(e, 'somar'), ['equiv']);
-  assert.deepEqual(A.proximo(e, A.dia(T0, 2)), { tipo: 'revisao', habs: ['ideia', 'comparar'] });
-  for (const h of HABS) aprende(e, h.id, T0); assert.equal(A.proximo(e, T0).tipo, 'enem');
+  A.aplicarDiagnostico(e, ['operacoes', 'multiplos', 'ideia', 'comparar'], T0); assert.deepEqual(A.proximo(e, T0), { tipo: 'habilidade', id: 'equiv' }); assert.deepEqual(A.faltaAntes(e, 'somar'), ['equiv']);
+  assert.deepEqual(A.proximo(e, A.dia(T0, 2)), { tipo: 'revisao', habs: ['operacoes', 'multiplos', 'ideia', 'comparar'] });
+  e.nivel = 1; assert.equal(A.proximo(e, T0).id, 'negativos'); for (const h of HABS) aprende(e, h.id, T0); assert.equal(A.proximo(e, T0).tipo, 'enem');
 });
 test('a escolha de questões alterna formatos e passa por todos os modelos', () => {
   for (const h of HABS) {

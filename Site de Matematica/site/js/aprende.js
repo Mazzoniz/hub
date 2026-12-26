@@ -1,12 +1,13 @@
 // Regras de aprendizagem: o que conta como aprendido, quando revisar e o que fazer agora.
 // Os números são propostas da pesquisa, ainda sem teste com alunos (ver pesquisa/relatorio.md).
 import { HABS, habPorId } from './conteudo.js';
+import { nivelDe, NIVEIS } from './niveis.js';
 import { MODELOS } from './questoes.js';
 import { fr, igual, vezes, ler } from './conta.js';
 
 export const DIA = 86400000;
 export const INTERVALOS = [2, 7, 21, 60];
-export const novo = () => ({ v: 1, hab: {}, erros: [], missoes: [], meta: 3, pontos: 0, diag: false, conta: 1, provas: {} });
+export const novo = () => ({ v: 1, hab: {}, erros: [], missoes: [], meta: 3, pontos: 0, diag: false, conta: 1, provas: {}, nivel: 0 });
 export const doHab = (e, id) => e.hab[id] || (e.hab[id] = { t: [], st: 'nova' });
 export const sabe = (e, id) => ['provavel', 'aprendida', 'firme'].includes(e.hab[id]?.st);
 
@@ -54,7 +55,8 @@ export function proximo(e, agora) {
   if (!e.diag) return { tipo: 'diagnostico' };
   const rev = paraRevisar(e, agora);
   if (rev.length) return { tipo: 'revisao', habs: rev };
-  const h = HABS.find(x => !sabe(e, x.id));
+  // Começa pelo nível escolhido e só depois oferece os outros
+  const h = HABS.find(x => nivelDe[x.id] >= (e.nivel || 0) && !sabe(e, x.id)) || HABS.find(x => !sabe(e, x.id));
   return h ? { tipo: 'habilidade', id: h.id } : { tipo: 'enem' };
 }
 export const faltaAntes = (e, id) => habPorId[id].antes.filter(a => !sabe(e, a));
@@ -103,6 +105,7 @@ export function validar(o) {
   n.erros = (Array.isArray(o.erros) ? o.erros : []).filter(x => x && Object.hasOwn(MODELOS, x.hab) && Object.hasOwn(MODELOS[x.hab], x.modelo) && Number.isSafeInteger(x.semente)).slice(0, 60).map(x => ({ hab: x.hab, modelo: x.modelo, semente: x.semente, d: num(x.d, 0) }));
   n.missoes = (Array.isArray(o.missoes) ? o.missoes : []).filter(Number.isFinite).slice(-400);
   n.meta = Math.min(7, Math.max(1, Math.trunc(num(o.meta, 3)))); n.pontos = Math.max(0, num(o.pontos, 0)); n.diag = !!o.diag; n.conta = Math.max(1, Math.trunc(num(o.conta, 1)));
+  n.nivel = Math.min(NIVEIS.length - 1, Math.max(0, Math.trunc(num(o.nivel, 0))));
   if (o.provas && typeof o.provas === 'object') for (const [k, v] of Object.entries(o.provas)) if (/^(ita|esa)\.\d{1,3}$/.test(k)) n.provas[k] = v === 1 ? 1 : 0;
   return n;
 }

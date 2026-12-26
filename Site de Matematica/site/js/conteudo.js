@@ -1,7 +1,8 @@
+import { numeros, fundamental, medio, ita, aplicada } from './modulos/index.js';
 // As 10 habilidades, com aula, exemplo e exemplo para completar. A ordem é sugestão do site.
 // bncc: só códigos cujo texto foi lido no documento (ver pesquisa/notas/bncc_enem.md).
 // completar.resp é [de cima, de baixo] ou um número.
-export const HABS = [
+const PRIMEIROS = [
   {
     id: 'ideia', nome: 'O que é uma fração', antes: [], bncc: [], brinca: 'fracao',
     aula: ['Uma fração conta **pedaços iguais** de um inteiro.', 'O número de baixo diz em quantos pedaços o inteiro foi dividido. O de cima diz quantos pedaços temos.'],
@@ -73,6 +74,10 @@ export const HABS = [
     completar: { enun: '5 ingressos custam R$ 90. Quanto custam 8?', passos: ['Mais ingressos, mais dinheiro: crescem juntos.', 'Um ingresso custa 90 ÷ 5 = R$ 18.'], pede: 'Quanto custam os 8?', resp: 144, unid: 'R$' },
   },
 ];
+
+const n = l => l.map(({ modelos, ...h }) => h);
+// Na ordem do caminho: números, frações até proporção, e depois os níveis seguintes
+export const HABS = [...n(numeros), ...PRIMEIROS, ...n(fundamental), ...n(medio), ...n(ita), ...n(aplicada)];
 export const habPorId = Object.fromEntries(HABS.map(h => [h.id, h]));
 
 const ITA = { prova: 'ITA', nome: 'ITA 2025, 1ª fase', link: 'https://vestibular.ita.br/provas/2025_fase1.pdf' };
