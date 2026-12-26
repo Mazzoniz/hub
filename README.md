@@ -24,6 +24,7 @@ Central de todos os meus projetos. Cada projeto tem a sua pasta e um `PROJETO.md
 | Cardápio Digital | [Cardapio Digital](Cardapio%20Digital/PROJETO.md) | `cardapio-digital-3d` | código |
 | Tocar de Ouvido (site Near) | [Tocar de Ouvido](Tocar%20de%20Ouvido/PROJETO.md) | `site-audio-maos-livres` | código |
 | Site de Matemática | [Site de Matematica](Site%20de%20Matematica/PROJETO.md) | `site-de-matematica` | código e pesquisa |
+| Um Segundo por Dia (vídeo de 2027) | [Um Segundo por Dia](Um%20Segundo%20por%20Dia/PROJETO.md) | nenhuma ainda | ideia |
 
 ## Skills
 Todas ficam em [`skills/`](skills).
