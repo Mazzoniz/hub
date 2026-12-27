@@ -1,0 +1,17 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>RPG de robôs: evoluções em pixel</title>
+<link rel="stylesheet" href="node_modules/@fontsource/saira-condensed/700.css"><link rel="stylesheet" href="node_modules/@fontsource/saira/400.css">
+<style>@page{size:297mm 210mm;margin:0}*{box-sizing:border-box;margin:0}body{font-family:Saira;-webkit-print-color-adjust:exact}
+section{width:297mm;height:210mm;overflow:hidden;break-after:page}section:last-child{break-after:auto}img{display:block;width:100%;height:171mm;object-fit:cover;image-rendering:pixelated}
+.t{height:39mm;padding:5mm 8mm 0;display:grid;grid-template-columns:66mm 78mm 1fr;gap:7mm}.t div{display:grid;grid-template-columns:auto 1fr;gap:3.5mm;align-content:start}
+b,h2{font-family:'Saira Condensed';font-weight:700}b{font-size:44pt;line-height:.9}h2{font-size:21pt;line-height:1.05}p{font-size:12.5pt;line-height:1.35;margin-top:1mm}</style>
+<body><script>
+const E = [
+  ['vigia', '#16302f', '#f0efb0', ['Vigia Broto', 'Pequeno e rápido. Procura o ponto fraco do inimigo.'], ['Vigia', 'Ganha garras e prende quem tenta fugir.'], ['Vigia Raiz', 'Seis pernas, três olhos e árvores nas costas. Protege o time inteiro.']],
+  ['casco', '#241a35', '#ffc58a', ['Casco Raso', 'Fecha o casco e aguenta pancada.'], ['Casco Duplo', 'Dois canhões e placas que devolvem parte do dano.'], ['Casco Fortaleza', 'Uma torre anda nas costas dele. Três canhões atiram na mesma rodada.']],
+  ['fisgo', '#071a30', '#c8f4ec', ['Fisgo Miúdo', 'Atrai o inimigo com a luz.'], ['Fisgo', 'Morde, segura e não solta.'], ['Fisgo Abissal', 'Três iscas e corpo comprido. Quem olha para a luz perde a vez.']],
+  ['estaca', '#4a1626', '#f6fafc', ['Estaca Nova', 'Desvia bem e bica rápido.'], ['Estaca', 'Pernas longas. Ataca primeiro e fura a armadura.'], ['Estaca Real', 'Abre as asas de lâmina e acerta todos os inimigos.']],
+  ['broca', '#221736', '#efe8d4', ['Broca Larva', 'Cava e escapa do próximo golpe.'], ['Broca Dupla', 'Duas brocas. Cada acerto gasta a defesa do inimigo.'], ['Broca Colosso', 'Sai do chão com cinco brocas. Lento, mas quebra qualquer escudo.']],
+  ['tranco', '#38202c', '#ffd07a', ['Tranco Magro', 'Pula de um lado para o outro e rouba peças.'], ['Tranco', 'Soco pesado que empurra o inimigo para trás.'], ['Tranco Caldeira', 'Quatro braços e uma caldeira nas costas. Bate duas vezes por rodada.']],
+  ['faro', '#10163a', '#f8f8f4', ['Faro Filhote', 'Acha itens escondidos depois da luta.'], ['Faro', 'Marca um alvo, e o time bate mais forte nele.'], ['Faro Alfa', 'Juba de lâminas e três caudas. Corre com os motores e ataca de novo.']]];
+document.body.innerHTML = E.map(([n, f, c, ...e]) => `<section style="background:${f};color:${c}"><img src="img/evo-${n}.png"><div class="t">${e.map(([a, b], i) => `<div><b>${i + 1}</b><span><h2>${a}</h2><p>${b}</p></span></div>`).join('')}</div></section>`).join('');
+</script></body></html>

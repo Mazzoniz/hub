@@ -7,7 +7,9 @@ RPG original no estilo de Curio Quest e Teeny Titans: andar pela cidade, colecio
 Nada de diabo: sem demônio, chifre, inferno, caveira ou parecido. Nada infantil: sem olhão, sorriso, luva, forma arredondada ou traço de desenho antigo.
 
 ## Arquivos
-- `rpg-robos-meio-termo.pdf`: VERSÃO ATUAL, 6 robôs diferentes, cada um com seu cenário e seu desenho
+- `rpg-robos-evolucoes.pdf`: VERSÃO ATUAL, 7 robôs em pixel, um por página, com evolução 1, 2 e 3
+- `mecha/bichos.js` (os 21 modelos), `mecha/evolucoes.js` (cenários e pixel), `mecha/folha3.html` (páginas; gerar com `node gerar.js pdf saida.pdf folha3.html`)
+- `rpg-robos-meio-termo.pdf`: versão anterior, de onde saiu o estilo do Vigia: 6 robôs diferentes, cada um com seu cenário e seu desenho
 - `mecha/turma.js` (os 6 robôs), `mecha/versoes.js` (cenário e desenho de cada um), `mecha/folha2.html` (páginas; gerar com `node gerar.js pdf saida.pdf folha2.html`)
 - `rpg-robos-6-estilos.pdf`: versão anterior, o mesmo robô sério em 6 estilos ("foi tudo igual")
 - `mecha/`: código das duas. `robo.js` (robô, caminhão e chefão em 3D, prontos para usar no jogo), `estilos.js` (os 6 acabamentos), `gerar.js` (imagens e PDF)
@@ -22,7 +24,7 @@ Nada de diabo: sem demônio, chifre, inferno, caveira ou parecido. Nada infantil
 nenhuma ainda
 
 ## Estado atual
-Tema decidido: robôs originais que viram máquina, com chefões gigantes. Visual no meio-termo: nem infantil, nem robô de guerra. Esperando Mazoni escolher: 1 Britador (quadrinho colorido), 2 Navalha (cartaz), 3 Maquinista (pintura), 4 Ventania (desenho japonês), 5 Vigia (pixel), 6 Pistoleiro (revista antiga). Sugestão: 1.
+Tema decidido: robôs originais, com chefões gigantes. ESTILO ESCOLHIDO por Mazoni: o do Vigia (pixel, máquina-bicho de um olho só, tomada pela natureza). Feitos 7 robôs com 3 evoluções: Vigia (aranha), Casco (tartaruga), Fisgo (peixe), Estaca (ave), Broca (verme), Tranco (macaco), Faro (lobo). Esperando ele dizer quais ficam. Nomes e poderes são sugestão.
 - Ideia de luta: trocar de forma gasta a vez. Robô bate forte, máquina é rápida e desvia.
 
 ## Evolução dos personagens
