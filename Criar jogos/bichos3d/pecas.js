@@ -98,9 +98,9 @@ export class Bicho {
     const n = Math.max(24, (o.lados || 10) * 2), k = Math.max(8, o.gomos || 5); const P = (i, j) => { const a = i / n * 6.28319, b = j / k * 6.28319; return new THREE.Vector3(Math.cos(a) * (R + Math.cos(b) * r), Math.sin(b) * r * (o.alto || 1), Math.sin(a) * (R + Math.cos(b) * r)); };
     return this.em(pos, o.rot, o.esc || 1, () => { for (let i = 0; i < n; i++) for (let j = 0; j < k; j++) this.quad(P(i, j), P(i, j + 1), P(i + 1, j + 1), P(i + 1, j), typeof cor === 'function' ? cor(i) : cor, o); });
   }
-  pronto() {
+  pronto(simples) {
     const g = new THREE.Group(); g.partes = {};
-    const base = tintaVelha();
+    const base = simples ? new THREE.MeshLambertMaterial({ vertexColors: true }) : tintaVelha();
     const acesa = new THREE.MeshBasicMaterial({ vertexColors: true });
     for (const [nome, p] of Object.entries(this.partes)) {
       const G = new THREE.Group(); G.position.set(...p.pivo);

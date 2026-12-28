@@ -4,18 +4,18 @@ import { Bicho } from './pecas.js';
 import { sapo as sapoBase, olho, dentes } from './bichos.js';
 
 const K = 0x35333a, W = 0xd3c8ac, B = 0xa9803f, S = 0x77797a, GOELA = 0x4d2c2c, BRASA = 0xf0953e;
-const meio = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+export const meio = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 const jeito = (a, b) => (Math.abs(b[0] - a[0]) > Math.hypot(b[1] - a[1], b[2] - a[2]) ? [0, 0, 1] : [1, 0, 0]);
 // Pistão: camisa grossa e haste clara
-function pistao(b, p, q, r, cor = K) { const l = jeito(p, q);
+export function pistao(b, p, q, r, cor = K) { const l = jeito(p, q);
   b.tubo([[...p, r], [...meio(p, q, .55), r]], cor, { lados: 8, lado: l }); b.tubo([[...meio(p, q, .5), r * .55], [...q, r * .55]], 0xa9aaa4, { lados: 8, lado: l }); b.pedra(p, r * 1.35, B); b.pedra(q, r * 1.2, B); }
-const cabo = (b, pts, r = .06, cor = K) => b.tubo(pts.map((p) => [...p, r]), cor, { lados: 6 });
+export const cabo = (b, pts, r = .06, cor = K) => b.tubo(pts.map((p) => [...p, r]), cor, { lados: 6 });
 const rebites = (b, n, R, y, cor, o = {}) => { for (let i = 0; i < n; i++) { const a = (i + .5) / n * 6.2832; b.pedra([Math.sin(a) * R, y, Math.cos(a) * R * (o.z || 1)], o.r || .07, cor); } };
 // Olho do sapo: globo pesado com a luz espremida embaixo da pálpebra
-function carranca(b, x, y, z, t, casca, sob, luz, o = {}) { b.pedra([x, y + t * .1, z - t * .55], [t * .82, t * .75, t * .85], casca); olho(b, x + t * .08, y, z + t * .12, t, luz, sob, { ry: .35, rz: .34, ...o }); }
+export function carranca(b, x, y, z, t, casca, sob, luz, o = {}) { b.pedra([x, y + t * .1, z - t * .55], [t * .82, t * .75, t * .85], casca); olho(b, x + t * .08, y, z + t * .12, t, luz, sob, { ry: .35, rz: .34, ...o }); }
 // Dentes ao longo de uma boca oval, apontando para dentro
 function boca(b, y, z, rx, ry, n, tam, cor, o = {}) { for (let i = 0; i < n; i++) { const a = -1.15 + 2.3 * i / (n - 1), zz = z - (1 - Math.cos(a)) * (o.fundo ?? .5); [1, -1].forEach((s) => { const p = [Math.sin(a) * rx, y + s * Math.cos(a) * ry, zz], c = tam * (i % 2 ? .65 : 1) * (s > 0 ? 1 : .8); if (!(o.so && o.so !== s)) b.ponta(p, [p[0] * .96, p[1] - s * c, zz + .04], o.r || .1, cor); }); } }
-function mao(b, p, t, cor, garra, o = {}) { b.em(p, o.rot, t, () => { b.pedra([0, 0, 0], [.5, .42, .5], cor); [-.33, -.11, .11, .33].forEach((x) => { b.tubo([[x, -.02, .32, .13], [x * 1.1, .02, .6, .13], [x * 1.1, -.22, .78, .11]], garra, { lados: 7 }); }); b.tubo([[.42, -.05, .05, .13], [.62, -.12, .3, .12], [.5, -.25, .5, .1]], garra, { lados: 7 }); }); }
+export function mao(b, p, t, cor, garra, o = {}) { b.em(p, o.rot, t, () => { b.pedra([0, 0, 0], [.5, .42, .5], cor); [-.33, -.11, .11, .33].forEach((x) => { b.tubo([[x, -.02, .32, .13], [x * 1.1, .02, .6, .13], [x * 1.1, -.22, .78, .11]], garra, { lados: 7 }); }); b.tubo([[.42, -.05, .05, .13], [.62, -.12, .3, .12], [.5, -.25, .5, .1]], garra, { lados: 7 }); }); }
 
 export function sapo() {
   const b = sapoBase(), NS = 0xc3d97a;
@@ -116,28 +116,29 @@ export function muralha() {
 
 export function pistoleiro() {
   const b = new Bicho(127), V = 0x4b625c, D = 0x35464a, R = 0x8f4c37, H = 0x54402f, N = 0xffa04a;
-  b.em([0, 0, 0], null, [1, 1.42, 1], () => b.dois((s) => { b.tubo([[.42, 2.0, -.1, .3], [.78, 1.3, .25, .27], [.8, 1.15, .25, .22]], K, { lados: 8 }); b.disco([1.02, 1.2, .25], .22, V, N); b.tubo([[.8, 1.2, .24, .24], [.82, .75, .02, .36], [.82, .3, 0, .33]], V, { lados: 9, juntas: [1], neon: N }); b.pedra([.84, .17, .22], [.32, .17, .62], H); b.ponta([.84, .22, -.3], [.84, .26, -.72], .1, B); }));
-  const sobe = .82, usar = b.usar.bind(b); b.usar = (n, p) => usar(n, p && [p[0], p[1] + sobe, p[2]]); b.m[0] = new THREE.Matrix4().makeTranslation(0, sobe, 0); // pernas compridas: o resto sobe
+  b.em([0, 0, 0], null, [.92, 1.62, .95], () => b.dois((s) => { b.tubo([[.42, 2.0, -.1, .3], [.78, 1.3, .25, .27], [.8, 1.15, .25, .22]], K, { lados: 8 }); b.disco([1.02, 1.2, .25], .22, V, N); b.tubo([[.8, 1.2, .24, .24], [.82, .75, .02, .36], [.82, .3, 0, .33]], V, { lados: 9, juntas: [1], neon: N }); b.pedra([.84, .17, .22], [.32, .17, .62], H); b.ponta([.84, .22, -.3], [.84, .26, -.72], .1, B); }));
+  const sobe = 1.2, usar = b.usar.bind(b); b.usar = (n, p) => usar(n, p && [p[0], p[1] + sobe, p[2]]); b.m[0] = new THREE.Matrix4().makeTranslation(0, sobe, 0); // pernas compridas: o resto sobe
   b.tubo([[0, 1.8, -.15, .6, .5], [0, 2.4, -.05, .75, .6], [0, 3.0, .05, .9, .65]], D, { lados: 9 }); b.aro([0, 1.92, -.13], .62, .1, H, { esc: [1, 1, .85] }); b.pedra([0, 1.92, .42], [.2, .15, .09], B);
-  b.tubo([[0, 3.62, .1, .5, .42], [0, 3.35, .06, 1.0, .72], [0, 2.95, 0, 1.36, .9], [0, 2.55, -.06, 1.52, 1.02], [0, 2.3, -.1, 1.55, 1.08], [0, 1.95, -.12, 1.62, 1.14]], (i) => (i === 3 ? 0xb58f58 : i === 1 ? 0x743c2c : R), { lados: 12, reto: 1 });
-  for (let i = 0; i < 16; i++) { const a = i / 16 * 6.2832; b.ponta([Math.sin(a) * 1.55, 2.0, Math.cos(a) * 1.08 - .12], [Math.sin(a) * 1.66, 1.62 - (i % 3) * .08, Math.cos(a) * 1.18 - .12], .2, i % 2 ? R : 0x743c2c, { chato: .5 }); }
+  b.tubo([[0, 3.66, .1, .46, .4], [0, 3.38, .06, .98, .64], [0, 2.95, 0, 1.12, .76], [0, 2.4, -.06, 1.17, .82], [0, 2.1, -.1, 1.2, .86], [0, 1.6, -.12, 1.3, .95]], (i) => (i === 3 ? 0xb58f58 : i === 1 ? 0x743c2c : R), { lados: 12, reto: 1 });
+  for (let i = 0; i < 16; i++) { const a = i / 16 * 6.2832; b.ponta([Math.sin(a) * 1.23, 1.66, Math.cos(a) * .9 - .12], [Math.sin(a) * 1.36, 1.2 - (i % 3) * .16, Math.cos(a) * 1.0 - .12], .19, i % 2 ? R : 0x743c2c, { chato: .5 }); }
   b.usar('cauda', [0, 3.4, -.5]).dois(() => b.tubo([[.1, 3.45, -.5, .22, .08], [.35, 3.3, -1.1, .26, .07], [.45, 2.9, -1.6, .22, .05], [.6, 2.75, -2.1, .04, .02]], 0xb58f58, { lados: 8 }));
   // braço do revólver
-  b.usar('bracoD', [-1.1, 3.0, .1]).em([0, 0, 0], null, [-1, 1, 1], () => { b.pedra([1.25, 3.1, .1], .46, V); b.disco([1.62, 3.12, .12], .22, V, N); b.tubo([[1.35, 2.85, .15, .24], [1.72, 2.35, .3, .24]], K, { lados: 8 }); b.tubo([[1.72, 2.42, .28, .32], [1.82, 2.15, .7, .44], [1.82, 1.98, 1.15, .4]], V, { lados: 9, juntas: [1], neon: N });
+  b.usar('bracoD', [-1.1, 3.0, .1]).em([0, 0, 0], null, [-1, 1, 1], () => { b.pedra([1.14, 3.1, .1], [.34, .36, .38], V); b.disco([1.4, 3.12, .12], .19, V, N); b.tubo([[1.35, 2.85, .15, .24], [1.72, 2.35, .3, .24]], K, { lados: 8 }); b.tubo([[1.72, 2.42, .28, .32], [1.82, 2.15, .7, .44], [1.82, 1.98, 1.15, .4]], V, { lados: 9, juntas: [1], neon: N });
     b.em([1.82, 1.94, 1.3], [.22, -.08, 0], 1, () => { b.tubo([[0, 0, -.1, .46], [0, 0, .5, .46]], B, { lados: 9 }); for (let i = 0; i < 6; i++) { const a = i * 1.047; b.tubo([[Math.sin(a) * .34, Math.cos(a) * .34, -.05, .15], [Math.sin(a) * .34, Math.cos(a) * .34, .55, .15]], K, { lados: 7 }); b.pedra([Math.sin(a) * .34, Math.cos(a) * .34, .6], [.09, .09, .05], N, { luz: 1, var: 0 }); }
       b.tubo([[0, .12, .5, .24], [0, .12, 1.7, .2], [0, .12, 1.72, .29], [0, .12, 2.0, .29]], (i) => (i > 1 ? B : S), { lados: 9, reto: 1 }); b.pedra([0, .12, 2.0], [.19, .19, .04], BRASA, { luz: 1, var: 0 }); b.tubo([[0, -.18, .5, .1], [0, -.16, 1.3, .1]], K, { lados: 7 }); }); });
   // mão livre
-  b.usar('bracoE', [1.1, 3.0, .1]).pedra([1.25, 3.1, .1], .44, V); b.tubo([[1.35, 2.85, .1, .2], [1.8, 2.3, .15, .2]], K, { lados: 8 }); b.tubo([[1.8, 2.36, .14, .28], [2.0, 1.8, .4, .34], [2.0, 1.45, .6, .26]], V, { lados: 9, juntas: [1], neon: N }); mao(b, [2.0, 1.22, .72], .85, K, S, { rot: [.75, 0, 0] });
+  b.usar('bracoE', [1.1, 3.0, .1]).pedra([1.14, 3.1, .1], [.34, .36, .38], V); b.bloco([1.2, 3.34, .08], [.62, .2, .7], H, { rot: [0, 0, -.35] }); b.tubo([[1.35, 2.85, .1, .2], [1.8, 2.3, .15, .2]], K, { lados: 8 }); b.tubo([[1.8, 2.36, .14, .28], [2.0, 1.8, .4, .34], [2.0, 1.45, .6, .26]], V, { lados: 9, juntas: [1], neon: N }); mao(b, [2.0, 1.22, .72], .85, K, S, { rot: [.75, 0, 0] });
+  for (let i = 0; i < 9; i++) { const t = i / 8, x = -.85 + 1.6 * t, y = 3.35 - 1.2 * t, z = .06 + Math.sqrt(Math.max(0, 1 - (x / 1.2) ** 2)) * .84; b.pedra([x, y, z], [.13, .13, .07], H); b.tubo([[x - .05, y - .13, z + .07, .05], [x + .04, y + .1, z + .07, .05], [x + .07, y + .17, z + .07, .02]], B, { lados: 7 }); } // cartucheira
   // cabeça bocuda debaixo do chapéu
   b.usar('cabeca', [0, 3.6, .3]);
   b.tubo([[0, 3.95, .1, .7, .5], [0, 3.98, .55, .78, .46], [0, 3.88, .98, .64, .32], [0, 3.82, 1.24, .38, .17]], (i, s) => (s < -.45 ? GOELA : V), { lados: 9 });
   b.tubo([[0, 3.4, .1, .64, .26], [0, 3.37, .6, .74, .25], [0, 3.41, 1.0, .62, .2], [0, 3.46, 1.22, .32, .1]], (i, s) => (s > .5 ? GOELA : s < -.4 ? K : S), { lados: 9 });
-  b.dois(() => { dentes(b, [[.1, 3.68, 1.24], [.29, 3.67, 1.16], [.47, 3.68, 1.0], [.6, 3.7, .78]], .25, W, -1, .065); dentes(b, [[.18, 3.5, 1.16], [.36, 3.52, 1.04], [.52, 3.55, .84]], .22, W, 1, .065); carranca(b, .36, 4.1, 1.06, .42, D, K, 0xffb050); b.disco([.78, 3.62, .35], .18, V, N); });
-  b.em([0, 4.43, .14], [-.1, 0, .06], 1, () => { b.tubo([[0, -.07, 0, 1.35, 1.25], [0, 0, 0, 1.55, 1.42], [0, .06, 0, 1.4, 1.3]], H, { lados: 12, reto: 1 }); b.aro([0, 0, 0], 1.5, .06, 0x6e5640, { esc: [1, 1, .92] }); b.tubo([[0, 0, -.05, .82, .74], [0, .4, -.05, .72, .64], [0, .78, -.1, .62, .5], [0, .84, -.1, .4, .3]], H, { lados: 10 }); b.tubo([[0, .08, -.05, .84, .76], [0, .26, -.05, .79, .71]], R, { lados: 10, reto: 1 }); b.pedra([0, .18, .7], [.14, .14, .06], N, { luz: 1, var: 0 }); });
+  b.dois(() => { dentes(b, [[.1, 3.68, 1.24], [.29, 3.67, 1.16], [.47, 3.68, 1.0], [.6, 3.7, .78]], .25, W, -1, .065); dentes(b, [[.18, 3.5, 1.16], [.36, 3.52, 1.04], [.52, 3.55, .84]], .22, W, 1, .065); carranca(b, .34, 4.04, 1.08, .4, D, K, 0xffb050); b.disco([.78, 3.62, .35], .18, V, N); });
+  b.em([0, 4.36, .22], [.13, 0, .07], 1, () => { b.tubo([[0, -.07, 0, 1.35, 1.25], [0, 0, 0, 1.55, 1.42], [0, .06, 0, 1.4, 1.3]], H, { lados: 12, reto: 1 }); b.aro([0, 0, 0], 1.5, .06, 0x6e5640, { esc: [1, 1, .92] }); b.tubo([[0, 0, -.05, .82, .74], [0, .4, -.05, .72, .64], [0, .78, -.1, .62, .5], [0, .84, -.1, .4, .3]], H, { lados: 10 }); b.tubo([[0, .08, -.05, .84, .76], [0, .26, -.05, .79, .71]], R, { lados: 10, reto: 1 }); b.pedra([0, .18, .7], [.14, .14, .06], N, { luz: 1, var: 0 }); });
   return b;
 }
 
 export const MAQUINAS = [
   { id: 'sapo', nome: 'Sapo-caldeirão', faz: sapo, alt: 4.2 }, { id: 'britador', nome: 'Britador', faz: britador, alt: 4.6, longe: 1.08 }, { id: 'caldeira', nome: 'Maquinista', faz: caldeira, alt: 5.3 },
-  { id: 'vigia', nome: 'Vigia', faz: vigia, alt: 4.2, longe: 1.15 }, { id: 'muralha', nome: 'Muralha', faz: muralha, alt: 4.4, longe: 1.05 }, { id: 'pistoleiro', nome: 'Pistoleiro', faz: pistoleiro, alt: 6.5 },
+  { id: 'vigia', nome: 'Vigia', faz: vigia, alt: 4.2, longe: 1.15 }, { id: 'muralha', nome: 'Muralha', faz: muralha, alt: 4.4, longe: 1.05 }, { id: 'pistoleiro', nome: 'Pistoleiro', faz: pistoleiro, alt: 7 },
 ];
