@@ -43,7 +43,7 @@ Nada de diabo: sem demônio, chifre, inferno, caveira ou parecido. Nada infantil
 `visual-3d-realista`
 
 ## Estado atual
-Mais recente: `rpg-mescla-8-familias.pdf`, esperando a opinião do Mazoni. Regra dele: não repetir um padrão (por exemplo, o mesmo tipo de olho) em todas as famílias. Ele gostou do traço dos monstros de `exemplo-batalha-lua-cheia.png`, mas não do personagem humano.
+VISUAL APROVADO (2026-12-27): `rpg-mescla-8-familias.pdf` ("top", "resultado agradável"). Ele só pediu olhos na tartaruga (família Terra), já feito. Regra dele: não repetir um padrão (por exemplo, o mesmo tipo de olho) em todas as famílias. Ele gostou do traço dos monstros de `exemplo-batalha-lua-cheia.png`, mas não do personagem humano.
 
 Direção atual: criaturas inventadas, sem animal (`mecha/inventados.js`), testando o traço de anime no clima do Persona 3 (`mecha/anime.js`), esperando a opinião do Mazoni. Depois, a batalha jogável.
 
