@@ -64,4 +64,4 @@ Direção anterior, abandonada: criaturas de metal antigo em pixel, no clima do 
 Projeto "Criar jogos" no Claude
 
 ## Batalha jogável (2026-12-27)
-Pasta `batalha/`: 15 famílias (8 da mescla e 7 de `monstros-aprovados.json`), 45 monstros, cinco lutas. A versão só com as 8 é o commit 72c8aed. A cabeça verde da tartaruga foi recusada ("ficou horrível"); três opções em `tartaruga-3-opcoes.png`, a B está em uso até ele escolher.
+Pasta `batalha/`: 15 famílias (8 da mescla e 7 de `monstros-aprovados.json`), 45 monstros, cinco lutas. A versão só com as 8 é o commit 72c8aed. A cabeça verde da tartaruga foi recusada ("ficou horrível"); três opções em `tartaruga-3-opcoes.png`, ele escolheu a B (2026-12-27).
