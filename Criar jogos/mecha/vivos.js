@@ -96,3 +96,5 @@ Object.assign(VIVO, {
   'f-sapo': F(sapo, { ...V4.sapo, tons: ['#26302e', '#4f7268', '#c2b688'], luz: '#ff8a3a', fixo: { '#c8406a': '#a8502c', '#e0708a': '#b8683a', '#7fae3c': '#6a8a34', '#1c5a78': '#36504a' } }),
   'f-peixe': F(peixe, { ...V4.peixe, olho: [.9, 1.1, 1.9], tons: ['#20282e', '#8a4a2e', '#d2bd8e'], luz: '#8affd8', fixo: { '#7c3060': '#7a4230', '#3e1c44': '#3a2a2a', '#2fb8a8': '#4f8a80', '#8adcc0': '#8fb0a0', '#2fa89c': '#4f8a80', '#8a9a94': '#8a8a80', '#93879c': '#94664a' } }),
   'f-geodo': F(geodo, { ...V4.geodo, olho: [.5, 1.2, 2.3], tons: ['#2a2830', '#6e6a70', '#bdb4a4'], luz: '#ffb83a', fixo: { '#2f9a5a': '#565a64', '#1c5a4a': '#3c3f4a', '#c8e08a': '#a89a86', '#ffb83a': '#e8a040', '#ffe08a': '#f0cc80', '#e87a2a': '#c8682a' } }) });
+
+export { massa, bol, cap, cadeia, par, olho, olhos, garras, cristais, cacto, pe, brilho, chapa, deLado };

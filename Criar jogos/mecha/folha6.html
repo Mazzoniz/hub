@@ -1,0 +1,17 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>RPG: animais com partes de robô</title>
+<link rel="stylesheet" href="node_modules/@fontsource/saira-condensed/700.css"><link rel="stylesheet" href="node_modules/@fontsource/saira/400.css">
+<style>@page{size:297mm 210mm;margin:0}*{box-sizing:border-box;margin:0}body{font-family:Saira;-webkit-print-color-adjust:exact}
+section{position:relative;width:297mm;height:210mm;overflow:hidden;break-after:page}section:last-child{break-after:auto}img{display:block;width:100%;height:171mm;object-fit:cover;image-rendering:pixelated}
+.t{height:39mm;padding:5mm 8mm 0;display:grid;grid-template-columns:70mm 74mm 74mm 1fr;gap:5mm}.t div{display:grid;grid-template-columns:auto 1fr;gap:3.5mm;align-content:start}
+b,h2{font-family:'Saira Condensed';font-weight:700}b{font-size:44pt;line-height:.9}h2{font-size:21pt;line-height:1.05}p{font-size:12.5pt;line-height:1.35;margin-top:1mm}aside{border-left:.5mm solid;padding-left:5mm}</style>
+<body><script>
+const E = [
+  ['jabuti', '#5a2a2c', '#ffe2a0', 'Terra', 'Segue a mesma linha', ['Cisco', 'Casco de ferro com um cacto em cima.'], ['Couraça', 'Patas de máquina e dois canhões.'], ['Baluarte', 'Uma fortaleza inteira que anda.']],
+  ['lobo', '#1c2c58', '#e4f2fa', 'Gelo', 'Segue a mesma linha', ['Rastro', 'Rápido. Só as patas de trás são de metal.'], ['Geada', 'Ganha juba de lâminas e motores.'], ['Nevasca', 'Líder da matilha, com três caudas de energia.']],
+  ['sapo', '#241a35', '#f4e27a', 'Veneno', 'Segue o ciclo de vida', ['Poça', 'Girino com cauda e patas de máquina.'], ['Brejo', 'Salta com pernas de mola e escapamento.'], ['Caldeira', 'Fornalha na barriga e punhos de ferro.']],
+  ['peixe', '#071a30', '#ffe9b0', 'Água', 'Muda do nada', ['Anzol', 'Pequeno, com um ferrão na testa.'], ['Bocarra', 'Atrai com a luz e morde com mandíbula de ferro.'], ['Abismo', 'De repente, é a serpente dona do mar.']],
+  ['geodo', '#221736', '#ffe08a', 'Cristal', 'Muda do nada', ['Seixo', 'Parece só uma pedra com pés.'], ['Fenda', 'Sai da pedra e já cava com duas brocas.'], ['Escavador', 'Brocas nos braços e na cauda.']],
+  ['mariposa', '#10163a', '#f8e8b0', 'Luz', 'Segue o ciclo de vida', ['Pavio', 'Lagarta de placas que brilha no escuro.'], ['Lampião', 'Fechado na armadura. Só aguenta.'], ['Clarão', 'Asas de vitral com armação de metal.']],
+  ['aranha', '#16302f', '#f0efb0', 'Mata', 'Segue a mesma linha', ['Espreita', 'Pequena, peluda e ligeira.'], ['Tocaia', 'Luta do alto, com pernas compridas de aço.'], ['Vigia', 'Carrega um pedaço da floresta nas costas.']]];
+document.body.innerHTML = E.map(([n, f, c, tipo, modo, ...e]) => `<section style="background:${f};color:${c}"><img src="img/vivo-m-${n}.png"><div class="t">${e.map(([a, b], i) => `<div><b>${i + 1}</b><span><h2>${a}</h2><p>${b}</p></span></div>`).join('')}<aside><h2>${tipo}</h2><p>${modo}</p></aside></div></section>`).join('');
+</script></body></html>
