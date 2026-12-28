@@ -3,6 +3,11 @@
 ## O que é
 RPG original no estilo de Curio Quest e Teeny Titans: andar pela cidade, colecionar personagens e batalhar em times de 3. Personagens, nomes e mundo são nossos.
 
+## Prévias com a técnica dos reels (28/12/2026)
+- `previas/batalha/`: jogo jogável, homem-urso contra aranha robô gigante (three.js). Skill `visual-3d-realista`.
+- `previas/corrida/`: vídeo de 12 s, corrida de carros na chuva (Blender por código).
+- Mazoni achou "top" as amostras: este visual 3D é a melhor pista para o RPG, falta ele confirmar.
+
 ## Regra
 Nada de diabo: sem demônio, chifre, inferno, caveira ou parecido. Nada infantil: sem olhão, sorriso, luva, forma arredondada ou traço de desenho antigo.
 
@@ -30,7 +35,7 @@ Nada de diabo: sem demônio, chifre, inferno, caveira ou parecido. Nada infantil
 - `estilos/`: código dos desenhos. `desenhos.js` (2D), `cena3d.js` (bonecos e cenários 3D, dá para aproveitar no jogo), `folha.html` e `gerar.js` (montam o PDF: `npm install`, depois `CHROME=<navegador> node gerar.js saida.pdf`)
 
 ## Skill
-nenhuma ainda
+`visual-3d-realista`
 
 ## Estado atual
 Direção atual (28/12/2026): bichos 3D facetados de `bichos3d/`, usados direto no jogo. Próximo: opinião do Mazoni, depois evoluções 1, 2 e 3 e a batalha jogável.

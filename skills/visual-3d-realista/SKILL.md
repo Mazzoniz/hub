@@ -40,3 +40,26 @@ Os dois pedem comentário para mandar os prompts. Não temos esses prompts: a co
 ## Regras do Mazoni
 - Nunca entregue nem mostre a versão crua. Nada infantil, nada de diabo, nada de metal velho, olho único ou cor apagada sem ele pedir.
 - Personagens, carros e marcas originais. Do reel se copia a técnica, nunca o carro, a criatura ou o texto.
+
+## Modelos prontos: copie e altere, não comece do zero
+- `Criar jogos/previas/corrida/`: **vídeo** no Blender sem abrir o Blender (`pip install bpy`). `carro.py` esculpe o carro por fórmula, `pintura.py` faz tinta, número, vidros e faróis, `cena.py` tem pista, céu, câmeras e respingos, `pos.py` põe chuva, brilho e cor. `python cena.py pasta 0,80,160 .5 8` tira amostras; `python cena.py pasta 0-287 .75 9` grava; depois `python pos.py pasta saida`.
+- `Criar jogos/previas/batalha/`: **jogo** em three.js. `modela.py` esculpe os personagens (`sdf.py` tem as formas), `corpos.js` tem pelo, pele e pernas que alcançam o chão, `mundo.js` é céu, chão, poças, sombra e acabamento, `luta.js` são golpes e regras, `roteiro.js` é a cena gravada. `node monta.js jogo.html` junta tudo num arquivo; `node gravar.js jogo.html pasta` grava os quadros.
+
+## O que funcionou
+- **Escultura por fórmula** (formas simples fundidas) dá corpo liso e com volume. Montar com caixas e bolas dá "cara de papel".
+- **Pose por alvo**: dizer onde a mão e o pé devem estar, e o braço se dobra sozinho. Cada golpe é preparar, bater rápido, parar um instante, voltar.
+- **Peso do golpe**: congelar 0,05 a 0,1 s no impacto, tremer a câmera, faísca, estilhaço e poeira.
+- **Sol atrás do inimigo** separa a silhueta, acende o pelo e corta a poeira. Uma luz fria fraca pela frente evita que o herói vire mancha preta.
+- **Pelo**: 18 a 26 camadas do corpo com furos. Tire quase todo o brilho dele, senão parece neve.
+- **Chuva e brilho de lente**: por cima, na pós-produção. No Blender ficam lentos e brancos demais.
+- **Respingo dos pneus**: calcule a luz de cada tufo antes. Fica mais rápido e sem mancha preta.
+- **Noite azul e pôr do sol laranja** na mesma pista: a cor muda com o lado para onde a câmera olha.
+
+## Erros que já aconteceram
+- Boca que abre precisa de um corte de verdade na malha, senão a pele estica como barba.
+- Câmera de vitória não pode girar para dentro do inimigo caído: confira todas as cenas numa folha de quadros pequenos antes de gravar.
+- Não pause a gravação do vídeo no meio: ela morre. Dá para recomeçar, porque os quadros prontos ficam.
+- Só uma coisa pesada por vez. Gravar no Blender leva uns 13 s por quadro; 12 s de vídeo dão cerca de 1 hora. Avise antes.
+
+## Antes de entregar
+Teste do jogo: abrir em tela de computador e de celular, sem erro, e deixar um jogador automático lutar algumas partidas (ganhar sempre ou perder sempre está errado). Som: siga `anime-por-codigo/som.md`; sem gravação aprovada, entregue mudo e avise.

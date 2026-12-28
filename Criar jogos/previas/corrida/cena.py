@@ -195,15 +195,23 @@ def tufos():
     return T
 def mat_agua():
     im = carro._img('tufos', np.repeat(tufos()[..., None], 3, -1), True); m = bpy.data.materials.new('respingo'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); L = nt.links.new
-    o = nt.nodes.new('ShaderNodeOutputMaterial'); mx = nt.nodes.new('ShaderNodeMixShader'); tr = nt.nodes.new('ShaderNodeBsdfTransparent'); ad = nt.nodes.new('ShaderNodeMixShader'); ad.inputs[0].default_value = .5
-    df = nt.nodes.new('ShaderNodeBsdfDiffuse'); tl = nt.nodes.new('ShaderNodeBsdfTranslucent'); 
-    for q in (df, tl): q.inputs[0].default_value = (.86, .89, .95, 1)
-    L(df.outputs[0], ad.inputs[1]); L(tl.outputs[0], ad.inputs[2]); t = nt.nodes.new('ShaderNodeTexImage'); t.image = im; u = nt.nodes.new('ShaderNodeUVMap'); L(u.outputs[0], t.inputs[0]); at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'forca'
-    q = nt.nodes.new('ShaderNodeMath'); q.operation = 'MULTIPLY'; L(t.outputs[0], q.inputs[0]); L(at.outputs['Fac'], q.inputs[1]); L(q.outputs[0], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(ad.outputs[0], mx.inputs[2]); L(mx.outputs[0], o.inputs[0]); return m
-def quads(nome, C, U, V, uv, fo, m):
+    o = nt.nodes.new('ShaderNodeOutputMaterial'); mx = nt.nodes.new('ShaderNodeMixShader'); tr = nt.nodes.new('ShaderNodeBsdfTransparent'); ad = nt.nodes.new('ShaderNodeEmission')
+    lz = nt.nodes.new('ShaderNodeAttribute'); lz.attribute_name = 'luz'; L(lz.outputs['Color'], ad.inputs[0])
+    t = nt.nodes.new('ShaderNodeTexImage'); t.image = im; u = nt.nodes.new('ShaderNodeUVMap'); L(u.outputs[0], t.inputs[0]); at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'forca'
+    q = nt.nodes.new('ShaderNodeMath'); q.operation = 'MULTIPLY'; L(t.outputs[0], q.inputs[0]); L(at.outputs['Fac'], q.inputs[1]); L(q.outputs[0], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(ad.outputs[0], mx.inputs[2]); L(mx.outputs[0], o.inputs[0]); m.cycles.emission_sampling = 'NONE'; return m
+def quads(nome, C, U, V, uv, fo, m, luz=None):
     n = len(C); P = np.stack([C - U - V, C + U - V, C + U + V, C - U + V], 1).reshape(-1, 3); me = bpy.data.meshes.new(nome); me.vertices.add(4 * n); me.vertices.foreach_set('co', P.astype(np.float32).ravel()); me.loops.add(4 * n); me.loops.foreach_set('vertex_index', np.arange(4 * n, dtype=np.int32)); me.polygons.add(n); me.polygons.foreach_set('loop_start', np.arange(0, 4 * n, 4, dtype=np.int32))
     if uv is not None: me.uv_layers.new().uv.foreach_set('vector', uv.astype(np.float32).ravel())
-    a = me.attributes.new('forca', 'FLOAT', 'FACE'); a.data.foreach_set('value', fo.astype(np.float32)); me.materials.append(m); me.update(); return me
+    a = me.attributes.new('forca', 'FLOAT', 'FACE'); a.data.foreach_set('value', fo.astype(np.float32)); me.materials.append(m)
+    if luz is not None: b = me.attributes.new('luz', 'FLOAT_COLOR', 'FACE'); b.data.foreach_set('color', np.concatenate([luz, np.ones((n, 1))], 1).astype(np.float32).ravel())
+    me.update(); return me
+def luz_agua(C, p, t):
+    """a luz que cada tufo recebe: ceu, sol por tras, farois e lanternas (calculada aqui, sai muito mais rapido)"""
+    d = C - p; d /= np.linalg.norm(d, axis=1)[:, None]; f = np.clip(d @ SOL, 0, 1); L = np.array([.10, .135, .20]) + f[:, None] ** 3 * np.array([.50, .20, .085]) + f[:, None] ** 14 * np.array([.8, .36, .12])
+    for n in CARROS:
+        x, lat, _ = estado(n, t); tr = np.linalg.norm((C - ponto(x - 2.7, lat, .6)) * (.8, .6, 1), axis=1); L = L + np.exp(-tr / .75)[:, None] * np.array([1.1, .03, .012])
+        v = C - ponto(x + 2.2, lat, .6); e = np.array([math.cos(ang(x)), math.sin(ang(x)), 0]); fr = v @ e; la = np.linalg.norm(v - fr[:, None] * e, axis=1); L = L + ((fr > 0) * np.exp(-(la / (.8 + .16 * np.clip(fr, 0, 99))) ** 2) * np.exp(-np.clip(fr, 0, 99) / 7))[:, None] * np.array([.55, .66, .8])
+    return L * (.8 + .4 * np.random.default_rng(3).random((len(C), 1)))
 def respingo(t, cam, m):
     rg = np.random.default_rng(1); TAXA = 24; VIDA = 1.0; C, S, A, K, G = [], [], [], [], []
     for ic, n in enumerate(CARROS):
@@ -219,12 +227,12 @@ def respingo(t, cam, m):
     C = np.array(C); S = np.array(S); A = np.array(A); K = np.array(K); G = np.array(G); R = np.array(cam.matrix_world.to_3x3()); p = np.array(cam.matrix_world.translation); d = C - p; pr = -(d @ R[:, 2]); 
     A = A * np.clip((pr - .8 - S * .5) / 2.0, 0, 1); ok = (A > .004) & (pr > .3); C, S, A, K, G = C[ok], S[ok], A[ok], K[ok], G[ok]
     ux = np.cos(G)[:, None] * R[:, 0] + np.sin(G)[:, None] * R[:, 1]; vy = -np.sin(G)[:, None] * R[:, 0] + np.cos(G)[:, None] * R[:, 1]
-    b = np.stack([K % 4, K // 4], -1) / (4, 2); e = .004; uv = np.stack([b + (e, e), b + (.25 - e, e), b + (.25 - e, .5 - e), b + (e, .5 - e)], 1); return C, quads('respingo', C - p, ux * S[:, None], vy * S[:, None], uv, A, m)
+    b = np.stack([K % 4, K // 4], -1) / (4, 2); e = .004; uv = np.stack([b + (e, e), b + (.25 - e, e), b + (.25 - e, .5 - e), b + (e, .5 - e)], 1); return C, quads('respingo', C - p, ux * S[:, None], vy * S[:, None], uv, A, m, luz_agua(C, p, t))
 if __name__ == '__main__':
     pasta = sys.argv[1]; os.makedirs(pasta, exist_ok=True); qs = sys.argv[2] if len(sys.argv) > 2 else f'0-{N - 1}'; esc = float(sys.argv[3]) if len(sys.argv) > 3 else 1; am = int(sys.argv[4]) if len(sys.argv) > 4 else 20
     qs = [q for p in qs.split(',') for q in (range(int(p.split('-')[0]), int(p.split('-')[1]) + 1) if '-' in p else [int(p)])]
     t0 = time.time(); s, cs, cam, anc = monta(); print('cena', round(time.time() - t0, 1), flush=True)
-    s.render.engine = 'CYCLES'; c = s.cycles; c.samples = am; c.use_adaptive_sampling = True; c.adaptive_threshold = .04; c.use_denoising = True; c.max_bounces = 4; c.diffuse_bounces = 2; c.glossy_bounces = 3; c.transparent_max_bounces = 24; c.sample_clamp_indirect = 4; c.sample_clamp_direct = 30; c.caustics_reflective = False; c.caustics_refractive = False; c.use_light_tree = True
+    s.render.engine = 'CYCLES'; c = s.cycles; c.samples = am; c.use_adaptive_sampling = True; c.adaptive_threshold = .10; c.adaptive_min_samples = 4; c.use_denoising = True; c.max_bounces = 4; c.diffuse_bounces = 1; c.glossy_bounces = 3; c.transparent_max_bounces = 48; c.sample_clamp_indirect = 4; c.sample_clamp_direct = 30; c.caustics_reflective = False; c.caustics_refractive = False; c.use_light_tree = True
     s.render.resolution_x = int(720 * esc); s.render.resolution_y = int(1280 * esc); s.render.use_motion_blur = True; s.render.motion_blur_shutter = .5; s.render.use_persistent_data = True; s.render.fps = FPS; s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.view_settings.exposure = .45; s.render.image_settings.file_format = 'JPEG'; s.render.image_settings.quality = 97
     ma = mat_agua(); om = bpy.data.objects.new('respingo', quads('x', np.zeros((1, 3)), np.ones((1, 3)), np.ones((1, 3)), None, np.zeros(1), ma)); s.collection.objects.link(om); om.visible_shadow = om.visible_diffuse = om.visible_glossy = False
     for q in qs:
