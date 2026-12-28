@@ -62,3 +62,6 @@ Direção anterior, abandonada: criaturas de metal antigo em pixel, no clima do 
 
 ## De onde veio
 Projeto "Criar jogos" no Claude
+
+## Batalha jogável (2026-12-27)
+Pasta `batalha/`: 8 famílias da mescla, 24 monstros, cinco lutas. A cabeça verde da tartaruga foi recusada ("ficou horrível"); três opções em `tartaruga-3-opcoes.png`, a B está em uso até ele escolher.
