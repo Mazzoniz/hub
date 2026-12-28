@@ -45,6 +45,7 @@ Todas ficam em [`skills/`](skills).
 | `envio-eventos-api-rest` | Enviar eventos para API |
 | `instalar-python-windows-server` | Instalar programa Python em servidor Windows |
 | `estudar-reels` | Aprender com reels e vídeos |
+| `visual-3d-realista` | Jogo ou vídeo 3D com cara de cinema, com as 12 técnicas dos reels |
 | `anime-por-codigo` | Curta animado estilo anime com som, feito por código |
 | `cardapio-digital-3d` | Cardápio que rola como o TikTok, em 3D, com pedido no WhatsApp |
 | `cardapio-impresso` | Cardápio de papel em PDF, com fotos, para gráfica |
