@@ -25,10 +25,11 @@ Os monstros se chamam **Zits** e as moedas **Zit Cents** (28/12). No código, `m
 - Luta: a energia enche sozinha, cada golpe fica num ponto dela e o tempo para enquanto ele acontece. Segurar um golpe explica. Troca livre entre três, vantagem 1,5 e desvantagem 0,7. Moedas e cápsulas pulam para tocar. Adversário vencido descansa 60 segundos e volta mais forte.
 - Ritmo da luta: `RITMO` e `CAMERA` em `luta.js` (menor é mais lento). Quem cai perde a energia; o próximo entra com a barra vazia, dos dois lados.
 - Crescer: até o nível 20. Atributos em números inteiros e fixos, como no Teeny Titans: a cada nível uma carta entre três (+4 vida, +1 força, +3 esquiva ou +3 sorte). Nada sobe sozinho; mudar de forma soma um valor fixo.
-- Experiência, como no Curio Quest: a da equipe cai numa bolsa e o jogador escolhe quem recebe (divide ou dá tudo para um). Cada nível dá também 1 ponto de golpe. Fundir repetidos também melhora golpe; o máximo é grau 6. Um chip por monstro, sem volta.
+- Experiência, como no Curio Quest: a da equipe cai numa bolsa e o jogador escolhe quem recebe (divide ou dá tudo para um). Cada nível dá também 1 ponto de golpe; o máximo é grau 8.
+- Evoluir: barra de evolução, como a Silkie do Teeny Titans. O Pote (`pote` em `telas.js`, `pote3d` em `palco.js`) engole Zits, amostras e soro. Barra cheia e nível 7 ou 14: muda de forma na hora. Na última forma, cada barra cheia vale 1 ponto de golpe. Quanto rende cada coisa: `META` e `rende` em `dados.js`. Substitui o antigo Fundir. Um chip por monstro, sem volta.
 - Bairros: cada copa vencida abre o próximo (Centro, Mata, Porto, Brejo, Mina); depois vem a Copa da Lua.
 - Lojas mudam a cada dia do jogo (5 minutos), às vezes com oferta relâmpago. Caixas surpresa no Porto.
-- Laboratório: 3 amostras viram uma cópia (falha 15%); evoluir pede nível 7 ou 14, soro, moedas e espera.
+- Laboratório: 3 amostras viram uma cópia (falha 15%).
 
 ## Escolhas do Claude, que o Mazoni pode mudar
 Os valores +4, +1 e +3 (as páginas que consultei não dão os números exatos do Teeny Titans), prêmios, preços, tempos, textos das missões, quem vende o quê, e a vida que volta em parte (50%) entre as lutas da copa.

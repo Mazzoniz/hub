@@ -94,3 +94,10 @@ body.dentro :is(#moedas,#lupa,#menu,#faixa-missao,#ajuda,#faixa,#marcas,#pinos,#
 .trilho.mostra{animation:none}
 @media(min-aspect-ratio:1/1){#hud-eu,#hud-ele{background:none}.hud :is(.nm b,.golpes span,small){text-shadow:0 2px 0 #000,0 0 5px #000}}
 #lu-para{position:absolute;left:12px;top:calc(max(12px,env(safe-area-inset-top)) + 112px);width:48px;height:48px;border-radius:50%;background:var(--tinta);border:3px solid var(--papel);font:400 19px/1 Anton,sans-serif;letter-spacing:2px;z-index:1}.cine #lu-para{opacity:.55}#lu-pausa{z-index:4}#lu-pausa .bt{display:block;width:100%;margin-top:12px}@media(min-aspect-ratio:1/1){#lu-para{top:14px}#lu-titulo{left:74px}}
+
+/* barra de evolução e o Pote */
+.prog.evo{height:14px;border-radius:7px;max-width:none;position:relative;border:2px solid #0d0b1c;background:#2a2350}.prog.evo b{position:absolute;left:0;top:0;height:100%;background:linear-gradient(#a8ffe6,#3fe0b0)!important;transition:width .7s ease-out}.prog.evo u{position:absolute;left:0;top:0;height:100%;background:#fff6e0;opacity:.75;transition:width .2s}
+.carta .prog.evo{height:9px;margin:5px 10px 0}.evolucao{background:var(--tinta);border:3px solid #3fe0b0;border-radius:12px;padding:12px 14px 14px;margin:14px 0}#pa-corpo .evolucao h3{margin:0 0 6px}.evolucao p{margin:6px 0 10px}
+.evobar{position:absolute;left:50%;transform:translateX(-50%);top:calc(max(12px,env(safe-area-inset-top)) + 62px);width:min(560px,calc(100% - 32px));text-align:center;font-weight:700;font-size:20px;text-shadow:0 2px 0 #0d0b1c}.evobar>b{display:block;font:400 clamp(26px,7vw,38px)/1.1 Anton,sans-serif}.evobar .prog.evo{height:30px;border-radius:15px;border:4px solid var(--papel);margin:7px 0 4px}
+.prateleira .vale{display:block;font:400 19px/1.2 Anton,sans-serif;color:#a8ffe6}.frasco{display:block;width:34px;height:56px;margin:8px auto;border-radius:8px 8px 13px 13px;background:linear-gradient(#fff6e0 0 20%,#c77aff 20%);border:3px solid #0d0b1c}
+.carta .prog.evo b{padding:0}
