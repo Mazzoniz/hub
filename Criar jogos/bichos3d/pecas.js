@@ -1,5 +1,6 @@
 // Peças para montar bichos 3D facetados: tudo vira triângulo com cor própria, sem imagem externa.
 import * as THREE from 'three';
+const ESCURO = 0x262b42; // peças de encaixe
 const V = (a) => new THREE.Vector3(a[0], a[1], a[2]);
 
 export class Bicho {
@@ -12,7 +13,7 @@ export class Bicho {
     const p = [a, b, c].map((v) => v.clone().applyMatrix4(M)); if (esp) p.reverse();
     const n = p[1].clone().sub(p[0]).cross(p[2].clone().sub(p[0])); if (n.length() < 1e-7) return;
     const k = new THREE.Color(cor), h = {}; k.getHSL(h);
-    k.setHSL(h.h + (this.rnd() - .5) * .012, h.s, THREE.MathUtils.clamp(h.l * (1 + (this.rnd() - .5) * (o.var ?? .17)), 0, 1));
+    k.setHSL(h.h + (this.rnd() - .5) * .012, h.s, THREE.MathUtils.clamp(h.l * (1 + (this.rnd() - .5) * (o.var ?? .05)), 0, 1));
     const alvo = o.luz ? this.p.luz : this.p.pos;
     p.forEach((v) => { alvo.push(v.x, v.y, v.z); if (!o.luz) this.p.cor.push(k.r, k.g, k.b); else this.p.luzCor = [...(this.p.luzCor || []), k.r, k.g, k.b]; });
   }
@@ -25,26 +26,36 @@ export class Bicho {
     this.m.push(this.m[this.m.length - 1].clone().multiply(M)); fn(); this.m.pop(); return this;
   }
   dois(fn) { fn(1); this.em([0, 0, 0], null, [-1, 1, 1], () => fn(-1)); return this; } // espelha
-  // Tubo facetado: pts = [x, y, z, largura, altura]
+  // Tubo liso: pts = [x, y, z, largura, altura]. o.fino = não alisa. o.juntas = índices de pts que ganham anel de robô (o.neon = cor da luz)
   tubo(pts, cor, o = {}) {
-    const n = o.lados || 8, lado = V(o.lado || [1, 0, 0]), j = o.solto ?? .05, C = pts.map(V), R = [];
-    pts.forEach((p, i) => {
-      const t = C[Math.min(i + 1, C.length - 1)].clone().sub(C[Math.max(i - 1, 0)]).normalize();
-      const r = lado.clone().addScaledVector(t, -lado.dot(t)).normalize(), u = t.clone().cross(r), a = [];
-      for (let k = 0; k < n; k++) {
-        const g = (k + (o.giro ?? .5)) / n * Math.PI * 2, f = 1 + (this.rnd() - .5) * 2 * j;
-        a.push(C[i].clone().addScaledVector(r, Math.cos(g) * p[3] * f).addScaledVector(u, Math.sin(g) * (p[4] ?? p[3]) * f));
-      }
-      R.push(a);
-    });
-    const q = (i, k) => typeof cor === 'function' ? cor(i, Math.sin((k + .5 + (o.giro ?? .5)) / n * Math.PI * 2), k) : cor;
-    for (let i = 0; i < R.length - 1; i++) for (let k = 0; k < n; k++) {
-      const l = (k + 1) % n; this.quad(R[i][k], R[i][l], R[i + 1][l], R[i + 1][k], q(i, k), o);
-    }
-    for (let k = 0; k < n; k++) { const l = (k + 1) % n, e = R.length - 1;
-      if (!o.aberto) this.tri(C[0], R[0][l], R[0][k], q(0, k), o);
-      this.tri(C[e], R[e][k], R[e][l], q(e - 1, k), o); }
+    const liso = !o.fino && (o.lados || 8) >= 7, m = liso ? 2 : 1, n = (o.lados || 8) * m, lado = V(o.lado || [1, 0, 0]);
+    const N = pts.length, P0 = pts.map((p) => [p[0], p[1], p[2], p[3], p[4] ?? p[3]]), P = [];
+    for (let i = 0; i < N; i++) { P.push(P0[i]); // ponto do meio pela curva que passa em todos
+      if (liso && i < N - 1) { const a = P0[Math.max(0, i - 1)], b = P0[i], c = P0[i + 1], d = P0[Math.min(N - 1, i + 2)]; P.push(b.map((_, k) => { const v = (9 * (b[k] + c[k]) - a[k] - d[k]) / 16; return k > 2 ? Math.max(v, .004) : v; })); } }
+    const C = P.map(V), eixo = (i) => { const t = C[Math.min(i + 1, C.length - 1)].clone().sub(C[Math.max(i - 1, 0)]).normalize(), r = lado.clone().addScaledVector(t, -lado.dot(t)).normalize(); return [t, r, t.clone().cross(r)]; };
+    const anel = (c, r, u, rx, ry) => Array.from({ length: n }, (_, k) => { const g = (k + (o.giro ?? .5)) / n * Math.PI * 2; return c.clone().addScaledVector(r, Math.cos(g) * rx).addScaledVector(u, Math.sin(g) * ry); });
+    const R = P.map((p, i) => { const [, r, u] = eixo(i); return anel(C[i], r, u, p[3], p[4]); });
+    const q = (i, k) => typeof cor === 'function' ? cor(Math.floor(i / m), Math.sin((k + .5 + (o.giro ?? .5)) / n * Math.PI * 2), Math.floor(k / m)) : cor;
+    const casca = (A, B, c, oo) => { for (let k = 0; k < n; k++) { const l = (k + 1) % n; this.quad(A[k], A[l], B[l], B[k], c(k), oo); } };
+    for (let i = 0; i < R.length - 1; i++) casca(R[i], R[i + 1], (k) => q(i, k), o);
+    for (let k = 0; k < n; k++) { const l = (k + 1) % n, e = R.length - 1; this.tri(C[0], R[0][l], R[0][k], q(0, k), o); this.tri(C[e], R[e][k], R[e][l], q(e - 1, k), o); }
+    (o.juntas || []).forEach((j) => { const i = j * m, [t, r, u] = eixo(i), p = P[i], f = o.folga ?? .035, L = o.larg ?? .05;
+      const a = (d, k) => anel(C[i].clone().addScaledVector(t, d), r, u, p[3] + k, p[4] + k), T = [a(-L, -.03), a(-L * .8, f), a(-L * .28, f), a(L * .28, f), a(L * .8, f), a(L, -.03)];
+      for (let k = 0; k < 5; k++) casca(T[k], T[k + 1], () => (k === 2 ? o.neon : ESCURO), k === 2 ? { luz: 1, var: 0 } : { var: 0 }); });
     return this;
+  }
+  // Articulação: disco escuro com aro de luz, virado para o lado (+x) ou para o.rot
+  disco(pos, r, cor, neon, o = {}) {
+    return this.em(pos, o.rot || [0, 0, 0], r, () => {
+      const c = (x0, x1, a, b, k, oo) => this.tubo([[x0, 0, 0, a], [x1, 0, 0, b]], k, { lados: 16, fino: 1, lado: [0, 0, 1], var: 0, ...oo });
+      c(-.5, .2, 1, 1, ESCURO); c(.2, .3, 1, .86, ESCURO); c(.2, .32, .74, .74, neon, { luz: 1 }); c(.2, .4, .56, .46, cor);
+    });
+  }
+  // Risco de luz entre dois pontos, na direção n
+  risco(a, b, n, neon, l = .03) {
+    const A = V(a), B = V(b), t = B.clone().sub(A).normalize(), nn = V(n).normalize(), u = t.clone().cross(nn).normalize();
+    const f = (w, h, c, o) => { const e = (Q) => [Q.clone().addScaledVector(u, w).addScaledVector(nn, h), Q.clone().addScaledVector(u, -w).addScaledVector(nn, h), Q.clone().addScaledVector(u, -w).addScaledVector(nn, -.08), Q.clone().addScaledVector(u, w).addScaledVector(nn, -.08)], X = e(A), Y = e(B); for (let k = 0; k < 4; k++) this.quad(X[k], Y[k], Y[(k + 1) % 4], X[(k + 1) % 4], c, o); this.quad(X[3], X[2], X[1], X[0], c, o); this.quad(Y[0], Y[1], Y[2], Y[3], c, o); };
+    f(l * 2, .02, ESCURO, { var: 0 }); f(l, .035, neon, { luz: 1, var: 0 }); return this;
   }
   ponta(a, b, r, cor, o = {}) { // espinho, garra, presa; o.meio curva
     const m = o.meio || [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], h = o.chato || 1;
@@ -81,15 +92,23 @@ export class Bicho {
   }
   pronto() {
     const g = new THREE.Group(); g.partes = {};
-    const base = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: .62, metalness: .04 });
+    const base = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .34, metalness: .18 });
     const acesa = new THREE.MeshBasicMaterial({ vertexColors: true });
     for (const [nome, p] of Object.entries(this.partes)) {
       const G = new THREE.Group(); G.position.set(...p.pivo);
       [[p.pos, p.cor, base], [p.luz, p.luzCor, acesa]].forEach(([pos, cor, mat]) => { if (!pos.length) return;
         const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); b.setAttribute('color', new THREE.Float32BufferAttribute(cor, 3));
-        b.translate(-p.pivo[0], -p.pivo[1], -p.pivo[2]); b.computeVertexNormals(); const m = new THREE.Mesh(b, mat); m.castShadow = m.receiveShadow = mat === base; G.add(m); });
+        b.translate(-p.pivo[0], -p.pivo[1], -p.pivo[2]); if (mat === base) normais(b); const m = new THREE.Mesh(b, mat); m.castShadow = m.receiveShadow = mat === base; G.add(m); });
       g.add(G); g.partes[nome] = G;
     }
     return g;
   }
+}
+
+// Alisa só onde a dobra é suave; quina forte continua quina
+function normais(g, quina = .89) {
+  const p = g.attributes.position, n = p.count, F = [], mapa = new Map(), N = new Float32Array(n * 3), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), ch = (i) => `${Math.round(p.getX(i) * 2e3)},${Math.round(p.getY(i) * 2e3)},${Math.round(p.getZ(i) * 2e3)}`, K = [];
+  for (let i = 0; i < n; i += 3) { a.fromBufferAttribute(p, i); b.fromBufferAttribute(p, i + 1).sub(a); c.fromBufferAttribute(p, i + 2).sub(a); const w = b.clone().cross(c), u = w.clone().normalize(); F.push([w, u]); for (let k = 0; k < 3; k++) { const h = K[i + k] = ch(i + k); mapa.has(h) ? mapa.get(h).push(i / 3) : mapa.set(h, [i / 3]); } }
+  for (let i = 0; i < n; i++) { const u = F[(i / 3) | 0][1]; a.set(0, 0, 0); mapa.get(K[i]).forEach((f) => { if (F[f][1].dot(u) > quina) a.add(F[f][0]); }); if (a.lengthSq() < 1e-16) a.copy(u); a.normalize().toArray(N, i * 3); }
+  g.setAttribute('normal', new THREE.BufferAttribute(N, 3));
 }
