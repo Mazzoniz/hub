@@ -7,7 +7,9 @@ RPG original no estilo de Curio Quest e Teeny Titans: andar pela cidade, colecio
 Nada de diabo: sem demônio, chifre, inferno, caveira ou parecido. Nada infantil: sem olhão, sorriso, luva, forma arredondada ou traço de desenho antigo.
 
 ## Arquivos
-- `rpg-feras.pdf`: VERSÃO ATUAL, 7 famílias no clima do Vigia: metal gasto, um olho só, mato crescendo
+- `bichos3d/`: VERSÃO ATUAL (28/12/2026), 6 bichos em 3D facetado no estilo do reel instagram.com/reel/DhSzA5zOhO1 (lucasmill.dev), de que Mazoni gostou muito. Animal misturado com um objeto, 2 ou 3 cores fortes, olhar bravo, palco quadriculado. Tema escolhido pelo Claude: castelo medieval. Falta a opinião dele.
+  - `pecas.js` (ferramenta de montar: tubo, bloco, placa, ponta, pedra, aro), `bichos.js` (os 6), `palco.js` (cenário, luz e movimento), `index.html` (galeria para girar; abrir por um servidor local), `bichos-3d.png` (folha com os 6)
+- `rpg-feras.pdf`: recusada, 7 famílias no clima do Vigia: metal gasto, um olho só, mato crescendo
 - `mecha/vivos.js` (corpos; modo `fera` = nomes `f-...`), `mecha/folha5.html` (páginas; `node gerar.js pdf saida.pdf folha5.html`)
 - `rpg-bichos.pdf`: versão anterior, ficou parecida demais com Pokémon: 7 famílias de bichos em pixel, uma por página, com evoluções 1, 2 e 3
 - `mecha/vivos.js` (os bichos), `mecha/folha4.html` (páginas; gerar com `node gerar.js pdf saida.pdf folha4.html`)
@@ -31,7 +33,9 @@ Nada de diabo: sem demônio, chifre, inferno, caveira ou parecido. Nada infantil
 nenhuma ainda
 
 ## Estado atual
-Direção atual: criaturas de metal antigo em pixel, no clima do Vigia (o que Mazoni aprovou): um olho só, ferrugem, placas, natureza crescendo por cima. De Pokémon fica só a lógica de evolução, nunca o visual. Nada de veículo, chifre, corpo liso e colorido ou nome de trocadilho. Mesma linha: Broto, Encosta, Serra (terra); Rastro, Geada, Nevasca (gelo); Espia, Vigia, Atalaia (metal). Ciclo de vida: Fagulha, Vigília, Clarão (luz); Gota, Charco, Brejo (veneno). Muda do nada: Isca, Refugo, Abismo (água); Cascalho, Fenda, Pedreira (cristal). Esperando a opinião de Mazoni.
+Direção atual (28/12/2026): bichos 3D facetados de `bichos3d/`, usados direto no jogo. Próximo: opinião do Mazoni, depois evoluções 1, 2 e 3 e a batalha jogável.
+
+Direção anterior, abandonada: criaturas de metal antigo em pixel, no clima do Vigia (o que Mazoni aprovou): um olho só, ferrugem, placas, natureza crescendo por cima. De Pokémon fica só a lógica de evolução, nunca o visual. Nada de veículo, chifre, corpo liso e colorido ou nome de trocadilho. Mesma linha: Broto, Encosta, Serra (terra); Rastro, Geada, Nevasca (gelo); Espia, Vigia, Atalaia (metal). Ciclo de vida: Fagulha, Vigília, Clarão (luz); Gota, Charco, Brejo (veneno). Muda do nada: Isca, Refugo, Abismo (água); Cascalho, Fenda, Pedreira (cristal). Esperando a opinião de Mazoni.
 
 ## Evolução dos personagens
 - Do Curio Quest: tirar amostra (DNA) na vitória, pagar moedas para copiar (pode falhar), pontos de golpe a cada nível, 4 golpes, vantagem entre elementos.

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Bichos 3D do RPG</title>
+<meta name="claude:search" content="Galeria 3D com seis bichos originais de um RPG de colecionar, em estilo facetado de poucos polígonos. A pessoa escolhe um bicho, arrasta para girar e vê ele respirar no palco quadriculado: lobo-espada, tartaruga-castelo, escorpião-mangual, águia-flecha, sapo-caldeirão e urso-forja.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js"}}</script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#8bb9e0;font:16px 'Lilita One',Arial,sans-serif;color:#fff}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#c:active{cursor:grabbing}
+h1,p{position:fixed;left:0;right:0;margin:0;text-align:center;pointer-events:none;font-weight:400;text-shadow:0 2px 0 #1b2140,0 0 6px #1b2140}
+h1{top:22px;font-size:clamp(32px,6vw,52px);line-height:1.05}p{top:calc(30px + clamp(32px,6vw,52px));font-size:17px}
+nav{position:fixed;left:0;right:0;bottom:14px;display:grid;grid-template-columns:repeat(6,minmax(0,92px));gap:8px;justify-content:center;padding:0 12px}
+button{padding:0;aspect-ratio:1;border:3px solid #1b2140;border-radius:14px;overflow:hidden;background:#8286a8;cursor:pointer}
+button img{width:100%;height:100%;display:block;object-fit:cover}button[aria-pressed=true]{border-color:#fff}button:focus-visible{outline:3px solid #ffc02e;outline-offset:2px}
+@media(max-width:520px){nav{grid-template-columns:repeat(3,minmax(0,84px))}}
+</style></head><body>
+<canvas id="c" aria-label="Bicho em 3D, arraste para girar"></canvas><h1 id="nome">Carregando os bichos</h1><p id="dica">Arraste para girar</p><nav id="n"></nav>
+<script type="module">
+import * as THREE from 'three';
+import { palco, mexer } from './palco.js';
+import { BICHOS } from './bichos.js';
+const $ = (i) => document.getElementById(i), { r, cena, cam } = palco($('c')), parado = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const lista = BICHOS.map((b) => { const eixo = new THREE.Group(), g = b.faz().pronto(); g.position.z = b.z || 0; eixo.add(g); eixo.visible = false; cena.add(eixo); return { ...b, g, eixo }; });
+let atual = 0, ang = .6, alto = .16, pega = null, solta = 0;
+function camera(b, w, h) { const a = w / h; cam.aspect = a; const d = (b.alt * 2.15 + 3.4) * (b.longe || 1) * Math.max(1, .95 / a); cam.position.set(Math.sin(ang) * d * Math.cos(alto), b.alt * .42 + d * Math.sin(alto), Math.cos(ang) * d * Math.cos(alto)); cam.lookAt(0, b.alt * .42, 0); cam.updateProjectionMatrix(); }
+// brilhos em volta
+const e = document.createElement('canvas'); e.width = e.height = 64; const x = e.getContext('2d'); x.fillStyle = '#fff'; x.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, q = i % 2 ? 8 : 31; x.lineTo(32 + Math.cos(a) * q, 32 + Math.sin(a) * q); } x.fill();
+const mapa = new THREE.CanvasTexture(e), brilhos = Array.from({ length: 9 }, (_, i) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: mapa, transparent: true, depthWrite: false })); cena.add(s); s.visible = false; return { s, f: i / 9, a: i * 2.4, h: .5 + (i * .37 % 1) * 3.4 }; });
+function escolher(i) { lista.forEach((b, k) => { b.eixo.visible = k === i; }); atual = i; ang = .6; alto = .16; $('nome').textContent = lista[i].nome; document.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); }
+r.setPixelRatio(1); r.setSize(176, 176, false);
+lista.forEach((b, i) => { lista.forEach((o, k) => { o.eixo.visible = k === i; }); camera(b, 1, 1); r.render(cena, cam); const bt = document.createElement('button'), im = new Image(); im.src = r.domElement.toDataURL('image/jpeg', .85); im.alt = b.nome; bt.id = b.id; bt.append(im); bt.onclick = () => escolher(i); $('n').append(bt); });
+const tam = () => { r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(innerWidth, innerHeight, false); }; tam(); addEventListener('resize', tam);
+$('c').onpointerdown = (v) => { pega = [v.clientX, v.clientY]; $('c').setPointerCapture(v.pointerId); $('dica').hidden = true; };
+$('c').onpointermove = (v) => { if (!pega) return; ang -= (v.clientX - pega[0]) * .009; alto = Math.min(1.2, Math.max(.03, alto + (v.clientY - pega[1]) * .006)); pega = [v.clientX, v.clientY]; };
+$('c').onpointerup = $('c').onpointercancel = () => { pega = null; solta = performance.now(); };
+addEventListener('keydown', (v) => { if (v.key === 'ArrowRight') escolher((atual + 1) % 6); if (v.key === 'ArrowLeft') escolher((atual + 5) % 6); });
+escolher(0); let antes = 0;
+r.setAnimationLoop((ms) => { const t = ms / 1000, dt = Math.min(.05, t - antes); antes = t; const b = lista[atual];
+  if (!parado) { if (!pega && ms - solta > 1500) ang += dt * .35; mexer(b.g, t); brilhos.forEach((p) => { const k = (t * .3 + p.f) % 1; p.s.visible = true; p.s.position.set(Math.sin(p.a) * 2.7, p.h + k * .7, Math.cos(p.a) * 2.7); p.s.scale.setScalar(Math.sin(k * Math.PI) * .26 + .001); }); }
+  camera(b, innerWidth, innerHeight); r.render(cena, cam); });
+</script></body></html>
