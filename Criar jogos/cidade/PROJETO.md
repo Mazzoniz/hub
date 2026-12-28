@@ -13,14 +13,16 @@ Mapa para andar livre, no espírito do Teeny Titans (só o mapa, tudo original).
 ## Decidido pelo Mazoni
 Mapa só no estilo do Teeny Titans; slime no lugar do humano; fazer o mapa antes do resto.
 
-Pediu a visão do Teeny Titans e o jeito de se mover dele, sem encurtar o mapa.
+Pediu a visão e o jeito de andar do Teeny Titans, sem encurtar o mapa. A primeira tentativa (praças abertas, câmera a 45 graus) não estava do jeito; esta segue o que se vê num vídeo do jogo.
 
 ## Como funciona
-- Câmera na diagonal, de perto, sem perspectiva. O prédio, árvore ou morro na frente do slime fica transparente (`predio()` em `motor.js`; `tampado()` em `jogo.js`).
-- Andar igual ao Teeny Titans (guia do App Unwrapper): deslizar o dedo corre pela rua até bater; se a rua ainda não chegou, a curva fica guardada; tocar vai até o lugar; tocar no mapa grande corre até lá. Setas seguem as ruas.
+- Câmera virada 30 graus, inclinada, sem perspectiva. O que fica na frente do slime vira transparente (`predio()` em `motor.js`; `tampado()` em `jogo.js`).
+- Cidade em quarteirões iguais (`Q` metros em `bairros.js`), com rua em volta de todos. Para criar um quarteirão: `quarteirao(coluna, linha, desenho)`.
+- Deslizar corre pelo meio da rua; na esquina ele vira para onde o dedo pediu (`manda()` e `corre()` em `jogo.js`). Tocar no chão ou no mapa grande vai até o lugar.
+- Bolinhas na beira da tela apontam o adversário, a loja e a arena.
 
 ## Ainda sem decidir (não inventar)
 Criação dos monstros, golpes, animação, perfil, subir de nível, evolução, o que tem dentro das lojas, como abrir bairros. Por isso lutar e entrar só mostram um aviso, e os bairros estão todos abertos.
 
 ## Testar
-Copiar `three.module.js` e `three.core.js` de `../mecha/node_modules/three/build/` para esta pasta (não vão para o hub) e abrir por um servidor local. Link: https://claude.ai/artifact/1s7KsjTgioQgHx8paSC1yo
+Copiar `three.module.js` e `three.core.js` de `../mecha/node_modules/three/build/` para esta pasta (não vão para o hub) e abrir por um servidor local. Link: https://claude.ai/artifact/P3x7JwZGwxya1TuY9xTUVZ
