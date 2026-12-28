@@ -1,0 +1,41 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Tela de batalha: noite de lua cheia</title>
+<link rel="stylesheet" href="node_modules/@fontsource/anton/400.css"><link rel="stylesheet" href="node_modules/@fontsource/barlow-condensed/600.css"><link rel="stylesheet" href="node_modules/@fontsource/barlow-condensed/500-italic.css">
+<style>
+*{box-sizing:border-box;margin:0}body{width:1920px;height:1080px;overflow:hidden;position:relative;background:#061033;font-family:'Barlow Condensed';font-weight:600;color:#eef6ff}
+svg.f,.cam{position:absolute;inset:0;width:1920px;height:1080px}img{position:absolute}
+.inv{left:660px;top:14px;height:900px;filter:drop-shadow(0 0 26px #6fe6ff) brightness(1.08)}
+.ini{right:40px;top:300px;height:610px;filter:hue-rotate(28deg) saturate(.85) brightness(.92) drop-shadow(0 18px 0 rgba(3,8,30,.55))}
+.her{left:-150px;top:222px;height:1330px;filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 -5px 0 #fff)}
+.t{font-family:Anton;font-weight:400;text-transform:uppercase;line-height:1;letter-spacing:.01em}
+.menu{position:absolute;left:640px;top:618px;transform:rotate(-7deg)}
+.op{position:relative;height:74px;display:flex;align-items:center;clip-path:polygon(3% 0,100% 0,96% 100%,0 100%);margin-bottom:9px;padding:0 44px 0 40px;font-size:42px;background:#0b2a8c;color:#bfe9ff}
+.op i{font:600 25px 'Barlow Condensed';text-transform:none;margin-left:auto;letter-spacing:0;color:#8fd2ff}
+.op.sel{height:104px;font-size:70px;background:#fff;color:#0a2bd0;margin-left:-46px;width:640px!important}.op.sel i{color:#0a2bd0;font-size:28px}
+.fase{position:absolute;left:56px;top:44px}.fase .t{font-size:58px}.fase p{font-size:27px;color:#a9dcff;margin-top:8px}
+.nome{position:absolute;right:56px;top:112px;width:390px;text-align:right;transform:rotate(3deg)}.nome .t{font-size:78px}.nome p{font-size:29px;color:#c9ecff;margin-top:10px}.barra{height:18px;background:#0b1b55;transform:skewX(-24deg);margin-top:14px;overflow:hidden}.barra b{display:block;height:100%}
+.time{position:absolute;right:48px;bottom:36px;display:flex;gap:18px}.m{position:relative;width:318px;height:132px;background:#0a1f6e;clip-path:polygon(9% 0,100% 0,91% 100%,0 100%);padding:16px 40px 0 134px}.m.a{background:#fff;color:#0a1f6e}.m .t{font-size:31px}.m .r{position:absolute;left:0;top:0;width:138px;height:132px;overflow:hidden;clip-path:polygon(20% 0,100% 0,82% 100%,0 100%)}.m p{font-size:22px;display:flex;justify-content:space-between;margin-top:6px}.m .barra{height:8px;margin-top:2px}
+.fala{position:absolute;left:528px;top:150px;transform:rotate(-7deg);background:#fff;color:#0a2bd0;padding:14px 34px 12px 30px;font-size:38px;clip-path:polygon(2% 0,100% 8%,97% 100%,0 92%)}
+</style><body>
+<svg class="f" viewBox="0 0 1920 1080" id="fundo"></svg>
+<img class="inv" src="img/ani-gume.png"><img class="ini" src="img/ani-lodo.png">
+<svg class="f" viewBox="0 0 1920 1080"><path d="M0 1080V700L610 560 520 1080Z" fill="#1257ff"/><path d="M0 1080V850L700 700 560 1080Z" fill="#35c8ff"/><path d="M610 560 760 525 690 690 580 720Z" fill="#fff"/><path d="M770 470 818 455 800 512Z M842 552 868 540 858 580Z M700 428 724 412 720 452Z" fill="#8feaff"/></svg>
+<img class="her" src="img/ani-ravi.png">
+<div class="fase"><div class="t">Noite de lua cheia</div><p>Terraço do observatório, 23h59</p><svg width="330" height="46" style="margin-top:12px" id="luas"></svg></div>
+<div class="fala t">Invernal, comigo!</div>
+<div class="menu"><div class="op t" style="width:400px">Golpe</div><div class="op t sel">Chamar <i>Invernal, nível 24</i></div><div class="op t" style="width:430px;margin-left:-18px">Item <i>8</i></div><div class="op t" style="width:400px;margin-left:-27px">Trocar</div></div>
+<div class="nome"><div class="t">Atoleiro</div><div class="barra"><b style="width:62%;background:#fff"></b></div><p>Fraco contra gelo</p></div>
+<div class="time"><div class="m a"><div class="r" style="background:#35c8ff"><img src="img/ani-rosto.png" style="height:150px;left:-28px;top:2px"></div><div class="t">Ravi</div><p><span>Vida</span><span>312</span></p><div class="barra" style="background:#c4d6f4"><b style="width:86%;background:#1257ff"></b></div><p><span>Energia</span><span>74</span></p></div>
+<div class="m"><div class="r" style="background:#1257ff"><img src="img/ani-gume.png" style="height:440px;left:-92px;top:-2px"></div><div class="t">Invernal</div><p><span>Vida</span><span>268</span></p><div class="barra"><b style="width:71%;background:#6fe6ff"></b></div><p><span>Energia</span><span>51</span></p></div></div>
+<script>
+let s=9;const R=()=>(s=s*16807%2147483647)/2147483647,P=[];
+P.push('<defs><linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050b28"/><stop offset=".55" stop-color="#0d2f9a"/><stop offset=".8" stop-color="#2a7fe6"/></linearGradient><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a62d8"/><stop offset="1" stop-color="#04103c"/></linearGradient><radialGradient id="l" cx=".4" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset=".75" stop-color="#d8f3ff"/><stop offset="1" stop-color="#a5e2ff"/></radialGradient><pattern id="p" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="7" cy="7" r="3" fill="#7fd4ff"/></pattern><linearGradient id="g"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/></linearGradient><mask id="k"><rect width="1920" height="1080" fill="url(#g)"/></mask></defs><rect width="1920" height="1080" fill="url(#c)"/>');
+for(let i=0;i<120;i++)P.push(`<circle cx="${R()*1920}" cy="${R()*560}" r="${.8+R()*1.8}" fill="#cfeeff" opacity="${.3+R()*.7}"/>`);
+P.push('<circle cx="1010" cy="380" r="455" fill="#8fdcff" opacity=".16"/><circle cx="1010" cy="380" r="385" fill="url(#l)"/>');for(const[x,y,r]of[[860,250,62],[1190,300,84],[1120,560,58],[820,520,44],[960,150,34],[1270,470,36]])P.push(`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.8}" fill="#a9dcf6" opacity=".55"/>`);
+for(const[cor,h,q]of[['#0f3aa8',210,26],['#081d66',130,30]]){let x=-20;while(x<1940){const w=36+R()*70,a=h*(.45+R()*1.0);P.push(`<rect x="${x}" y="${830-a}" width="${w}" height="${a+4}" fill="${cor}"/>`);if(cor!='#0f3aa8')for(let i=0;i<w*a/900;i++)P.push(`<rect x="${x+6+Math.floor(R()*(w-14)/12)*12}" y="${838-a+Math.floor(R()*(a-14)/16)*16}" width="5" height="8" fill="#a8f0ff" opacity="${.35+R()*.6}"/>`);if(R()<.3)P.push(`<rect x="${x+w/2}" y="${790-a}" width="4" height="44" fill="${cor}"/>`);x+=w+R()*8}}
+P.push('<rect y="828" width="1920" height="252" fill="url(#a)"/>');for(let i=0;i<90;i++){const y=836+R()*R()*240,w=(20+R()*150)*(y-800)/90,x=1010+(R()-.5)*(520+(y-830)*2.2);P.push(`<rect x="${x-w/2}" y="${y}" width="${w}" height="${2+(y-828)/45}" fill="#dff7ff" opacity="${.2+R()*.6}"/>`)}
+for(let i=0;i<60;i++)P.push(`<rect x="${R()*1920}" y="${834+R()*240}" width="${30+R()*160}" height="2" fill="#6fc8ff" opacity=".4"/>`);
+P.push('<path d="M1920 0V500L1130 0Z" fill="#1257ff"/><path d="M1920 0V250L1500 0Z" fill="#0a2bd0"/><path d="M1092 0 1124 0 1920 504V530Z" fill="#fff"/><rect width="1920" height="620" fill="url(#p)" mask="url(#k)" opacity=".35"/><path d="M0 0H700L560 190 0 260Z" fill="#050b28" opacity=".72"/>');
+for(let i=0;i<16;i++){const x=720+R()*700,y=60+R()*640,k=8+R()*26,a=R()*360;P.push(`<path transform="translate(${x} ${y}) rotate(${a})" d="M0 ${-k} L${k*.35} 0 L0 ${k*.8} L${-k*.3} 0Z" fill="${i%3?'#7feaff':'#fff'}" opacity=".9"/>`)}
+fundo.innerHTML=P.join('');
+luas.innerHTML=[0,.25,.5,.75,1].map((f,i)=>{const x=24+i*62;return`<circle cx="${x}" cy="23" r="17" fill="#17308a"/>`+(f==1?`<circle cx="${x}" cy="23" r="21" fill="#fff"/>`:f?`<path d="M${x} 6A17 17 0 0 1 ${x} 40A${Math.abs(1-2*f)*17||.01} 17 0 0 ${f<.5?0:1} ${x} 6Z" fill="#8fd2ff"/>`:'')}).join('');
+</script></body></html>
