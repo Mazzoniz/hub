@@ -17,4 +17,4 @@ Mapa só no estilo do Teeny Titans; slime no lugar do humano; fazer o mapa antes
 Criação dos monstros, golpes, animação, perfil, subir de nível, evolução, o que tem dentro das lojas, como abrir bairros. Por isso lutar e entrar só mostram um aviso, e os bairros estão todos abertos.
 
 ## Testar
-Abrir por um servidor local (não funciona com dois cliques no arquivo).
+Copiar `three.module.js` e `three.core.js` de `../mecha/node_modules/three/build/` para esta pasta (não vão para o hub) e abrir por um servidor local. Link: https://claude.ai/artifact/TkUQfesiSLySVXddUZy2kH
