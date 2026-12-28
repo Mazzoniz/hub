@@ -157,7 +157,7 @@ def monta():
     for n, c1, c2, num in R['carros']:
         cs[n] = carro.monta(n, c1, c2, num, col, 34., 16.); ch = cs[n][1]
         for sg in (-1, 1):
-            l = bpy.data.lights.new('farol', 'SPOT'); l.energy = 2600 * min(1, .35 + R['ar']['postes']); l.spot_size = .75; l.spot_blend = .8; l.shadow_soft_size = .06; l.color = (.82, .91, 1); o = bpy.data.objects.new('farol', l); col.objects.link(o); o.parent = ch; o.location = (2.36, sg * .72, .62); o.rotation_euler = (math.radians(86), 0, math.radians(-90 + sg * 1.5))
+            l = bpy.data.lights.new('farol', 'SPOT'); l.energy = 2600 * min(1, .35 + R['ar']['postes']) * (.18 + .82 * R['chuva'] ** 2); l.spot_size = .75; l.spot_blend = .8; l.shadow_soft_size = .06; l.color = (.82, .91, 1); o = bpy.data.objects.new('farol', l); col.objects.link(o); o.parent = ch; o.location = (2.36, sg * .72, .62); o.rotation_euler = (math.radians(86), 0, math.radians(-90 + sg * 1.5))
         l = bpy.data.lights.new('lant', 'AREA'); l.energy = 26; l.shape = 'RECTANGLE'; l.size = 1.6; l.size_y = .1; l.color = (1, .03, .012); o = bpy.data.objects.new('lant', l); col.objects.link(o); o.parent = ch; o.location = (-2.42, 0, .74); o.rotation_euler = (math.radians(70), 0, math.radians(90)); o.visible_camera = False
         # facho do farol
         m = bpy.data.materials.get('facho') or facho(); V, F = [], []
