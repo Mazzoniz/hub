@@ -3,7 +3,11 @@
 ## O que é
 RPG de colecionar monstros com as funções do Teeny Titans e um pouco do Curio Quest. Ele quer "100 por cento Teeny Titans, com minhas ideias": funcionar igual, com os nossos monstros. Arte, nomes e textos são originais e nenhum arquivo de lá é usado. O Mazoni liberou copiar todas as funções: "depois vamos alterando". Quem anda é um slime, por enquanto. Nada de gente até ele pedir.
 
+## Nomes
+Os monstros se chamam **Zits** e as moedas **Zit Cents** (28/12). No código, `monstro` e `moeda` continuam iguais, porque o progresso guardado usa esses nomes.
+
 ## Arquivos
+- `zitcents.js`: quatro modelos da moeda; `ESCOLHIDA` diz qual aparece. O ícone é `img/zitcent.webp`
 - `dados.js`: monstros, golpes, fraquezas, preços, copas e missões. É aqui que se balanceia.
 - `conta.js`: o que fica guardado no aparelho (moedas, equipes, itens, troféus)
 - `luta.js`: a luta em 3D, com tela cortada, energia, câmera que segue o golpe e pausa
