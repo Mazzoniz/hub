@@ -28,6 +28,9 @@ RPG de colecionar monstros com as funções do Teeny Titans e um pouco do Curio 
 ## Escolhas do Claude, que o Mazoni pode mudar
 Os valores +4, +1 e +3 (as páginas que consultei não dão os números exatos do Teeny Titans), prêmios, preços, tempos, textos das missões, quem vende o quê, e a vida que volta em parte (50%) entre as lutas da copa.
 
+## Versão nova sem perder o progresso
+O progresso fica no navegador de quem joga, preso ao link. Atualize sempre o mesmo link (`claude.ai/artifact/HFLmEqD8RCNmmi33SVVy7k`), nunca crie outro, e não mude a `CHAVE` de `conta.js`. Se o formato do que é guardado mudar, converta ao abrir, como faz `completa`.
+
 ## Ainda não tem
 Som, luta contra outra pessoa, gente na cidade, teste do .apk num celular de verdade.
 
