@@ -29,11 +29,13 @@ Mantém revisão, caderno de erros, meta semanal e as 5 questões baseadas na ES
 
 Mazoni informou em 25/12/2026 que tem permissão e contrato para usar questões do ENEM, ITA, ESA e provas parecidas. Sempre com crédito.
 
+## No ar
+https://mazzoniz.github.io/demos/degrau/ (cópia de `site/` na pasta `degrau/` do repositório `demos`), desde 28/12/2026, para Mazoni mandar a amigos. Para atualizar: `ferramentas/por-no-ar.sh <pasta do demos>`, depois commit e push lá.
+
 ## Limites
 - As questões de ESA e ITA foram reescritas a partir de um resumo da prova, e as respostas recalculadas. As originais, palavra por palavra, dependem dos PDFs das provas.
 - Ainda não há questão original do ENEM: pelo mesmo motivo.
 
 ## Próximos passos
 - Receber os PDFs das provas e incluir as questões originais
-- Publicar em endereço próprio, para funcionar sem internet no celular
 - Aprofundar os módulos: cada um tem de 1 a 5 degraus e não cobre todos os assuntos do plano original (ver a lista em `site/js/niveis.js`)
