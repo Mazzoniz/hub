@@ -1,0 +1,548 @@
+[
+ {
+  "familia": "talha",
+  "elemento": "Terra",
+  "papel": "Aguenta muito e bate devagar",
+  "evolucoes": [
+   {
+    "numero": 1,
+    "nome": "Lasca",
+    "imagem": "img/ani-talha-1.png",
+    "nivel": 1,
+    "vida": 58,
+    "ataque": 15,
+    "defesa": 14,
+    "velocidade": 7,
+    "golpes": [
+     "Punho de Máquina",
+     "Mordida de Pedra"
+    ]
+   },
+   {
+    "numero": 2,
+    "nome": "Talhado",
+    "imagem": "img/ani-talha-2.png",
+    "nivel": 12,
+    "vida": 88,
+    "ataque": 23,
+    "defesa": 22,
+    "velocidade": 8,
+    "golpes": [
+     "Punho de Máquina",
+     "Mordida de Pedra",
+     "Muralha"
+    ]
+   },
+   {
+    "numero": 3,
+    "nome": "Chapada",
+    "imagem": "img/ani-talha-3.png",
+    "nivel": 26,
+    "vida": 132,
+    "ataque": 34,
+    "defesa": 34,
+    "velocidade": 7,
+    "golpes": [
+     "Punho de Máquina",
+     "Mordida de Pedra",
+     "Muralha",
+     "Desabamento"
+    ]
+   }
+  ],
+  "golpes": [
+   {
+    "nome": "Punho de Máquina",
+    "forca": 18,
+    "espera": 0,
+    "efeito": null
+   },
+   {
+    "nome": "Mordida de Pedra",
+    "forca": 26,
+    "espera": 2,
+    "efeito": null
+   },
+   {
+    "nome": "Muralha",
+    "forca": 0,
+    "espera": 2,
+    "efeito": "escudo"
+   },
+   {
+    "nome": "Desabamento",
+    "forca": 52,
+    "espera": 4,
+    "efeito": "atordoa"
+   }
+  ]
+ },
+ {
+  "familia": "gume",
+  "elemento": "Gelo",
+  "papel": "Rápido e forte, mas aguenta pouco",
+  "evolucoes": [
+   {
+    "numero": 1,
+    "nome": "Fio",
+    "imagem": "img/ani-gume-1.png",
+    "nivel": 1,
+    "vida": 42,
+    "ataque": 18,
+    "defesa": 8,
+    "velocidade": 17,
+    "golpes": [
+     "Corte Frio",
+     "Lâmina Dupla"
+    ]
+   },
+   {
+    "numero": 2,
+    "nome": "Gume",
+    "imagem": "img/ani-gume-2.png",
+    "nivel": 12,
+    "vida": 64,
+    "ataque": 29,
+    "defesa": 12,
+    "velocidade": 23,
+    "golpes": [
+     "Corte Frio",
+     "Lâmina Dupla",
+     "Vento Cortante"
+    ]
+   },
+   {
+    "numero": 3,
+    "nome": "Invernal",
+    "imagem": "img/ani-gume-3.png",
+    "nivel": 26,
+    "vida": 98,
+    "ataque": 42,
+    "defesa": 19,
+    "velocidade": 27,
+    "golpes": [
+     "Corte Frio",
+     "Lâmina Dupla",
+     "Vento Cortante",
+     "Noite Invernal"
+    ]
+   }
+  ],
+  "golpes": [
+   {
+    "nome": "Corte Frio",
+    "forca": 17,
+    "espera": 0,
+    "efeito": null
+   },
+   {
+    "nome": "Lâmina Dupla",
+    "forca": 14,
+    "espera": 2,
+    "efeito": "bate duas vezes"
+   },
+   {
+    "nome": "Vento Cortante",
+    "forca": 24,
+    "espera": 2,
+    "efeito": "deixa lento"
+   },
+   {
+    "nome": "Noite Invernal",
+    "forca": 56,
+    "espera": 4,
+    "efeito": "congela"
+   }
+  ]
+ },
+ {
+  "familia": "lodo",
+  "elemento": "Veneno",
+  "papel": "Enfraquece aos poucos e se cura",
+  "evolucoes": [
+   {
+    "numero": 1,
+    "nome": "Borra",
+    "imagem": "img/ani-lodo-1.png",
+    "nivel": 1,
+    "vida": 56,
+    "ataque": 14,
+    "defesa": 12,
+    "velocidade": 8,
+    "golpes": [
+     "Tapa de Lodo",
+     "Bafo do Brejo"
+    ]
+   },
+   {
+    "numero": 2,
+    "nome": "Lodo",
+    "imagem": "img/ani-lodo-2.png",
+    "nivel": 12,
+    "vida": 86,
+    "ataque": 21,
+    "defesa": 18,
+    "velocidade": 10,
+    "golpes": [
+     "Tapa de Lodo",
+     "Bafo do Brejo",
+     "Engolir"
+    ]
+   },
+   {
+    "numero": 3,
+    "nome": "Atoleiro",
+    "imagem": "img/ani-lodo-3.png",
+    "nivel": 26,
+    "vida": 130,
+    "ataque": 31,
+    "defesa": 27,
+    "velocidade": 10,
+    "golpes": [
+     "Tapa de Lodo",
+     "Bafo do Brejo",
+     "Engolir",
+     "Tanque Aberto"
+    ]
+   }
+  ],
+  "golpes": [
+   {
+    "nome": "Tapa de Lodo",
+    "forca": 16,
+    "espera": 0,
+    "efeito": null
+   },
+   {
+    "nome": "Bafo do Brejo",
+    "forca": 12,
+    "espera": 2,
+    "efeito": "envenena"
+   },
+   {
+    "nome": "Engolir",
+    "forca": 24,
+    "espera": 3,
+    "efeito": "cura metade do dano"
+   },
+   {
+    "nome": "Tanque Aberto",
+    "forca": 44,
+    "espera": 4,
+    "efeito": "envenena"
+   }
+  ]
+ },
+ {
+  "familia": "sonda",
+  "elemento": "Água",
+  "papel": "Equilibrado, protege o time",
+  "evolucoes": [
+   {
+    "numero": 1,
+    "nome": "Mergulho",
+    "imagem": "img/ani-sonda-1.png",
+    "nivel": 1,
+    "vida": 48,
+    "ataque": 14,
+    "defesa": 15,
+    "velocidade": 11,
+    "golpes": [
+     "Jato",
+     "Redemoinho"
+    ]
+   },
+   {
+    "numero": 2,
+    "nome": "Sonda",
+    "imagem": "img/ani-sonda-2.png",
+    "nivel": 12,
+    "vida": 74,
+    "ataque": 22,
+    "defesa": 21,
+    "velocidade": 17,
+    "golpes": [
+     "Jato",
+     "Redemoinho",
+     "Capacete Fechado"
+    ]
+   },
+   {
+    "numero": 3,
+    "nome": "Fossa",
+    "imagem": "img/ani-sonda-3.png",
+    "nivel": 26,
+    "vida": 116,
+    "ataque": 33,
+    "defesa": 31,
+    "velocidade": 16,
+    "golpes": [
+     "Jato",
+     "Redemoinho",
+     "Capacete Fechado",
+     "Pressão do Fundo"
+    ]
+   }
+  ],
+  "golpes": [
+   {
+    "nome": "Jato",
+    "forca": 16,
+    "espera": 0,
+    "efeito": null
+   },
+   {
+    "nome": "Redemoinho",
+    "forca": 22,
+    "espera": 2,
+    "efeito": "deixa lento"
+   },
+   {
+    "nome": "Capacete Fechado",
+    "forca": 0,
+    "espera": 2,
+    "efeito": "escudo"
+   },
+   {
+    "nome": "Pressão do Fundo",
+    "forca": 50,
+    "espera": 4,
+    "efeito": "baixa a defesa"
+   }
+  ]
+ },
+ {
+  "familia": "nucleo",
+  "elemento": "Cristal",
+  "papel": "Começa duro e termina com ataque enorme",
+  "evolucoes": [
+   {
+    "numero": 1,
+    "nome": "Miolo",
+    "imagem": "img/ani-nucleo-1.png",
+    "nivel": 1,
+    "vida": 46,
+    "ataque": 16,
+    "defesa": 16,
+    "velocidade": 8,
+    "golpes": [
+     "Soco de Rocha",
+     "Broca"
+    ]
+   },
+   {
+    "numero": 2,
+    "nome": "Garimpo",
+    "imagem": "img/ani-nucleo-2.png",
+    "nivel": 12,
+    "vida": 76,
+    "ataque": 25,
+    "defesa": 24,
+    "velocidade": 11,
+    "golpes": [
+     "Soco de Rocha",
+     "Broca",
+     "Chuva de Lascas"
+    ]
+   },
+   {
+    "numero": 3,
+    "nome": "Jazida",
+    "imagem": "img/ani-nucleo-3.png",
+    "nivel": 26,
+    "vida": 96,
+    "ataque": 45,
+    "defesa": 18,
+    "velocidade": 22,
+    "golpes": [
+     "Soco de Rocha",
+     "Broca",
+     "Chuva de Lascas",
+     "Prisma"
+    ]
+   }
+  ],
+  "golpes": [
+   {
+    "nome": "Soco de Rocha",
+    "forca": 18,
+    "espera": 0,
+    "efeito": null
+   },
+   {
+    "nome": "Broca",
+    "forca": 24,
+    "espera": 2,
+    "efeito": "baixa a defesa"
+   },
+   {
+    "nome": "Chuva de Lascas",
+    "forca": 20,
+    "espera": 3,
+    "efeito": "acerta todos"
+   },
+   {
+    "nome": "Prisma",
+    "forca": 58,
+    "espera": 4,
+    "efeito": null
+   }
+  ]
+ },
+ {
+  "familia": "facho",
+  "elemento": "Luz",
+  "papel": "Ajuda o time e atrapalha a mira",
+  "evolucoes": [
+   {
+    "numero": 1,
+    "nome": "Brasa",
+    "imagem": "img/ani-facho-1.png",
+    "nivel": 1,
+    "vida": 44,
+    "ataque": 15,
+    "defesa": 10,
+    "velocidade": 13,
+    "golpes": [
+     "Faísca",
+     "Clarão"
+    ]
+   },
+   {
+    "numero": 2,
+    "nome": "Lampião",
+    "imagem": "img/ani-facho-2.png",
+    "nivel": 12,
+    "vida": 70,
+    "ataque": 23,
+    "defesa": 16,
+    "velocidade": 18,
+    "golpes": [
+     "Faísca",
+     "Clarão",
+     "Luz da Estrada"
+    ]
+   },
+   {
+    "numero": 3,
+    "nome": "Facho",
+    "imagem": "img/ani-facho-3.png",
+    "nivel": 26,
+    "vida": 108,
+    "ataque": 35,
+    "defesa": 24,
+    "velocidade": 22,
+    "golpes": [
+     "Faísca",
+     "Clarão",
+     "Luz da Estrada",
+     "Queima Total"
+    ]
+   }
+  ],
+  "golpes": [
+   {
+    "nome": "Faísca",
+    "forca": 16,
+    "espera": 0,
+    "efeito": null
+   },
+   {
+    "nome": "Clarão",
+    "forca": 10,
+    "espera": 2,
+    "efeito": "faz errar"
+   },
+   {
+    "nome": "Luz da Estrada",
+    "forca": 0,
+    "espera": 3,
+    "efeito": "cura o time"
+   },
+   {
+    "nome": "Queima Total",
+    "forca": 50,
+    "espera": 4,
+    "efeito": "queima"
+   }
+  ]
+ },
+ {
+  "familia": "cerne",
+  "elemento": "Mata",
+  "papel": "Fica mais forte quanto mais dura a luta",
+  "evolucoes": [
+   {
+    "numero": 1,
+    "nome": "Broto",
+    "imagem": "img/ani-cerne-1.png",
+    "nivel": 1,
+    "vida": 50,
+    "ataque": 14,
+    "defesa": 11,
+    "velocidade": 9,
+    "golpes": [
+     "Dentada",
+     "Raiz Funda"
+    ]
+   },
+   {
+    "numero": 2,
+    "nome": "Cerne",
+    "imagem": "img/ani-cerne-2.png",
+    "nivel": 12,
+    "vida": 78,
+    "ataque": 25,
+    "defesa": 16,
+    "velocidade": 15,
+    "golpes": [
+     "Dentada",
+     "Raiz Funda",
+     "Serra Giratória"
+    ]
+   },
+   {
+    "numero": 3,
+    "nome": "Mata Velha",
+    "imagem": "img/ani-cerne-3.png",
+    "nivel": 26,
+    "vida": 136,
+    "ataque": 35,
+    "defesa": 30,
+    "velocidade": 6,
+    "golpes": [
+     "Dentada",
+     "Raiz Funda",
+     "Serra Giratória",
+     "Floresta em Pé"
+    ]
+   }
+  ],
+  "golpes": [
+   {
+    "nome": "Dentada",
+    "forca": 17,
+    "espera": 0,
+    "efeito": null
+   },
+   {
+    "nome": "Raiz Funda",
+    "forca": 0,
+    "espera": 2,
+    "efeito": "cura e sobe a defesa"
+   },
+   {
+    "nome": "Serra Giratória",
+    "forca": 30,
+    "espera": 2,
+    "efeito": null
+   },
+   {
+    "nome": "Floresta em Pé",
+    "forca": 48,
+    "espera": 4,
+    "efeito": "prende"
+   }
+  ]
+ }
+]
