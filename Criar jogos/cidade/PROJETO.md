@@ -18,16 +18,18 @@ RPG de colecionar monstros com as funções do Teeny Titans e um pouco do Curio 
 ## Como funciona
 - Andar: tocar vai até o lugar pelas ruas; deslizar, setas ou W A S D corre pela rua. Pisar na marca redonda da porta entra. A lupa sobe a câmera e tocar num lugar vai até lá. Brilho só se pega com clique.
 - Luta: a energia enche sozinha, cada golpe fica num ponto dela e o tempo para enquanto ele acontece. Segurar um golpe explica. Troca livre entre três, vantagem 1,5 e desvantagem 0,7. Moedas e cápsulas pulam para tocar. Adversário vencido descansa 60 segundos e volta mais forte.
-- Crescer: até o nível 20; a cada nível, uma melhoria entre três. Fundir repetidos melhora golpe até grau 5. Um chip por monstro, sem volta.
+- Ritmo da luta: `RITMO` e `CAMERA` em `luta.js` (menor é mais lento). Quem cai perde a energia; o próximo entra com a barra vazia, dos dois lados.
+- Crescer: até o nível 20. Atributos em números inteiros e fixos, como no Teeny Titans: a cada nível uma carta entre três (+4 vida, +1 força, +3 esquiva ou +3 sorte). Nada sobe sozinho; mudar de forma soma um valor fixo.
+- Experiência, como no Curio Quest: a da equipe cai numa bolsa e o jogador escolhe quem recebe (divide ou dá tudo para um). Cada nível dá também 1 ponto de golpe. Fundir repetidos também melhora golpe; o máximo é grau 6. Um chip por monstro, sem volta.
 - Bairros: cada copa vencida abre o próximo (Centro, Mata, Porto, Brejo, Mina); depois vem a Copa da Lua.
 - Lojas mudam a cada dia do jogo (5 minutos), às vezes com oferta relâmpago. Caixas surpresa no Porto.
 - Laboratório: 3 amostras viram uma cópia (falha 15%); evoluir pede nível 7 ou 14, soro, moedas e espera.
 
 ## Escolhas do Claude, que o Mazoni pode mudar
-Números, prêmios, preços, tempos, textos das missões, quem vende o quê, e a vida que volta em parte (40%) entre as lutas da copa.
+Os valores +4, +1 e +3 (as páginas que consultei não dão os números exatos do Teeny Titans), prêmios, preços, tempos, textos das missões, quem vende o quê, e a vida que volta em parte (50%) entre as lutas da copa.
 
 ## Ainda não tem
 Som, luta contra outra pessoa, gente na cidade, teste do .apk num celular de verdade.
 
 ## Testar
-Copiar `three.module.js` e `three.core.js` de `../mecha/node_modules/three/build/` para esta pasta (não vão para o hub) e abrir por um servidor local. Com `?teste` no endereço, `window.J` dá acesso a tudo. Jogo simulado do começo ao fim: de 80 a 150 minutos de luta; a última copa pede chips e golpes fundidos.
+Copiar `three.module.js` e `three.core.js` de `../mecha/node_modules/three/build/` para esta pasta (não vão para o hub) e abrir por um servidor local. Com `?teste` no endereço, `window.J` dá acesso a tudo. Jogo simulado do começo ao fim: de 105 a 125 minutos de luta, perdendo cada copa perto de uma vez.
