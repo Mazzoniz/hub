@@ -23,4 +23,4 @@ Pediu a visão do Teeny Titans e o jeito de se mover dele, sem encurtar o mapa.
 Criação dos monstros, golpes, animação, perfil, subir de nível, evolução, o que tem dentro das lojas, como abrir bairros. Por isso lutar e entrar só mostram um aviso, e os bairros estão todos abertos.
 
 ## Testar
-Copiar `three.module.js` e `three.core.js` de `../mecha/node_modules/three/build/` para esta pasta (não vão para o hub) e abrir por um servidor local. Link: https://claude.ai/artifact/TkUQfesiSLySVXddUZy2kH
+Copiar `three.module.js` e `three.core.js` de `../mecha/node_modules/three/build/` para esta pasta (não vão para o hub) e abrir por um servidor local. Link: https://claude.ai/artifact/1s7KsjTgioQgHx8paSC1yo
