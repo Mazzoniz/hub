@@ -14,6 +14,7 @@ export class Bicho {
     const n = p[1].clone().sub(p[0]).cross(p[2].clone().sub(p[0])); if (n.length() < 1e-7) return;
     const k = new THREE.Color(cor), h = {}; k.getHSL(h);
     k.setHSL(h.h + (this.rnd() - .5) * .012, h.s, THREE.MathUtils.clamp(h.l * (1 + (this.rnd() - .5) * (o.var ?? .05)), 0, 1));
+    if (o.luz && o.var !== 0) k.multiplyScalar(.74 + .3 * (n.normalize().y * .5 + .5)); // bolha e brasa com volume
     const alvo = o.luz ? this.p.luz : this.p.pos;
     p.forEach((v) => { alvo.push(v.x, v.y, v.z); if (!o.luz) { this.p.cor.push(k.r, k.g, k.b); this.p.chapa.push(o.chapa ? 1 : 0); } else this.p.luzCor = [...(this.p.luzCor || []), k.r, k.g, k.b]; });
   }
@@ -28,17 +29,21 @@ export class Bicho {
   dois(fn) { fn(1); this.em([0, 0, 0], null, [-1, 1, 1], () => fn(-1)); return this; } // espelha
   // Tubo liso: pts = [x, y, z, largura, altura]. o.fino = não alisa. o.juntas = índices de pts que ganham anel de robô (o.neon = cor da luz)
   tubo(pts, cor, o = {}) {
-    const liso = !o.fino && (o.lados || 8) >= 7, m = liso ? 2 : 1, n = (o.lados || 8) * m, lado = V(o.lado || [1, 0, 0]);
+    const base = o.lados || 8, liso = !o.fino && base >= 5, m = liso ? 4 : 1, gr = Math.max(...pts.map((p) => Math.max(p[3], p[4] ?? p[3]))), n = !liso ? base : gr < .1 ? 8 : gr < .22 ? 12 : gr < .5 ? 18 : 28, lado = V(o.lado || [1, 0, 0]);
     const N = pts.length, P0 = pts.map((p) => [p[0], p[1], p[2], p[3], p[4] ?? p[3]]), P = [];
     for (let i = 0; i < N; i++) { P.push(P0[i]); // ponto do meio pela curva que passa em todos
-      if (liso && i < N - 1) { const a = P0[Math.max(0, i - 1)], b = P0[i], c = P0[i + 1], d = P0[Math.min(N - 1, i + 2)]; P.push(b.map((_, k) => { const v = (9 * (b[k] + c[k]) - a[k] - d[k]) / 16; return k > 2 ? Math.max(v, .004) : v; })); } }
+      if (liso && i < N - 1) { const a = P0[Math.max(0, i - 1)], b = P0[i], c = P0[i + 1], d = P0[Math.min(N - 1, i + 2)]; for (let h = 1; h < m; h++) { const t = h / m, t2 = t * t, t3 = t2 * t;
+        P.push(b.map((_, k) => { let v = .5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t2 + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t3); if (k > 2) v = Math.min(Math.max(v, Math.min(b[k], c[k]) * .97, .004), Math.max(b[k], c[k]) * 1.06); return v; })); } } }
     const C = P.map(V), eixo = (i) => { const t = C[Math.min(i + 1, C.length - 1)].clone().sub(C[Math.max(i - 1, 0)]).normalize(), r = lado.clone().addScaledVector(t, -lado.dot(t)).normalize(); return [t, r, t.clone().cross(r)]; };
     const anel = (c, r, u, rx, ry) => Array.from({ length: n }, (_, k) => { const g = (k + (o.giro ?? .5)) / n * Math.PI * 2; return c.clone().addScaledVector(r, Math.cos(g) * rx).addScaledVector(u, Math.sin(g) * ry); });
     const R = P.map((p, i) => { const [, r, u] = eixo(i); return anel(C[i], r, u, p[3], p[4]); });
-    const q = (i, k) => typeof cor === 'function' ? cor(Math.floor(i / m), Math.sin((k + .5 + (o.giro ?? .5)) / n * Math.PI * 2), Math.floor(k / m)) : cor;
+    const ultimo = R.length - 1; let ini = [R[0], C[0]], fim = [R[ultimo], C[ultimo]]; const bocas = []; // pontas em cúpula, não em corte reto
+    if (liso && !o.reto) [[0, -1], [ultimo, 1]].forEach(([i, dir]) => { const p = P[i], al = Math.min(p[3], p[4]) * .5; if (al < .02) return; const [t, r, u] = eixo(i); let A = R[i]; for (const g of [.4, .8, 1.2]) { const B = anel(C[i].clone().addScaledVector(t, dir * Math.sin(g) * al), r, u, p[3] * Math.cos(g), p[4] * Math.cos(g)); bocas.push([A, B, dir, i]); A = B; } const f = [A, C[i].clone().addScaledVector(t, dir * al)]; dir < 0 ? ini = f : fim = f; });
+    const q = (i, k) => typeof cor === 'function' ? cor(Math.floor(i / m), Math.sin((k + .5 + (o.giro ?? .5)) / n * Math.PI * 2), Math.floor(k * base / n)) : cor;
     const casca = (A, B, c, oo) => { for (let k = 0; k < n; k++) { const l = (k + 1) % n; this.quad(A[k], A[l], B[l], B[k], c(k), oo); } };
     for (let i = 0; i < R.length - 1; i++) casca(R[i], R[i + 1], (k) => q(i, k), { ...o, chapa: liso });
-    for (let k = 0; k < n; k++) { const l = (k + 1) % n, e = R.length - 1; this.tri(C[0], R[0][l], R[0][k], q(0, k), o); this.tri(C[e], R[e][k], R[e][l], q(e - 1, k), o); }
+    bocas.forEach(([A, B, dir, i]) => dir > 0 ? casca(A, B, (k) => q(i - 1, k), o) : casca(B, A, (k) => q(0, k), o));
+    for (let k = 0; k < n; k++) { const l = (k + 1) % n; this.tri(ini[1], ini[0][l], ini[0][k], q(0, k), o); this.tri(fim[1], fim[0][k], fim[0][l], q(ultimo - 1, k), o); }
     (o.juntas || []).forEach((j) => { const i = j * m, [t, r, u] = eixo(i), p = P[i], f = o.folga ?? .035, L = o.larg ?? .05;
       const a = (d, k) => anel(C[i].clone().addScaledVector(t, d), r, u, p[3] + k, p[4] + k), T = [a(-L, -.03), a(-L * .8, f), a(-L * .28, f), a(L * .28, f), a(L * .8, f), a(L, -.03)];
       for (let k = 0; k < 5; k++) casca(T[k], T[k + 1], () => (k === 2 ? o.neon : ESCURO), k === 2 ? { luz: 1, var: 0 } : { var: 0 }); });
@@ -61,33 +66,36 @@ export class Bicho {
     const m = o.meio || [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], h = o.chato || 1;
     return this.tubo([[...a, r, r * h], [...m, r * .68, r * .68 * h], [...b, .004, .004]], cor, { lados: 5, solto: 0, ...o });
   }
-  // Bloco com cantos cortados; topo = escala da face de cima
+  // Bloco de cantos bem redondos; topo = escala da parte de cima; corte = raio
   bloco(pos, tam, cor, o = {}) {
-    const [w, h, d] = tam.map((v) => v / 2), c = o.corte ?? Math.min(w, h, d) * .28, [tx, tz] = o.topo || [1, 1];
-    const anel = (y, k, e) => { const x = w * e[0] - k, z = d * e[1] - k; return [[x, z - c], [x - c, z], [-x + c, z], [-x, z - c], [-x, -z + c], [-x + c, -z], [x - c, -z], [x, -z + c]].map(([a, b]) => new THREE.Vector3(a, y, b)); };
-    return this.em(pos, o.rot, 1, () => {
-      const R = [anel(-h, c, [1, 1]), anel(-h + c, 0, [1, 1]), anel(h - c, 0, [tx, tz]), anel(h, c, [tx, tz])];
-      for (let i = 0; i < 3; i++) for (let k = 0; k < 8; k++) { const l = (k + 1) % 8; this.quad(R[i][l], R[i][k], R[i + 1][k], R[i + 1][l], cor, o); }
-      for (let k = 1; k < 7; k++) { this.tri(R[3][0], R[3][k + 1], R[3][k], cor, { ...o, var: 0 }); this.tri(R[0][0], R[0][k], R[0][k + 1], cor, { ...o, var: 0 }); }
-    });
+    const [w, h, d] = tam.map((v) => v / 2), c = Math.min(w, h, d) * (o.raio ?? .85), [tx, tz] = o.topo || [1, 1], D = [w, h, d];
+    const passo = [-1, -.8, -.45, .45, .8, 1], P = (e, u, v, sg) => { const q = [0, 0, 0]; q[e] = sg; q[(e + 1) % 3] = u; q[(e + 2) % 3] = v;
+      const x = q.map((k, i) => k * D[i]), n = x.map((k, i) => Math.max(-D[i] + c, Math.min(D[i] - c, k))), f = new THREE.Vector3(...x.map((k, i) => (k - n[i]) || 0)).normalize().multiplyScalar(c).add(new THREE.Vector3(...n));
+      const t = (f.y / h + 1) / 2; f.x *= 1 + (tx - 1) * t; f.z *= 1 + (tz - 1) * t; return f; };
+    return this.em(pos, o.rot, 1, () => { for (let e = 0; e < 3; e++) for (const sg of [1, -1]) for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) {
+      const a = [P(e, passo[i], passo[j], sg), P(e, passo[i + 1], passo[j], sg), P(e, passo[i + 1], passo[j + 1], sg), P(e, passo[i], passo[j + 1], sg)]; if (sg < 0) a.reverse(); this.quad(...a, cor, o); } });
   }
   // Placa: contorno 2D [x,y] com espessura e fio chanfrado (lâmina, pena, escudo)
   placa(pts, esp, cor, o = {}) {
     if (THREE.ShapeUtils.area(pts.map((p) => new THREE.Vector2(...p))) < 0) pts = [...pts].reverse();
+    { // arredonda o contorno, mas ponta aguda (lâmina, garra) continua afiada
+      const N = pts.length; pts = pts.flatMap((p, i) => { const a = pts[(i + N - 1) % N], b = pts[(i + 1) % N], u = [a[0] - p[0], a[1] - p[1]], v = [b[0] - p[0], b[1] - p[1]], U = Math.hypot(...u), W = Math.hypot(...v);
+        if ((u[0] * v[0] + u[1] * v[1]) / (U * W) > .2) return [p];
+        const c = o.canto ?? .38, A = [p[0] + u[0] * c, p[1] + u[1] * c], B = [p[0] + v[0] * c, p[1] + v[1] * c]; return [0, .25, .5, .75, 1].map((t) => [0, 1].map((k) => A[k] * (1 - t) ** 2 + p[k] * 2 * t * (1 - t) + B[k] * t * t)); }); }
     const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length, cy = pts.reduce((s, p) => s + p[1], 0) / pts.length, f = o.fio ?? .72;
     return this.em(o.pos || [0, 0, 0], o.rot, o.esc || 1, () => {
-      const F = (z, k) => pts.map(([x, y]) => new THREE.Vector3(cx + (x - cx) * k, cy + (y - cy) * k, z)), M = F(0, 1), A = F(esp / 2, f), B = F(-esp / 2, f), n = pts.length;
-      for (let i = 0; i < n; i++) { const l = (i + 1) % n; this.quad(M[i], M[l], A[l], A[i], o.borda ?? cor, o); this.quad(M[l], M[i], B[i], B[l], o.borda ?? cor, o); }
+      const F = (z, k) => pts.map(([x, y]) => new THREE.Vector3(cx + (x - cx) * k, cy + (y - cy) * k, z)), n = pts.length, e2 = esp / 2, L = [[0, 1], [.38, 1 - (1 - f) * .12], [.72, 1 - (1 - f) * .42], [1, f]], fr = L.map(([z, k]) => F(z * e2, k)), tr = L.map(([z, k]) => F(-z * e2, k)), A = fr[3], B = tr[3];
+      for (let q = 0; q < 3; q++) for (let i = 0; i < n; i++) { const l = (i + 1) % n; this.quad(fr[q][i], fr[q][l], fr[q + 1][l], fr[q + 1][i], o.borda ?? cor, o); this.quad(tr[q][l], tr[q][i], tr[q + 1][i], tr[q + 1][l], o.borda ?? cor, o); }
       THREE.ShapeUtils.triangulateShape(pts.map((p) => new THREE.Vector2(...p)), []).forEach(([a, b, c]) => { this.tri(A[a], A[b], A[c], cor, o); this.tri(B[a], B[c], B[b], cor, o); });
     });
   }
   pedra(pos, r, cor, o = {}) {
-    const g = new THREE.IcosahedronGeometry(1, o.det ?? 0), a = g.attributes.position, m = {}, P = [];
-    for (let i = 0; i < a.count; i++) { const k = [a.getX(i), a.getY(i), a.getZ(i)].map((v) => v.toFixed(3)).join(); m[k] ??= 1 + (this.rnd() - .5) * (o.solto ?? .2); P.push(new THREE.Vector3().fromBufferAttribute(a, i).multiplyScalar(m[k])); }
+    const g = new THREE.IcosahedronGeometry(1, Math.max(2, o.det ?? 2)), a = g.attributes.position, m = {}, P = [];
+    for (let i = 0; i < a.count; i++) { const k = [a.getX(i), a.getY(i), a.getZ(i)].map((v) => v.toFixed(3)).join(); m[k] ??= 1 + (this.rnd() - .5) * (o.solto ?? 0); P.push(new THREE.Vector3().fromBufferAttribute(a, i).multiplyScalar(m[k])); }
     return this.em(pos, o.rot, Array.isArray(r) ? r : [r, r, r], () => { for (let i = 0; i < P.length; i += 3) this.tri(P[i], P[i + 1], P[i + 2], typeof cor === 'function' ? cor(P[i]) : cor, o); });
   }
   aro(pos, R, r, cor, o = {}) { // argola facetada deitada (eixo y)
-    const n = o.lados || 10, k = o.gomos || 5; const P = (i, j) => { const a = i / n * 6.28319, b = j / k * 6.28319; return new THREE.Vector3(Math.cos(a) * (R + Math.cos(b) * r), Math.sin(b) * r * (o.alto || 1), Math.sin(a) * (R + Math.cos(b) * r)); };
+    const n = Math.max(24, (o.lados || 10) * 2), k = Math.max(8, o.gomos || 5); const P = (i, j) => { const a = i / n * 6.28319, b = j / k * 6.28319; return new THREE.Vector3(Math.cos(a) * (R + Math.cos(b) * r), Math.sin(b) * r * (o.alto || 1), Math.sin(a) * (R + Math.cos(b) * r)); };
     return this.em(pos, o.rot, o.esc || 1, () => { for (let i = 0; i < n; i++) for (let j = 0; j < k; j++) this.quad(P(i, j), P(i, j + 1), P(i + 1, j + 1), P(i + 1, j), typeof cor === 'function' ? cor(i) : cor, o); });
   }
   pronto() {
@@ -106,7 +114,7 @@ export class Bicho {
 }
 
 // Alisa só onde a dobra é suave; quina forte continua quina
-function normais(g, quina = .89) {
+function normais(g, quina = .55) {
   const p = g.attributes.position, n = p.count, F = [], mapa = new Map(), N = new Float32Array(n * 3), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), ch = (i) => `${Math.round(p.getX(i) * 2e3)},${Math.round(p.getY(i) * 2e3)},${Math.round(p.getZ(i) * 2e3)}`, K = [];
   for (let i = 0; i < n; i += 3) { a.fromBufferAttribute(p, i); b.fromBufferAttribute(p, i + 1).sub(a); c.fromBufferAttribute(p, i + 2).sub(a); const w = b.clone().cross(c), u = w.clone().normalize(); F.push([w, u]); for (let k = 0; k < 3; k++) { const h = K[i + k] = ch(i + k); mapa.has(h) ? mapa.get(h).push(i / 3) : mapa.set(h, [i / 3]); } }
   for (let i = 0; i < n; i++) { const u = F[(i / 3) | 0][1]; a.set(0, 0, 0); mapa.get(K[i]).forEach((f) => { if (F[f][1].dot(u) > quina) a.add(F[f][0]); }); if (a.lengthSq() < 1e-16) a.copy(u); a.normalize().toArray(N, i * 3); }
@@ -129,7 +137,7 @@ float gasto;`).replace('#include <color_fragment>', `#include <color_fragment>
   c=mix(c,vec3(.62,.56,.44),smoothstep(.45,.75,a)*up*.3);                    // desbotado de sol
   c=mix(c,c*vec3(.42,.38,.35),smoothstep(.6,.28,b)*(1.-up*.6)*.6);         // encardido
   gasto=smoothstep(.655,.70,d)*step(.42,a); c=mix(c,mix(c*.55,vec3(.36,.29,.2),.55),gasto*.7);           // tinta que saiu, bronze por baixo
-  if(vC>.5){ float z=vO.z/.62+.2,fz=floor(z),y=(vO.y+mod(fz,2.)*.27)/.56; vec2 e=abs(fract(vec2(z,y))-.5); float w=max(fwidth(z),fwidth(y));
+  if(vC>.5){ float z=(vO.z+.16*sin(vO.y*2.1+vO.x*1.3))/.8+.2,fz=floor(z),y=(vO.y+mod(fz,2.)*.4+.14*sin(vO.z*2.3))/.85; vec2 e=abs(fract(vec2(z,y))-.5); float w=max(fwidth(z),fwidth(y));
     float s=1.-smoothstep(.0,.014+w,.5-e.x); s=max(s,(1.-smoothstep(.0,.014+w,.5-e.y))*step(abs(vNo.y),.75));
     c*=mix(.9,1.08,h3(vec3(fz,floor(y),step(0.,vO.x)))); c=mix(c,c*.35,s*.8); }  // emendas das chapas
   c=mix(vec3(dot(c,vec3(.3,.55,.15))),c,.86);
