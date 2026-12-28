@@ -1,5 +1,5 @@
 // Página de evolução: as 3 formas lado a lado no mesmo cenário, em pixel de 16 a 20 cores.
-import * as THREE from 'three'; import { LINHA } from './linhas.js'; import { VIVO } from './vivos.js'; import './mistura.js'; import { grp } from './turma.js'; import { peca, cx, cil, semente, rnd, cabo } from './robo.js';
+import * as THREE from 'three'; import { LINHA } from './linhas.js'; import { VIVO } from './vivos.js'; import './mistura.js'; import './inventados.js'; import { grp } from './turma.js'; import { peca, cx, cil, semente, rnd, cabo } from './robo.js';
 import { env, buffers, final, pinta, sol, contra, grad } from './estilos.js';
 const lado = Math.PI / 2, ico = r => new THREE.IcosahedronGeometry(r, 0), cone = (r, h, n = 3) => new THREE.ConeGeometry(r, h, n), dod = r => new THREE.DodecahedronGeometry(r, 0);
 const touceira = (s, n, h, tipos, z0 = 7, z1 = 22) => { for (let i = 0; i < n; i++) { const x = (rnd() - .5) * 44, z = z0 - rnd() * z1; for (let j = 0; j < 3; j++) peca(s, cone(.13, h * (.5 + rnd())), tipos[rnd() < .6 ? 0 : 1], [x + rnd() * .5, h * .3, z], [(rnd() - .5) * .7, 0, (rnd() - .5) * .7]); } };

@@ -1,0 +1,17 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>RPG: criaturas inventadas</title>
+<link rel="stylesheet" href="node_modules/@fontsource/saira-condensed/700.css"><link rel="stylesheet" href="node_modules/@fontsource/saira/400.css">
+<style>@page{size:297mm 210mm;margin:0}*{box-sizing:border-box;margin:0}body{font-family:Saira;-webkit-print-color-adjust:exact}
+section{position:relative;width:297mm;height:210mm;overflow:hidden;break-after:page}section:last-child{break-after:auto}img{display:block;width:100%;height:171mm;object-fit:cover;image-rendering:pixelated}
+.t{height:39mm;padding:5mm 8mm 0;display:grid;grid-template-columns:70mm 74mm 74mm 1fr;gap:5mm}.t div{display:grid;grid-template-columns:auto 1fr;gap:3.5mm;align-content:start}
+b,h2{font-family:'Saira Condensed';font-weight:700}b{font-size:44pt;line-height:.9}h2{font-size:21pt;line-height:1.05}p{font-size:12.5pt;line-height:1.35;margin-top:1mm}aside{border-left:.5mm solid;padding-left:5mm}</style>
+<body><script>
+const E = [
+  ['talha', '#5a2a2c', '#ffe2a0', 'Terra', 'Rocha viva', ['Lasca', 'Soltou da serra e saiu andando em três pernas.'], ['Talhado', 'Perdeu um braço e ganhou outro de máquina.'], ['Chapada', 'Uma serra inteira com punhos de pedra.']],
+  ['gume', '#1c2c58', '#e4f2fa', 'Gelo', 'Lâmina e silêncio', ['Fio', 'Magro e rápido. Corta e some.'], ['Gume', 'Manto de gelo e duas lâminas longas.'], ['Invernal', 'Quatro pernas de lança. Ninguém chega perto.']],
+  ['lodo', '#241a35', '#f4e27a', 'Veneno', 'Massa do brejo', ['Borra', 'Pequeno, torto e mal-humorado.'], ['Lodo', 'Engole o golpe e devolve veneno.'], ['Atoleiro', 'Tanques cheios nas costas e um braço de garra.']],
+  ['sonda', '#071a30', '#ffe9b0', 'Água', 'Vem do fundo', ['Mergulho', 'Ninguém sabe o que há dentro do elmo.'], ['Sonda', 'Empurra a água com as mãos de lâmina.'], ['Fossa', 'Quatro braços e a pressão do mar inteiro.']],
+  ['nucleo', '#221736', '#ffe08a', 'Cristal', 'Pedra em volta do centro', ['Miolo', 'Gira sobre uma broca e atira pedras.'], ['Garimpo', 'Um punho de rocha e outro de broca.'], ['Jazida', 'Quatro braços e uma armadura de rocha.']],
+  ['facho', '#10163a', '#f8e8b0', 'Luz', 'Chama que anda', ['Brasa', 'Uma chama brava dentro da lanterna.'], ['Lampião', 'Anda no escuro e escolhe quem enxerga.'], ['Facho', 'Mais dois braços, cada um com sua luz.']],
+  ['cerne', '#16302f', '#f0efb0', 'Mata', 'Madeira viva', ['Broto', 'Tronco oco que acordou com fome.'], ['Cerne', 'Ganhou uma serra no lugar do braço.'], ['Mata Velha', 'Anda sobre as raízes e derruba tudo.']]];
+document.body.innerHTML = E.map(([n, f, c, tipo, modo, ...e]) => `<section style="background:${f};color:${c}"><img src="img/vivo-m-${n}.png"><div class="t">${e.map(([a, b], i) => `<div><b>${i + 1}</b><span><h2>${a}</h2><p>${b}</p></span></div>`).join('')}<aside><h2>${tipo}</h2><p>${modo}</p></aside></div></section>`).join('');
+</script></body></html>

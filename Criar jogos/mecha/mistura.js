@@ -93,3 +93,5 @@ Object.assign(VIVO, {
   'm-geodo': f(geodo, { lugar: 'broca', giro: -.75, vagas: [[-12, 4, 4], [-6, 7, 6.6], [6.2, 15.6, 14]], metal: { arm: '#c8ccd0', arm2: '#d86a2a', osso: '#2a2834', aco: '#aeb4bc', aco2: '#f0b848', luz: '#ff5a3a' } }),
   'm-mariposa': f(mariposa, { lugar: 'faro', giro: -.35, voo: [0, 0, .8], vagas: [[-11.6, 5, 5], [-5, 6.4, 8.8], [6.8, 14.4, 13.4]], metal: { arm: '#c8a050', arm2: '#e8e0c8', osso: '#262440', aco: '#b8c0d0', aco2: '#e8c060', luz: '#7dffd8' } }),
   'm-aranha': f(aranha, { lugar: 'vigia', giro: -.4, vagas: [[-11.6, 5.4, 5], [-4.4, 8.4, 9], [7.0, 14, 12]], metal: { arm: '#e0903a', arm2: '#c8cdb8', osso: '#2b3436', aco: '#e0e4d8', aco2: '#e0b050', luz: '#ff5a3a' } }) });
+
+export { pata, faixa, quadro, casca, farol, cano, curva };
