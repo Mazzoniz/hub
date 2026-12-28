@@ -7,7 +7,8 @@ RPG de colecionar monstros com as funções do Teeny Titans e um pouco do Curio 
 Os monstros se chamam **Zits** e as moedas **Zit Cents** (28/12). No código, `monstro` e `moeda` continuam iguais, porque o progresso guardado usa esses nomes.
 
 ## Arquivos
-- `zitcents.js`: quatro modelos da moeda; `ESCOLHIDA` diz qual aparece. O ícone é `img/zitcent.webp`
+- `zitcents.js`: modelos da moeda. Ele escolheu a Lua crescente (`ESCOLHIDA`); na rua vai uma versão mais simples. O ícone `img/zitcent.webp` sai de `ferramentas/icone-moeda.js`
+- `moeda.html`: página só com a moeda, para girar e jogar para o alto
 - `dados.js`: monstros, golpes, fraquezas, preços, copas e missões. É aqui que se balanceia.
 - `conta.js`: o que fica guardado no aparelho (moedas, equipes, itens, troféus)
 - `luta.js`: a luta em 3D, com tela cortada, energia, câmera que segue o golpe e pausa

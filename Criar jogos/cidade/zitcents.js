@@ -11,12 +11,19 @@ const anel = (r, d, n = 40, a0 = 0) => forma(roda(r, n, a0), [roda(r - d, n, a0)
 const Z = (k, x = 0, y = 0) => [[-.8, .92], [.86, .92], [.86, .5], [-.12, -.46], [.8, -.46], [.66, -.92], [-.88, -.92], [-.88, -.5], [.1, .46], [-.66, .46]].map(([a, b]) => [a * k + x, b * k + y]);
 const face = (fn) => { for (const s of [1, -1]) fn(s); }, vira = s => ({ r: [0, s > 0 ? 0 : PI, 0] });
 export const IDEIAS = {
-  lua: ['Lua crescente', () => {
-    const R = 1, b = .7, bx = .62, by = .5, a0 = Math.atan2(by, bx);
-    const lua = (r, c) => { const D = Math.hypot(bx, by), k = Math.acos((r * r + D * D - c * c) / (2 * r * D)), q = Math.acos((c * c + D * D - r * r) / (2 * c * D)), P = []; for (let i = 0; i <= 34; i++) { const a = a0 + k + (2 * PI - 2 * k) * i / 34; P.push([Math.cos(a) * r, Math.sin(a) * r]); } for (let i = 1; i < 12; i++) { const a = a0 + PI + q - 2 * q * i / 12; P.push([bx + Math.cos(a) * c, by + Math.sin(a) * c]); } return P; };
-    p(chapa(forma(roda(.95, 40)), .2, .03), '#2b3f8e'); p(chapa(forma(lua(R, b)), .3, .05), '#ffbe2e'); p(chapa(forma(lua(.88, b + .12)), .33, .01), '#d9821c');
-    face(s => p(chapa(forma(Z(.32, -.3 * s, -.3)), .1, .02), '#fff0a8', 0, 0, s * .17, { ...vira(s), luz: .35 }));
-    p(chapa(forma(roda(.24, 8, PI / 8 * 0, i => i % 2 ? .38 : 1)), .3, .02), '#dff4ff', .4, .34, 0, { luz: .8 });
+  lua: ['Lua crescente', fino => {
+    const n = fino ? 72 : 30, b = .7, bx = .62, by = .5, a0 = Math.atan2(by, bx), D = Math.hypot(bx, by);
+    // contorno da lua: volta de fora e a curva de dentro
+    const lua = (r, c) => { const k = Math.acos((r * r + D * D - c * c) / (2 * r * D)), q = Math.acos((c * c + D * D - r * r) / (2 * c * D)), P = [], m = fino ? 26 : 12; for (let i = 0; i <= n; i++) { const a = a0 + k + (2 * PI - 2 * k) * i / n; P.push([Math.cos(a) * r, Math.sin(a) * r]); } for (let i = 1; i < m; i++) { const a = a0 + PI + q - 2 * q * i / m; P.push([bx + Math.cos(a) * c, by + Math.sin(a) * c]); } return P; };
+    const estrela = r => forma(roda(r, 8, 0, i => i % 2 ? .36 : 1));
+    p(chapa(forma(roda(.96, n)), .2, .03), '#26387f'); p(chapa(anel(.985, .07, n), .26, .02), '#5a78d8'); // a noite e o aro dela
+    p(chapa(forma(lua(1, b)), .32, .05), '#ffc233'); p(chapa(forma(lua(.89, b + .11)), .35, .01), '#e08a1c');
+    face(s => { const o = vira(s), z = s * .175, cr = (x, y, r) => { p(chapa(anel(r, r * .34, fino ? 20 : 10), .05, .01), '#ffc233', x * s, y, z, o); p(chapa(forma(roda(r * .7, fino ? 20 : 10)), .03, 0), '#b8640f', x * s, y, z, o); };
+      p(chapa(forma(Z(.36, 0, 0)), .14, .025), '#fff3bd', -.27, -.26, z, { ...o, luz: .4 });
+      p(chapa(estrela(.3), .12, .02), '#eefaff', .42, .36, s * .1, { ...o, luz: .9 });
+      if (!fino) return; for (const [x, y, r] of [[-.62, .42, .095], [-.42, .68, .055], [.3, -.68, .075], [.58, -.5, .045]]) cr(x * s, y, r);
+      for (const [x, y, r] of [[.72, .1, .06], [.16, .66, .075], [.66, .6, .05]]) p(chapa(estrela(r), .05, 0), '#bcd4ff', x, y, s * .1, { ...o, luz: .8 }); });
+    if (fino) for (let i = 0; i < 48; i++) { const a = i / 48 * PI * 2, x = Math.cos(a), y = Math.sin(a), ouro = Math.hypot(x - bx, y - by) > b + .04; p(chapa(forma([[-.012, -.02], [.012, -.02], [.012, .02], [-.012, .02]]), .2, 0), ouro ? '#b8640f' : '#26387f', x * (ouro ? 1 : .985), y * (ouro ? 1 : .985), 0, { r: [0, 0, a] }); }
   }],
   roda: ['Engrenagem', () => {
     const D = []; for (let i = 0; i < 10; i++) for (const [o, r] of [[-.2, .84], [-.13, 1.04], [.13, 1.04], [.2, .84]]) { const a = (i + o) / 10 * PI * 2; D.push([Math.cos(a) * r, Math.sin(a) * r]); }
@@ -35,5 +42,5 @@ export const IDEIAS = {
     p(chapa(forma(Z(.86).map(([x, y]) => [x * .92 + y * .16, y * 1.12])), .46, .05), '#ffc62e', 0, 0, 0, { luz: .2 });
   }]
 };
-export const ESCOLHIDA = 'vazada'; // a que aparece no jogo; se trocar, refaça img/zitcent.webp
-export const moeda = (q = ESCOLHIDA, a = 'zc') => { alvo = a; IDEIAS[q][1](); };
+export const ESCOLHIDA = 'lua'; // a que aparece no jogo; se trocar, refaça img/zitcent.webp
+export const moeda = (q = ESCOLHIDA, a = 'zc', fino = true) => { alvo = a; IDEIAS[q][1](fino); };
