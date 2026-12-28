@@ -11,7 +11,7 @@ RPG de colecionar monstros com as funções do Teeny Titans e um pouco do Curio 
 - `palco.js`: tudo que é 3D fora da rua: salas das lojas, pedestal, maleta e as 6 arenas
 - `modelos.js` e `m3d/`: os 45 monstros em 3D, feitos por `../mecha/exporta3d.mjs`
 - `jogo.js`: slime, câmera, clique, lupa, bairros fechados, dia e noite
-- `apk/`: o aplicativo de Android em Rust. `apk/monta.sh saida.apk` monta, testa e assina; o que instalar está no começo do arquivo
+- `apk/`: o aplicativo de Android em Rust. O pronto para baixar é `CidadeDaLua.apk`; troque a cada versão. `apk/monta.sh saida.apk` monta, testa e assina; o que instalar está no começo do arquivo
 - `bairros.js`: onde fica cada coisa; `pecas.js`: casas, postes, árvores; `motor.js`: o desenho
 - `img/`: `rec-` são os retratos dos 45 monstros aprovados; `cen-` são fundos da luta antiga, sem uso
 
