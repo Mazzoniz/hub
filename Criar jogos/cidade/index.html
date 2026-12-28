@@ -1,17 +1,20 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Cidade da Lua</title>
-<meta name="claude:search" content="RPG de colecionar monstros no navegador. A pessoa anda por uma cidade com cinco bairros, luta em tempo real com equipes de três, usa fraquezas, compra em lojas, ganha copas que abrem bairros, cumpre missões e copia ou evolui monstros no laboratório. Visual de desenho com contorno de tinta.">
-<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;700&display=swap"><link rel="stylesheet" href="jogo.css">
+<meta name="claude:search" content="RPG de colecionar monstros em 3D no navegador. A pessoa corre por uma cidade com cinco bairros, entra em lojas decoradas, conversa com adversários, escolhe três monstros numa maleta e luta em tempo real com a tela dividida, a energia enchendo e os golpes na barra. Tem copas, missões, laboratório e álbum de 45.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="jogo.css">
 <script type="importmap">{"imports":{"three":"./three.module.js"}}</script></head><body>
-<canvas id="tela" aria-label="Mapa da cidade"></canvas><div id="marcas"></div>
+<canvas id="tela" aria-label="Cidade da Lua"></canvas><div id="marcas"></div><div id="pinos"></div>
 <div id="moedas"><i></i><b>0</b></div><div id="faixa"><b></b></div>
-<button id="mini" aria-label="Abrir o mapa grande"><canvas width="184" height="140"></canvas></button>
-<nav id="menu"><button id="b-monstros">Monstros<b id="n-monstros"></b></button><button id="b-missoes">Missões<b id="n-missoes"></b></button><button id="b-ajuda" aria-label="Como jogar">?</button></nav>
-<div id="acao" hidden><p></p><button></button></div><p id="ajuda"></p><p id="fala" role="status"></p>
-<section id="mapao" hidden><h1>Cidade da Lua</h1><div><canvas width="1472" height="1120"></canvas></div><button id="fecha">Voltar para a rua</button></section>
+<button id="lupa" aria-label="Ver a cidade do alto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><circle cx="10" cy="10" r="6.500"/><path d="M15 15l6 6"/></svg></button>
+<button id="faixa-missao" hidden></button>
+<nav id="menu"><button id="b-ajuda" aria-label="Como jogar">?</button><button id="b-monstros" aria-label="Meus monstros"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 3h8v3h5v14H3V6h5zm2 2v1h4V5zM5 11h5v2h4v-2h5V8H5z"/></svg><b id="n-monstros"></b></button><button id="b-missoes" aria-label="Missões"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l3 7 8 .6-6 5 2 7.900-7-4.200-7 4.200 2-7.900-6-5L9 8z"/></svg><b id="n-missoes"></b></button></nav>
+<p id="ajuda"></p><p id="fala" role="status"></p><p id="dica-lupa">Toque num lugar para ir até lá. Arraste para ver o resto.</p>
+<section id="palco" hidden><div id="pl-toque"></div><div id="pl-corpo"></div></section>
 <section id="painel" hidden><header><button id="pa-volta" hidden>Voltar</button><h1 id="pa-nome"></h1><span class="din" id="pa-moedas"></span><button id="pa-fecha">Sair</button></header><div id="pa-corpo"></div></section>
-<section id="luta" hidden><p id="lu-titulo"></p><div class="mon" id="lu-eu"><i></i><img alt=""></div><div class="mon" id="lu-ele"><i></i><img alt=""></div>
-<div class="placa" id="lu-p-eu"></div><div class="placa" id="lu-p-ele"></div><div id="lu-t-ele" class="fila"></div><div id="lu-ar"></div><div id="lu-corte"></div>
-<footer><div id="lu-t-eu" class="fila"></div><div id="lu-comando"><p id="lu-forte"></p><div id="lu-golpes"></div><div class="lu-barra"><i id="lu-cheio"></i></div><div class="lu-barra dele"><i id="lu-dele"></i></div></div></footer><button id="lu-grito"></button></section>
-<p id="aviso" role="status"></p>
-<div id="carga"><b>Cidade da Lua</b><span>Acendendo os postes...</span></div>
+<section id="luta" hidden><p id="lu-titulo"></p>
+<button id="lu-para" aria-label="Pausar a luta">II</button>
+<div class="hud" id="hud-ele"><div class="nm"></div><div class="vida"></div><div class="cara"></div><div class="energia"><div class="trilho"><i class="cheio"></i></div><div class="golpes"></div></div><div class="fila"></div></div>
+<div class="hud" id="hud-eu"><div class="fila"></div><div class="cara"></div><div class="nm"></div><div class="vida"></div><div class="energia"><div class="trilho"><i class="cheio"></i></div><small>Energia</small><div class="golpes"></div></div></div>
+<div id="lu-ar"></div><div id="lu-grito"></div><div id="lu-licao" hidden><p></p></div><div id="lu-pausa" hidden></div></section>
+<div id="cortina" hidden><b>Cidade da Lua</b></div><p id="aviso" role="status"></p>
+<div id="carga"><b>Cidade da Lua</b><span>Abrindo a cidade...</span></div>
 <script type="module" src="jogo.js"></script></body></html>

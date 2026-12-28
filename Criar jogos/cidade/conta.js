@@ -1,8 +1,9 @@
 // O que fica guardado: moedas, monstros, equipes, itens, troféus, missões e laboratório.
 import { FAM, KEYS, MAX, novo, xpDe, vidaDe, MISSOES, POR_BAIRRO, NIVEL, preco } from './dados.js';
 const CHAVE = 'cidade-da-lua-2', zero = () => ({ moedas: 60, monstros: [], equipes: [[], [], []], eq: 0, amostras: {}, soro: 0, chips: {}, trofeus: 0, visto: {}, tem: {}, conta: {}, feitas: [], lab: [], lojas: {}, dia: 1, relogio: 0, rivais: {}, comecou: false });
-export let S = zero(); try { S = { ...S, ...JSON.parse(localStorage.getItem(CHAVE) || '{}') }; } catch { }
-export const guarda = () => { try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch { } }, recomeca = () => { S = zero(); guarda(); };
+// no aplicativo de Android quem guarda é a parte em Rust; no navegador, o próprio navegador
+const N = window.Nativo; export let S = zero(); try { S = { ...S, ...JSON.parse((N ? N.le() : localStorage.getItem(CHAVE)) || '{}') }; } catch { }
+export const guarda = () => { const s = JSON.stringify(S); try { N ? N.guarda(s) : localStorage.setItem(CHAVE, s); } catch { } }, recomeca = () => { S = zero(); guarda(); };
 const ouvintes = []; export const aoMudar = f => ouvintes.push(f), mudou = () => { guarda(); ouvintes.forEach(f => f()); };
 export const sorte = l => l[Math.floor(Math.random() * l.length)], acha = id => S.monstros.find(m => m.id === id), equipe = () => S.equipes[S.eq].map(acha).filter(Boolean), aberto = n => n <= S.trofeus + 1;
 export const dinheiro = n => { S.moedas = Math.max(0, S.moedas + n); mudou(); };
@@ -16,4 +17,4 @@ export function daXp(lutou, quanto) { const subiu = []; for (const m of S.monstr
 // lojas mudam o que vendem a cada dia do jogo
 export function vitrine(n) { const c = S.lojas[n]; if (c && c.dia === S.dia) return c.itens; const pool = POR_BAIRRO[n], itens = []; for (const k of [...pool].sort(() => Math.random() - .5).slice(0, 3)) { const f = n > 2 && Math.random() < .25 ? 2 : 1; itens.push({ k, f, nv: Math.max(f > 1 ? 7 : 1, NIVEL[n] - 1), preco: Math.round(preco(k, f) * (1 + (n - 1) * .18) / 10) * 10, foi: 0 }); } S.lojas[n] = { dia: S.dia, itens }; guarda(); return itens; }
 // time do adversário: o dono e os companheiros do bairro
-export function timeRival(n, bairro, i) { const [k, f] = n.split('-'), v = S.rivais[n] || 0, base = NIVEL[bairro] + Math.min(4, v), q = bairro === 1 ? Math.min(3, 1 + (i > 1) + (v > 1)) : 2 + (i % 2) + (v > 0 && i % 2 === 0); const pool = POR_BAIRRO[bairro].filter(x => x !== k), t = []; for (let j = 0; j < q - 1; j++) { const p = pool[(i + j + v) % pool.length], nv = base + (j % 2); t.push([p, nv >= 14 ? 3 : nv >= 8 ? 2 : 1, nv]); } t.push([k, +f, Math.max(base + (bairro > 1 ? 1 : 0), 1)]); return t; }
+export function timeRival(n, bairro, i) { const [k, f] = n.split('-'), v = S.rivais[n] || 0, base = NIVEL[bairro] + Math.min(4, v), q = bairro === 1 ? Math.min(3, S.equipes[S.eq].length, 1 + (i > 1) + (v > 1)) : 2 + (i % 2) + (v > 0 && i % 2 === 0); const pool = POR_BAIRRO[bairro].filter(x => x !== k), t = []; for (let j = 0; j < q - 1; j++) { const p = pool[(i + j + v) % pool.length], nv = base + (j % 2); t.push([p, nv >= 14 ? 3 : nv >= 8 ? 2 : 1, nv]); } t.push([k, +f, Math.max(base + (bairro > 1 ? 1 : 0), 1)]); return t; }
