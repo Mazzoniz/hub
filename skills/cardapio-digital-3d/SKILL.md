@@ -5,6 +5,9 @@ description: Use para criar, adaptar para outra loja, publicar ou melhorar o car
 
 # Cardápio digital em 3D
 
+## Comando pronto (use primeiro, não refaça)
+`node ferramentas/loja.js nova pasta "Nome" --whatsapp 55...` cria a loja; `importa pasta produtos.csv` põe os produtos de uma planilha; `confere pasta` acha preço, cor, foto e ingrediente errados; `modelos` lista os 27 desenhos e o que dá para tirar ou pôr em cada um.
+
 O site pronto está no hub, em `Cardapio Digital/site`. Não refaça: copie a pasta e troque o `dados.js`.
 
 ## Adaptar para uma loja

@@ -5,6 +5,9 @@ description: "Use para criar, testar ou diagnosticar um programa que envia event
 
 # Envio de eventos para API REST
 
+## Comando pronto (use primeiro, não refaça)
+Copie `ferramentas/eventos.py` para o projeto: já tem fila no disco, retentativa, token fora do log e certificado. `diagnostico config.json` diz em que ponto parou; `receptor` é a API de mentira; `python teste_eventos.py` prova 200, 409, 401, 422, 429, 500, lento, queda e reinício. Só mude o formato do evento.
+
 Guia geral. A especificação e o contrato de cada projeto mandam. Não registre aqui endereços, tokens, formatos privados ou dados de clientes.
 
 ## Definir com a especificação

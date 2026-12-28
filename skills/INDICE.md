@@ -1,5 +1,6 @@
 # Índice de skills
 Abra só a que servir: `skills/<nome>/SKILL.md`.
+Todas, menos a do ATM10 (só anotações), têm comando pronto em `ferramentas/`: rode ele antes de fazer algo do zero.
 
 - controle-de-gastos: Programa de gastos
 - one-block-supremo: Mapa de Minecraft

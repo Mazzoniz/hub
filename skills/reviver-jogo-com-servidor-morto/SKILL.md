@@ -5,6 +5,9 @@ description: "Use quando um jogo online antigo não abre porque os servidores fo
 
 # Reviver jogo com servidor morto
 
+## Comando pronto (use primeiro, não refaça)
+`node ferramentas/reviver.js novo pasta "Nome"` cria o servidor pronto (login, prêmio, save com cópia, dados e regras que recarregam com F5). Jogue, e `falta pasta` lista o que o jogo pediu e ninguém respondeu. `chances pasta` testa os sorteios e escreve o `CHANCES.md`.
+
 Objetivo: manter o jogo original intacto e criar um servidor local que responde no lugar do oficial. Foi o caminho usado no Curio Quest.
 
 ## Regras no PC do usuário

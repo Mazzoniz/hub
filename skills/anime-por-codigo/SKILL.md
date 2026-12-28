@@ -3,6 +3,9 @@ name: anime-por-codigo
 description: Cria curtas animados originais em estilo anime (10 a 60 s) só com código, com música e efeitos sintetizados, e entrega em MP4. Use quando Mazoni pedir vídeo, animação, anime, cena de luta, super-herói, terror, mistério, abertura ou clipe visual com áudio feito pelo Claude, ou quiser alterar o "Corte da Noite".
 ---
 # Anime por código
+
+## Comando pronto (use primeiro, não refaça)
+`node ferramentas/anime.js lista` mostra os 10 modelos. `novo ultima-ficha meu-curta` copia um; `previa meu-curta` tira 12 quadros do curta inteiro numa folha; `video meu-curta` faz som, vídeo e confere duração e áudio. Funciona no Windows, no Mac e na nuvem.
 **Leia `direcao.md` antes de animar personagem** (peso, poses, tempo, rosto e o teste quadro a quadro).
 
 Modelos prontos em `Anime Curtas/`. Copie a pasta do mais parecido para `Anime Curtas/<nome>/` e altere; não comece do zero.

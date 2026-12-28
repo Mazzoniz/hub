@@ -5,6 +5,9 @@ description: Dados fixos e padrão para os trabalhos acadêmicos do curso de Mec
 
 # Trabalhos do curso de Mecatrônica
 
+## Comando pronto (use primeiro, não refaça)
+`python ferramentas/trabalho.py novo trabalho.md` cria o texto-modelo e `python ferramentas/trabalho.py word trabalho.md trabalho.docx` monta o Word com capa, folha de rosto, sumário, margens e numeração. A dupla e a professora vêm da tabela abaixo: se a instituição for informada, ponha uma linha `Instituição` nela. O sumário ganha as páginas quando o Word abre e pergunta se pode atualizar.
+
 O usuário estuda Mecatrônica e faz os trabalhos em dupla. Use estes dados para não precisar perguntar toda vez.
 
 ## Dados fixos

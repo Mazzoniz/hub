@@ -2,7 +2,7 @@
 import sys, os, json, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from multiprocessing import Pool
-ent, sai = sys.argv[1:3]; W, H = 1080, 1920; V = json.load(open(ent + '/vidas_0.json')); fo = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Bold.otf', 40)
+ent, sai = sys.argv[1:3]; W, H = 1080, 1920; V = json.load(open(ent + '/vidas_0.json')); fo = next((ImageFont.truetype(f, 40) for f in ('/usr/share/fonts/opentype/inter/Inter-Bold.otf', '/System/Library/Fonts/Supplemental/Arial Bold.ttf', 'C:/Windows/Fonts/arialbd.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf') if os.path.exists(f)), None) or ImageFont.load_default(40)
 def barra(d, x, y, w, f, a, b):
     h, k = 20, 9; q = lambda w: [(x + k, y), (x + w + k, y), (x + w, y + h), (x, y + h)]; d.polygon(q(w), fill=(0, 0, 0, 150), outline=(255, 255, 255, 70)); n = int(w * f)
     if n > 2: 

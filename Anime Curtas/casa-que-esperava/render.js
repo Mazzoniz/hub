@@ -3,7 +3,7 @@
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os');
 const { spawn, spawnSync } = require('child_process');
 const DIR = __dirname, FPS = 24, DUR = 41;
-const chrome = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(fs.existsSync);
+const chrome = [process.env.CHROME, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find(p => p && fs.existsSync(p));
 const arg = process.argv[2], png = !!arg;
 const times = png ? arg.split(',').map(Number) : Array.from({ length: FPS * DUR }, (_, i) => i / FPS);
 const prev = path.join(DIR, 'previa'), wav = path.join(DIR, 'audio.wav'), t0 = Date.now();
@@ -44,6 +44,6 @@ const srv = http.createServer((q, r) => {
     r.statusCode = 404; r.end();
   });
 }).listen(0, '127.0.0.1', () => {
-  cp = spawn(chrome, ['--headless=new', '--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--no-first-run', '--mute-audio', '--user-data-dir=' + prof, `http://127.0.0.1:${srv.address().port}/`], { stdio: 'ignore' });
+  cp = spawn(chrome, ['--headless=new', '--use-angle=' + ({ win32: 'd3d11', darwin: 'metal' }[process.platform] || 'swiftshader'), '--enable-unsafe-swiftshader', ...(process.platform === 'linux' ? ['--no-sandbox'] : ['--enable-gpu']), '--ignore-gpu-blocklist', '--no-first-run', '--mute-audio', '--user-data-dir=' + prof, `http://127.0.0.1:${srv.address().port}/`], { stdio: 'ignore' });
 });
 setTimeout(() => { console.log('tempo esgotado'); fim(2); }, 540000).unref();

@@ -5,6 +5,9 @@ description: "Use quando o usuário lembra só de pedaços de um jogo antigo (na
 
 # Descobrir jogo antigo
 
+## Comando pronto (use primeiro, não refaça)
+`python ferramentas/procura.py "robot battle" "turn based robots" --de 2006 --ate 2013 --html lista.html` monta a lista com fotos a partir do Internet Archive, com quem aparece em mais buscas primeiro. Rode no PC: na nuvem o site costuma ser bloqueado, e a busca de verdade ainda não foi testada (só a parte de juntar e ordenar). Se falhar, use a busca da internet.
+
 ## 1. Organizar as lembranças
 
 Separe o que o usuário contou em:

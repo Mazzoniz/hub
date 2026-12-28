@@ -5,6 +5,9 @@ description: Programa "Controle de Gastos" do Mazoni (HTML único, controle de g
 
 # Controle de Gastos
 
+## Comando pronto (use primeiro, não refaça)
+`node ferramentas/gastos.js publica "...com meus dados.html" "Controle de Gastos.html"` gera a versão sem dados e para se algum nome pessoal sobrar; `atualiza` leva o programa novo para a versão pessoal sem perder os lançamentos do bloco inicial; `confere` diz se pode ir para o GitHub. Use sempre isto em vez de trocar o bloco à mão.
+
 ## Como falar com o usuário
 - Sempre em português, frases curtas, sem termos técnicos. Ele não quer ter trabalho: faça você mesmo.
 - Ele usa principalmente no PC (Brave). Layout centralizado, botões e ícones grandes, visual que NÃO pareça Excel/Google Sheets, com bastante respiro entre blocos.

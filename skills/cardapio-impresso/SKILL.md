@@ -5,6 +5,9 @@ description: Use para criar ou adaptar cardápio de papel em PDF, com fotos, pro
 
 # Cardápio impresso
 
+## Comando pronto (use primeiro, não refaça)
+`python ferramentas/cardapio.py novo pasta` copia o modelo; `textos` tira nomes e preços para um arquivo simples e `aplica` devolve; `confere` acha foto que falta, foto fraca, texto na borda ou em cima de foto; `pdf pasta nome` gera a versão gráfica e a A4. O aviso da página de Bolos do modelo (título sobre a foto) é proposital.
+
 Modelo pronto: `Cardapio Digital/impresso` (8 páginas A4). Não refaça: copie a pasta e troque textos, preços e fotos no `cardapio.html`.
 
 ## Passos

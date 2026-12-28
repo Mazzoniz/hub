@@ -28,7 +28,7 @@ Central de todos os meus projetos. Cada projeto tem a sua pasta e um `PROJETO.md
 | Um Segundo por Dia (vídeo de 2027) | [Um Segundo por Dia](Um%20Segundo%20por%20Dia/PROJETO.md) | nenhuma ainda | ideia |
 
 ## Skills
-Todas ficam em [`skills/`](skills).
+Todas ficam em [`skills/`](skills). Cada uma (menos a do ATM10) traz em `ferramentas/` um comando pronto que refaz o trabalho mudando só as opções.
 
 | Skill | Para quê |
 |---|---|

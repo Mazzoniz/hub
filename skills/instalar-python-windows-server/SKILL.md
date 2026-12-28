@@ -5,6 +5,9 @@ description: "Use para empacotar, instalar, atualizar ou diagnosticar um program
 
 # Programa Python em servidor Windows
 
+## Comando pronto (use primeiro, não refaça)
+`python ferramentas/empacota.py pasta main.py saida.zip --nome "Programa"` gera o pacote com instalar, testar, ligar com o Windows, diagnóstico, atualizar (volta sozinho se falhar) e desligar, tudo de clicar. Recusa token escrito no código e biblioteca sem versão fixa. O pacote e a trava de cópia dupla foram testados; os botões de Windows (`gerencia.ps1`) ainda não: teste num Windows limpo antes de levar ao cliente.
+
 Guia geral. Não registre aqui endereços, nomes de servidores, senhas, tokens ou código de clientes.
 
 ## Verificar antes

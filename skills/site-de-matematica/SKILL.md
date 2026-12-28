@@ -5,6 +5,9 @@ description: Use para planejar, construir ou criar aulas e questões do site de 
 
 # Site de matemática
 
+## Comando pronto (use primeiro, não refaça)
+`node ferramentas/lista.mjs gera somar,porcento 12 lista.html` faz uma lista para imprimir (e PDF), com questões novas e respostas resolvidas; aceita um nível inteiro (`base`, `fundamental`, `medio`, `ita`, `aplicada`). `assuntos` mostra o que existe e `confere` refaz as contas do site.
+
 Pasta: `Site de Matematica/`. Leia o resumo de `pesquisa/relatorio.md` e só a parte da tarefa. As notas ficam em `pesquisa/notas/`.
 
 ## Antes de escrever conteúdo oficial

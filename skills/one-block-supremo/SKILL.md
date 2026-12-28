@@ -5,6 +5,9 @@ description: Fluxo de trabalho do mapa "One Block Supremo", o OneBlock para Mine
 
 # One Block Supremo (Minecraft Bedrock)
 
+## Comando pronto (use primeiro, não refaça)
+`python ferramentas/mapa.py testa` abre milhares de baús e mostra as chances reais com exemplos. `python ferramentas/mapa.py gera` testa, sobe a versão e monta as duas versões (com e sem missões) em `One Block Supremo/prontos/`. Isso cobre os passos 2, 3 e 4 abaixo.
+
 Mapa OneBlock com 18 fases/biomas, baús por raridade, modos de 1 a 4 jogadores (coop e ilhas), modo Ultimate depois de zerar, ferramentas AIOT e Livro de Missões. Baseado no One Block Survival de emywilk, para uso pessoal (não publicar nem distribuir).
 
 ## Onde está o projeto

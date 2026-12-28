@@ -4,8 +4,8 @@
 RPG original no estilo de Curio Quest e Teeny Titans: andar pela cidade, colecionar personagens e batalhar em times de 3. Personagens, nomes e mundo são nossos.
 
 ## Prévias com a técnica dos reels (28/12/2026)
-- `previas/batalha/`: jogo jogável, homem-urso contra aranha robô gigante (three.js). Skill `visual-3d-realista`.
-- `previas/corrida/`: vídeo de 12 s, corrida de carros na chuva (Blender por código).
+- `skills/visual-3d-realista/ferramentas/batalha/`: jogo jogável, homem-urso contra aranha robô gigante (three.js). Skill `visual-3d-realista`.
+- `skills/visual-3d-realista/ferramentas/corrida/`: vídeo de 12 s, corrida de carros na chuva (Blender por código).
 - Mazoni achou "top" as amostras: este visual 3D é a melhor pista para o RPG, falta ele confirmar.
 
 ## Regra

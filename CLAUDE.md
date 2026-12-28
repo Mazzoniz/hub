@@ -1,5 +1,6 @@
 # Regras do hub (complemento do CLAUDE.md geral)
 - Cada projeto: uma pasta com `PROJETO.md`. Skills em `skills/` (índice em `skills/INDICE.md`), scripts em `ferramentas/`.
+- Skill é ferramenta, não só texto: o que foi feito uma vez vira comando em `skills/<nome>/ferramentas/`, com o que muda em opções ou receita. O `SKILL.md` começa com "Comando pronto". Antes de criar do zero, rode o comando que já existe; ao terminar um trabalho, guarde nele o que serve de novo.
 - Skill nova: linha no `INDICE.md` e no `README.md`, depois `ferramentas/instalar-skills.ps1` (`empacotar-skills.ps1` para o claude.ai).
 - O `.gitignore` bloqueia tudo por padrão: libere o código novo com `!/<Projeto>/...`. Ficam fora: APK/OBB, jogos de terceiros, planilhas, `.csv`, "com meus dados", backups, senhas e tokens.
 - Rode `git status` antes do commit. Se o push pedir login, o usuário autoriza na janela; nunca digite senha.

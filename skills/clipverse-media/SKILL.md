@@ -5,6 +5,9 @@ description: Contexto e regras do projeto ClipVerse Media, a rede de canais game
 
 # ClipVerse Media
 
+## Comando pronto (use primeiro, não refaça)
+`python ferramentas/corte.py live.mp4 12:30 13:05 corte.mp4 --credito "@canal" --titulo "..." --legenda fala.srt` entrega o corte em pé, com fundo borrado (ou `--modo corta`), título, legenda grande, crédito e som nivelado. O crédito é obrigatório.
+
 Rede de canais de entretenimento gamer com foco em crescer e monetizar. Começa com o interesse por GTA VI, mas cobre vários jogos e momentos virais de lives e streamers.
 
 ## Visão do projeto

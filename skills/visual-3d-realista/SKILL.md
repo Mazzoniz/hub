@@ -4,6 +4,16 @@ description: Transforma cena, vídeo ou jogo 3D feito por código (three.js ou B
 ---
 # Visual 3D realista: as doze palavras
 
+## Comando pronto (use primeiro, não refaça)
+**Corrida** (`ferramentas/corrida`, precisa de `pip install bpy numpy scipy scikit-image opencv-python-headless pillow`):
+1. `python fazer.py nova minha.json` cria a receita. Nela se troca: carros (1 a 4, com cor, faixa e número), `hora` (por do sol, noite, amanhecer, dia nublado), `chuva` (0 a 1), `formato` (vertical, horizontal, quadrado), `qualidade` (rascunho, boa, cinema, maxima), `cenas` (atras, roda, dupla, lado, final, com segundos).
+2. `python fazer.py amostra minha.json` mostra uma foto de cada cena. **Mostre ao Mazoni antes do vídeo.**
+3. `python fazer.py video minha.json` grava. Mudar só a ordem ou o tempo das cenas reaproveita os quadros.
+Tempo medido na nuvem, sem placa de vídeo: amostra em 1 min 23 s; vídeo de 12 s na qualidade "boa", uns 40 min; "cinema", cerca de 1 h. Com placa de vídeo o programa a usa sozinho e deve ser bem mais rápido, mas isso não foi medido.
+Só precisa de código novo para outro modelo de carro (`carro.py`), outro lugar (`cena.py`) ou outra câmera.
+
+**Batalha** (`ferramentas/batalha`): `node fazer.js jogo jogo.html`, `node fazer.js foto jogo.html pasta 60,150`, `node fazer.js video jogo.html luta.mp4`. Para outro personagem, mexa em `modela.py` (corpo), `luta.js` (golpes) e `roteiro.js` (cena gravada) e rode os mesmos comandos.
+
 Pedir "deixa realista" não resolve. O que resolve é pedir cada coisa pelo nome, uma de cada vez, olhando o resultado antes da próxima.
 
 Estudado em 28/12/2026 em dois reels, vistos quadro a quadro e sem ouvir o áudio:
@@ -18,7 +28,7 @@ Os dois pedem comentário para mandar os prompts. Não temos esses prompts: a co
 | 1 | Ruído procedural | superfície lisa ganha forma e sujeira | fbm no shader ou deslocando vértices | Noise/Voronoi na cor e no deslocamento |
 | 2 | Mapa de normais | marca, risco, ranhura, poro | normalMap ou normal perturbada no shader | Bump/Normal Map |
 | 3 | Mapa de rugosidade | molhado brilha, borracha não | roughnessMap por ruído | Roughness ligado ao ruído |
-| 4 | Oclusão de ambiente | sombra nos cantos e embaixo | GTAOPass | já vem no traçado de luz |
+| 4 | Oclusão de ambiente | sombra nos cantos e embaixo | sombra própria em `mundo.js` (o GTAOPass não existe na versão usada) | já vem no traçado de luz |
 | 5 | Céu HDRI | luz e reflexo combinando com a hora | PMREM de um céu gerado por código | céu do World com luzes grandes |
 | 6 | Sombras suaves | o objeto pesa no chão | PCFSoft ou PCSS | luz de área com tamanho real |
 | 7 | Reflexo planar | poça, lago, asfalto molhado | Reflector misturado pela rugosidade | já vem no traçado de luz |
@@ -40,10 +50,6 @@ Os dois pedem comentário para mandar os prompts. Não temos esses prompts: a co
 ## Regras do Mazoni
 - Nunca entregue nem mostre a versão crua. Nada infantil, nada de diabo, nada de metal velho, olho único ou cor apagada sem ele pedir.
 - Personagens, carros e marcas originais. Do reel se copia a técnica, nunca o carro, a criatura ou o texto.
-
-## Modelos prontos: copie e altere, não comece do zero
-- `Criar jogos/previas/corrida/`: **vídeo** no Blender sem abrir o Blender (`pip install bpy`). `carro.py` esculpe o carro por fórmula, `pintura.py` faz tinta, número, vidros e faróis, `cena.py` tem pista, céu, câmeras e respingos, `pos.py` põe chuva, brilho e cor. `python cena.py pasta 0,80,160 .5 8` tira amostras; `python cena.py pasta 0-287 .75 9` grava; depois `python pos.py pasta saida`.
-- `Criar jogos/previas/batalha/`: **jogo** em three.js. `modela.py` esculpe os personagens (`sdf.py` tem as formas), `corpos.js` tem pelo, pele e pernas que alcançam o chão, `mundo.js` é céu, chão, poças, sombra e acabamento, `luta.js` são golpes e regras, `roteiro.js` é a cena gravada. `node monta.js jogo.html` junta tudo num arquivo; `node gravar.js jogo.html pasta` grava os quadros.
 
 ## O que funcionou
 - **Escultura por fórmula** (formas simples fundidas) dá corpo liso e com volume. Montar com caixas e bolas dá "cara de papel".

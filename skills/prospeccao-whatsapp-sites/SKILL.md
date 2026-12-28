@@ -5,6 +5,9 @@ description: "Use para escrever ou enviar mensagem a lead de site, responder cli
 
 # Prospecção de sites pelo WhatsApp
 
+## Comando pronto (use primeiro, não refaça)
+`python ferramentas/leads.py fila lista1.csv lista2.csv --html fila.html` monta a fila do dia (no máximo 15) com botão que abre o WhatsApp; `lead lista.csv "nome ou final do telefone"` dá a próxima mensagem pronta; `marca lista.csv "nome" respondeu` registra; `preco` dá o texto com o preço válido hoje. Não envia nada. Conferir na lista real se as colunas foram reconhecidas.
+
 Roteiro do Mazoni para vender site de entrada a negócio local, com a demo pronta antes do contato.
 
 ## 1. Regra principal

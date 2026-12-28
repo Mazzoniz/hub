@@ -5,6 +5,9 @@ description: "Use para analisar (engenharia reversa) um jogo antigo em Flash, Ad
 
 # Rodar jogo antigo no PC
 
+## Comando pronto (use primeiro, não refaça)
+`python ferramentas/jogo.py analisa arquivo` diz a tecnologia, os endereços que usa e se depende de servidor (.swf, .apk, .xapk ou pasta). `python ferramentas/jogo.py flash jogo.swf pasta --ruffle pasta-do-ruffle` monta a pasta que abre com dois cliques e guarda o progresso em `saves/` sozinha.
+
 Objetivo: sair de um link, nome ou arquivo de jogo e chegar a um atalho na área de trabalho que abre o jogo, com o progresso salvo.
 
 ## Regras no PC do usuário

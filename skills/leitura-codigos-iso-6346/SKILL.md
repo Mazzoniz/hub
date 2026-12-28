@@ -5,6 +5,9 @@ description: "Use para criar, testar ou melhorar leitura de códigos de contêin
 
 # Leitura de códigos ISO 6346
 
+## Comando pronto (use primeiro, não refaça)
+`python ferramentas/iso6346.py confere|corrige|digito|vota|mede`. No programa: `from iso6346 import valido, corrige, vota`. `vota` junta várias leituras do mesmo contêiner; `mede gabarito.csv leituras.csv --erros erros.csv` dá acerto por cenário, falsos, não lidos e as trocas mais comuns.
+
 Guia geral, baseado em norma pública e técnicas conhecidas. Não traga para cá código, modelos, pesos, imagens, resultados ou dados de clientes. Em cada projeto, siga o contrato dele sobre dados e reutilização.
 
 ## Código e dígito verificador

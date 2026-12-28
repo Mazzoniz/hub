@@ -5,6 +5,9 @@ description: Use para criar ou melhorar site de treino por áudio, como música,
 
 # Site de áudio com mãos livres
 
+## Comando pronto (use primeiro, não refaça)
+`node ferramentas/audio.mjs treino casa 10 treino.mp3` grava um treino num arquivo só; `licoes` lista; `novo pasta "Nome"` cria outro site em cima do Near; `confere` vê se toda fala tem voz gravada e roda os testes.
+
 O exemplo pronto é o Near, em `Tocar de Ouvido/site`. Reaproveite `som.js`, `sessao.js` e `progresso.js` em vez de refazer.
 
 ## Tela apagada

@@ -5,6 +5,9 @@ description: "Use quando Mazoni mandar link de reel, short ou vídeo para assist
 
 # Estudar um reel e tirar algo útil dele
 
+## Comando pronto (use primeiro, não refaça)
+Com o vídeo salvo: `python ferramentas/reel.py folhas video.mp4` faz folhas com um quadro por segundo e um em cada troca de cena, com o tempo escrito. `procura referencias.md link` vê se já foi estudado e `guarda` anota no formato certo. Sem o vídeo, assista pelo navegador do PC.
+
 ## 1. Abrir
 
 1. O Instagram costuma ser bloqueado no servidor. Use o navegador do computador do Mazoni, o embutido do app ou o Chrome com a extensão.

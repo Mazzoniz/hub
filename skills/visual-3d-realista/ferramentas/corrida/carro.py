@@ -170,7 +170,9 @@ def monta(nome, cor1, cor2, numero, col, farol=60., lanterna=30.):
     """devolve (raiz, [rodas]) ; frente do carro = +X"""
     from PIL import Image, ImageDraw, ImageFont
     im = Image.new('L', (512, 512), 0); d = ImageDraw.Draw(im)
-    ft = ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-BlackItalic.otf', 330)
+    for f in ('/usr/share/fonts/opentype/inter/Inter-BlackItalic.otf', '/System/Library/Fonts/Supplemental/Arial Bold Italic.ttf', 'C:/Windows/Fonts/arialbi.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-BoldOblique.ttf'):
+        if os.path.exists(f): ft = ImageFont.truetype(f, 330); break
+    else: ft = ImageFont.load_default(330)
     d.text((256, 256), numero, font=ft, fill=255, anchor='mm'); num = np.asarray(im, np.float32) / 255
     if not _cache:
         v, f, d3 = corpo_malha(); _cache['corpo'] = (v, f); _cache['V'] = vistas(d3, PASSO); _cache['uv'] = corpo_uv(v, f)

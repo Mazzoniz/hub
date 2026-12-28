@@ -5,6 +5,9 @@ description: "Use para achar leads, escrever e-mail ou WhatsApp e montar oferta 
 
 # Prospecção de visão computacional
 
+## Comando pronto (use primeiro, não refaça)
+`python ferramentas/leads.py proximos leads.csv -n 5` dá quem chamar, na ordem certa, com mensagem e link; `confere` acha empresa repetida com outro nome e lead sem motivo; `marca` registra; `resumo` conta por segmento. Não envia nada.
+
 Mazoni vende, como freelancer, sistemas que leem código de contêiner por câmera e entregam o dado para o sistema do cliente.
 
 ## 1. Sigilo, antes de tudo

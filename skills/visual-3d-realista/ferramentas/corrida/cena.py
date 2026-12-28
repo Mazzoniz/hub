@@ -1,4 +1,4 @@
-"""Corrida na chuva. Uso: python cena.py saida_pasta [quadros ex: 0,80 ou 0-287] [escala] [amostras]"""
+"""Cena da corrida: pista, ceu, carros, cameras e respingos. Quem chama e o fazer.py; as escolhas vem da receita."""
 import bpy, math, sys, os, time
 import numpy as np
 from mathutils import Vector, Matrix
@@ -6,10 +6,11 @@ from scipy.interpolate import PchipInterpolator as Pc
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import carro
 from carro import malha, mat, bloco, junta, prisma
+import receita; R = receita.atual()
 
-FPS = 24; DUR = 12.0; N = int(FPS * DUR)
+FPS = receita.FPS; DUR = 12.0
 CORTES = [0, 3.2, 5.3, 8.0, 10.0, 99]
-SOL = np.array([.93, .30, .13]); SOL /= np.linalg.norm(SOL)
+SOL = np.array(R['ar']['sol_lado']); SOL /= np.linalg.norm(SOL)
 # ---------- pista em curva suave ----------
 cy = lambda x: 20 * np.sin(np.asarray(x) / 95.); cz = lambda x: 1.1 * np.sin(np.asarray(x) / 80.)
 def ponto(x, lat=0., h=0.):
@@ -43,7 +44,7 @@ def nev(nt):
     L = nt.links.new; cd = nt.nodes.new('ShaderNodeCameraData'); m = nt.nodes.new('ShaderNodeMath'); m.operation = 'MULTIPLY'; m.inputs[1].default_value = -1 / 210.; L(cd.outputs['View Distance'], m.inputs[0])
     e = nt.nodes.new('ShaderNodeMath'); e.operation = 'EXPONENT'; L(m.outputs[0], e.inputs[0]); f = nt.nodes.new('ShaderNodeMath'); f.operation = 'SUBTRACT'; f.inputs[0].default_value = 1; L(e.outputs[0], f.inputs[1])
     g = nt.nodes.new('ShaderNodeNewGeometry'); d = nt.nodes.new('ShaderNodeVectorMath'); d.operation = 'DOT_PRODUCT'; d.inputs[1].default_value = -SOL; L(g.outputs['Incoming'], d.inputs[0])
-    r = nt.nodes.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].position = .1; r.color_ramp.elements[0].color = (.028, .055, .10, 1); r.color_ramp.elements[1].color = (.30, .095, .035, 1); el = r.color_ramp.elements.new(.75); el.color = (.055, .055, .085, 1)
+    r = nt.nodes.new('ShaderNodeValToRGB'); n0, n1, n2 = R['ar']['neblina']; r.color_ramp.elements[0].position = .1; r.color_ramp.elements[0].color = (*n0, 1); r.color_ramp.elements[1].color = (*n2, 1); el = r.color_ramp.elements.new(.75); el.color = (*n1, 1)
     L(d.outputs['Value'], r.inputs[0]); em = nt.nodes.new('ShaderNodeEmission'); L(r.outputs[0], em.inputs[0]); return f.outputs[0], em.outputs[0]
 def com_neblina(m):
     nt = m.node_tree; o = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'); s = o.inputs[0].links[0].from_socket
@@ -66,12 +67,12 @@ def monta():
     mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1, 1, 4.5); L(tc.outputs['Generated'], mp.inputs[0]); L(mp.outputs[0], no.inputs[0])
     sm = nt.nodes.new('ShaderNodeMath'); sm.operation = 'MULTIPLY_ADD'; sm.inputs[1].default_value = .75; L(no.outputs[0], sm.inputs[0])
     dd = nt.nodes.new('ShaderNodeMath'); dd.operation = 'SUBTRACT'; dd.inputs[1].default_value = .38; L(d.outputs['Value'], dd.inputs[0]); L(dd.outputs[0], sm.inputs[2])
-    r = nt.nodes.new('ShaderNodeValToRGB'); cr = r.color_ramp; cr.elements[0].position = .0; cr.elements[0].color = (.018, .040, .085, 1); cr.elements[1].position = 1.; cr.elements[1].color = (1.9, .52, .10, 1)
-    for p, c in ((.45, (.045, .085, .165, 1)), (.66, (.075, .055, .11, 1)), (.82, (.42, .10, .045, 1))): cr.elements.new(p).color = c
+    r = nt.nodes.new('ShaderNodeValToRGB'); cr = r.color_ramp; ceu = R['ar']['ceu']; cr.elements[0].position = ceu[0][0]; cr.elements[0].color = (*ceu[0][1], 1); cr.elements[1].position = ceu[-1][0]; cr.elements[1].color = (*ceu[-1][1], 1)
+    for p, c in ceu[1:-1]: cr.elements.new(p).color = (*c, 1)
     L(sm.outputs[0], r.inputs[0]); L(r.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = 1.
-    l = bpy.data.lights.new('sol', 'SUN'); l.energy = 1.6; l.angle = .12; l.color = (1, .50, .22); o = bpy.data.objects.new('sol', l); o.rotation_euler = Vector(SOL).to_track_quat('Z', 'Y').to_euler(); col.objects.link(o)
+    l = bpy.data.lights.new('sol', 'SUN'); l.energy, l.angle, l.color = R['ar']['sol']; o = bpy.data.objects.new('sol', l); o.rotation_euler = Vector(SOL).to_track_quat('Z', 'Y').to_euler(); col.objects.link(o)
     # ---- asfalto molhado
-    m = mat('asfalto', (.02, .021, .024), .3); nt = m.node_tree; L = nt.links.new; b = nt.nodes['Principled BSDF']; b.inputs['Specular IOR Level'].default_value = .6
+    m = mat('asfalto', (.02, .021, .024), .3); nt = m.node_tree; L = nt.links.new; b = nt.nodes['Principled BSDF']; b.inputs['Specular IOR Level'].default_value = .6 * (.15 + .85 * R['chuva'])
     uv = nt.nodes.new('ShaderNodeUVMap'); 
     def ruido(esc, sx, sy, det=4):
         mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (sx, sy, 1); L(uv.outputs[0], mp.inputs[0]); n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = esc; n.inputs['Detail'].default_value = det; L(mp.outputs[0], n.inputs[0]); return n.outputs[0]
@@ -79,8 +80,8 @@ def monta():
         q = nt.nodes.new('ShaderNodeMapRange'); q.interpolation_type = 'SMOOTHSTEP'; L(ent, q.inputs[0])
         for i, v in zip((1, 2, 3, 4), (a, b_, c0, c1)): q.inputs[i].default_value = v
         return q.outputs[0]
-    poca = ruido(.35, .28, 1.); poc = rampa(poca, .42, .56, 0, 1)
-    mu = nt.nodes.new('ShaderNodeMapRange'); L(poc, mu.inputs[0]); mu.inputs[3].default_value = .27; mu.inputs[4].default_value = .055; L(mu.outputs[0], b.inputs['Roughness'])
+    poca = ruido(.35, .28, 1.); poc = rampa(poca, .62 - .20 * R['chuva'], .76 - .20 * R['chuva'], 0, min(1, R['chuva'] * 4))
+    mu = nt.nodes.new('ShaderNodeMapRange'); L(poc, mu.inputs[0]); mu.inputs[3].default_value = .27 + .28 * (1 - R['chuva']) ** 2; mu.inputs[4].default_value = .055; L(mu.outputs[0], b.inputs['Roughness'])
     gr = ruido(90, 1, 1, 2); on = ruido(5, 1, 1.4, 3)
     a1 = nt.nodes.new('ShaderNodeMath'); a1.operation = 'MULTIPLY'; L(gr, a1.inputs[0]); L(rampa(poc, 0, 1, 1, .06), a1.inputs[1])
     a2 = nt.nodes.new('ShaderNodeMath'); a2.operation = 'MULTIPLY_ADD'; L(on, a2.inputs[0]); a2.inputs[1].default_value = .8; L(a1.outputs[0], a2.inputs[2])
@@ -115,7 +116,7 @@ def monta():
     pn = M('FLOOR', M('DIVIDE', U, 24)); wn = nt.nodes.new('ShaderNodeTexWhiteNoise'); wn.noise_dimensions = '1D'; L(pn, wn.inputs['W'])
     r = nt.nodes.new('ShaderNodeValToRGB'); r.color_ramp.interpolation = 'CONSTANT'; r.color_ramp.elements[0].color = (.0, .55, 1, 1); r.color_ramp.elements[1].position = .72; r.color_ramp.elements[1].color = (1, .30, .02, 1); r.color_ramp.elements.new(.45).color = (.9, .02, .22, 1); L(wn.outputs[0], r.inputs[0]); L(r.outputs[0], b.inputs['Emission Color'])
     lig = M('GREATER_THAN', M('FRACT', M('DIVIDE', U, 24)), .30); L(M('MULTIPLY', M('MULTIPLY', ace, lig), 3.2), b.inputs['Emission Strength']); com_neblina(m)
-    ferro = com_neblina(mat('ferro', (.05, .055, .06), .35, .8)); lamp = com_neblina(mat('lampada', (.1, .1, .1), .4, 0, 0, (.80, .90, 1), 55))
+    ferro = com_neblina(mat('ferro', (.05, .055, .06), .35, .8)); lamp = com_neblina(mat('lampada', (.1, .1, .1), .4, 0, 0, (.80, .90, 1), 55 * R['ar']['postes']))
     for sg in (-1, 1):
         la = np.array([10.4, 10.4, 10.7]) * sg; al = [-.1, 1.1, 1.1]; faixa('muro', np.arange(-120, 1150, 3.), la, al, [m], col)
         # tela: cabos e postes
@@ -126,7 +127,7 @@ def monta():
                 a, b_ = ponto(x, 10.75 * sg, h), ponto(x + 6, 10.75 * sg, h); v = np.array([a + (0, 0, .008), a - (0, 0, .008), b_ - (0, 0, .008), b_ + (0, 0, .008)]); P.append((v, [(0, 1, 2, 3)]))
         o = bpy.data.objects.new('tela', malha('tela', *junta(P), [ferro], False)); col.objects.link(o)
     P, Q = [], []
-    ld = bpy.data.lights.new('poste', 'AREA'); ld.energy = 1500; ld.size = 1.6; ld.color = (.78, .88, 1); ld.spread = 2.4
+    ld = bpy.data.lights.new('poste', 'AREA'); ld.energy = 1500 * R['ar']['postes']; ld.size = 1.6; ld.color = (.78, .88, 1); ld.spread = 2.4
     for i, x in enumerate(np.arange(-90, 1100, 38.)):
         sg = 1 if i % 2 else -1; p = ponto(x, 12.2 * sg, 0); P.append(bloco(p + (0, 0, 5), (.09, .09, 5))); t = ponto(x, 10.2 * sg, 10); P.append(bloco((p + (0, 0, 10) + t) / 2, (.05, 1.05, .05))); 
         for k in (-.9, 0, .9): Q.append(bloco(ponto(x + k, 9.6 * sg, 9.9), (.32, .22, .05)))
@@ -153,10 +154,10 @@ def monta():
     col.objects.link(bpy.data.objects.new('serra', malha('serra', V, [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(360)], [mm])))
     # ---- carros
     cs = {}
-    for n, c1, c2, num in (('laranja', (.90, .10, .008), (.9, .9, .9), '27'), ('azul', (.008, .07, .55), (.85, .9, .95), '08'), ('verde', (.02, .42, .06), (.02, .02, .02), '51'), ('amarelo', (.85, .50, .01), (.02, .02, .02), '63')):
+    for n, c1, c2, num in R['carros']:
         cs[n] = carro.monta(n, c1, c2, num, col, 34., 16.); ch = cs[n][1]
         for sg in (-1, 1):
-            l = bpy.data.lights.new('farol', 'SPOT'); l.energy = 2600; l.spot_size = .75; l.spot_blend = .8; l.shadow_soft_size = .06; l.color = (.82, .91, 1); o = bpy.data.objects.new('farol', l); col.objects.link(o); o.parent = ch; o.location = (2.36, sg * .72, .62); o.rotation_euler = (math.radians(86), 0, math.radians(-90 + sg * 1.5))
+            l = bpy.data.lights.new('farol', 'SPOT'); l.energy = 2600 * min(1, .35 + R['ar']['postes']); l.spot_size = .75; l.spot_blend = .8; l.shadow_soft_size = .06; l.color = (.82, .91, 1); o = bpy.data.objects.new('farol', l); col.objects.link(o); o.parent = ch; o.location = (2.36, sg * .72, .62); o.rotation_euler = (math.radians(86), 0, math.radians(-90 + sg * 1.5))
         l = bpy.data.lights.new('lant', 'AREA'); l.energy = 26; l.shape = 'RECTANGLE'; l.size = 1.6; l.size_y = .1; l.color = (1, .03, .012); o = bpy.data.objects.new('lant', l); col.objects.link(o); o.parent = ch; o.location = (-2.42, 0, .74); o.rotation_euler = (math.radians(70), 0, math.radians(90)); o.visible_camera = False
         # facho do farol
         m = bpy.data.materials.get('facho') or facho(); V, F = [], []
@@ -207,14 +208,14 @@ def quads(nome, C, U, V, uv, fo, m, luz=None):
     me.update(); return me
 def luz_agua(C, p, t):
     """a luz que cada tufo recebe: ceu, sol por tras, farois e lanternas (calculada aqui, sai muito mais rapido)"""
-    d = C - p; d /= np.linalg.norm(d, axis=1)[:, None]; f = np.clip(d @ SOL, 0, 1); L = np.array([.10, .135, .20]) + f[:, None] ** 3 * np.array([.50, .20, .085]) + f[:, None] ** 14 * np.array([.8, .36, .12])
-    for n in CARROS:
+    d = C - p; d /= np.linalg.norm(d, axis=1)[:, None]; f = np.clip(d @ SOL, 0, 1); g0, g1, g2 = R['ar']['agua']; L = np.array(g0) + f[:, None] ** 3 * np.array(g1) + f[:, None] ** 14 * np.array(g2)
+    for n, *_ in R['carros']:
         x, lat, _ = estado(n, t); tr = np.linalg.norm((C - ponto(x - 2.7, lat, .6)) * (.8, .6, 1), axis=1); L = L + np.exp(-tr / .75)[:, None] * np.array([1.1, .03, .012])
         v = C - ponto(x + 2.2, lat, .6); e = np.array([math.cos(ang(x)), math.sin(ang(x)), 0]); fr = v @ e; la = np.linalg.norm(v - fr[:, None] * e, axis=1); L = L + ((fr > 0) * np.exp(-(la / (.8 + .16 * np.clip(fr, 0, 99))) ** 2) * np.exp(-np.clip(fr, 0, 99) / 7))[:, None] * np.array([.55, .66, .8])
     return L * (.8 + .4 * np.random.default_rng(3).random((len(C), 1)))
 def respingo(t, cam, m):
     rg = np.random.default_rng(1); TAXA = 24; VIDA = 1.0; C, S, A, K, G = [], [], [], [], []
-    for ic, n in enumerate(CARROS):
+    for ic, (n, *_) in enumerate(R['carros']):
         for iw, (ex, sg) in enumerate(((1.38, 1), (1.38, -1), (-1.35, 1), (-1.35, -1), (-2.3, .3), (-2.3, -.3))):
             k0 = math.ceil((t - VIDA) * TAXA); k1 = math.floor(t * TAXA)
             for k in range(k0, k1 + 1):
@@ -224,24 +225,36 @@ def respingo(t, cam, m):
                 arr = 60 * (.62 * (1 - math.exp(-a * 2.2)) / 2.2)      # a agua ainda anda para a frente
                 px = x + ex - .35 + arr; pl = lat + sg * (.92 + (.9 if dian else 1.3) * a ** .7 * (.6 + h[1])); pz = .10 + ((.55 if dian else 1.7) * (.35 + h[2])) * a ** .6
                 C.append(ponto(px, pl, pz)); S.append(.13 + (.75 if dian else 1.25) * a ** .75 * (.7 + .6 * h[3])); A.append((.50 if dian else .72) * min(1, a * 14) * (1 - q) ** 1.5); K.append(int(h[4] * 4) + (4 if h[6] < .5 * (1 - q) + .1 else 0)); G.append(h[5] * 6.28)
-    C = np.array(C); S = np.array(S); A = np.array(A); K = np.array(K); G = np.array(G); R = np.array(cam.matrix_world.to_3x3()); p = np.array(cam.matrix_world.translation); d = C - p; pr = -(d @ R[:, 2]); 
+    C = np.array(C); S = np.array(S); A = np.array(A) * min(1, R['chuva'] * 1.25); K = np.array(K); G = np.array(G); Mz = np.array(cam.matrix_world.to_3x3()); p = np.array(cam.matrix_world.translation); d = C - p; pr = -(d @ Mz[:, 2]); 
     A = A * np.clip((pr - .8 - S * .5) / 2.0, 0, 1); ok = (A > .004) & (pr > .3); C, S, A, K, G = C[ok], S[ok], A[ok], K[ok], G[ok]
-    ux = np.cos(G)[:, None] * R[:, 0] + np.sin(G)[:, None] * R[:, 1]; vy = -np.sin(G)[:, None] * R[:, 0] + np.cos(G)[:, None] * R[:, 1]
+    ux = np.cos(G)[:, None] * Mz[:, 0] + np.sin(G)[:, None] * Mz[:, 1]; vy = -np.sin(G)[:, None] * Mz[:, 0] + np.cos(G)[:, None] * Mz[:, 1]
     b = np.stack([K % 4, K // 4], -1) / (4, 2); e = .004; uv = np.stack([b + (e, e), b + (.25 - e, e), b + (.25 - e, .5 - e), b + (e, .5 - e)], 1); return C, quads('respingo', C - p, ux * S[:, None], vy * S[:, None], uv, A, m, luz_agua(C, p, t))
-if __name__ == '__main__':
-    pasta = sys.argv[1]; os.makedirs(pasta, exist_ok=True); qs = sys.argv[2] if len(sys.argv) > 2 else f'0-{N - 1}'; esc = float(sys.argv[3]) if len(sys.argv) > 3 else 1; am = int(sys.argv[4]) if len(sys.argv) > 4 else 20
-    qs = [q for p in qs.split(',') for q in (range(int(p.split('-')[0]), int(p.split('-')[1]) + 1) if '-' in p else [int(p)])]
-    t0 = time.time(); s, cs, cam, anc = monta(); print('cena', round(time.time() - t0, 1), flush=True)
-    s.render.engine = 'CYCLES'; c = s.cycles; c.samples = am; c.use_adaptive_sampling = True; c.adaptive_threshold = .10; c.adaptive_min_samples = 4; c.use_denoising = True; c.max_bounces = 4; c.diffuse_bounces = 1; c.glossy_bounces = 3; c.transparent_max_bounces = 48; c.sample_clamp_indirect = 4; c.sample_clamp_direct = 30; c.caustics_reflective = False; c.caustics_refractive = False; c.use_light_tree = True
-    s.render.resolution_x = int(720 * esc); s.render.resolution_y = int(1280 * esc); s.render.use_motion_blur = True; s.render.motion_blur_shutter = .5; s.render.use_persistent_data = True; s.render.fps = FPS; s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.view_settings.exposure = .45; s.render.image_settings.file_format = 'JPEG'; s.render.image_settings.quality = 97
-    ma = mat_agua(); om = bpy.data.objects.new('respingo', quads('x', np.zeros((1, 3)), np.ones((1, 3)), np.ones((1, 3)), None, np.zeros(1), ma)); s.collection.objects.link(om); om.visible_shadow = om.visible_diffuse = om.visible_glossy = False
-    for q in qs:
-        arq = f'{pasta}/{q:04d}.jpg'
-        if os.path.exists(arq): continue
-        t1 = time.time(); T = q / FPS + 1e-4; kc = camera(T)[3]
-        def poe(o, fr, loc=None, rot=None):
-            if loc is not None: o.location = loc; o.keyframe_insert('location', frame=fr)
-            if rot is not None: o.rotation_euler = rot; o.keyframe_insert('rotation_euler', frame=fr)
+def placa():
+    """usa a placa de video se houver (muito mais rapido); devolve o nome dela"""
+    try: p = bpy.context.preferences.addons['cycles'].preferences
+    except KeyError: return None
+    for tipo in ('OPTIX', 'CUDA', 'METAL', 'HIP', 'ONEAPI'):
+        try: p.compute_device_type = tipo; p.refresh_devices()
+        except Exception: continue
+        d = [x for x in p.devices if x.type == tipo]
+        if d:
+            for x in p.devices: x.use = x.type == tipo
+            bpy.context.scene.cycles.device = 'GPU'; return d[0].name
+    return None
+def grava(pasta, tempos, esc, am, conta=print):
+    """grava um quadro para cada instante da historia; quadro que ja existe nao e refeito"""
+    falta = [t for t in dict.fromkeys(tempos) if not os.path.exists(receita.arquivo(pasta, t))]
+    if not falta: return
+    os.makedirs(pasta, exist_ok=True); s, cs, cam, anc = monta(); W, H = R['tela']
+    s.render.engine = 'CYCLES'; gpu = placa(); conta('Placa de video: ' + gpu if gpu else 'Sem placa de video: usando o processador, mais lento.'); c = s.cycles; c.samples = am; c.use_adaptive_sampling = True; c.adaptive_threshold = .10; c.adaptive_min_samples = min(4, am); c.use_denoising = True; c.max_bounces = 4; c.diffuse_bounces = 1; c.glossy_bounces = 3; c.transparent_max_bounces = 48; c.sample_clamp_indirect = 4; c.sample_clamp_direct = 30; c.caustics_reflective = False; c.caustics_refractive = False; c.use_light_tree = True
+    s.render.resolution_x = int(W * esc / 2) * 2; s.render.resolution_y = int(H * esc / 2) * 2; s.render.use_motion_blur = True; s.render.motion_blur_shutter = .5; s.render.use_persistent_data = True; s.render.fps = FPS; s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.render.image_settings.file_format = 'JPEG'; s.render.image_settings.quality = 97
+    ma = mat_agua(); om = bpy.data.objects.new('respingo', quads('x', np.zeros((1, 3)), np.ones((1, 3)), np.ones((1, 3)), None, np.zeros(1), ma)); s.collection.objects.link(om); om.visible_shadow = om.visible_diffuse = om.visible_glossy = False; om.hide_render = R['chuva'] <= 0
+    def poe(o, fr, loc=None, rot=None):
+        if loc is not None: o.location = loc; o.keyframe_insert('location', frame=fr)
+        if rot is not None: o.rotation_euler = rot; o.keyframe_insert('rotation_euler', frame=fr)
+    t0 = time.time()
+    for i, T in enumerate(falta):
+        T = T + 1e-4; kc = camera(T)[3]; arq = receita.arquivo(pasta, falta[i]); q = i * 4
         obs = [cam, om] + [x for r, ch, rd in cs.values() for x in [r, ch] + [w[0] for w in rd]]
         for o in obs: o.animation_data_clear()
         for fr in (-1, 0, 1):
@@ -250,7 +263,7 @@ if __name__ == '__main__':
             if camera(t)[3] != kc: te = T
             p, a, l, _ = camera(te)
             if te != t: pv = (camera(T + .004)[0] - camera(T)[0]) / .004; p = p + pv * (t - T); a = a + pv * (t - T)
-            f = q + 10 + fr; poe(cam, f, p, (Vector(a - p)).to_track_quat('-Z', 'Y').to_euler()); cam.data.lens = camera(T)[2]; s.view_settings.exposure = (.35, 1.0, .85, .70, .85)[kc]
+            f = q + 10 + fr; poe(cam, f, p, (Vector(a - p)).to_track_quat('-Z', 'Y').to_euler()); cam.data.lens = camera(T)[2]; s.view_settings.exposure = R['ar']['luz'][kc]
             poe(om, f, p)
             for n, (r, ch, rd) in cs.items():
                 x, lat, dl = estado(n, t); ya = ang(x) + math.atan2(dl, 60); poe(r, f, ponto(x, lat), (0, -inc(x), ya)); fa = len(n)
@@ -259,5 +272,8 @@ if __name__ == '__main__':
         for o in obs:
             for fc in o.animation_data.action.layers[0].strips[0].channelbags[0].fcurves:
                 for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
-        s.frame_set(q + 10); bpy.context.view_layer.update(); velho = om.data; om.data = respingo(T, cam, ma)[1]; bpy.data.meshes.remove(velho)
-        s.render.filepath = arq; bpy.ops.render.render(write_still=True); print(q, round(time.time() - t1, 1), flush=True)
+        s.frame_set(q + 10); bpy.context.view_layer.update()
+        if R['chuva'] > 0: velho = om.data; om.data = respingo(T, cam, ma)[1]; bpy.data.meshes.remove(velho)
+        # grava com outro nome e so depois renomeia: parar no meio nunca deixa quadro pela metade
+        tmp = arq[:-4] + '_indo.jpg'; s.render.filepath = tmp; bpy.ops.render.render(write_still=True); os.replace(tmp, arq)
+        g = (time.time() - t0) / (i + 1); conta(f'quadro {i + 1} de {len(falta)}, faltam uns {g * (len(falta) - i - 1) / 60:.0f} min')
