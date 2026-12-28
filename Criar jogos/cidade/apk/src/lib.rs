@@ -16,6 +16,7 @@ pub fn tipo(caminho: &str) -> &'static str {
         "js" => "text/javascript",
         "css" => "text/css",
         "webp" => "image/webp",
+        "mp3" => "audio/mpeg",
         "woff2" => "font/woff2",
         "bin" => "application/octet-stream",
         _ => "text/html",

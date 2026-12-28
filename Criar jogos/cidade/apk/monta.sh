@@ -7,7 +7,7 @@ AQUI="$(cd "$(dirname "$0")" && pwd)"; JOGO="$AQUI/.."; SAIDA="$(realpath -m "${
 T="${TRABALHO:-/tmp/cidade-apk}"; JAR="${ANDROID_JAR:-/usr/lib/android-sdk/platforms/android-23/android.jar}"
 rm -rf "$T/jogo" "$T/pacote" "$T/classes" "$T/falsas"; mkdir -p "$T"/{jogo/img,pacote,classes,falsas}
 # 1. só o que o jogo usa
-cp "$JOGO"/{index.html,jogo.css} "$JOGO"/*.js "$T/jogo/"; cp "$JOGO"/img/{rec-*,zitcent}.webp "$T/jogo/img/"; cp -r "$JOGO"/{m3d,fontes} "$T/jogo/"
+cp "$JOGO"/{index.html,jogo.css} "$JOGO"/*.js "$T/jogo/"; cp "$JOGO"/img/{rec-*,zitcent}.webp "$T/jogo/img/"; cp -r "$JOGO"/{m3d,fontes,sons} "$T/jogo/"; rm -f "$T/jogo/sons/ORIGEM.md"
 # 2. bibliotecas do Android: aqui só o nome delas, o celular tem as verdadeiras
 export CARGO_TARGET_DIR="$T/alvo" JOGO="$T/jogo"
 cargo test --release --quiet --manifest-path "$AQUI/Cargo.toml"

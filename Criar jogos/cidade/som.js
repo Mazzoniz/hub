@@ -1,0 +1,12 @@
+// Som: só gravações de uso livre, em sons/<nome>.mp3. Cada nome pode ter várias tomadas, sorteadas para não repetir igual.
+// Sem gravação na lista, o pedido não faz nada. A origem e a licença de cada arquivo ficam em sons/ORIGEM.md.
+export const SONS = { botao: [2, .3, .04], passo: [4, .2, .1], moeda: [1, .4, .08], achou: [1, .6, .03], compra: [2, .7, .03], porta: [2, .45, .05], golpe: [3, .85, .07], desvia: [2, .5, .08], cai: [2, .85, .04], evolui: [1, .6, 0], engole: [2, .7, .06], el_sucata: [3, .4, .05], el_terra: [3, .6, .06], el_gelo: [2, .5, .06], el_cristal: [2, .45, .06], el_mata: [2, .5, .06], el_veneno: [2, .6, .08], el_agua: [2, .55, .08], el_luz: [1, .35, .04] }; // nome: [quantas tomadas, volume, variação do tom]
+const LIGADO = 'cidade-da-lua-som', guardado = {}, ultima = {}; let ctx = null, geral = null, mudo = false;
+try { mudo = localStorage.getItem(LIGADO) === '0'; } catch { }
+export const tem = () => Object.keys(SONS).length > 0, estaMudo = () => mudo;
+export function alternaSom() { mudo = !mudo; try { localStorage.setItem(LIGADO, mudo ? '0' : '1'); } catch { } if (geral) geral.gain.value = mudo ? 0 : 1; return !mudo; }
+const abre = n => guardado[n] ??= fetch(`sons/${n}.mp3`).then(r => { if (!r.ok) throw new Error(n); return r.arrayBuffer(); }).then(b => ctx.decodeAudioData(b)).catch(e => { console.error('som não carregou:', e.message); return null; });
+// o navegador só deixa tocar depois do primeiro toque na tela
+addEventListener('pointerdown', () => { if (!tem()) return; if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); geral = ctx.createGain(); geral.gain.value = mudo ? 0 : 1; geral.connect(ctx.destination); for (const [n, [q]] of Object.entries(SONS)) for (let i = 1; i <= q; i++) abre(n + i); } if (ctx.state === 'suspended') ctx.resume(); }, true);
+document.addEventListener('visibilitychange', () => { if (ctx) document.hidden ? ctx.suspend() : ctx.resume(); });
+export async function som(nome, { forca = 1, tom = 1 } = {}) { const s = SONS[nome]; if (!s || !ctx || mudo || ctx.state !== 'running') return; const [q, vol, varia] = s; let i = 1 + Math.floor(Math.random() * q); if (q > 1 && i === ultima[nome]) i = i % q + 1; ultima[nome] = i; const b = await abre(nome + i); if (!b) return; const f = ctx.createBufferSource(), g = ctx.createGain(); f.buffer = b; f.playbackRate.value = tom * (1 + (Math.random() * 2 - 1) * varia); g.gain.value = vol * forca; f.connect(g).connect(geral); f.start(); }

@@ -18,6 +18,9 @@ Os monstros se chamam **Zits** e as moedas **Zit Cents** (28/12). No código, `m
 - `jogo.js`: slime, câmera, clique, lupa, bairros fechados, dia e noite
 - `apk/`: o aplicativo de Android em Rust. O pronto para baixar é `CidadeDaLua.apk`; troque a cada versão. `apk/monta.sh saida.apk` monta, testa e assina; o que instalar está no começo do arquivo
 - `bairros.js`: onde fica cada coisa; `pecas.js`: casas, postes, árvores; `motor.js`: o desenho
+- `som.js`: toca os sons (tabela `SONS`); `ferramentas/sons.sh` refaz os arquivos a partir dos pacotes grátis da Kenney. Os .mp3 não vão para o hub
+- `GUIA-VISUAL.md`: regras de forma, cor, botão, movimento e som, com a avaliação do jogo. Ler antes de criar algo novo
+- `ferramentas/confere-blocos.js`: acha faces coladas que piscam e casas que se atravessam
 - `img/`: `rec-` são os retratos dos 45 monstros aprovados; `cen-` são fundos da luta antiga, sem uso
 
 ## Como funciona
@@ -28,7 +31,7 @@ Os monstros se chamam **Zits** e as moedas **Zit Cents** (28/12). No código, `m
 - Experiência, como no Curio Quest: a da equipe cai numa bolsa e o jogador escolhe quem recebe (divide ou dá tudo para um). Cada nível dá também 1 ponto de golpe; o máximo é grau 8.
 - Evoluir: barra de evolução, como a Silkie do Teeny Titans. O Pote (`pote` em `telas.js`, `pote3d` em `palco.js`) engole Zits, amostras e soro. Barra cheia e nível 7 ou 14: muda de forma na hora. Na última forma, cada barra cheia vale 1 ponto de golpe. Quanto rende cada coisa: `META` e `rende` em `dados.js`. Substitui o antigo Fundir. Um chip por monstro, sem volta.
 - Bairros: cada copa vencida abre o próximo (Centro, Mata, Porto, Brejo, Mina); depois vem a Copa da Lua.
-- Lojas mudam a cada dia do jogo (5 minutos), às vezes com oferta relâmpago. Caixas surpresa no Porto.
+- Lojas: parede com 21 caixas (`CHEIA` em `conta.js`), muitas repetidas, até 3 famílias de fora e 2 a 4 já na segunda forma (borda dourada). Mudam a cada dia do jogo (5 minutos), às vezes com oferta relâmpago. Caixas surpresa no Porto.
 - Laboratório: 3 amostras viram uma cópia (falha 15%).
 
 ## Escolhas do Claude, que o Mazoni pode mudar
@@ -38,7 +41,7 @@ Os valores +4, +1 e +3 (as páginas que consultei não dão os números exatos d
 O progresso fica no navegador de quem joga, preso ao link. Atualize sempre o mesmo link (`claude.ai/artifact/HFLmEqD8RCNmmi33SVVy7k`), nunca crie outro, e não mude a `CHAVE` de `conta.js`. Se o formato do que é guardado mudar, converta ao abrir, como faz `completa`.
 
 ## Ainda não tem
-Som, luta contra outra pessoa, gente na cidade, teste do .apk num celular de verdade.
+Luta contra outra pessoa, gente na cidade, teste do .apk num celular de verdade.
 
 ## Testar
-Copiar `three.module.js` e `three.core.js` de `../mecha/node_modules/three/build/` para esta pasta (não vão para o hub) e abrir por um servidor local. Com `?teste` no endereço, `window.J` dá acesso a tudo. Jogo simulado do começo ao fim: de 105 a 125 minutos de luta, perdendo cada copa perto de uma vez.
+Copiar `three.module.js` e `three.core.js` de `../mecha/node_modules/three/build/` para esta pasta (não vão para o hub) e abrir por um servidor local. Com `?teste` no endereço, `window.J` dá acesso a tudo. Jogo simulado do começo ao fim: de 115 a 175 minutos de luta, perdendo cada copa perto de uma vez.

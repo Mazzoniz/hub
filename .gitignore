@@ -66,6 +66,7 @@ backup-gastos-*.json
 *.apk
 !/Cortada/Cortada.apk
 !/Criar jogos/cidade/CidadeDaLua.apk
+/Criar jogos/cidade/sons/*.mp3
 *.obb
 *.csv
 *.xlsx
