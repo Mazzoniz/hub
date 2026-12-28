@@ -7,9 +7,11 @@ RPG original no estilo de Curio Quest e Teeny Titans: andar pela cidade, colecio
 Nada de diabo: sem demônio, chifre, inferno, caveira ou parecido. Nada infantil: sem olhão, sorriso, luva, forma arredondada ou traço de desenho antigo.
 
 ## Arquivos
-- `rpg-robos-evolucoes-2.pdf`: VERSÃO ATUAL, 7 raças em pixel, um PDF com uma raça por página; cada evolução tem corpo, pose, olho e cor próprios
+- `rpg-robos-evolucoes-3.pdf`: VERSÃO ATUAL, 7 famílias em pixel, uma por página: evoluções 1, 2, 3 e o veículo em que se transformam
+- `mecha/linhas.js` (famílias e veículos atuais, usa peças de `bichos.js` e `racas.js`)
+- `rpg-robos-evolucoes-2.pdf`: versão anterior, as evoluções estavam diferentes demais
 - `rpg-robos-evolucoes.pdf`: versão anterior, as evoluções estavam muito iguais
-- `mecha/racas.js` (os 21 modelos atuais), `mecha/bichos.js` (peças comuns e modelos anteriores, alguns ainda usados), `mecha/evolucoes.js` (cenários e pixel), `mecha/folha3.html` (páginas; gerar com `node gerar.js pdf saida.pdf folha3.html`)
+- `mecha/racas.js` (modelos da versão 2, alguns ainda usados), `mecha/bichos.js` (peças comuns e modelos anteriores, alguns ainda usados), `mecha/evolucoes.js` (cenários e pixel), `mecha/folha3.html` (páginas; gerar com `node gerar.js pdf saida.pdf folha3.html`)
 - `rpg-robos-meio-termo.pdf`: versão anterior, de onde saiu o estilo do Vigia: 6 robôs diferentes, cada um com seu cenário e seu desenho
 - `mecha/turma.js` (os 6 robôs), `mecha/versoes.js` (cenário e desenho de cada um), `mecha/folha2.html` (páginas; gerar com `node gerar.js pdf saida.pdf folha2.html`)
 - `rpg-robos-6-estilos.pdf`: versão anterior, o mesmo robô sério em 6 estilos ("foi tudo igual")
@@ -25,7 +27,7 @@ Nada de diabo: sem demônio, chifre, inferno, caveira ou parecido. Nada infantil
 nenhuma ainda
 
 ## Estado atual
-Tema decidido: robôs originais, com chefões gigantes. ESTILO ESCOLHIDO por Mazoni: o do Vigia (pixel, máquina-bicho de um olho só, tomada pela natureza). Regra: dentro da raça, cada evolução é um bicho diferente da mesma família, nunca o mesmo maior. Vigia (aranhas): Pulga, Fio, Mata. Casco (tartarugas): Remo, Serra, Forte. Fisgo (mar): Espinho, Bocarra, Abismo. Estaca (aves): Bico, Pernalta, Rasante. Broca (cavadores): Tatu, Lacraia, Colosso. Tranco (macacos): Mico, Punho, Fornalha. Faro (lobos): Raposa, Disparada, Alfa. Esperando ele dizer quais ficam. Nomes e poderes são sugestão.
+Tema decidido: robôs originais, com chefões gigantes. ESTILO ESCOLHIDO por Mazoni: o do Vigia (pixel, máquina-bicho de um olho só, tomada pela natureza). Regra: lógica de família. Mesma cor, mesmo olho e mesma marca nas 3 formas; o corpo muda aos poucos (umas famílias quase não mudam, outras mudam bastante). Todos têm peças de veículo no corpo e viram um veículo. Vigito, Vigia, Vigiarca (aranha, jipe). Casquim, Cascudo, Cascorte (tartaruga, tanque). Fisguinho, Fisgo, Fisgarra (peixe, submarino). Bicota, Pernalta, Rasante (ave, jato). Broquinha, Brocão, Brocolosso (verme, perfuratriz). Tranquinho, Tranco, Trancaço (macaco, caminhão). Farinho, Faro, Farol (lobo, moto). Esperando ele dizer quais ficam. Nomes e poderes são sugestão.
 - Ideia de luta: trocar de forma gasta a vez. Robô bate forte, máquina é rápida e desvia.
 
 ## Evolução dos personagens

@@ -4,10 +4,11 @@ import { peca, cx, cil, pr, cabo, pistao, junta, semente, rnd } from './robo.js'
 import { grp, hexa, lim, bola, dedos } from './turma.js';
 import { BICHO as BASE, lado, esf, tor, cone, perfil, olho, mato, arvore, perna4, broca1 } from './bichos.js';
 const V = (g, p, r, rx = 0, ry = 0) => grp(g, p, [rx, ry, 0], [r, r, r]);
+let mudo = false; export const semOlhos = v => { mudo = v; }; // linhas.js põe o olho da família no lugar
 // olhos: cada forma olha de um jeito
-const lente = (g, p, r, rx, ry) => { const o = V(g, p, r, rx, ry); peca(o, cil(1, 1.2, 1.1, 20), 'osso', [0, 0, 0], [lado, 0, 0], true); peca(o, tor(1, .18), 'aco', [0, 0, .55], [0, 0, 0], true); peca(o, cil(.8, .8, .1, 20), 'luz', [0, 0, .55], [lado, 0, 0], true); peca(o, cil(.36, .36, .14, 14), 'borr', [0, 0, .58], [lado, 0, 0], true); };
-const visor = (g, p, r, rx, ry, w = 2.6) => { const o = V(g, p, r, rx, ry); peca(o, cx(w, 1.1, .7, .15), 'borr'); peca(o, cx(w * .86, .34, .2, .05), 'luz', [0, -.08, .32]); for (const s of [-1, 1]) peca(o, cx(w * .56, .42, .8, .06), 'arm2', [s * w * .25, .42, .1], [.15, 0, s * .2]); };
-const pupila = (g, p, r, rx, ry) => { const o = V(g, p, r, rx, ry); peca(o, cil(1.1, 1.3, .8, 8), 'osso', [0, 0, 0], [lado, lado / 4, 0]); peca(o, cil(.95, .95, .1, 24), 'luz', [0, 0, .4], [lado, 0, 0], true); peca(o, pr([[0, 1], [.26, 0], [0, -1], [-.26, 0]], .16, .01), 'borr', [0, 0, .44]); for (const s of [-1, 1]) peca(o, pr([[-1.1, 0], [1.1, 0], [.7, .75], [-.7, .75]], .4, .05), 'arm2', [0, s * .62, .35], [0, 0, s < 0 ? Math.PI : 0]); };
+const lente = (g, p, r, rx, ry) => { if (mudo) return; const o = V(g, p, r, rx, ry); peca(o, cil(1, 1.2, 1.1, 20), 'osso', [0, 0, 0], [lado, 0, 0], true); peca(o, tor(1, .18), 'aco', [0, 0, .55], [0, 0, 0], true); peca(o, cil(.8, .8, .1, 20), 'luz', [0, 0, .55], [lado, 0, 0], true); peca(o, cil(.36, .36, .14, 14), 'borr', [0, 0, .58], [lado, 0, 0], true); };
+const visor = (g, p, r, rx, ry, w = 2.6) => { if (mudo) return; const o = V(g, p, r, rx, ry); peca(o, cx(w, 1.1, .7, .15), 'borr'); peca(o, cx(w * .86, .34, .2, .05), 'luz', [0, -.08, .32]); for (const s of [-1, 1]) peca(o, cx(w * .56, .42, .8, .06), 'arm2', [s * w * .25, .42, .1], [.15, 0, s * .2]); };
+const pupila = (g, p, r, rx, ry) => { if (mudo) return; const o = V(g, p, r, rx, ry); peca(o, cil(1.1, 1.3, .8, 8), 'osso', [0, 0, 0], [lado, lado / 4, 0]); peca(o, cil(.95, .95, .1, 24), 'luz', [0, 0, .4], [lado, 0, 0], true); peca(o, pr([[0, 1], [.26, 0], [0, -1], [-.26, 0]], .16, .01), 'borr', [0, 0, .44]); for (const s of [-1, 1]) peca(o, pr([[-1.1, 0], [1.1, 0], [.7, .75], [-.7, .75]], .4, .05), 'arm2', [0, s * .62, .35], [0, 0, s < 0 ? Math.PI : 0]); };
 const dentes = (g, n, w, z, y, h, sobe = 1, fundo = .5) => { for (let i = 0; i < n; i++) for (const s of [-1, 1]) peca(g, cone(.09 * w + .03, h, 5), 'aco', [s * w, y, z - i * fundo], [sobe > 0 ? 0 : Math.PI, 0, 0]); };
 const N = () => new THREE.Group();
 

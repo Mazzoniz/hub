@@ -1,17 +1,17 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>RPG de robôs: evoluções em pixel</title>
 <link rel="stylesheet" href="node_modules/@fontsource/saira-condensed/700.css"><link rel="stylesheet" href="node_modules/@fontsource/saira/400.css">
 <style>@page{size:297mm 210mm;margin:0}*{box-sizing:border-box;margin:0}body{font-family:Saira;-webkit-print-color-adjust:exact}
-section{width:297mm;height:210mm;overflow:hidden;break-after:page}section:last-child{break-after:auto}img{display:block;width:100%;height:171mm;object-fit:cover;image-rendering:pixelated}
-.t{height:39mm;padding:5mm 8mm 0;display:grid;grid-template-columns:66mm 78mm 1fr;gap:7mm}.t div{display:grid;grid-template-columns:auto 1fr;gap:3.5mm;align-content:start}
-b,h2{font-family:'Saira Condensed';font-weight:700}b{font-size:44pt;line-height:.9}h2{font-size:21pt;line-height:1.05}p{font-size:12.5pt;line-height:1.35;margin-top:1mm}</style>
+section{position:relative;width:297mm;height:210mm;overflow:hidden;break-after:page}section:last-child{break-after:auto}img{display:block;width:100%;height:171mm;object-fit:cover;image-rendering:pixelated}
+.t{height:39mm;padding:5mm 8mm 0;display:grid;grid-template-columns:62mm 68mm 72mm;gap:5mm}.t div{display:grid;grid-template-columns:auto 1fr;gap:3.5mm;align-content:start}
+b,h2{font-family:'Saira Condensed';font-weight:700}b{font-size:44pt;line-height:.9}h2{font-size:21pt;line-height:1.05}p{font-size:12.5pt;line-height:1.35;margin-top:1mm}figure{position:absolute;right:0;bottom:0;width:70mm;border:solid;border-width:2mm 0 0 2mm}figure img{height:46mm;width:68mm}figcaption{font:700 15pt/1 'Saira Condensed';padding:1.8mm 3mm 1.6mm;position:absolute;left:0;bottom:0}</style>
 <body><script>
 const E = [
-  ['vigia', '#16302f', '#f0efb0', ['Vigia Pulga', 'Aranha saltadora. Baixinha, ataca pulando.'], ['Vigia Fio', 'Aranha tecelã. Luta do alto e amarra o inimigo com cabos.'], ['Vigia Mata', 'Caranguejeira de cinco olhos. Larga e pesada, leva um pedaço da floresta nas costas.']],
-  ['casco', '#241a35', '#ffc58a', ['Casco Remo', 'Tartaruga nadadora. Espia de longe com o pescoço comprido.'], ['Casco Serra', 'Tartaruga mordedora. Rasteira, com casco serrilhado e bocona.'], ['Casco Forte', 'Tartaruga gigante de pedra. Tem uma torre e três canhões.']],
-  ['fisgo', '#071a30', '#c8f4ec', ['Fisgo Espinho', 'Baiacu. Infla e machuca quem bate nele.'], ['Fisgo Bocarra', 'Peixe-lanterna. Atrai com a luz e engole o golpe.'], ['Fisgo Abismo', 'Serpente do mar. Comprida, se enrola no inimigo e morde de longe.']],
-  ['estaca', '#26324f', '#f6fafc', ['Estaca Bico', 'Quivi. Redondo, sem asa, fura o chão com o bico.'], ['Estaca Pernalta', 'Garça. Alta e fina, desvia bem e bica primeiro.'], ['Estaca Rasante', 'Condor. Luta voando e acerta todos com as asas.']],
-  ['broca', '#221736', '#efe8d4', ['Broca Tatu', 'Tatuzinho-bola. Encouraçado, se fecha e gira.'], ['Broca Lacraia', 'Lacraia. Muitas pernas e uma broca em cada braço.'], ['Broca Colosso', 'Verme gigante. Sai do chão com cinco brocas em volta do olho.']],
-  ['tranco', '#38202c', '#ffd07a', ['Tranco Mico', 'Mico. Leve, rouba peças e bate com a chave.'], ['Tranco Punho', 'Gorila. Anda apoiado nos punhos e empurra o inimigo.'], ['Tranco Fornalha', 'Macaco gigante em pé. Fornalha na barriga e quatro braços. Bate várias vezes por rodada.']],
-  ['faro', '#10163a', '#f8f8f4', ['Faro Raposa', 'Raposinha. Escuta tudo e acha itens escondidos.'], ['Faro Disparada', 'Lobo de corrida. Tem motores nas costas e ataca duas vezes.'], ['Faro Alfa', 'Líder da matilha. Juba de lâminas, três caudas, deixa o time mais forte.']]];
-document.body.innerHTML = E.map(([n, f, c, ...e]) => `<section style="background:${f};color:${c}"><img src="img/evo-${n}.png"><div class="t">${e.map(([a, b], i) => `<div><b>${i + 1}</b><span><h2>${a}</h2><p>${b}</p></span></div>`).join('')}</div></section>`).join('');
+  ['vigia', '#16302f', '#f0efb0', 'jipe', ['Vigito', 'Pequeno e rápido. Procura o ponto fraco.'], ['Vigia', 'Pernas maiores e garras que prendem.'], ['Vigiarca', 'Seis pernas e uma mata inteira nas costas.']],
+  ['casco', '#241a35', '#ffc58a', 'tanque', ['Casquim', 'Nada bem e espia com o pescoço.'], ['Cascudo', 'Ganha esteiras e dois canhões.'], ['Cascorte', 'Uma fortaleza que anda. Três canhões.']],
+  ['fisgo', '#071a30', '#c8f4ec', 'submarino', ['Fisguinho', 'Atrai o inimigo com a luz.'], ['Fisgo', 'Morde, segura e não solta.'], ['Fisgarra', 'Vira serpente do mar. Enrola e morde.']],
+  ['estaca', '#4a1626', '#f6fafc', 'jato', ['Bicota', 'Não voa ainda. Fura o chão com o bico.'], ['Pernalta', 'Corre muito, com turbina nas costas.'], ['Rasante', 'Abre as asas e luta voando.']],
+  ['broca', '#221736', '#efe8d4', 'perfuratriz', ['Broquinha', 'Cava e escapa do próximo golpe.'], ['Brocão', 'Duas brocas que gastam a defesa.'], ['Brocolosso', 'Sai do chão com cinco brocas.']],
+  ['tranco', '#38202c', '#ffd07a', 'caminhão', ['Tranquinho', 'Leve. Rouba peças e bate com a chave.'], ['Tranco', 'Gorila que anda apoiado nos punhos.'], ['Trancaço', 'Fica em pé, com quatro braços e fornalha.']],
+  ['faro', '#10163a', '#f8f8f4', 'moto', ['Farinho', 'Escuta tudo e acha itens escondidos.'], ['Faro', 'Dispara na frente e ataca duas vezes.'], ['Farol', 'Líder da matilha, com juba de lâminas.']]];
+document.body.innerHTML = E.map(([n, f, c, v, ...e]) => `<section style="background:${f};color:${c}"><img src="img/evo-${n}.png"><div class="t">${e.map(([a, b], i) => `<div><b>${i + 1}</b><span><h2>${a}</h2><p>${b}</p></span></div>`).join('')}</div><figure style="border-color:${f}"><img src="img/vei-${n}.png"><figcaption style="background:${f}">Vira ${v}</figcaption></figure></section>`).join('');
 </script></body></html>

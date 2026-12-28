@@ -6,7 +6,8 @@ export const lado = Math.PI / 2, ESQ = [0, -lado, 0], esf = (r, ...k) => new THR
 export const perfil = (g, pts, d, t, p = [0, 0, 0], b = .08) => peca(g, pr(pts, d, b), t, p, ESQ); // desenho de lado: x vira frente
 
 // o olho é a marca da família: aro, íris acesa e pálpebra de chapa, sempre com olhar sério
-export function olho(g, p, r, rx = 0, ry = 0, brava = 1) { const o = grp(g, p, [rx, ry, 0], [r, r, r]);
+let marca = null; export const usarOlho = f => { marca = f; }; // cada família pode ter o seu olho
+export function olho(g, p, r, rx = 0, ry = 0, brava = 1) { if (marca) return marca(g, p, r, rx, ry, brava); const o = grp(g, p, [rx, ry, 0], [r, r, r]);
   peca(o, cil(1.15, 1.32, .7, 32), 'osso', [0, 0, 0], [lado, 0, 0], true); peca(o, tor(1.1, .16), 'aco', [0, 0, .38], [0, 0, 0], true); peca(o, cil(1, 1, .1, 32), 'borr', [0, 0, .34], [lado, 0, 0], true); peca(o, tor(.62, .11), 'luz', [0, -.08, .42], [0, 0, 0], true); peca(o, cil(.32, .32, .12, 20), 'luz', [0, -.08, .42], [lado, 0, 0], true);
   peca(o, pr([[-1.18, .12 * brava], [-1.1, .75], [-.5, 1.2], [.5, 1.2], [1.1, .75], [1.18, .12 * brava], [0, .3]], .36, .04), 'arm2', [0, .1, .44]); if (brava > 1) peca(o, pr([[-1.05, -.7], [-.5, -1.2], [.5, -1.2], [1.05, -.7], [0, -.85]], .32, .04), 'arm2', [0, 0, .44]); return o; }
 export const mato = (g, r, c, n, q0 = .95, t = 'verde', k = 1) => { for (let i = 0; i < n; i++) { const a = rnd() * 6.28, q = rnd() * q0; peca(g, cone(.09 * k, (.3 + rnd() * .5) * k, 4), t, [c[0] + Math.sin(q) * Math.cos(a) * r, c[1] + Math.cos(q) * r, c[2] + Math.sin(q) * Math.sin(a) * r], [Math.sin(a) * q, 0, -Math.cos(a) * q + (rnd() - .5) * .6]); } };
