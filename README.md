@@ -16,6 +16,7 @@ Central de todos os meus projetos. Cada projeto tem a sua pasta e um `PROJETO.md
 | Ganhar din din (prospecção) | [Ganhar din din](Ganhar%20din%20din/PROJETO.md) | `prospeccao-whatsapp-sites`, `prospeccao-visao-computacional`, `estudar-reels`, `leitura-codigos-iso-6346`, `envio-eventos-api-rest`, `instalar-python-windows-server` | textos de oferta |
 | Curio Quest | [Curio Quest](Curio%20Quest/PROJETO.md) | `rodar-jogo-antigo-no-pc`, `reviver-jogo-com-servidor-morto`, `descobrir-jogo-antigo` | contexto |
 | Criar jogos (RPG) | [Criar jogos](Criar%20jogos/PROJETO.md) | nenhuma ainda | código e PDF |
+| Cortada (vôlei para celular) | [Cortada](Cortada/PROJETO.md) | nenhuma ainda | código e APK |
 | Teen Titans Go | [Teen Titans Go](Teen%20Titans%20Go/PROJETO.md) | `rodar-jogo-antigo-no-pc`, `descobrir-jogo-antigo` | contexto |
 | Chrome Wars Arena | [Chrome Wars Arena](Chrome%20Wars%20Arena/PROJETO.md) | `rodar-jogo-antigo-no-pc`, `descobrir-jogo-antigo` | contexto |
 | Organização do Claude (hub) | [Organizacao do Claude](Organizacao%20do%20Claude/PROJETO.md) | — | contexto |

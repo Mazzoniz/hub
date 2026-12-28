@@ -56,16 +56,21 @@
 # Criar jogos: RPG original, código e PDF de ideias
 !/Criar jogos/**
 
+# Cortada: jogo de vôlei nosso, código e APK
+!/Cortada/**
+
 # 5) Bloqueios finais (valem mesmo se liberado acima)
 *com meus dados*
 backup-gastos-*.json
 *.mcworld
 *.apk
+!/Cortada/Cortada.apk
 *.obb
 *.csv
 *.xlsx
 .claude/
 .build/
+*.jks
 __pycache__/
 node_modules/
 

@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Cortada</title>
+<meta name="claude:search" content="Jogo de vôlei 3 contra 3 visto de lado, para celular na horizontal. A pessoa escolhe a posição, saca, recebe, salta, corta e bloqueia com botões na tela, e muda gravidade, salto e força no Laboratório. Estilo anime num ginásio ao entardecer.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>html,body{margin:0;height:100%;background:#3a1f4d;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}canvas{position:absolute;inset:0;width:100%;height:100%;outline:0;touch-action:none}#e{position:absolute;inset:0;display:grid;place-items:center;color:#ffd27a;font:700 22px sans-serif;text-align:center;padding:20px;pointer-events:none}</style></head>
+<body><div id="e">Carregando…</div><canvas id="glcanvas" tabindex="1"></canvas>
+<script>var register_plugin;</script><script>/*MQ*/</script>
+<script>
+let ac,noise;const E=document.getElementById('e');
+const wake=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}};
+for(const n of['pointerdown','touchend','keydown'])addEventListener(n,wake,true);
+function tone(f0,f1,d,v,type='sine',at=0){const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
+function hiss(f,q,d,v,a=.002){if(!noise){noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const c=noise.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1}const t=ac.currentTime,s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noise;s.loop=true;b.type='bandpass';b.frequency.value=f;b.Q.value=q;g.gain.setValueAtTime(.0008,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0008,t+d);s.connect(b).connect(g).connect(ac.destination);s.start(t);s.stop(t+d)}
+function sfx(id,v){if(!ac||v<=0||ac.state!=='running')return;try{
+if(id===0){hiss(1800,.7,.12,.9*v);tone(260,70,.16,.8*v)}
+if(id===1){tone(300,140,.12,.5*v);hiss(700,1,.06,.3*v)}
+if(id===2){tone(520,380,.07,.3*v,'triangle')}
+if(id===3){hiss(900,.8,.16,.9*v);tone(170,60,.2,.9*v)}
+if(id===4){for(const f of[2300,2360])tone(f,f*1.01,.35,.12*v,'square')}
+if(id===5){tone(130,45,.18,.8*v);hiss(400,.8,.08,.4*v)}
+if(id===6)hiss(1100,.5,1.6,.35*v,.25);
+if(id===7)tone(660,880,.06,.15,'triangle');
+if((id===0||id===3)&&v>.95&&navigator.vibrate)navigator.vibrate(id?45:25)}catch(e){}}
+miniquad_add_plugin({register_plugin:i=>{i.env.sfx=sfx},name:'volei',version:1,on_init(){E.remove()}});
+const B=atob('/*WASM*/'),U=new Uint8Array(B.length);for(let i=0;i<B.length;i++)U[i]=B.charCodeAt(i);
+window.fetch=()=>Promise.resolve(new Response(U,{headers:{'Content-Type':'application/wasm'}}));
+addEventListener('unhandledrejection',e=>{E.textContent='O jogo não abriu: '+e.reason});
+addEventListener('contextmenu',e=>e.preventDefault());
+load('volei.wasm');
+</script></body></html>
