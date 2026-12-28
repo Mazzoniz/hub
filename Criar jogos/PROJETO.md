@@ -7,7 +7,9 @@ RPG original no estilo de Curio Quest e Teeny Titans: andar pela cidade, colecio
 Nada de diabo: sem demônio, chifre, inferno, caveira ou parecido. Nada infantil: sem olhão, sorriso, luva, forma arredondada ou traço de desenho antigo.
 
 ## Arquivos
-- `rpg-bichos.pdf`: VERSÃO ATUAL, 7 famílias de bichos em pixel, uma por página, com evoluções 1, 2 e 3
+- `rpg-feras.pdf`: VERSÃO ATUAL, 7 famílias no clima do Vigia: metal gasto, um olho só, mato crescendo
+- `mecha/vivos.js` (corpos; modo `fera` = nomes `f-...`), `mecha/folha5.html` (páginas; `node gerar.js pdf saida.pdf folha5.html`)
+- `rpg-bichos.pdf`: versão anterior, ficou parecida demais com Pokémon: 7 famílias de bichos em pixel, uma por página, com evoluções 1, 2 e 3
 - `mecha/vivos.js` (os bichos), `mecha/folha4.html` (páginas; gerar com `node gerar.js pdf saida.pdf folha4.html`)
 - `rpg-robos-evolucoes-3.pdf`: versão anterior, com veículos (ideia abandonada): 7 famílias em pixel, uma por página: evoluções 1, 2, 3 e o veículo em que se transformam
 - `mecha/linhas.js` (famílias e veículos atuais, usa peças de `bichos.js` e `racas.js`)
@@ -29,7 +31,7 @@ Nada de diabo: sem demônio, chifre, inferno, caveira ou parecido. Nada infantil
 nenhuma ainda
 
 ## Estado atual
-Direção atual: bichos de colecionar no espírito do Curio Quest, com elementos, em pixel. Nada de virar veículo. A evolução não tem padrão fixo: cada família muda do seu jeito. Mesma linha: Cactito, Cactabuti, Serrabuti (terra); Nevisco, Geadente, Avalobo (gelo); Vigito, Vigia, Vigiarca (metal, o robô que Mazoni aprovou). Ciclo de vida: Lagarluz, Casulume, Luariposa (luz); Girilo, Brejeco, Brejarca (veneno). Muda do nada: Lambarim, Lambão, Leviamar (água); Pedrisco, Racharoca, Geossauro (cristal). Esperando Mazoni dizer se é esse o caminho. Não copiar visual de Pokémon nem do Curio Quest.
+Direção atual: criaturas de metal antigo em pixel, no clima do Vigia (o que Mazoni aprovou): um olho só, ferrugem, placas, natureza crescendo por cima. De Pokémon fica só a lógica de evolução, nunca o visual. Nada de veículo, chifre, corpo liso e colorido ou nome de trocadilho. Mesma linha: Broto, Encosta, Serra (terra); Rastro, Geada, Nevasca (gelo); Espia, Vigia, Atalaia (metal). Ciclo de vida: Fagulha, Vigília, Clarão (luz); Gota, Charco, Brejo (veneno). Muda do nada: Isca, Refugo, Abismo (água); Cascalho, Fenda, Pedreira (cristal). Esperando a opinião de Mazoni.
 
 ## Evolução dos personagens
 - Do Curio Quest: tirar amostra (DNA) na vitória, pagar moedas para copiar (pode falhar), pontos de golpe a cada nível, 4 golpes, vantagem entre elementos.
