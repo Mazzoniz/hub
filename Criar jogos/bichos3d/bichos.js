@@ -2,7 +2,7 @@
 import { Bicho } from './pecas.js';
 
 // Olho bravo: placa acesa inclinada, com sobrancelha pesada por cima
-function olho(b, x, y, z, t, cor, sob, o = {}) {
+export function olho(b, x, y, z, t, cor, sob, o = {}) {
   b.em([x, y, z], [o.rx || 0, o.ry ?? .6, o.rz ?? .32], t, () => {
     b.placa([[-.5, -.02], [-.25, -.3], [.35, -.24], [.55, .22], [-.1, .16]], .16, 0x14101c, { var: 0 });
     b.placa([[-.36, -.02], [-.18, -.2], [.28, -.16], [.4, .14], [-.05, .1]], .24, cor, { luz: 1, var: 0, fio: .9 });
@@ -16,7 +16,7 @@ function pata(b, x, z, t, cor, garra, o = {}) {
     [-.32, 0, .32].forEach((d) => { b.pedra([d, .19, .5], [.18, .19, .3], cor); b.ponta([d, .2, .66], [d * 1.12, .02, 1.12], .12, garra, { meio: [d * 1.08, .22, .95] }); });
   });
 }
-const dentes = (b, pts, tam, cor, dir = -1, r = .06) => pts.forEach(([x, y, z], i) => b.ponta([x, y, z], [x * .98, y + dir * tam * (i % 2 ? .75 : 1), z + .02], r, cor, { lados: 4 }));
+export const dentes = (b, pts, tam, cor, dir = -1, r = .06) => pts.forEach(([x, y, z], i) => b.ponta([x, y, z], [x * .98, y + dir * tam * (i % 2 ? .75 : 1), z + .02], r, cor, { lados: 4 }));
 const espada = (b, comp, larg, lam, fio, ouro, o = {}) => {
   b.placa([[-larg, 0], [larg, 0], [larg * .9, comp * .66], [0, comp * 1.06], [-larg * .9, comp * .66]], larg * .5, lam, { borda: fio, fio: .55 });
   b.bloco([0, 0, 0], [larg * 4, larg * .8, larg * 1.1], ouro); if (o.gema) b.pedra([0, 0, larg * .5], larg * .5, o.gema, { solto: 0 });
