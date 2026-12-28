@@ -7,7 +7,9 @@ RPG original no estilo de Curio Quest e Teeny Titans: andar pela cidade, colecio
 Nada de diabo: sem demônio, chifre, inferno, caveira ou parecido. Nada infantil: sem olhão, sorriso, luva, forma arredondada ou traço de desenho antigo.
 
 ## Arquivos
-- `rpg-robos-evolucoes-3.pdf`: VERSÃO ATUAL, 7 famílias em pixel, uma por página: evoluções 1, 2, 3 e o veículo em que se transformam
+- `rpg-bichos.pdf`: VERSÃO ATUAL, 7 famílias de bichos em pixel, uma por página, com evoluções 1, 2 e 3
+- `mecha/vivos.js` (os bichos), `mecha/folha4.html` (páginas; gerar com `node gerar.js pdf saida.pdf folha4.html`)
+- `rpg-robos-evolucoes-3.pdf`: versão anterior, com veículos (ideia abandonada): 7 famílias em pixel, uma por página: evoluções 1, 2, 3 e o veículo em que se transformam
 - `mecha/linhas.js` (famílias e veículos atuais, usa peças de `bichos.js` e `racas.js`)
 - `rpg-robos-evolucoes-2.pdf`: versão anterior, as evoluções estavam diferentes demais
 - `rpg-robos-evolucoes.pdf`: versão anterior, as evoluções estavam muito iguais
@@ -27,8 +29,7 @@ Nada de diabo: sem demônio, chifre, inferno, caveira ou parecido. Nada infantil
 nenhuma ainda
 
 ## Estado atual
-Tema decidido: robôs originais, com chefões gigantes. ESTILO ESCOLHIDO por Mazoni: o do Vigia (pixel, máquina-bicho de um olho só, tomada pela natureza). Regra: lógica de família. Mesma cor, mesmo olho e mesma marca nas 3 formas; o corpo muda aos poucos (umas famílias quase não mudam, outras mudam bastante). Todos têm peças de veículo no corpo e viram um veículo. Vigito, Vigia, Vigiarca (aranha, jipe). Casquim, Cascudo, Cascorte (tartaruga, tanque). Fisguinho, Fisgo, Fisgarra (peixe, submarino). Bicota, Pernalta, Rasante (ave, jato). Broquinha, Brocão, Brocolosso (verme, perfuratriz). Tranquinho, Tranco, Trancaço (macaco, caminhão). Farinho, Faro, Farol (lobo, moto). Esperando ele dizer quais ficam. Nomes e poderes são sugestão.
-- Ideia de luta: trocar de forma gasta a vez. Robô bate forte, máquina é rápida e desvia.
+Direção atual: bichos de colecionar no espírito do Curio Quest, com elementos, em pixel. Nada de virar veículo. A evolução não tem padrão fixo: cada família muda do seu jeito. Mesma linha: Cactito, Cactabuti, Serrabuti (terra); Nevisco, Geadente, Avalobo (gelo); Vigito, Vigia, Vigiarca (metal, o robô que Mazoni aprovou). Ciclo de vida: Lagarluz, Casulume, Luariposa (luz); Girilo, Brejeco, Brejarca (veneno). Muda do nada: Lambarim, Lambão, Leviamar (água); Pedrisco, Racharoca, Geossauro (cristal). Esperando Mazoni dizer se é esse o caminho. Não copiar visual de Pokémon nem do Curio Quest.
 
 ## Evolução dos personagens
 - Do Curio Quest: tirar amostra (DNA) na vitória, pagar moedas para copiar (pode falhar), pontos de golpe a cada nível, 4 golpes, vantagem entre elementos.
