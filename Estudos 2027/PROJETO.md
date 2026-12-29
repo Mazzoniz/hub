@@ -12,13 +12,13 @@ Site (artifact do Claude) para Mazoni se guiar e estudar em 2027: uma aba por as
 nenhuma ainda
 
 ## Estado atual
-Primeira versão, 29/12/2026. Assuntos: Ficar mais inteligente, Instrumentos, Melhorar no que já sei. Tópico aprendido volta para revisão depois de 1, 7, 30 e 90 dias.
+Primeira versão, 29/12/2026. Assuntos: Ficar mais inteligente, Violão, Teclado, Violino, Melhorar no que já sei. Tópico aprendido volta para revisão depois de 1, 7, 30 e 90 dias.
 
 ## Limites
 - O site não toca aviso no celular. Cada lembrete tem um link para a agenda do Google, que toca.
 
 ## Próximos passos
-- Saber quais instrumentos e habilidades, e quantas horas por semana
+- Saber o nível no teclado, que outras habilidades melhorar, e quantas horas por semana
 - Ver o reel que Mazoni mandou de referência (o Instagram não abre no servidor)
 
 ## De onde veio
