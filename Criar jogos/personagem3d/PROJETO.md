@@ -17,3 +17,5 @@ Trocar as medidas e peças em `corpo.mjs` e as poses em `movimento.js`; cenário
 
 ## Falta
 Som (só gravação, nunca sintetizado), teste em celular de verdade.
+
+Desde 29/12/2026 os 45 Zits têm ossos dentro do jogo: ver `../cidade/ossos.js`. Esta página continua sendo só do Invernal.

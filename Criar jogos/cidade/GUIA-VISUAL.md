@@ -22,6 +22,7 @@ Cidade de colecionador ao entardecer: oficinas, lojas de rua, ferro e latão. Es
 ## Movimento
 - Todo golpe tem quatro tempos: prepara (0,3 s), vai, bate (tudo para de 0,05 a 0,17 s, mais longo quanto mais forte), volta e assenta.
 - Peso manda: `JEITO` em `modelos.js` dá peso, ritmo, balanço e elasticidade por família. Pesado pula baixo, recua pouco e assenta fundo; leve faz o contrário; líquido estica.
+- O corpo inteiro age: arma o golpe com o tronco e o braço, bate, e as peças soltas chegam atrasadas. Nada escorrega: o pé fica preso no chão até dar o passo.
 - Parado, cada um tem seu ritmo e ajeita o corpo de vez em quando. Nunca dois iguais no mesmo compasso.
 - Movimento de tela existe para contar algo (chegou, bateu, ganhou). Se não conta nada, sai.
 

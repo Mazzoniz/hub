@@ -14,7 +14,9 @@ Os monstros se chamam **Zits** e as moedas **Zit Cents** (28/12). No código, `m
 - `luta.js`: a luta em 3D, com tela cortada, energia, câmera que segue o golpe e pausa
 - `telas.js`: conversa, escolha da equipe, lojas, ficha, copas, missões, laboratório, bueiros
 - `palco.js`: tudo que é 3D fora da rua: salas das lojas, pedestal, maleta e as 6 arenas
-- `modelos.js` e `m3d/`: os 45 monstros em 3D, feitos por `../mecha/exporta3d.mjs`
+- `modelos.js` e `m3d/`: os 45 monstros em 3D, feitos por `../mecha/exporta3d.mjs` (`CHROME=/usr/bin/google-chrome node exporta3d.mjs ../cidade/m3d [família]`, com three, playwright-core e meshoptimizer na pasta `mecha`; 16 s para todos)
+- `ossos.js`: corpo articulado dos 45. O esqueleto de cada um está em `../mecha/esqueletos.js`; o gesto de cada golpe em `GESTO`, as posições da mão em `MAO`, do tronco em `TRONCO` e a mania de cada família em `MANIA`. Pé fica onde pisou, peça solta atrasa e assenta. Golpe novo: escolher um gesto na tabela
+- `zits.html`: mostra os 45 juntos em qualquer movimento (`?n=0` a `3`, `guarda`, `esquiva`, `dor`, `queda`, `festa`, `anda`)
 - `jogo.js`: slime, câmera, clique, lupa, bairros fechados, dia e noite
 - `apk/`: o aplicativo de Android em Rust. O pronto para baixar é `CidadeDaLua.apk`; troque a cada versão. `apk/monta.sh saida.apk` monta, testa e assina; o que instalar está no começo do arquivo
 - `bairros.js`: onde fica cada coisa; `pecas.js`: casas, postes, árvores; `motor.js`: o desenho
@@ -44,4 +46,7 @@ O progresso fica no navegador de quem joga, preso ao link. Atualize sempre o mes
 Luta contra outra pessoa, gente na cidade, teste do .apk num celular de verdade.
 
 ## Testar
+`ferramentas/testa-lutas.mjs` faz os 45 lutarem com todos os golpes; `ferramentas/foto-zits.mjs` fotografa um movimento.
 Copiar `three.module.js` e `three.core.js` de `../mecha/node_modules/three/build/` para esta pasta (não vão para o hub) e abrir por um servidor local. Com `?teste` no endereço, `window.J` dá acesso a tudo. Jogo simulado do começo ao fim: de 115 a 175 minutos de luta, perdendo cada copa perto de uma vez.
+
+Versão 11 (29/12/2026): todos os Zits com ossos, golpes, defesa, esquiva, queda e vitória próprios; rastro, poeira, onda e espinhos na luta; Vigia de volta às cores aprovadas (estava cinza no jogo). O .apk usa chave de teste guardada em `/mnt/project-files/rpg/chave-teste/` (copiar para `~/.cidade-teste.jks` antes de montar); os anteriores tinham outra chave, então quem já instalou precisa tirar o velho antes.

@@ -7,7 +7,7 @@ export const perfil = (g, pts, d, t, p = [0, 0, 0], b = .08) => peca(g, pr(pts, 
 
 // o olho é a marca da família: aro, íris acesa e pálpebra de chapa, sempre com olhar sério
 let marca = null; export const usarOlho = f => { marca = f; }; // cada família pode ter o seu olho
-export function olho(g, p, r, rx = 0, ry = 0, brava = 1) { if (marca) return marca(g, p, r, rx, ry, brava); const o = grp(g, p, [rx, ry, 0], [r, r, r]);
+export function olho(g, p, r, rx = 0, ry = 0, brava = 1) { if (marca) return marca(g, p, r, rx, ry, brava); const o = grp(g, p, [rx, ry, 0], [r, r, r]); o.userData.osso = 'olho';
   peca(o, cil(1.15, 1.32, .7, 32), 'osso', [0, 0, 0], [lado, 0, 0], true); peca(o, tor(1.1, .16), 'aco', [0, 0, .38], [0, 0, 0], true); peca(o, cil(1, 1, .1, 32), 'borr', [0, 0, .34], [lado, 0, 0], true); peca(o, tor(.62, .11), 'luz', [0, -.08, .42], [0, 0, 0], true); peca(o, cil(.32, .32, .12, 20), 'luz', [0, -.08, .42], [lado, 0, 0], true);
   peca(o, pr([[-1.18, .12 * brava], [-1.1, .75], [-.5, 1.2], [.5, 1.2], [1.1, .75], [1.18, .12 * brava], [0, .3]], .36, .04), 'arm2', [0, .1, .44]); if (brava > 1) peca(o, pr([[-1.05, -.7], [-.5, -1.2], [.5, -1.2], [1.05, -.7], [0, -.85]], .32, .04), 'arm2', [0, 0, .44]); return o; }
 export const mato = (g, r, c, n, q0 = .95, t = 'verde', k = 1) => { for (let i = 0; i < n; i++) { const a = rnd() * 6.28, q = rnd() * q0; peca(g, cone(.09 * k, (.3 + rnd() * .5) * k, 4), t, [c[0] + Math.sin(q) * Math.cos(a) * r, c[1] + Math.cos(q) * r, c[2] + Math.sin(q) * Math.sin(a) * r], [Math.sin(a) * q, 0, -Math.cos(a) * q + (rnd() - .5) * .6]); } };
@@ -60,7 +60,7 @@ function estaca(n) { semente(37); const g = new THREE.Group(), y = [0, 2.0, 4.6,
   if (n > 1) for (let i = 0; i < 26; i++) peca(c, cone(.06, .2 + rnd() * .3, 4), 'verde', [(rnd() - .5) * 1.2, 1.0, rnd() * 1.6 - 1], [(rnd() - .5) * .4, 0, (rnd() - .5) * .5]); return g; }
 
 // 5. BROCA, verme de mineração da caverna de cristal
-export const broca1 = (g, p, r, l, rx = lado, ry = 0) => { const q = grp(g, p, [rx, 0, ry]); peca(q, cil(r * 1.12, r * 1.12, r * .35, 16), 'osso', [0, -.1, 0]); for (let i = 0; i < 7; i++) { const t = i / 7; peca(q, cil(r * (1 - t) * .72, r * (1 - t), l / 7, 7), i % 2 ? 'aco' : 'aco2', [0, l * (t + .07), 0], [0, i * .45, 0]); } peca(q, cone(r * .16, l * .16, 7), 'aco', [0, l * 1.04, 0]); return q; };
+export const broca1 = (g, p, r, l, rx = lado, ry = 0) => { const q = grp(g, p, [rx, 0, ry]); q.userData.osso = 'gira'; peca(q, cil(r * 1.12, r * 1.12, r * .35, 16), 'osso', [0, -.1, 0]); for (let i = 0; i < 7; i++) { const t = i / 7; peca(q, cil(r * (1 - t) * .72, r * (1 - t), l / 7, 7), i % 2 ? 'aco' : 'aco2', [0, l * (t + .07), 0], [0, i * .45, 0]); } peca(q, cone(r * .16, l * .16, 7), 'aco', [0, l * 1.04, 0]); return q; };
 function broca(n) { semente(43); const g = new THREE.Group();
   const P = { 1: [[0, .85, 1.6], [0, 1.0, .6], [0, 1.0, -.6], [0, .8, -1.8], [0, .5, -2.7]], 2: [[0, 5.0, 2.2], [0, 4.6, .8], [0, 3.0, 0], [0, 1.4, -.8], [.4, 1.0, -2.6], [1.6, .9, -4.2], [2.8, .5, -5.0]], 3: [[0, 8.2, 4.4], [0, 9.1, 2.4], [0, 8.4, .2], [0, 5.6, -1.2], [0, 2.2, -1.2], [.4, -1.6, -1.4]] }[n], cu = new THREE.CatmullRomCurve3(P.map(p => new THREE.Vector3(...p))), N = [0, 5, 11, 11][n], R = [0, .95, 1.15, 1.75][n];
   const no = (u, r = 1) => { const q = new THREE.Group(); q.position.copy(cu.getPointAt(u)); const t = cu.getTangentAt(u).negate(); q.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), t); g.add(q); q.scale.setScalar(r); return q; }, C = cu.getLength();

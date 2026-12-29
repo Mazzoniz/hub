@@ -30,10 +30,18 @@ export const luzes = [], halos = []; export const luz = (x, z, r = 5, cor = '#ff
 function mapaLuz() { const e = 10, c = document.createElement('canvas'); c.width = L * e; c.height = P * e; const x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, c.width, c.height); x.globalCompositeOperation = 'lighter'; for (const [a, b, r, cor, f] of luzes) { const X = (a - MUNDO.x0) * e, Z = (b - MUNDO.z0) * e, R = r * e, g = x.createRadialGradient(X, Z, 0, X, Z, R); g.addColorStop(0, cor); g.addColorStop(.35, cor); g.addColorStop(1, '#000'); x.globalAlpha = f; x.fillStyle = g; x.fillRect(X - R, Z - R, R * 2, R * 2); } const t = new THREE.CanvasTexture(c); t.flipY = false; t.colorSpace = THREE.NoColorSpace; return t; }
 // ---- desenho
 const VERT = `in vec3 position,normal,color;in vec3 ext;uniform mat4 modelMatrix,viewMatrix,projectionMatrix;uniform float uT;uniform vec4 uD1,uD2;out vec3 vP,vN,vC,vO;out vec3 vE;out float vD;
+#ifdef OSSOS
+in vec4 osso,peso;uniform highp sampler2D tB;uniform float uOs;
+vec3 gq(vec3 v,vec4 q){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
+#endif
 void main(){int p=int(ext.x+.5);vec3 l=position,nl=normal;
+#ifdef OSSOS
+if(uOs>.5){vec3 s=vec3(0.),m=vec3(0.);for(int i=0;i<4;i++){float w=peso[i];if(w<=0.)continue;int b=int(osso[i]+.5)*2;vec4 q=texelFetch(tB,ivec2(b,0),0),t=texelFetch(tB,ivec2(b+1,0),0);s+=w*(gq(vec3(l.x,l.y*t.w,l.z),q)+t.xyz);m+=w*gq(nl,q);}l=s;nl=m;}
+#endif
+
 if(p==21||p==22){float h=l.y,a=uD1.w*h,co=cos(a),si=sin(a);l.xz=mat2(co,-si,si,co)*l.xz;nl.xz=mat2(co,-si,si,co)*nl.xz;float b=smoothstep(.12,.45,abs(position.x));l.z+=uD2.x*b*step(0.,position.x)*.55+uD2.y*sign(position.x)*b*(1.-h*.6);l.xz+=uD1.xy*h*h;l.y*=uD1.z;l.xz/=sqrt(uD1.z);}
 vec4 w=modelMatrix*vec4(l,1.);if(p==11){float a=w.x*.6+w.z*.5+uT*1.1;w.x+=sin(a)*.07;w.y+=sin(a*1.3)*.04;}vO=position;vP=w.xyz;vN=mat3(modelMatrix)*nl;vC=color;vE=ext;vec4 m=viewMatrix*w;vD=-m.z;gl_Position=projectionMatrix*m;}`;
-const FRAG = `precision highp float;precision highp int;in vec3 vP,vN,vC,vO;in vec3 vE;in float vD;uniform highp sampler2D tS;uniform sampler2D tL;uniform mat4 uS;uniform vec3 uSol,uH;uniform float uT,uFar;uniform vec4 uFuro,uM,uD2;uniform vec3 uCla,uEsc;uniform float uPalco,uLamp;
+const FRAG = `precision highp float;precision highp int;in vec3 vP,vN,vC,vO;in vec3 vE;in float vD;uniform highp sampler2D tS;uniform sampler2D tL;uniform mat4 uS;uniform vec3 uSol,uH;uniform float uT,uFar;uniform vec4 uFuro,uM,uD2;uniform vec3 uCla,uEsc;uniform float uPalco,uLamp;uniform vec3 cameraPosition;
 layout(location=0) out vec4 oC;layout(location=1) out vec4 oN;
 float h1(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
@@ -68,7 +76,7 @@ vec3 lp=texture(tL,(vP.xz-vec2(${MUNDO.x0}.,${MUNDO.z0}.))/vec2(${L}.,${P}.)).rg
 vec3 r=mix(som,cl,lz)+c*(lm>0.?lp/lm:vec3(0.))*deg*1.05;
 if(p==5){float gl=step(.93,vn(q*vec2(.7,5.)+vec2(uT*.5,0.)))*step(.45,vn(q*.18));r=mix(r,vec3(.95,.97,.85),gl*.7);r+=c*.25;}
 if(p==20){float y=vO.y;r=mix(c*vec3(.25,.32,.5),c*.82,smoothstep(.2,.23,y*.8+nl*.4));r=mix(r,c*1.25+.05,smoothstep(.8,.82,nl));float bo=length((vO.xy-vec2(-.42,.62))*vec2(.8,1.3));r=mix(r,vec3(1.),smoothstep(.13,.11,bo)*step(0.,vO.z));r+=c*(lm>0.?lp/lm:vec3(0.))*deg*.4;}
-if(p==21||p==22){float q=dot(n,normalize(uSol+vec3(0.,-.15,.25)));vec3 e=mix(c*vec3(.23,.17,.38),vec3(.012,.008,.03),.12);r=mix(e,c,smoothstep(.1,.13,q));r=mix(r,min(c*1.3+.03,vec3(1.)),smoothstep(.8,.83,q)*.8);r*=mix(vec3(1.),uCla*1.25,.55*(1.-uPalco));r=mix(r,vec3(1.),uD2.z);}
+if(p==21||p==22){float q=dot(n,normalize(uSol+vec3(0.,-.15,.25)));vec3 e=mix(c*vec3(.23,.17,.38),vec3(.012,.008,.03),.12);r=mix(e,c,smoothstep(.1,.13,q));r=mix(r,min(c*1.3+.03,vec3(1.)),smoothstep(.8,.83,q)*.8);vec3 vv=normalize(cameraPosition-vP),hh=normalize(uSol+vv);float bo=1.-max(0.,dot(n,vv)),br=smoothstep(.72,.75,bo)*step(.0,n.y+.35)*step(g,.5);r=mix(r,r*.55+vec3(.42,.6,.95)*.55,br*.6);float frio=smoothstep(.0,.12,min(c.g,c.b)-c.r*.75);r+=vec3(.9,.97,1.)*smoothstep(.955,.965,dot(n,hh))*(p==22?.38:.3)*(.45+.55*frio);r*=mix(vec3(1.),uCla*1.25,.55*(1.-uPalco));r=mix(r,vec3(1.),uD2.z);}
 if(p==23)r=c;
 r=mix(r,r*.2,ink*(1.-longe*.5));r=mix(r,vC*1.12,clamp(g,0.,1.));
 if(p==23){oC=vec4(vC,1.);oN=vec4(.5,.5,1.,0.);return;}
@@ -86,7 +94,7 @@ export function motor(canvas) {
   const max = Math.min(4096, R.capabilities.maxTextureSize), sombra = new THREE.WebGLRenderTarget(max, max, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }); sombra.depthTexture = new THREE.DepthTexture(max, max, THREE.UnsignedIntType);
   const cs = new THREE.OrthographicCamera(-100, 100, 84, -84, 1, 260); cs.position.copy(sol).multiplyScalar(130); cs.lookAt(0, 0, 0); cs.updateMatrixWorld(); cs.updateProjectionMatrix();
   const U = { tS: { value: sombra.depthTexture }, tL: { value: null }, uS: { value: cs.projectionMatrix.clone().multiply(cs.matrixWorldInverse) }, uSol: { value: sol }, uH: { value: new THREE.Vector3() }, uT: { value: 0 }, uFar: { value: 130 }, uFuro: { value: new THREE.Vector4() }, uM: { value: new THREE.Vector4(.8, 0, 0, 0) }, uCla: { value: new THREE.Vector3(.5, .55, .82) }, uEsc: { value: new THREE.Vector3(.2, .2, .42) }, uPalco: { value: 0 }, uLamp: { value: 1 } }, parado = () => ({ uD1: { value: new THREE.Vector4(0, 0, 1, 0) }, uD2: { value: new THREE.Vector4() } });
-  const mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: FRAG, uniforms: { ...U, ...parado() }, side: THREE.DoubleSide }), matMonstro = () => { const u = parado(), m = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: FRAG, uniforms: { ...U, ...u }, side: THREE.DoubleSide }); return { m, d1: u.uD1.value, d2: u.uD2.value }; };
+  const mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: FRAG, uniforms: { ...U, ...parado() }, side: THREE.DoubleSide }), matMonstro = () => { const u = { ...parado(), tB: { value: null }, uOs: { value: 0 } }, m = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, defines: { OSSOS: 1 }, vertexShader: VERT, fragmentShader: FRAG, uniforms: { ...U, ...u }, side: THREE.DoubleSide }); return { m, d1: u.uD1.value, d2: u.uD2.value }; };
   const fim = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: QV, fragmentShader: QF, depthTest: false, depthWrite: false, transparent: true, uniforms: { uDiv: { value: 0 }, uVin: { value: .55 }, uA: { value: 1 }, tC: { value: tex[0] }, tN: { value: tex[1] }, uR: { value: new THREE.Vector2() }, uE: { value: 1.6 }, uFar: U.uFar, uTom: { value: new THREE.Vector3(1, 1, 1) } } });
   const tela = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), fim); tela.frustumCulled = false; const c2 = new THREE.Scene(); c2.add(tela); const oc = new THREE.Camera();
   // brilho em volta das lâmpadas e vaga-lumes
