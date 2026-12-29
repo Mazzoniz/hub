@@ -131,5 +131,9 @@ if __name__ == '__main__':
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '80k', f'{SAI}/{nome}{q}.mp3'], input=y.astype(np.float32).tobytes(), check=True)
     if not so:
         open(SAI + '/ORIGEM.md', 'w').write('# De onde vêm os sons\nGravações de uso livre (CC0 1.0: pode usar e vender, crédito não é obrigatório), juntadas por `ferramentas/sons.py`. Os .mp3 não ficam no hub.\nPacote [game-sound-effects 0.2.6](https://github.com/ChrisWu132/game-sfx): sons de Kenney (kenney.nl), autores do OpenGameArt e do Freesound (coleção FSD50K).\n\nArquivos usados (R rpg-audio, I impact-sounds, C casino-audio, O opengameart, F freesound):\n' + ', '.join(sorted(usados)) + '\n')
+    # o jogo lê um arquivo só: tamanho do índice (4 bytes), índice {nome: [começo, tamanho]} e os mp3 em seguida
+    import json; corpo, ind = b'', {}
+    for f in sorted(glob.glob(SAI + '/*.mp3')): b = open(f, 'rb').read(); ind[os.path.basename(f)[:-4]] = [len(corpo), len(b)]; corpo += b
+    j = json.dumps(ind).encode(); open(SAI + '/todos.bin', 'wb').write(len(j).to_bytes(4, 'little') + j + corpo)
     N = list(R); M = np.array([R[k][0] for k in N]); pares = sorted((float(np.sqrt(((M[a] - M[b]) ** 2).mean())), N[a], N[b]) for a in range(len(N)) for b in range(a))
     print(len(N), 'sons,', sum(len(v) for v in RECEITA.values()), 'arquivos'); print('mais parecidos:', *[f'{d:.2f} {a}={b}' for d, a, b in pares[:10]], sep='\n  '); print('duração:', ' '.join(f'{k}:{v[1]:.2f}' for k, v in R.items()))

@@ -10,7 +10,9 @@ const LIGADO = 'cidade-da-lua-som', guardado = {}, ultima = {}; let ctx = null, 
 try { mudo = localStorage.getItem(LIGADO) === '0'; } catch { }
 export const tem = () => Object.keys(SONS).length > 0, estaMudo = () => mudo;
 export function alternaSom() { mudo = !mudo; try { localStorage.setItem(LIGADO, mudo ? '0' : '1'); } catch { } if (geral) geral.gain.value = mudo ? 0 : 1; return !mudo; }
-const abre = n => guardado[n] ??= fetch(`sons/${n}.mp3`).then(r => { if (!r.ok) throw new Error(n); return r.arrayBuffer(); }).then(b => ctx.decodeAudioData(b)).catch(e => { console.error('som não carregou:', e.message); return null; });
+// todas as gravações vêm num arquivo só (montado por ferramentas/sons.py)
+const pacote = async () => { const r = await fetch('sons/todos.bin'); if (!r.ok) throw new Error('sons/todos.bin'); const b = await r.arrayBuffer(), n = new DataView(b).getUint32(0, true), ind = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))); return k => { const [de, t] = ind[k]; return b.slice(4 + n + de, 4 + n + de + t); }; }; let pega = null;
+const abre = n => guardado[n] ??= (pega ??= pacote()).then(p => ctx.decodeAudioData(p(n))).catch(e => { console.error('som não carregou:', n, e.message); return null; });
 // o navegador só deixa tocar depois do primeiro toque na tela
 addEventListener('pointerdown', () => { if (!tem()) return; if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); geral = ctx.createGain(); geral.gain.value = mudo ? 0 : 1; geral.connect(ctx.destination); for (const [n, [q]] of Object.entries(SONS)) for (let i = 1; i <= q; i++) abre(n + i); } if (ctx.state === 'suspended') ctx.resume(); }, true);
 document.addEventListener('visibilitychange', () => { if (ctx) document.hidden ? ctx.suspend() : ctx.resume(); });

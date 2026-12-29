@@ -83,3 +83,4 @@ node_modules/
 
 # Pacotes gerados (não versionar)
 /ferramentas/pacotes/
+/Criar jogos/cidade/sons/*.bin

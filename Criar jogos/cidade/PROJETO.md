@@ -20,7 +20,7 @@ Os monstros se chamam **Zits** e as moedas **Zit Cents** (28/12). No código, `m
 - `jogo.js`: slime, câmera, clique, lupa, bairros fechados, dia e noite
 - `apk/`: o aplicativo de Android em Rust. O pronto para baixar é `CidadeDaLua.apk`; troque a cada versão. `apk/monta.sh saida.apk` monta, testa e assina; o que instalar está no começo do arquivo
 - `bairros.js`: onde fica cada coisa; `pecas.js`: casas, postes, árvores; `motor.js`: o desenho
-- `som.js`: toca os sons (tabela `SONS`; `TOQUE` diz o som de cada botão; `voz` é a fala de cada família). `ferramentas/sons.py` monta os 77 sons a partir do pacote livre game-sound-effects; os .mp3 não vão para o hub
+- `som.js`: toca os sons (tabela `SONS`; `TOQUE` diz o som de cada botão; `voz` é a fala de cada família). `ferramentas/sons.py` monta os 77 sons a partir do pacote livre game-sound-effects; o jogo lê `sons/todos.bin`; .mp3 e .bin não vão para o hub (cópia em `/mnt/project-files/rpg/sons/`)
 - `ferramentas/vista.mjs`: acha de que lado olhar cada rival sem nada tampando (tabela `VISTA` em `palco.js`); rodar quando a cidade mudar
 - `GUIA-VISUAL.md`: regras de forma, cor, botão, movimento e som, com a avaliação do jogo. Ler antes de criar algo novo
 - `ferramentas/confere-blocos.js`: acha faces coladas que piscam e casas que se atravessam
