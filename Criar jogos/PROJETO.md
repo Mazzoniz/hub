@@ -12,6 +12,7 @@ RPG original no estilo de Curio Quest e Teeny Titans: andar pela cidade, colecio
 Nada de diabo: sem demônio, chifre, inferno, caveira ou parecido. Nada infantil: sem olhão, sorriso, luva, forma arredondada ou traço de desenho antigo.
 
 ## Arquivos
+- `personagem3d/`: Invernal em 3D com ossos, andando, correndo e usando os 4 golpes; comandos prontos para foto e vídeo (ver `personagem3d/PROJETO.md`)
 - `rpg-mescla-8-familias.pdf`: mescla de rpg-bichos com rpg-robos-evolucoes-2, 8 famílias, cada uma com regra própria de olhar, corpo e evolução; traço de tinta, sem pixel. Código: `mecha/desiguais.js`, traço `tinta` em `mecha/evolucoes.js`, páginas em `mecha/folha8.html`
 - `mecha/monstros-aprovados.json`: vida, força, golpes e nível de evolução das 7 famílias aprovadas, para entrar na batalha jogável
 - `cidade/`: o jogo inteiro, com as funções do Teeny Titans e um pouco do Curio Quest: andar, lutar, comprar, equipes, copas, missões e laboratório (ver `cidade/PROJETO.md`). Versão 6 (aumento fixo de vida e força, escolha de quem recebe a experiência), esperando opinião
