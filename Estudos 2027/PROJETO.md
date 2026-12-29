@@ -6,6 +6,8 @@ Site (artifact do Claude) para Mazoni se guiar e estudar em 2027: uma aba por as
 ## Arquivos
 - Online (privado): https://claude.ai/artifact/AioTGbW19aH3w2KSXfnk5G
 - `estudos.html`: código da página. Os dados ficam no banco do artifact, não aqui
+- Versão em arquivo (pedido de Mazoni, "tipo um arquivo Excel"): um HTML só, com os dados dentro, que salva por cima dele mesmo no Chrome ou Edge do PC. `node ferramentas/montar-arquivo.cjs dados.json saida.html`. O arquivo com os dados dele não vem para o Git
+- `ferramentas/arquivo.js`: o salvar do arquivo. `testes/arquivo.cjs`: abre, altera, salva e reabre
 - `testes/tela.cjs`: passa pelas funções em tela de celular e de computador, com dados de mentira
 
 ## Skill
@@ -15,6 +17,7 @@ nenhuma ainda
 Primeira versão, 29/12/2026. Assuntos: Ficar mais inteligente, Violão, Teclado, Violino, Melhorar no que já sei. Tópico aprendido volta para revisão depois de 1, 7, 30 e 90 dias.
 
 ## Limites
+- No celular, o arquivo guardado no Drive não salva por cima dele mesmo; lá só o site online salva sozinho. Site e arquivo não trocam dados entre si.
 - O site não toca aviso no celular. Cada lembrete tem um link para a agenda do Google, que toca.
 
 ## Próximos passos
