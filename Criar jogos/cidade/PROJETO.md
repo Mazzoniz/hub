@@ -62,4 +62,4 @@ Versão 15 (29/12/2026): ele escolheu a placa de madeira, e pediu que o estilo a
 
 Versão 16 (29/12/2026): ele não gostou dos botões por bairro e pediu "da primeira forma"; voltaram os redondos, sem caixa, com "Recompensa". O estilo por bairro ficou guardado em `/mnt/project-files/rpg/botoes/por-lugar-jogo.css`.
 
-Fundos das figurinhas por elemento (29/12/2026): proposta, ainda fora do jogo. Desenho em `ferramentas/fundos.js`, imagens `img/fun-*.webp` por `ferramentas/foto-fundos.mjs`. Quando aprovado: aplicar `/mnt/project-files/rpg/fundos/aplicar-no-jogo.patch` (cria `pele(k)` com `--bg`), usar `--bg` no jogo.css (.du-time figure, .carta .foto, .trio, .prateleira, .cara, .fila), pôr também em luta.js, e incluir `fun-*` no `apk/monta.sh`.
+Versão 17 (29/12/2026): figurinhas com o lugar do elemento atrás (aprovado, "top"). Desenho em `ferramentas/fundos.js`, imagens `img/fun-*.webp` feitas por `ferramentas/foto-fundos.mjs`; no código, `pele(k)` dá a cor e o fundo. Nos círculos do time, o símbolo do elemento fica no alto, no meio (`simbolo(k)` em `dados.js`).

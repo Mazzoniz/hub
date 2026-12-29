@@ -26,7 +26,7 @@ export const KEYS = Object.keys(FAM), MAX = 20, SOBE = [0, 7, 14]; // nível mí
 export const ATRIB = { vida: ['Vida', 4], forca: ['Força', 1], esquiva: ['Esquiva', 3], sorte: ['Sorte', 3] }, GRAU = 8, VEZES = { multi: 3, duplo: 2 };
 const FORMA = { vida: [0, 10, 22], forca: [0, 2, 5] }, CHIP = { vida: 10, forca: 3 }, SOMA = [1, 2, 3, 4]; // o que a forma e o chip somam; quanto cada grau soma em cada golpe
 export const CHIPS = { vida: ['Chip de Vida', '+10 de vida', 160], forca: ['Chip de Força', '+3 de força', 180], pressa: ['Chip de Pressa', 'A energia enche 10% mais rápido com ele na luta', 220], escudo: ['Chip de Escudo', 'Entra na luta protegido por 6 segundos', 150], moeda: ['Chip de Zit Cent', 'Mais 25% de Zit Cents na vitória', 200] };
-export const nome = m => FAM[m.k].nomes[m.f - 1], cor = k => EL[FAM[k].el][1], foto = (k, f) => `img/rec-${k}-${f}.webp`, cena = k => `img/cen-${FAM[k].cena || k}.webp`;
+export const nome = m => FAM[m.k].nomes[m.f - 1], cor = k => EL[FAM[k].el][1], pele = k => `--c:${cor(k)};--bg:url(img/fun-${FAM[k].el}.webp)`, foto = (k, f) => `img/rec-${k}-${f}.webp`, cena = k => `img/cen-${FAM[k].cena || k}.webp`;
 export const novo = (k, f = 1, nv = 1) => ({ id: Math.random().toString(36).slice(2, 9), k, f, nv, xp: 0, up: { vida: 0, forca: 0, esquiva: 0, sorte: 0 }, g: [1, 1, 1, 1], chip: null, pontos: 0, pg: 0, ev: 0 });
 // números de partida de cada família; o resto vem das cartas, da forma e do chip
 const base = Object.fromEntries(KEYS.map(k => { const { vida: v, forca: f } = FAM[k], F = Math.round(9 + (f - 1) * 15); return [k, { vida: Math.round(2.16 * v * f / F), forca: F, esquiva: Math.round((136 - v) / 6), sorte: Math.round(4 + (f - .95) * 40) }]; }));
@@ -52,3 +52,15 @@ export const TORNEIOS = [
   ['Copa da Lua', 3000, ['agulha', 3], [[['vigia', 3, 16], ['fundo', 3, 16], ['morro', 3, 16]], [['gume', 3, 17], ['caldo', 3, 17], ['brasa', 3, 17]], [['facho', 3, 18], ['sonda', 3, 18], ['cerne', 3, 18]], [['nucleo', 3, 19], ['vitral', 3, 19], ['agulha', 3, 20]]]]];
 // missão: [título, conta o quê, quanto, moedas, soro]
 export const MISSOES = [['Vença 2 lutas na rua', 'vitoria', 2, 80, 0], ['Junte 25 Zit Cents do chão', 'chao', 25, 60, 0], ['Clique em 4 brilhos', 'brilho', 4, 70, 1], ['Complete uma equipe de 3', 'monstros', 3, 100, 0], ['Suba 5 níveis no total', 'nivel', 5, 120, 1], ['Ganhe a Copa do Centro', 'trofeu', 1, 150, 1], ['Use uma fraqueza 10 vezes', 'fraqueza', 10, 140, 0], ['Copie um Zit no laboratório', 'copia', 1, 150, 2], ['Coloque um chip', 'chip', 1, 120, 0], ['Vença 12 lutas na rua', 'vitoria', 12, 260, 1], ['Evolua um Zit', 'evolui', 1, 250, 2], ['Dê um Zit para o Pote', 'funde', 1, 160, 1], ['Tenha 8 Zits diferentes', 'tipos', 8, 300, 2], ['Ganhe 3 copas', 'trofeu', 3, 400, 2], ['Viaje por 3 bueiros', 'viagem', 3, 150, 1], ['Tenha 15 Zits diferentes', 'tipos', 15, 700, 3], ['Ganhe a Copa da Lua', 'trofeu', 6, 1500, 5]];
+// símbolo de cada elemento, para a bolinha no alto das figurinhas
+const SIMBOLO = {
+  terra: '<path d="M1.5 20.5 9 5l4.2 7.2L15.6 9l6.9 11.5Z"/>',
+  gelo: '<path d="M12 12L12 22M12 18l2.5 2.6M12 18l-2.5 2.6M12 12L12 2M12 6l-2.5 -2.6M12 6l2.5 -2.6M12 12L3.3 17M6.8 15l-1.1 3.4M6.8 15l-3.5 -0.8M12 12L20.7 7M17.2 9l1.1 -3.4M17.2 9l3.5 0.8M12 12L3.3 7M6.8 9l-3.5 0.8M6.8 9l-1.1 -3.4M12 12L20.7 17M17.2 15l3.5 -0.8M17.2 15l1.1 3.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+  agua: '<path d="M12 1.8c4.2 5.4 7.2 8.8 7.2 12.9a7.2 7.2 0 0 1-14.4 0C4.8 10.6 7.8 7.2 12 1.8Z"/>',
+  veneno: '<circle cx="9" cy="15" r="6.6"/><circle cx="17.6" cy="8.2" r="4"/><circle cx="9.4" cy="4" r="2.3"/>',
+  cristal: '<path d="M12 1.5 18.5 8.5 12 22.5 5.5 8.5Z"/><path d="M5.5 8.5h13M12 1.5v21" fill="none" stroke="var(--c)" stroke-width="1.5"/>',
+  luz: '<circle cx="12" cy="12" r="5.2"/><path d="M19.3 10.5 L23.2 12 L19.3 13.5ZM18.2 16.1 L19.9 19.9 L16.1 18.2ZM13.5 19.3 L12 23.2 L10.5 19.3ZM7.9 18.2 L4.1 19.9 L5.8 16.1ZM4.7 13.5 L0.8 12 L4.7 10.5ZM5.8 7.9 L4.1 4.1 L7.9 5.8ZM10.5 4.7 L12 0.8 L13.5 4.7ZM16.1 5.8 L19.9 4.1 L18.2 7.9Z"/>',
+  mata: '<path d="M3.5 20.5C1.5 9 9 2.5 21.5 2.5 22 15 15.5 21.5 6.5 18.8L4.8 21.8Z"/><path d="M6.5 18 15.5 8.5" stroke="var(--c)" stroke-width="1.7" stroke-linecap="round"/>',
+  sucata: '<path fill-rule="evenodd" d="M18.9 10.1 L22.2 10 L22.2 14 L18.9 13.9 L18.3 15.5 L20.6 17.8 L17.8 20.6 L15.5 18.3 L13.9 18.9 L14 22.2 L10 22.2 L10.1 18.9 L8.5 18.3 L6.2 20.6 L3.4 17.8 L5.7 15.5 L5.1 13.9 L1.8 14 L1.8 10 L5.1 10.1 L5.7 8.5 L3.4 6.2 L6.2 3.4 L8.5 5.7 L10.1 5.1 L10 1.8 L14 1.8 L13.9 5.1 L15.5 5.7 L17.8 3.4 L20.6 6.2 L18.3 8.5ZM12 8.7a3.3 3.3 0 1 0 .01 0Z"/>',
+};
+export const simbolo = k => `<svg class="simb" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="${EL[FAM[k].el][0]}">${SIMBOLO[FAM[k].el]}</svg>`;
