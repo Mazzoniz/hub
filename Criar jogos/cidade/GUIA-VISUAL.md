@@ -26,13 +26,21 @@ Cidade de colecionador ao entardecer: oficinas, lojas de rua, ferro e latão. Es
 - Parado, cada um tem seu ritmo e ajeita o corpo de vez em quando. Nunca dois iguais no mesmo compasso.
 - Movimento de tela existe para contar algo (chegou, bateu, ganhou). Se não conta nada, sai.
 
+## Cartão de batalha (29/12/2026)
+O que a pesquisa mostrou e o que virou regra:
+- Rival grande e com silhueta limpa: fundo apagado atrás dele, cor viva só no que importa. Aqui, a lua cheia faz o recorte.
+- A fala fica embaixo, em caixa escura de texto claro, em até um terço da tela no computador; um toque completa a frase, outro passa.
+- Time e níveis do rival à vista antes de aceitar; lutar e sair sempre no mesmo lugar, sem precisar ler tudo.
+- Movimento só na chegada e um golpe de exibição do rival. Tela que se mexe o tempo todo cansa.
+- Fontes: [formas de mostrar quem está atrás](https://automaton-media.com/en/news/do-you-make-the-tree-fade-or-show-the-characters-silhouette-game-developers-discuss-best-way-to-depict-foreground-objects/), [caixa de fala](https://www.abratabia.com/game-ui-design/dialogue-ui.php), [telas do Persona 5 X](https://note.com/togetogedesign/n/n0ace0a33a221?hl=en), [telas que cansam](https://www.pcgamer.com/games/rpg/persona-and-metaphor-refantazios-ui-designer-is-open-to-accessibility-options-for-players-who-find-the-stylish-menus-overstimulating-that-is-something-we-understand-well-need-to-work-on-and-provide-in-the-future/), [rival que reage na tela de confronto](https://www.pushsquare.com/news/2022/06/literally-face-off-against-opponents-in-street-fighter-6-with-interactive-versus-screen).
+
 ## Som
 Só gravações, nunca som sintetizado. Um som por ação, no instante do contato, com tomadas sorteadas. Golpe tem dois sons: a pancada (mais grave quanto mais pesado) e o material do elemento.
 
 ## Avaliação de 28/12/2026 (do mais grave ao menos)
 | Problema | Por que atrapalha | O que foi feito | Como conferir |
 |---|---|---|---|
-| Casa transparente misturada com as de trás | parecia bloco em cima de bloco | buraco redondo só em volta do slime | andar atrás das casas |
+| Casa transparente misturada com as de trás | parecia bloco em cima de bloco | em 29/12 ele recusou o buraco redondo: a casa inteira some aos poucos e volta | andar atrás das casas |
 | Beirais e muretas entrando na casa vizinha, casa por cima de casa | peça atravessada | telhado mais curto, casas separadas | medir as caixas das casas |
 | Faces no mesmo plano piscando | tremido | alturas diferentes | medidor de faces coladas |
 | Cano furando o telhado, caixas de ar encostadas, tampa e moeda juntas | sujeira visual | caminho do cano, distância mínima | olhar os telhados |
