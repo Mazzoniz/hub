@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="br.cidadedalua" android:versionCode="14" android:versionName="14">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="br.cidadedalua" android:versionCode="15" android:versionName="15">
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
     <uses-feature android:glEsVersion="0x00030000" android:required="true" />
     <application android:label="Cidade da Lua" android:icon="@mipmap/icone" android:hardwareAccelerated="true" android:allowBackup="true" android:theme="@style/Jogo">

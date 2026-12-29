@@ -27,7 +27,7 @@ Cidade de colecionador ao entardecer: oficinas, lojas de rua, ferro e latão. Es
 - Movimento de tela existe para contar algo (chegou, bateu, ganhou). Se não conta nada, sai.
 
 ## Cartão de batalha (29/12/2026)
-O rival aparece no lugar da cidade onde vive, de dia. Ele não gostou da lua à noite, da caixa escura nem dos botões chapados dela. Agora: balão de fala em cima, nome, time em círculos e prêmio embaixo à esquerda, botões redondos embaixo à direita, nada de caixa. Nada de estilo Persona.
+O rival aparece no lugar da cidade onde vive, de dia. Ele não gostou da lua à noite, da caixa escura nem dos botões chapados dela. Agora: balão de fala em cima, nome, time e prêmio embaixo à esquerda, botões embaixo à direita, nada de caixa. O material das placas e dos botões é o do bairro (ele escolheu a madeira na floresta e pediu para acompanhar o lugar): esmalte no Centro, madeira na Mata, casco e corda no Porto, chapa na Usina, pedra e cristal na Mina. Nada de estilo Persona.
 
 ## Som
 Pesquisa de 29/12/2026 (soundi.si, sfxengine.com, asoundeffect.com): som em camadas (ataque, corpo, resto); começo sem silêncio; 2 a 5 tomadas nos sons repetidos, com tom variando pouco; tela mais baixa que golpe; criatura com voz feita do material do corpo. Porta só toca ao entrar num prédio. Cada família tem voz própria, mais fina na 1ª forma e mais grossa na 3ª. Som novo: receita em `ferramentas/sons.py`, que avisa se dois ficaram parecidos.

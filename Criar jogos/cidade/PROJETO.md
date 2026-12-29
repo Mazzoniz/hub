@@ -57,3 +57,5 @@ Versão 12 (29/12/2026): o .apk da 11 saiu sem `three.*.js` e parava em "Abrindo
 Versão 11 (29/12/2026): todos os Zits com ossos, golpes, defesa, esquiva, queda e vitória próprios; rastro, poeira, onda e espinhos na luta; Vigia de volta às cores aprovadas (estava cinza no jogo). O .apk usa chave de teste guardada em `/mnt/project-files/rpg/chave-teste/` (copiar para `~/.cidade-teste.jks` antes de montar); os anteriores tinham outra chave, então quem já instalou precisa tirar o velho antes.
 
 Versão 14 (29/12/2026): o fundo do cartão de batalha é o lugar da cidade onde o rival fica (escolha dele); sem caixa escura, com balão de fala e botões redondos (4 estilos enviados para ele escolher, em `/mnt/project-files/rpg/botoes/`); um som gravado próprio para cada ação, elemento, efeito e família (antes quase tudo era porta).
+
+Versão 15 (29/12/2026): ele escolheu a placa de madeira, e pediu que o estilo acompanhe o lugar. Botões do cartão pelo bairro (classes `.b1` a `.b5` em `jogo.css`): placa de rua no Centro, madeira na Mata Velha, casco de barco com corda no Porto, chapa com faixa de aviso na Usina, pedra e cristal na Mina. "Vencendo, ganha" virou "Recompensa".
