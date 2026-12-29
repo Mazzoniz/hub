@@ -63,3 +63,5 @@ Versão 15 (29/12/2026): ele escolheu a placa de madeira, e pediu que o estilo a
 Versão 16 (29/12/2026): ele não gostou dos botões por bairro e pediu "da primeira forma"; voltaram os redondos, sem caixa, com "Recompensa". O estilo por bairro ficou guardado em `/mnt/project-files/rpg/botoes/por-lugar-jogo.css`.
 
 Versão 17 (29/12/2026): figurinhas com o lugar do elemento atrás (aprovado, "top"). Desenho em `ferramentas/fundos.js`, imagens `img/fun-*.webp` feitas por `ferramentas/foto-fundos.mjs`; no código, `pele(k)` dá a cor e o fundo. Nos círculos do time, o símbolo do elemento fica no alto, no meio (`simbolo(k)` em `dados.js`).
+
+Versão 18 (29/12/2026): antes da luta (`escolheTime` em `telas.js`, `escolha3d` em `palco.js`) os dois times ficam frente a frente. Cada rival mostra símbolo, nível, para quem perde e quem da equipe é forte contra ele; cada Zit seu mostra setas verde/vermelha contra os três; "Ver tabela" abre o quadro inteiro. Base: no Teeny Titans dá para ver o time rival e o quadro de forças antes da luta (levelwinner.com).

@@ -63,4 +63,4 @@ const SIMBOLO = {
   mata: '<path d="M3.5 20.5C1.5 9 9 2.5 21.5 2.5 22 15 15.5 21.5 6.5 18.8L4.8 21.8Z"/><path d="M6.5 18 15.5 8.5" stroke="var(--c)" stroke-width="1.7" stroke-linecap="round"/>',
   sucata: '<path fill-rule="evenodd" d="M18.9 10.1 L22.2 10 L22.2 14 L18.9 13.9 L18.3 15.5 L20.6 17.8 L17.8 20.6 L15.5 18.3 L13.9 18.9 L14 22.2 L10 22.2 L10.1 18.9 L8.5 18.3 L6.2 20.6 L3.4 17.8 L5.7 15.5 L5.1 13.9 L1.8 14 L1.8 10 L5.1 10.1 L5.7 8.5 L3.4 6.2 L6.2 3.4 L8.5 5.7 L10.1 5.1 L10 1.8 L14 1.8 L13.9 5.1 L15.5 5.7 L17.8 3.4 L20.6 6.2 L18.3 8.5ZM12 8.7a3.3 3.3 0 1 0 .01 0Z"/>',
 };
-export const simbolo = k => `<svg class="simb" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="${EL[FAM[k].el][0]}">${SIMBOLO[FAM[k].el]}</svg>`;
+export const simboloEl = e => `<svg class="simb" style="--c:${EL[e][1]}" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="${EL[e][0]}">${SIMBOLO[e]}</svg>`, simbolo = k => simboloEl(FAM[k].el);
