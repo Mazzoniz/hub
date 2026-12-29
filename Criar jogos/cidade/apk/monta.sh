@@ -1,18 +1,23 @@
 #!/usr/bin/env bash
 # Monta o .apk do jogo sem Android Studio e sem NDK. Uso: ./monta.sh [saida.apk]
 # Precisa (Ubuntu): apt install aapt apksigner zipalign dalvik-exchange libandroid-23-java clang lld default-jdk-headless
-# e: rustup target add aarch64-linux-android armv7-linux-androideabi
+# e: rustup target add aarch64-linux-android armv7-linux-androideabi; e o playwright do Node, para o teste de abrir
 set -euo pipefail; unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS
 AQUI="$(cd "$(dirname "$0")" && pwd)"; JOGO="$AQUI/.."; SAIDA="$(realpath -m "${1:-$AQUI/cidade-da-lua.apk}")"
 T="${TRABALHO:-/tmp/cidade-apk}"; JAR="${ANDROID_JAR:-/usr/lib/android-sdk/platforms/android-23/android.jar}"
 rm -rf "$T/jogo" "$T/pacote" "$T/classes" "$T/falsas"; mkdir -p "$T"/{jogo/img,pacote,classes,falsas}
 # 1. só o que o jogo usa
 cp "$JOGO"/{index.html,jogo.css} "$JOGO"/*.js "$T/jogo/"; cp "$JOGO"/img/{rec-*,zitcent}.webp "$T/jogo/img/"; cp -r "$JOGO"/{m3d,fontes,sons} "$T/jogo/"; rm -f "$T/jogo/sons/ORIGEM.md"
+# a peça do 3D não fica no hub: vem de THREE (padrão: ../mecha/node_modules/three/build). Sem ela o aplicativo para em "Abrindo a cidade..."
+TRES="${THREE:-$JOGO/../mecha/node_modules/three/build}"; cp "$TRES"/three.{core,module}.js "$T/jogo/" || { echo "faltou a peça do 3D: defina THREE com a pasta three/build"; exit 1; }
 # 2. bibliotecas do Android: aqui só o nome delas, o celular tem as verdadeiras
 export CARGO_TARGET_DIR="$T/alvo" JOGO="$T/jogo"
 cargo test --release --quiet --manifest-path "$AQUI/Cargo.toml"
 cargo build --release --quiet --features ponte --manifest-path "$AQUI/Cargo.toml"; mkdir -p "$T/teste"
 javac -d "$T/teste" "$AQUI/teste/Jogo.java"; java -Djava.library.path="$T/alvo/release" -cp "$T/teste" br.cidadedalua.Jogo "$T/teste" "$T/jogo"
+# abre o jogo num navegador de tela de celular, com cada arquivo saindo de dentro do programa; se a cidade não abrir, não monta
+java -Djava.library.path="$T/alvo/release" -cp "$T/teste" br.cidadedalua.Jogo "$T/teste" "$T/jogo" 8123 & SERVE=$!; trap 'kill $SERVE 2>/dev/null || true' EXIT
+sleep 2; node "$AQUI/teste/abre.mjs" http://localhost:8123/index.html; kill $SERVE; trap - EXIT
 for par in aarch64-linux-android:arm64-v8a:aarch64-linux-android24 armv7-linux-androideabi:armeabi-v7a:armv7a-linux-androideabi24; do
   IFS=: read -r alvo abi trip <<<"$par"; D="$T/falsas/$abi"; mkdir -p "$D" "$T/pacote/lib/$abi"
   echo > "$D/vazio.c"; for l in c m dl log; do clang --target="$trip" -fuse-ld=lld -nostdlib -shared -Wl,-soname,lib$l.so "$D/vazio.c" -o "$D/lib$l.so"; done

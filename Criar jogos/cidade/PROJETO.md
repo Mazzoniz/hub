@@ -49,4 +49,6 @@ Luta contra outra pessoa, gente na cidade, teste do .apk num celular de verdade.
 `ferramentas/testa-lutas.mjs` faz os 45 lutarem com todos os golpes; `ferramentas/foto-zits.mjs` fotografa um movimento.
 Copiar `three.module.js` e `three.core.js` de `../mecha/node_modules/three/build/` para esta pasta (não vão para o hub) e abrir por um servidor local. Com `?teste` no endereço, `window.J` dá acesso a tudo. Jogo simulado do começo ao fim: de 115 a 175 minutos de luta, perdendo cada copa perto de uma vez.
 
+Versão 12 (29/12/2026): o .apk da 11 saiu sem `three.*.js` e parava em "Abrindo a cidade..."; `monta.sh` agora exige a peça (variável `THREE`) e só monta se o jogo abrir de verdade num navegador. Se algo falhar ao abrir, a tela diz o motivo.
+
 Versão 11 (29/12/2026): todos os Zits com ossos, golpes, defesa, esquiva, queda e vitória próprios; rastro, poeira, onda e espinhos na luta; Vigia de volta às cores aprovadas (estava cinza no jogo). O .apk usa chave de teste guardada em `/mnt/project-files/rpg/chave-teste/` (copiar para `~/.cidade-teste.jks` antes de montar); os anteriores tinham outra chave, então quem já instalou precisa tirar o velho antes.

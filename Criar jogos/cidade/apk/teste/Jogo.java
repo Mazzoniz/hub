@@ -25,5 +25,15 @@ public class Jogo {
         byte[] p = a[0].getBytes("UTF-8"), d = "{\"a\":\"ação\"}".getBytes("UTF-8");
         certo(guarda(p, d) && Arrays.equals(le(p), d), "salvar");
         System.out.println("ponte conferida: " + n + " itens iguais");
+        if (a.length < 3) return;
+        com.sun.net.httpserver.HttpServer s = com.sun.net.httpserver.HttpServer.create(new java.net.InetSocketAddress("localhost", Integer.parseInt(a[2])), 0);
+        s.createContext("/", x -> {
+            byte[] c = x.getRequestURI().getPath().getBytes("UTF-8"), b = arquivo(c);
+            x.getResponseHeaders().set("Content-Type", new String(tipo(c)));
+            x.sendResponseHeaders(b == null ? 404 : 200, b == null ? -1 : b.length);
+            if (b != null) x.getResponseBody().write(b);
+            x.close();
+        });
+        s.start();
     }
 }
