@@ -48,6 +48,7 @@ Todas ficam em [`skills/`](skills). Cada uma (menos a do ATM10) traz em `ferrame
 | `instalar-python-windows-server` | Instalar programa Python em servidor Windows |
 | `ux-ui-sites` | Site de negócio local pronto em segundos, 41 ramos |
 | `estudar-reels` | Aprender com reels e vídeos |
+| `pesquisa-profunda` | Dossiê investigativo sobre um tema, com fontes conferidas (`/pesquisaProfunda tema`) |
 | `sistema-imersivo` | Sistema ou painel com ícones vivos, animações e transições |
 | `visual-3d-realista` | Jogo ou vídeo 3D com cara de cinema, com as 12 técnicas dos reels |
 | `anime-por-codigo` | Curta animado estilo anime com som, feito por código |
