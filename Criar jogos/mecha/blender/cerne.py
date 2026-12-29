@@ -13,7 +13,7 @@ def rosto(o, k, osso, extra=0, moldura=True):
     for s in (-1, 1):
         placa(E([(s * x, y) for x, y in [(0, .55), (.15, 1.0), (1.45, 1.6), (1.6, 1.0), (1.2, .72)][::s]]), .75 * k, MC, osso, P(0, -.03, .32), (-.12, 0, 0), bev=.08 * k, fino=.86)
         if moldura: tora([(*P(s * 1.28, .7, -.05), .3 * k, .4 * k), (*P(s * 1.3, -.25, 0), .36 * k, .42 * k), (*P(s * .95, -1.1, -.1), .3 * k, .36 * k), (*P(s * .55, -1.45, -.2), .14 * k, .2 * k)], M, osso, lados=6, bev=.06 * k, seed=5 + s, frente=(0, 0, 1))
-        olho = lambda pts, x, y, e: placa(E([(s * a, b) for a, b in pts][::s]), e * k, LZ, 'olho', P(s * x, y, .36), bev=0, tipo='luz')
+        olho = lambda pts, x, y, e: placa(E([(s * a, b) for a, b in pts][::s]), e * k, LZ, 'olho', P(s * x, y, .31), bev=0, tipo='luz')
         olho([(-.36, -.05), (.4, .26), (.42, -.1), (.1, -.26), (-.26, -.22)], .52, .33, .16); olho([(-.15, 0), (.17, .13), (.15, -.1), (-.08, -.12)], .3, -.1, .14)
         if extra: olho([(-.13, 0), (.15, .11), (.13, -.09), (-.07, -.1)], .78, -.08, .14)
     for x, l in [(-.62, .55), (-.2, .8), (.24, .72), (.64, .5)]: dente(P(x, -.29, .28), P(x * .95, -.29 - l, .42), .17 * k, MIO, osso)

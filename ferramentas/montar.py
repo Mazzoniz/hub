@@ -10,6 +10,7 @@ MODELOS = {
     'anime-por-codigo': ['Anime Curtas'],
     'cardapio-digital-3d': ['Cardapio Digital/site'],
     'cardapio-impresso': ['Cardapio Digital/impresso'],
+    'modelar-personagem-3d': ['Criar jogos/mecha/blender'],
     'one-block-supremo': ['One Block Supremo'],
     'site-audio-maos-livres': ['Tocar de Ouvido'],
     'site-de-matematica': ['Site de Matematica/site', 'Site de Matematica/ferramentas', 'Site de Matematica/testes', 'Site de Matematica/package.json'],

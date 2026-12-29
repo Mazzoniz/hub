@@ -52,6 +52,7 @@ Todas ficam em [`skills/`](skills). Cada uma (menos a do ATM10) traz em `ferrame
 | `pesquisa-profunda` | Dossiê investigativo sobre um tema, com fontes conferidas (`/pesquisaProfunda tema`) |
 | `sistema-imersivo` | Sistema ou painel com ícones vivos, animações e transições |
 | `visual-3d-realista` | Jogo ou vídeo 3D com cara de cinema, com as 12 técnicas dos reels |
+| `modelar-personagem-3d` | Criar, corrigir e conferir personagem 3D: acusa sozinho braço torto, inchado, peça solta e pé errado |
 | `anime-por-codigo` | Curta animado estilo anime com som, feito por código |
 | `cardapio-digital-3d` | Cardápio que rola como o TikTok, em 3D, com pedido no WhatsApp |
 | `cardapio-impresso` | Cardápio de papel em PDF, com fotos, para gráfica |

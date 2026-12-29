@@ -20,6 +20,7 @@ Todas, menos a do ATM10 (só anotações), têm comando pronto em `ferramentas/`
 - pesquisa-profunda: Dossiê investigativo com fontes conferidas (/pesquisaProfunda tema)
 - sistema-imersivo: Sistema ou painel com ícones vivos, animações e transições
 - visual-3d-realista: Deixar jogo ou vídeo 3D com cara de cinema (12 técnicas dos reels)
+- modelar-personagem-3d: Criar, corrigir e conferir personagem 3D (acusa braço torto, inchado, peça solta, pé errado)
 - anime-por-codigo: Curta animado estilo anime com som, feito por código
 - cardapio-digital-3d: Cardápio que rola como o TikTok, em 3D, com pedido no WhatsApp
 - cardapio-impresso: Cardápio de papel em PDF, com fotos, para gráfica
