@@ -27,3 +27,14 @@ def mao_lascas(pu, d, r, osso, comp, pinta, dedos=3, frente=(0, 0, 1), fecha=.75
     n = dedos * 4; W, d = Vector(pu), Vector(d).normalized(); p = lambda y: tuple(W + d * y * comp); la = [1.0, .45, 0, .45]
     return tora([(*p(-.12), r * .72, r * .62), (*p(palma * .6), r * 1.12, r * .86), (*p(palma), r * 1.16, r * .84), (*p(palma + .02), r * fecha, r * fecha * .7), (*p(palma - .12), r * .4, r * .3)], '#000000', osso, lados=n, bev=.02, seed=seed, tremor=.03, frente=tuple(kit._base(d, frente)[1]), eixo=tuple(d), gira=math.pi / dedos, forma=lambda k, i: ((1 if k < 3 or la[i % 4] < 1 else 1.0), (la[i % 4] * comp * (1 - palma)) if k == 3 else 0), pinta=lambda k, i: (ponta or pinta(k, i)) if k == 3 else pinta(k, i))
 def junta(c, r, larg, osso, cor=FE, tampa=AC, eixo=(0, 0, 1)): e = Vector(eixo).normalized() * larg / 2; c = Vector(c); cil(tuple(c - e), tuple(c + e), r, cor, osso, lados=10, bev=.07 * r * 2, topo=tampa, base=tampa)
+def casca(secs, y, a):
+    """Ponto e direção para fora na superfície de um corpo feito por seções; a em radianos, 0 = frente"""
+    k = max(i for i in range(len(secs) - 1) if secs[i][1] <= y); p, q = secs[k], secs[k + 1]; x, _, z, rx, rz = lerp(p, q, (y - p[1]) / (q[1] - p[1])); return Vector((x + math.sin(a) * rx, y, z + math.cos(a) * rz)), Vector((math.sin(a) / rx, -(q[3] - p[3]) / (q[1] - p[1]) / rx, math.cos(a) / rz)).normalized()
+def mancha(c, r, n, cor, lado, osso, seed=1):
+    """Rodela quase plana, meio enterrada na pele"""
+    n = Vector(n).normalized(); c = Vector(c); h = r * .16; tora([(*(c - n * r * .5), r, r), (*(c + n * h * .4), r, r), (*(c + n * h), r * .8, r * .8)], cor, osso, lados=8, bev=.02 * r, seed=seed, tremor=.14, eixo=tuple(n), pinta=lambda k, j: lado if k == 0 else cor, topo=cor)
+def bloco(a, b, w, d, cor, osso, bev=.06, w2=None, d2=None, pinta=None, frente=(0, 0, 1), topo=None, base=None, tipo='pele'):
+    """Caixa que vai de a até b, com largura w e fundura d"""
+    q = 2 ** .5 / 2; return tora([(*a, w * q, d * q), (*b, (w2 or w) * q, (d2 or d) * q)], cor, osso, lados=4, bev=bev, tremor=0, gira=math.pi / 4, frente=frente, pinta=pinta, topo=topo, base=base, tipo=tipo)
+def aro(c, R, r, cor, osso, eixo=(0, 0, 1), n=12):
+    e = Vector(eixo).normalized(); X, Z, _ = kit._base(e); c = Vector(c); tubo([tuple(c + X * math.sin(i * math.tau / n) * R + Z * math.cos(i * math.tau / n) * R) for i in range(n + 1)], r, cor, osso)
