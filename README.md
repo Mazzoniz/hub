@@ -26,7 +26,7 @@ Central de todos os meus projetos. Cada projeto tem a sua pasta e um `PROJETO.md
 | Tocar de Ouvido (site Near) | [Tocar de Ouvido](Tocar%20de%20Ouvido/PROJETO.md) | `site-audio-maos-livres` | código |
 | Site de Matemática | [Site de Matematica](Site%20de%20Matematica/PROJETO.md) | `site-de-matematica` | código e pesquisa |
 | Um Segundo por Dia (vídeo de 2027) | [Um Segundo por Dia](Um%20Segundo%20por%20Dia/PROJETO.md) | nenhuma ainda | ideia |
-| Estudos 2027 (site de estudos) | [Estudos 2027](Estudos%202027/PROJETO.md) | nenhuma ainda | código |
+| Estudos 2027 (site de estudos) | [Estudos 2027](Estudos%202027/PROJETO.md) | `sistema-imersivo` | código |
 
 ## Skills
 Todas ficam em [`skills/`](skills). Cada uma (menos a do ATM10) traz em `ferramentas/` um comando pronto que refaz o trabalho mudando só as opções.
@@ -48,6 +48,7 @@ Todas ficam em [`skills/`](skills). Cada uma (menos a do ATM10) traz em `ferrame
 | `instalar-python-windows-server` | Instalar programa Python em servidor Windows |
 | `ux-ui-sites` | Site de negócio local pronto em segundos, 41 ramos |
 | `estudar-reels` | Aprender com reels e vídeos |
+| `sistema-imersivo` | Sistema ou painel com ícones vivos, animações e transições |
 | `visual-3d-realista` | Jogo ou vídeo 3D com cara de cinema, com as 12 técnicas dos reels |
 | `anime-por-codigo` | Curta animado estilo anime com som, feito por código |
 | `cardapio-digital-3d` | Cardápio que rola como o TikTok, em 3D, com pedido no WhatsApp |

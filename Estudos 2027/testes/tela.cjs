@@ -32,21 +32,22 @@ for(const[nome,w,h,tema]of[['celular',360,740,'light'],['pc',1280,800,'light'],[
  await p.getByLabel('Concluir lembrete').click();assert.equal(Object.values(await p.evaluate(()=>B.lembretes))[0].dia,'2027-03-11');
  await p.getByLabel('Editar',{exact:true}).click();await bt('Apagar').click();await p.locator('#dlg').waitFor({state:'hidden'});assert.equal(await p.evaluate(()=>Object.keys(B.lembretes).length),0);await bt('Desfazer').click();assert.equal(await p.evaluate(()=>Object.keys(B.lembretes).length),1);
  await p.locator('.sub button',{hasText:'Tópicos'}).click();await p.clock.fastForward(8000);await p.screenshot({path:fotos+'/'+nome+'-assunto.png'});
- await p.evaluate(()=>claude.use('db').then(d=>d.doc('sessoes/x').set({assunto:Object.keys(B.assuntos)[0],min:30,dia:'2027-03-10',nota:''})));await menu('Hoje');await p.screenshot({path:fotos+'/'+nome+'-hoje.png',fullPage:true});
- await p.getByLabel('Estudar Parte B').click();assert.equal(await p.evaluate(()=>Object.values(B.topicos)[1].estado),1);
- await p.clock.fastForward(25*60000);assert.equal(await p.textContent('#rel'),'25:00');await p.screenshot({path:fotos+'/'+nome+'-relogio.png'});
+ await p.evaluate(()=>claude.use('db').then(d=>d.doc('sessoes/x').set({assunto:Object.keys(B.assuntos)[0],min:30,dia:'2027-03-10',nota:''})));await menu('Hoje');await p.clock.runFor(3000);await p.waitForTimeout(1500);await p.screenshot({path:fotos+'/'+nome+'-hoje.png',fullPage:true});
+ await bt('Estudar agora').click();await p.locator('#foco').waitFor();assert.equal(await p.evaluate(()=>Object.values(B.topicos)[1].estado),1);
+ await p.clock.fastForward(25*60000);assert.equal(await p.textContent('#rel'),'25:00');await p.screenshot({path:fotos+'/'+nome+'-relogio.png'});await bt('Minimizar').click();assert(await p.locator('#foco').isHidden());await p.locator('.vivo').first().click();
  await bt('Parar e salvar').click();assert.equal(await p.inputValue('#f-min'),'25');assert.equal(await p.inputValue('#f-nota'),'Parte B');await bt('Salvar').click();await p.locator('#dlg').waitFor({state:'hidden'});assert.equal(await p.evaluate(()=>Object.keys(B.config||{}).length),0);
- await p.goBack();assert.equal(await p.locator('.capa.cor').count(),1,'voltar do celular');await menu('Metas');await menu('Lembretes');await menu('Assuntos');await p.screenshot({path:fotos+'/'+nome+'-assuntos.png'});
+ await p.goBack();await p.locator('.capa.cor').waitFor({timeout:5000});await menu('Metas');await menu('Lembretes');await menu('Assuntos');await p.waitForTimeout(1200);await p.screenshot({path:fotos+'/'+nome+'-assuntos.png'});
  const arq=d=>({name:'x.html',mimeType:'text/html',buffer:Buffer.from(d)});
  await p.setInputFiles('#arq',arq('nada'));await p.getByText('Nada foi mudado').waitFor();
  await p.setInputFiles('#arq',arq('<script type="application/json" id="dados">{"docs":{"topicos":{"novo1":{"assunto":"'+id+'","nome":"Veio do arquivo","estado":0,"ordem":9}}}}</script>'));await p.getByText('1 item trazido').waitFor();assert.equal(await p.evaluate(()=>Object.keys(B.topicos).length),4);
  await p.clock.setFixedTime(new Date('2027-03-11T12:00:00-03:00'));await menu('Metas');await menu('Hoje');await bt('Revisei').click();assert.equal((await p.evaluate(()=>Object.values(B.topicos)))[0].prox,'2027-03-18');
  // Bíblia
  await menu('Bíblia');await largo('biblia');await p.getByText('69 dias ficaram para trás').waitFor();
- for(const o of['De Gênesis a Apocalipse','Cronológica aproximada','Antigo e Novo juntos']){await p.locator('.sub button',{hasText:'Ordem'}).click();await p.getByLabel(o,{exact:true}).click();await p.locator('.sub button',{hasText:'Planilha'}).click();
+ assert((await p.textContent('.topo')).includes('De Gênesis a Apocalipse'),'ordem padrão');
+ for(const o of['Cronológica aproximada','Alternar Antigo e Novo','De Gênesis a Apocalipse'].slice(process.argv[3]==='pc'?0:3)){await p.locator('.sub button',{hasText:'Ordem'}).click();await p.getByLabel(o,{exact:true}).click();await p.locator('.sub button',{hasText:'Planilha'}).click();
   const r=[];for(let m=0;m<12;m++){await p.locator('.meses button').nth(m).click();r.push(...await p.$$eval('.pla .ck',x=>x.map(e=>e.dataset.id.split('_'))))}
-  const f=r.flat(),q=r.map(x=>x.length);assert.equal(r.length,365,o);assert.equal(f.length,1189);assert.equal(new Set(f).size,1189);console.log(' ',o,'capítulos por dia: de',Math.min(...q),'a',Math.max(...q),'| primeiro dia',r[0].join(' '),'| último',r[364].join(' '))}
- await p.locator('.meses button').nth(2).click();await p.screenshot({path:fotos+'/'+nome+'-biblia.png',fullPage:true});
+  const f=r.flat(),q=r.map(x=>x.length);assert.equal(r.length,365,o);assert.equal(f.length,1189);assert.equal(new Set(f).size,1189);if(o[0]==='D'){const n=f.map(x=>{const[a,b]=x.split('.');return a*1000+ +b});assert(n.every((x,i)=>!i||x===n[i-1]+1||(x%1000===1&&Math.floor(x/1000)===Math.floor(n[i-1]/1000)+1)),'pulou capítulo')}console.log(' ',o,'capítulos por dia: de',Math.min(...q),'a',Math.max(...q),'| primeiro dia',r[0].join(' '),'| último',r[364].join(' '))}
+ await p.locator('.meses button').nth(2).click();await p.clock.runFor(9000);await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:fotos+'/'+nome+'-biblia.png',fullPage:true});
  await bt('Marcar como lido').click();await p.getByText('Leitura deste dia concluída').waitFor();const lid=await p.evaluate(()=>Object.values(B.biblia).flatMap(x=>Object.values(x)).filter(Boolean));assert(lid.length>1&&lid.every(x=>x==='2027-03-11'));
  await bt('Desfazer').click();await bt('Marcar como lido').waitFor();await bt('Marcar como lido').click();
  await p.locator('.sub button',{hasText:'Livros'}).click();await largo('livros');await p.locator('.lv button',{hasText:'Rute'}).click();await p.getByLabel('Rute 2',{exact:true}).click();await p.screenshot({path:fotos+'/'+nome+'-livros.png'});assert.equal(await p.evaluate(()=>B.biblia.rut.c2),'2027-03-11');

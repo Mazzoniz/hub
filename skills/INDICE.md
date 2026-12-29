@@ -17,6 +17,7 @@ Todas, menos a do ATM10 (só anotações), têm comando pronto em `ferramentas/`
 - instalar-python-windows-server: Instalar programa Python em servidor Windows
 - ux-ui-sites: Site de negócio local pronto em segundos, 41 ramos
 - estudar-reels: Aprender com reels e vídeos
+- sistema-imersivo: Sistema ou painel com ícones vivos, animações e transições
 - visual-3d-realista: Deixar jogo ou vídeo 3D com cara de cinema (12 técnicas dos reels)
 - anime-por-codigo: Curta animado estilo anime com som, feito por código
 - cardapio-digital-3d: Cardápio que rola como o TikTok, em 3D, com pedido no WhatsApp

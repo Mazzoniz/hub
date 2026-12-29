@@ -19,10 +19,10 @@ window.claude={use:async n=>n==='db'?db:null};
 
 function texto(rev){
   const h=document.documentElement.cloneNode(true),o=[...document.head.children,...document.body.children],k=[...h.querySelector('head').children,...h.querySelector('body').children];
-  o.forEach((e,i)=>{if(!meus.has(e)&&!/^(tela|dlg|aviso)$/.test(e.id)&&e.tagName!=='SCRIPT')k[i].remove()});
+  o.forEach((e,i)=>{if(!meus.has(e)&&!/^(tela|dlg|aviso|foco)$/.test(e.id)&&e.tagName!=='SCRIPT')k[i].remove()});
   const q=i=>h.querySelector('#'+i);
-  for(const i of['abas','tela','dlg','aviso'])q(i).innerHTML='';
-  q('dlg').removeAttribute('open');q('aviso').hidden=true;q('estado').hidden=false;q('estado').firstElementChild.textContent='Abrindo seus dados…';q('sv').textContent='';q('conflito').hidden=true;
+  for(const i of['marca','abas','lat','pe','foco','tela','dlg','aviso'])q(i).innerHTML='';
+  q('dlg').removeAttribute('open');q('dlg').removeAttribute('style');q('foco').hidden=true;q('foco').removeAttribute('style');q('foco').removeAttribute('data-ch');q('tela').className='';h.querySelector('body').className='';h.removeAttribute('style');q('aviso').hidden=true;q('estado').hidden=false;q('estado').firstElementChild.textContent='Abrindo seus dados…';q('sv').textContent='';q('conflito').hidden=true;
   q('dados').textContent=JSON.stringify({...est,rev}).replace(/</g,'\\u003c');
   return'<!DOCTYPE html>\n'+h.outerHTML;
 }

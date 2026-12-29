@@ -1,0 +1,18 @@
+/* Movimento e imersão. Cole no fim do CSS. Sinais: .entra na tela nova, .vai no item de menu tocado, .agora no que acabou de ser marcado. */
+:root{--mola:cubic-bezier(.3,1.55,.5,1);--sai:cubic-bezier(.2,.8,.2,1)}
+:root[data-mov=nao] *{transition:none!important;animation:none!important}
+button{min-height:44px;transition:transform .22s var(--mola),background .15s}button:active{transform:scale(.95)}
+.barra{height:10px;border-radius:9px;background:#8883;overflow:hidden}.barra i{display:block;height:100%;width:calc(var(--v,0)*1%);background:var(--acc);border-radius:9px;transition:width .7s var(--sai)}
+.ck.agora svg{animation:pula .3s var(--mola),risca .3s .06s ease-out backwards}
+@keyframes pula{0%{transform:scale(.8);filter:blur(4px)}50%{transform:scale(1.12);filter:none}}@keyframes risca{0%{stroke-dashoffset:24}}
+.entra .p{animation:sobe .45s calc(var(--i,0)*65ms) var(--sai) backwards}@keyframes sobe{from{opacity:0;transform:translateY(18px)}}
+dialog[open]{animation:nasce .3s var(--mola)}dialog::backdrop{background:#0008;backdrop-filter:blur(4px)}@keyframes nasce{from{opacity:0;transform:scale(.55)}}
+.aviso{animation:chega .36s var(--mola)}@keyframes chega{from{opacity:0;transform:translateY(24px) scale(.94)}}
+.foco{animation:circ .4s var(--sai)}@keyframes circ{from{clip-path:circle(0 at var(--x,50%) var(--y,50%))}to{clip-path:circle(150% at var(--x,50%) var(--y,50%))}}
+.esq{border-radius:18px;background:#8883;animation:pisca 1.4s ease-in-out infinite}@keyframes pisca{50%{opacity:.3}}
+.vai svg{animation:toque .5s var(--mola)}@keyframes toque{40%{transform:scale(1.25) rotate(-7deg)}}
+.fg{position:fixed;width:8px;height:8px;border-radius:3px;pointer-events:none;z-index:99}
+#tela{view-transition-name:tela}
+::view-transition{pointer-events:none}::view-transition-old(root){display:none}::view-transition-new(root){animation:none}
+::view-transition-old(tela){animation:vsai .16s ease-in both}::view-transition-new(tela){animation:ventra .3s var(--sai) both}
+@keyframes vsai{to{opacity:0;transform:translateX(calc(var(--dir,1)*-26px))}}@keyframes ventra{from{opacity:0;transform:translateX(calc(var(--dir,1)*34px))}}

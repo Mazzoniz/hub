@@ -11,10 +11,10 @@ Site (artifact do Claude) para Mazoni se guiar e estudar em 2027: uma aba por as
 - `testes/tela.cjs`: passa pelas funções em tela de celular e de computador, com dados de mentira
 
 ## Skill
-Visual: `ux-ui-sites` (padrão aprovado por Mazoni: Anton e Archivo, três cores sóbrias, botões com ícone) e `frontend-design`. Conteúdo do reel: `estudar-reels`
+Visual: `sistema-imersivo` (ícones, animações e transições). Não usar o padrão de site de `ux-ui-sites`: Mazoni recusou. Ícones Lucide (licença ISC), fonte Onest. Conteúdo do reel: `estudar-reels`
 
 ## Estado atual
-Segunda versão, 29/12/2026, com visual novo e a aba Bíblia. Telas: Hoje, Assuntos, Bíblia, Metas, Lembretes. Assuntos: Ficar mais inteligente, Violão, Teclado, Violino, Melhorar no que já sei. Tópico aprendido volta para revisão depois de 1, 7, 30 e 90 dias.
+Terceira versão, 29/12/2026: cara de sistema, com menu lateral no PC e embaixo no celular, modo foco, transições e botão para desligar as animações. Telas: Hoje, Assuntos, Bíblia, Metas, Lembretes. Assuntos: Ficar mais inteligente, Violão, Teclado, Violino, Melhorar no que já sei. Tópico aprendido volta para revisão depois de 1, 7, 30 e 90 dias.
 
 ## Limites
 - No celular, o arquivo guardado no Drive não salva por cima dele mesmo; lá só o site online salva sozinho. Site e arquivo não trocam dados entre si.
@@ -24,7 +24,7 @@ Segunda versão, 29/12/2026, com visual novo e a aba Bíblia. Telas: Hoje, Assun
 - Saber o nível no teclado, que outras habilidades melhorar, e quantas horas por semana
 
 ## Bíblia
-Os 1.189 capítulos divididos em 365 dias por quantidade de versículos (tabela do pacote `bible-tools`, MIT). Três ordens: Antigo e Novo juntos, de Gênesis a Apocalipse, cronológica aproximada. O progresso é guardado por capítulo (`biblia/<livro>` {c1: data}), então trocar a ordem ou redividir não perde nada. Ideias de: https://www.bibliaon.com/planos_de_leitura_da_biblia , https://www.bibliaon.com/plano_de_leitura_biblica_2027/ , https://www.bibliaon.com/a_biblia_em_ordem_cronologica e o plano M'Cheyne na Bible.com. São os 66 livros da Bíblia evangélica. "Ler" abre a NVI na Bible.com.
+Os 1.189 capítulos divididos em 365 dias por quantidade de versículos (tabela do pacote `bible-tools`, MIT). A ordem padrão é de Gênesis a Apocalipse, em sequência (pedido de Mazoni). Dá para trocar para Antigo e Novo alternados ou cronológica aproximada. O progresso é guardado por capítulo (`biblia/<livro>` {c1: data}), então trocar a ordem ou redividir não perde nada. Ideias de: https://www.bibliaon.com/planos_de_leitura_da_biblia , https://www.bibliaon.com/plano_de_leitura_biblica_2027/ , https://www.bibliaon.com/a_biblia_em_ordem_cronologica e o plano M'Cheyne na Bible.com. São os 66 livros da Bíblia evangélica. "Ler" abre a NVI na Bible.com.
 
 ## Referência
 Reel de abraao.lincolnmnz, visto em 29/12/2026 pelas legendas, sem áudio: https://www.instagram.com/reel/DhfYvCMoMlM/

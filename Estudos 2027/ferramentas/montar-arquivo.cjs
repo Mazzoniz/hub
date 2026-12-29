@@ -5,11 +5,10 @@ const docs=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
 let h=aq('../estudos.html');const troca=(a,b)=>{if(!h.includes(a))throw Error('Não achei: '+a);h=h.replace(a,()=>b)};
 const dados=JSON.stringify({arquivo:Date.now().toString(36),rev:1,docs}).replace(/</g,'\\u003c');
 troca(/<meta name="claude:search".*\n/.exec(h)[0],'');
-troca('</style>',`#barra{position:sticky;top:0;z-index:6;background:#0b0e12;color:#fff}#barra .w{display:flex;align-items:center;gap:12px;min-height:52px}#sv{flex:1;font-size:15px}#barra button{border-color:#fff}
-#conflito{background:#fff;color:#151a21;padding:14px 0}#conflito .ac{margin-top:10px}#conflito #cs{background:#c8322b;border-color:#c8322b;color:#fff}#conflito #cn{border-color:#151a21}
-nav{top:52px}
+troca('</style>',`:root{--tb:52px}#barra{position:sticky;top:0;z-index:15;background:#0b110f;color:#f1f4f2}#barra .w{display:flex;align-items:center;gap:12px;min-height:52px;max-width:none}#sv{flex:1;font-size:15px}#barra button{background:#46c799;color:#08130f}
+#conflito{background:#fff;color:#141a17;padding:14px 0}#conflito .w{display:block}#conflito .ac{margin-top:10px}#conflito #cn{background:#e6e9e3;color:#141a17}
 </style>`);
-troca('<nav aria-label="Abas">',`<div id="barra"><div class="w"><span id="sv" role="status"></span><button id="salvar">Salvar</button></div><div id="conflito" role="alert" hidden><div class="w"><p id="ct"></p><div class="ac"><button id="cs">Continuar</button><button id="cn">Cancelar</button></div></div></div></div>
-<nav aria-label="Abas">`);
+troca('<nav aria-label="Menu">',`<div id="barra"><div class="w"><span id="sv" role="status"></span><button id="salvar">Salvar</button></div><div id="conflito" role="alert" hidden><div class="w"><p id="ct"></p><div class="ac"><button id="cs">Continuar</button><button id="cn">Cancelar</button></div></div></div></div>
+<nav aria-label="Menu">`);
 troca('<script>\n{\nconst $=',`<script type="application/json" id="dados">${dados}</script>\n<script>\n${aq('arquivo.js')}</script>\n<script>\n{\nconst $=`);
 fs.writeFileSync(process.argv[3],h);
