@@ -22,13 +22,13 @@ def _obj(vs, fs, cores, osso, bev, tipo, ang=22):
 def _base(d, cima=None):
     d = Vector(d).normalized(); r = Vector(cima) if cima else (Vector((0, 0, 1)) if abs(d.z) < .9 else Vector((0, 1, 0)))
     z = (r - d * r.dot(d)).normalized(); return d.cross(z).normalized(), z, d
-def tora(secs, cor, osso, lados=8, sulco=.0, cor2=None, bev=.06, seed=1, tremor=.05, frente=None, topo=None, base=None, tipo='pele', gira=0, pinta=None):
-    """Bloco comprido por seções: [(x,y,z, raio lado, raio frente)]. sulco: colunas alternadas fundas (casca). topo/base: cor da tampa"""
+def tora(secs, cor, osso, lados=8, sulco=.0, cor2=None, bev=.06, seed=1, tremor=.05, frente=None, topo=None, base=None, tipo='pele', gira=0, pinta=None, forma=None, eixo=None):
+    """Bloco comprido por seções: [(x,y,z, raio lado, raio frente)]. sulco: colunas alternadas fundas (casca). forma(k, i): (raio x, avanço no eixo) de cada ponto, para pé, lasca e galho saírem da MESMA peça. eixo: direção fixa. topo/base: cor da tampa"""
     R = random.Random(seed); col = [1 + R.uniform(-tremor, tremor) - (sulco if i % 2 else 0) for i in range(lados)]; vs = []; fs = []; cs = []; n = len(secs)
     for k, s in enumerate(secs):
-        p = Vector(s[:3]); a = Vector(secs[max(0, k - 1)][:3]); b = Vector(secs[min(n - 1, k + 1)][:3]); X, Z, _ = _base(b - a, frente)
+        p = Vector(s[:3]); a = Vector(secs[max(0, k - 1)][:3]); b = Vector(secs[min(n - 1, k + 1)][:3]); X, Z, dd = _base(eixo or (b - a), frente)
         for i in range(lados):
-            t = i / lados * math.tau + gira; q = col[i] * (1 + R.uniform(-tremor, tremor) * .5); vs.append(p + X * math.sin(t) * s[3] * q + Z * math.cos(t) * s[4] * q)
+            t = i / lados * math.tau + gira; q = col[i] * (1 + R.uniform(-tremor, tremor) * .5); fr, fa = forma(k, i) if forma else (1, 0); vs.append(p + X * math.sin(t) * s[3] * q * fr + Z * math.cos(t) * s[4] * q * fr + dd * fa)
     for k in range(n - 1):
         for i in range(lados):
             j = (i + 1) % lados; fs.append([k * lados + i, k * lados + j, (k + 1) * lados + j, (k + 1) * lados + i]); cs.append(pinta(k, i) if pinta else (cor2 if cor2 and i % 4 == 1 else cor))
