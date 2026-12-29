@@ -61,3 +61,5 @@ Versão 14 (29/12/2026): o fundo do cartão de batalha é o lugar da cidade onde
 Versão 15 (29/12/2026): ele escolheu a placa de madeira, e pediu que o estilo acompanhe o lugar. Botões do cartão pelo bairro (classes `.b1` a `.b5` em `jogo.css`): placa de rua no Centro, madeira na Mata Velha, casco de barco com corda no Porto, chapa com faixa de aviso na Usina, pedra e cristal na Mina. "Vencendo, ganha" virou "Recompensa".
 
 Versão 16 (29/12/2026): ele não gostou dos botões por bairro e pediu "da primeira forma"; voltaram os redondos, sem caixa, com "Recompensa". O estilo por bairro ficou guardado em `/mnt/project-files/rpg/botoes/por-lugar-jogo.css`.
+
+Fundos das figurinhas por elemento (29/12/2026): proposta, ainda fora do jogo. Desenho em `ferramentas/fundos.js`, imagens `img/fun-*.webp` por `ferramentas/foto-fundos.mjs`. Quando aprovado: aplicar `/mnt/project-files/rpg/fundos/aplicar-no-jogo.patch` (cria `pele(k)` com `--bg`), usar `--bg` no jogo.css (.du-time figure, .carta .foto, .trio, .prateleira, .cara, .fila), pôr também em luta.js, e incluir `fun-*` no `apk/monta.sh`.
