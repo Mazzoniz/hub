@@ -20,7 +20,8 @@ Os monstros se chamam **Zits** e as moedas **Zit Cents** (28/12). No código, `m
 - `jogo.js`: slime, câmera, clique, lupa, bairros fechados, dia e noite
 - `apk/`: o aplicativo de Android em Rust. O pronto para baixar é `CidadeDaLua.apk`; troque a cada versão. `apk/monta.sh saida.apk` monta, testa e assina; o que instalar está no começo do arquivo
 - `bairros.js`: onde fica cada coisa; `pecas.js`: casas, postes, árvores; `motor.js`: o desenho
-- `som.js`: toca os sons (tabela `SONS`); `ferramentas/sons.sh` refaz os arquivos a partir dos pacotes grátis da Kenney. Os .mp3 não vão para o hub
+- `som.js`: toca os sons (tabela `SONS`; `TOQUE` diz o som de cada botão; `voz` é a fala de cada família). `ferramentas/sons.py` monta os 77 sons a partir do pacote livre game-sound-effects; os .mp3 não vão para o hub
+- `ferramentas/vista.mjs`: acha de que lado olhar cada rival sem nada tampando (tabela `VISTA` em `palco.js`); rodar quando a cidade mudar
 - `GUIA-VISUAL.md`: regras de forma, cor, botão, movimento e som, com a avaliação do jogo. Ler antes de criar algo novo
 - `ferramentas/confere-blocos.js`: acha faces coladas que piscam e casas que se atravessam
 - `img/`: `rec-` são os retratos dos 45 monstros aprovados; `cen-` são fundos da luta antiga, sem uso
@@ -54,3 +55,5 @@ Versão 13 (29/12/2026): casa que tampa o slime some inteira aos poucos, como at
 Versão 12 (29/12/2026): o .apk da 11 saiu sem `three.*.js` e parava em "Abrindo a cidade..."; `monta.sh` agora exige a peça (variável `THREE`) e só monta se o jogo abrir de verdade num navegador. Se algo falhar ao abrir, a tela diz o motivo.
 
 Versão 11 (29/12/2026): todos os Zits com ossos, golpes, defesa, esquiva, queda e vitória próprios; rastro, poeira, onda e espinhos na luta; Vigia de volta às cores aprovadas (estava cinza no jogo). O .apk usa chave de teste guardada em `/mnt/project-files/rpg/chave-teste/` (copiar para `~/.cidade-teste.jks` antes de montar); os anteriores tinham outra chave, então quem já instalou precisa tirar o velho antes.
+
+Versão 14 (29/12/2026): o fundo do cartão de batalha é o lugar da cidade onde o rival fica (escolha dele); sem caixa escura, com balão de fala e botões redondos (4 estilos enviados para ele escolher, em `/mnt/project-files/rpg/botoes/`); um som gravado próprio para cada ação, elemento, efeito e família (antes quase tudo era porta).
