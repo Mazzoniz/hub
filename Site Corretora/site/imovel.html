@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Demonstração: apague a linha do robots quando os dados forem reais -->
+<meta name="robots" content="noindex">
+<title>Imóvel</title>
+<meta name="description" content="Planta, números e anotações da visita.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 2h12v12H2zM2 8h7M9 2v4' fill='%23FFE680' stroke='%2317483C' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700&family=Sofia+Sans+Condensed:wght@800&family=Sofia+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="index.html"><b data-c="nome"></b><span data-c="profissao"></span><span class="virgula">, </span><span data-c="creci"></span></a>
+  <nav aria-label="Principal"><a href="index.html#imoveis">Imóveis</a><a href="index.html#vender">Quero vender</a><a href="index.html#como">Como trabalho</a></nav>
+  <a class="botao claro" data-zap>WhatsApp</a>
+</header>
+<main id="pagina"></main>
+<div class="barra"><b id="barra-preco"></b><a class="botao" id="barra-zap" target="_blank" rel="noopener">Marcar visita</a></div>
+<footer class="faixa rodape">
+  <p><b data-c="nome"></b><br><span data-c="profissao"></span><br><span data-c="creci"></span></p>
+  <p><span data-c="documento"></span><br><span data-c="endereco"></span></p>
+  <p><a data-zap>Falar no WhatsApp</a><br><a href="privacidade.html">Privacidade</a></p>
+</footer>
+<script src="dados.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

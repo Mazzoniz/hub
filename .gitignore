@@ -64,6 +64,9 @@
 # Estudos 2027: site de estudos, sem os dados
 !/Estudos 2027/**
 
+# Site Corretora: demonstração com dados inventados e a pesquisa
+!/Site Corretora/**
+
 # 5) Bloqueios finais (valem mesmo se liberado acima)
 *com meus dados*
 backup-gastos-*.json

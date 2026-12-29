@@ -27,6 +27,7 @@ Central de todos os meus projetos. Cada projeto tem a sua pasta e um `PROJETO.md
 | Site de Matemática | [Site de Matematica](Site%20de%20Matematica/PROJETO.md) | `site-de-matematica` | código e pesquisa |
 | Um Segundo por Dia (vídeo de 2027) | [Um Segundo por Dia](Um%20Segundo%20por%20Dia/PROJETO.md) | nenhuma ainda | ideia |
 | Estudos 2027 (site de estudos) | [Estudos 2027](Estudos%202027/PROJETO.md) | `sistema-imersivo` | código |
+| Site Corretora (imóveis) | [Site Corretora](Site%20Corretora/PROJETO.md) | `pesquisa-profunda` | código e pesquisa |
 
 ## Skills
 Todas ficam em [`skills/`](skills). Cada uma (menos a do ATM10) traz em `ferramentas/` um comando pronto que refaz o trabalho mudando só as opções.
