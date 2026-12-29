@@ -10,5 +10,7 @@ troca('</style>',`:root{--tb:52px}#barra{position:sticky;top:0;z-index:15;backgr
 </style>`);
 troca('<nav aria-label="Menu">',`<div id="barra"><div class="w"><span id="sv" role="status"></span><button id="salvar">Salvar</button></div><div id="conflito" role="alert" hidden><div class="w"><p id="ct"></p><div class="ac"><button id="cs">Continuar</button><button id="cn">Cancelar</button></div></div></div></div>
 <nav aria-label="Menu">`);
-troca('<script>\n{\nconst $=',`<script type="application/json" id="dados">${dados}</script>\n<script>\n${aq('arquivo.js')}</script>\n<script>\n{\nconst $=`);
+const{APPS,unico}=require('./montar-apps.cjs');
+const apps=Object.keys(APPS).map(k=>`<script type="application/json" id="app-${k}">${JSON.stringify(unico(k)).replace(/</g,'\\u003c')}</script>\n`).join('');
+troca('<script>\n{\nconst $=',`${apps}<script type="application/json" id="dados">${dados}</script>\n<script>\n${aq('arquivo.js')}</script>\n<script>\n{\nconst $=`);
 fs.writeFileSync(process.argv[3],h);

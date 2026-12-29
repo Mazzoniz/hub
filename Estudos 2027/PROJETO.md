@@ -10,6 +10,12 @@ Site (artifact do Claude) para Mazoni se guiar e estudar em 2027: uma aba por as
 - `ferramentas/arquivo.js`: o salvar do arquivo. `testes/arquivo.cjs`: abre, altera, salva e reabre
 - `testes/tela.cjs`: passa pelas funções em tela de celular e de computador, com dados de mentira
 
+- `ferramentas/ponte.js` e `ferramentas/montar-apps.cjs`: põem os apps Tocar de Ouvido e Site de Matematica dentro do sistema, sem mudar os originais. Site: `node ferramentas/montar-apps.cjs pasta` e subir a pasta junto com `estudos.html` (como `index.html`). Arquivo: `montar-arquivo.cjs` já inclui os dois (precisa do esbuild)
+- `testes/apps.cjs`: abre os dois no site e no arquivo e confere progresso, tempo e imagens
+
+## Apps dentro do sistema
+O progresso de cada app fica em `config/app-ouvido` e `config/app-matematica`, no formato do próprio app. O tempo de uso vira estudo do dia: matemática no assunto Matemática; ouvido no instrumento escolhido lá dentro (Teclado, Violão ou Violino). Mudou um dos apps? Rode de novo o `montar-apps.cjs` e atualize o site e o arquivo. O progresso feito nos endereços públicos dos apps não vem sozinho: copie o código na tela Progresso de lá e cole na de cá.
+
 ## Skill
 Visual: `sistema-imersivo` (ícones, animações e transições). Não usar o padrão de site de `ux-ui-sites`: Mazoni recusou. Ícones Lucide (licença ISC), fonte Onest. Conteúdo do reel: `estudar-reels`
 
@@ -17,6 +23,7 @@ Visual: `sistema-imersivo` (ícones, animações e transições). Não usar o pa
 Terceira versão, 29/12/2026: cara de sistema, com menu lateral no PC e embaixo no celular, modo foco, transições e botão para desligar as animações. Telas: Hoje, Assuntos, Bíblia, Metas, Lembretes. Assuntos: Ficar mais inteligente, Violão, Teclado, Violino, Melhorar no que já sei. Tópico aprendido volta para revisão depois de 1, 7, 30 e 90 dias.
 
 ## Limites
+- O arquivo tem uns 12 MB, por causa dos sons e desenhos dos dois apps.
 - No celular, o arquivo guardado no Drive não salva por cima dele mesmo; lá só o site online salva sozinho. Site e arquivo não trocam dados entre si.
 - O site não toca aviso no celular. Cada lembrete tem um link para a agenda do Google, que toca.
 
