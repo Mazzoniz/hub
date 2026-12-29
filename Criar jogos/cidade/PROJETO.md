@@ -59,3 +59,5 @@ Versão 11 (29/12/2026): todos os Zits com ossos, golpes, defesa, esquiva, queda
 Versão 14 (29/12/2026): o fundo do cartão de batalha é o lugar da cidade onde o rival fica (escolha dele); sem caixa escura, com balão de fala e botões redondos (4 estilos enviados para ele escolher, em `/mnt/project-files/rpg/botoes/`); um som gravado próprio para cada ação, elemento, efeito e família (antes quase tudo era porta).
 
 Versão 15 (29/12/2026): ele escolheu a placa de madeira, e pediu que o estilo acompanhe o lugar. Botões do cartão pelo bairro (classes `.b1` a `.b5` em `jogo.css`): placa de rua no Centro, madeira na Mata Velha, casco de barco com corda no Porto, chapa com faixa de aviso na Usina, pedra e cristal na Mina. "Vencendo, ganha" virou "Recompensa".
+
+Versão 16 (29/12/2026): ele não gostou dos botões por bairro e pediu "da primeira forma"; voltaram os redondos, sem caixa, com "Recompensa". O estilo por bairro ficou guardado em `/mnt/project-files/rpg/botoes/por-lugar-jogo.css`.
