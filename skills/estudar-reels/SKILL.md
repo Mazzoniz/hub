@@ -12,7 +12,8 @@ Com o vídeo salvo: `python ferramentas/reel.py folhas video.mp4` faz folhas com
 
 1. O Instagram costuma ser bloqueado no servidor. Use o navegador do computador do Mazoni, o embutido do app ou o Chrome com a extensão.
 2. Se o PC estiver desligado, o link não abrir ou pedir login, avise em uma linha e peça um print ou o vídeo. Não tente contornar o login.
-3. Veja se o link já foi estudado em `/mnt/project-files/demos/referencias-reels.md`.
+3. No navegador do app, feche no X o aviso de cadastro: o vídeo roda sem login. Para ler tudo de uma vez, pause o `video`, avance o `currentTime` a cada 1,2 s e desenhe a faixa da legenda num `canvas` por cima da página, 40 quadros por captura de tela.
+4. Veja se o link já foi estudado em `/mnt/project-files/demos/referencias-reels.md`.
 
 ## 2. Assistir de verdade
 

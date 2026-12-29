@@ -19,7 +19,10 @@ Primeira versão, 29/12/2026. Assuntos: Ficar mais inteligente, Violão, Teclado
 
 ## Próximos passos
 - Saber o nível no teclado, que outras habilidades melhorar, e quantas horas por semana
-- Ver o reel que Mazoni mandou de referência (o Instagram não abre no servidor)
+
+## Referência
+Reel de abraao.lincolnmnz, visto em 29/12/2026 pelas legendas, sem áudio: https://www.instagram.com/reel/DhfYvCMoMlM/
+Lista de dez assuntos: etimologia, mitologia, neurociência, numerologia, gematria, alquimia, psicologia junguiana, ciência do corpo, hermetismo e metafísica. Entraram como tópicos em Ficar mais inteligente.
 
 ## De onde veio
 Projeto "Novo Ano 2027", conversa "Criar site de estudos 2027"
