@@ -29,6 +29,7 @@ Para esculpir: `Criar jogos/mecha/blender/kit.py` (blocos talhados) e `cerne.py`
 - Um personagem de cada vez, as 3 evoluções dele, e só entra no jogo depois do ok.
 - Nada de dedo realista. Mão é bloco, garra ou ferramenta, saída da mesma peça do braço.
 - Não inventar o que ele não pediu.
+- **As 3 evoluções têm que parecer o mesmo ser crescendo.** Antes de mostrar, pôr as três lado a lado, no tamanho certo entre elas, junto do desenho aprovado. Ligar por 4 ou 5 peças que vão até o fim (no Cerne: rosto, coroa de folhas, folhas grandes, espinho, cipó e cinta) e deixar a do meio com cara de jovem, não igual à última. Ele reclamou de evoluções "desconexas" quando isso faltou.
 
 ## Ordem do trabalho
 1. **Silhueta**: blocos grandes, de frente e de lado, em preto. Se não dá para reconhecer, não detalhar.
