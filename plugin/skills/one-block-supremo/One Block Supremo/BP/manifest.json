@@ -1,0 +1,58 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "One Block Supremo",
+    "description": "OneBlock com 18 fases, ba\u00fas por raridade, modos de 1 a 4 jogadores, Ultimate e AIOT. Baseado no One Block Survival de emywilk (uso pessoal).",
+    "uuid": "454587a1-d0bc-4124-89fe-43fe313ba700",
+    "version": [
+      1,
+      0,
+      13
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "eed663e7-c8ef-47ae-8446-7b99f692f05b",
+      "version": [
+        1,
+        0,
+        13
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "d8e3201d-0b95-44f2-a755-f1ab14323d38",
+      "version": [
+        1,
+        0,
+        13
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    },
+    {
+      "uuid": "9681c6d6-d1c6-4d22-baaa-5c971bc2a910",
+      "version": [
+        1,
+        0,
+        13
+      ]
+    }
+  ]
+}

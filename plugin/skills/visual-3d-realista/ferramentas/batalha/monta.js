@@ -1,0 +1,3 @@
+// junta tudo num arquivo so: node monta.js saida.html   (precisa de: npm i three esbuild)
+const es = require('esbuild'), fs = require('fs'), path = require('path'); const r = es.buildSync({ entryPoints: [path.join(__dirname, 'entrada.js')], bundle: true, minify: true, write: false, format: 'iife', loader: { '.bin': 'base64' }, legalComments: 'none', nodePaths: [process.env.NODE_PATH || 'node_modules'] });
+const js = r.outputFiles[0].text.replace(/<\/script/g, '<\\/script'); fs.writeFileSync(process.argv[2], fs.readFileSync(path.join(__dirname, 'pagina.html'), 'utf8').replace('/*JOGO*/', () => js)); console.log(process.argv[2], (fs.statSync(process.argv[2]).size / 1e6).toFixed(1) + ' MB');

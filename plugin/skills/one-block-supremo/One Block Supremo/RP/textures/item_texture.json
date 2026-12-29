@@ -1,0 +1,33 @@
+{
+  "resource_pack_name": "obs",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "obs_aiot_iron": {
+      "textures": "textures/items/aiot_iron"
+    },
+    "obs_aiot_diamond": {
+      "textures": "textures/items/aiot_diamond"
+    },
+    "obs_aiot_netherite": {
+      "textures": "textures/items/aiot_netherite"
+    },
+    "obs_aiot_wooden": {
+      "textures": "textures/items/aiot_wooden"
+    },
+    "obs_aiot_stone": {
+      "textures": "textures/items/aiot_stone"
+    },
+    "obs_quest_book": {
+      "textures": "textures/items/quest_book"
+    },
+    "obs_bag_comum": {
+      "textures": "textures/items/bag_comum"
+    },
+    "obs_bag_rara": {
+      "textures": "textures/items/bag_rara"
+    },
+    "obs_bag_epica": {
+      "textures": "textures/items/bag_epica"
+    }
+  }
+}

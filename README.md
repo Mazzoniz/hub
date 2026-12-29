@@ -46,6 +46,7 @@ Todas ficam em [`skills/`](skills). Cada uma (menos a do ATM10) traz em `ferrame
 | `leitura-codigos-iso-6346` | Ler código de contêiner por câmera |
 | `envio-eventos-api-rest` | Enviar eventos para API |
 | `instalar-python-windows-server` | Instalar programa Python em servidor Windows |
+| `ux-ui-sites` | Site de negócio local pronto em segundos, 41 ramos |
 | `estudar-reels` | Aprender com reels e vídeos |
 | `visual-3d-realista` | Jogo ou vídeo 3D com cara de cinema, com as 12 técnicas dos reels |
 | `anime-por-codigo` | Curta animado estilo anime com som, feito por código |
@@ -53,22 +54,22 @@ Todas ficam em [`skills/`](skills). Cada uma (menos a do ATM10) traz em `ferrame
 | `cardapio-impresso` | Cardápio de papel em PDF, com fotos, para gráfica |
 | `site-de-matematica` | Site de matemática, da base ao ENEM e ITA |
 
-As 9 de `rodar-jogo-antigo-no-pc` até `estudar-reels` já vêm instaladas pelo claude.ai (como plugins). A cópia aqui é o backup e o lugar de editar.
+## Instalar todas de uma vez
+No app do Claude ou no claude.ai: **Customize > Plugins > Add marketplace**, digite `Mazzoniz/hub`, instale **mazoni** e ligue **Sync automatically**. Cada mudança enviada para cá chega sozinha.
 
-Para instalar no Claude Code deste PC:
-```powershell
-.\ferramentas\instalar-skills.ps1
+No Claude Code:
 ```
-Para gerar os arquivos `.skill` e subir no claude.ai:
-```powershell
-.\ferramentas\empacotar-skills.ps1
+/plugin install mazoni --marketplace Mazzoniz/hub
 ```
+Cada skill instalada leva junto o programa e os modelos. O que é instalado fica em `plugin/`, montado por `python ferramentas/montar.py` (não edite à mão). Para gerar arquivos e subir à mão: `python ferramentas/montar.py pacotes`.
+
+As versões antigas, só de texto, devem sair da conta para não competir com estas.
 
 ## Ferramentas
 | Arquivo | Para quê |
 |---|---|
 | `ferramentas/novo-projeto.ps1` | Cria a pasta de um projeto novo com o `PROJETO.md` |
 | `ferramentas/instalar-skills.ps1` | Copia as skills do hub para o Claude Code |
-| `ferramentas/empacotar-skills.ps1` | Gera um `.skill` de cada skill (em `ferramentas/pacotes`, fora do Git) |
+| `ferramentas/montar.py` | Junta skills e modelos em `plugin/`, que é o que o Claude instala |
 | `ferramentas/mensagem-padrao-claude.md` | Texto para colar nas instruções do claude.ai e dos Projetos |
 | `site-audio-maos-livres` | Site de treino por áudio com voz e tela apagada |

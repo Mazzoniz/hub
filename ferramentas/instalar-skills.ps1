@@ -1,6 +1,6 @@
 ﻿# Copia todas as skills do hub para o Claude Code deste PC (~\.claude\skills)
 $hub = Split-Path -Parent $PSScriptRoot
-$origem = Join-Path $hub "skills"
+$origem = Join-Path $hub "plugin\skills"
 $destino = Join-Path $env:USERPROFILE ".claude\skills"
 New-Item -ItemType Directory -Force $destino | Out-Null
 Get-ChildItem $origem -Directory | ForEach-Object {

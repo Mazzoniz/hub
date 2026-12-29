@@ -1,0 +1,8 @@
+{
+  "name": "hub-mazoni",
+  "description": "Ferramentas do Mazoni",
+  "owner": { "name": "Mazoni" },
+  "plugins": [
+    { "name": "mazoni", "source": "./plugin", "description": "Sites, cardápios, vendas, vídeos, jogos, estudos e programas, com o comando pronto e os modelos dentro" }
+  ]
+}

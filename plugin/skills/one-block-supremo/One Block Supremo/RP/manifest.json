@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "One Block Supremo",
+    "description": "Texturas da AIOT",
+    "uuid": "9681c6d6-d1c6-4d22-baaa-5c971bc2a910",
+    "version": [
+      1,
+      0,
+      13
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "80a2f4fb-4a23-4cab-9f87-1fa7e2f965a8",
+      "version": [
+        1,
+        0,
+        13
+      ]
+    }
+  ]
+}

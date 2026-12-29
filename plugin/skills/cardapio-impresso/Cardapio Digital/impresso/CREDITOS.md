@@ -1,0 +1,46 @@
+# Fotos usadas
+Fotos dos bancos Unsplash e Pexels, que permitem uso comercial sem pagar. Nome do arquivo em `fotos/`, autor e endereço:
+
+- picole: Lindsay Moe, https://unsplash.com/photos/sKM8RK2C-YI
+- split: Diego Romero, https://www.pexels.com/photo/19087695/
+- taca: Sebastian Coman, https://unsplash.com/photos/-hM0-PSO3FY
+- tacachoc: Emile Mbunzama, https://unsplash.com/photos/cLpdEA23Z44
+- dupla: Alana Harris, https://unsplash.com/photos/Ri35owZyfNU
+- crocante: Irwan Fauzi, https://www.pexels.com/photo/4858510/
+- pistache: Jason Leung, https://unsplash.com/photos/Q6uTgpjlE7A
+- limonada: Juliet Frias, https://unsplash.com/photos/WDgN0XclV_w
+- morango: Sebastian Coman Photography, https://unsplash.com/photos/rwBJaJdesGg
+- shakechoc: Victor Rutka, https://unsplash.com/photos/4FujjkcI40g
+- gelado: Demi Deherrera, https://unsplash.com/photos/L-sm1B4L1Ns
+- refresco: Whitney Wright, https://unsplash.com/photos/TgQkxQc-t_U
+- manga: Hessam Hojati, https://unsplash.com/photos/lw8GflbJwLc
+- matcha: Olena Bohovyk, https://unsplash.com/photos/3aqVCnwcO3s
+- chocolate: Pranjall Kumar, https://unsplash.com/photos/lRAApjOIaFs
+- cenoura: Orkun Orcan, https://unsplash.com/photos/EvfXG4aK9d8
+- cheesecake: Suzy Hazelwood, https://www.pexels.com/photo/cheesecake-1126359/
+- morangobolo: Takuya Nagaoka, https://unsplash.com/photos/fENvSZUzbzU
+- petit: Nicola Pavan, https://unsplash.com/photos/xcy-we47x9w
+- vermelhas: Diliara Garifullina, https://unsplash.com/photos/I48gnI1Qs5o
+- florestaneg: Michaela Baum, https://unsplash.com/photos/VnM6_liIRJ0
+- cupcereja: Sara Cervera, https://unsplash.com/photos/FAnSK-gVGZU
+- macarons: Brigitte Tohm, https://unsplash.com/photos/vIx9j3ITfaQ
+- velvet: Luisana Zerpa, https://unsplash.com/photos/MJPr6nOdppw
+- brownie: Anna Przepiorka, https://unsplash.com/photos/LjtviHokbr4
+- cookie: Mae Mu, https://unsplash.com/photos/kID9sxbJ3BQ
+- waffle: Mae Mu, https://unsplash.com/photos/dEUyLofZe5o
+- latte: Natanja Grun, https://unsplash.com/photos/X2s8GhnQmds
+- espresso: Kimiya Oveisi, https://unsplash.com/photos/rzsBKBb96HA
+- longo: Christina Dibernardo, https://unsplash.com/photos/MXXTl3Cj2Og
+- cappuccino: Valeriia Miller, https://www.pexels.com/photo/2516643/
+- comleite: Caleb, https://unsplash.com/photos/_hnL_961xTk
+- mocha: Buse Doga Ay, https://unsplash.com/photos/gYvGBOmx5do
+- chocquente: Zoe, https://unsplash.com/photos/gXtvTOs4tzg
+- sanduiche: Luis Covarrubias, https://unsplash.com/photos/9RLdWUvrlCg
+- misto: Scott Eckersley, https://unsplash.com/photos/n_q3Dyzv9jQ
+- tostado: Pixzolo Photography, https://unsplash.com/photos/BiWb1Y8wpZk
+- croissant: Kaley Dykstra, https://unsplash.com/photos/E5Yb_0jua2U
+- bagel: Erwan Nonon, https://unsplash.com/photos/cD8EnibHS8o
+- ovo: Bakd Raw By Karolin Baitinger, https://unsplash.com/photos/k9HhDB9eOyo
+- final: Sara Cervera, https://unsplash.com/photos/I8U6XXVmdKo
+- casquinha: Amy Shamblen, https://unsplash.com/photos/VyZaxJ-z7Vs
+- rosquinhas: Elena Koycheva, https://unsplash.com/photos/PFzy4N0_R3M

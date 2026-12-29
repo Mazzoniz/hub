@@ -1,0 +1,3951 @@
+{
+ "Barbearia": {
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "svcSub": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "items": [
+   [
+    "Corte masculino",
+    "Tesoura ou máquina",
+    "R$ 40"
+   ],
+   [
+    "Barba",
+    "Toalha quente e navalha",
+    "R$ 35"
+   ],
+   [
+    "Corte + barba",
+    "O combo mais pedido",
+    "R$ 70"
+   ],
+   [
+    "Pezinho",
+    "Entre um corte e outro",
+    "R$ 15"
+   ],
+   [
+    "Sobrancelha",
+    "Navalha ou pinça",
+    "R$ 15"
+   ],
+   [
+    "Infantil",
+    "Até 12 anos",
+    "R$ 35"
+   ]
+  ],
+  "w2h": "Hora marcada",
+  "w2p": "Você escolhe o serviço e o horário e já chega na sua vez.",
+  "seg": "Barbearia",
+  "lead": "Barbearia em {bairro}, {cidade}.",
+  "cta1": "Agendar pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e quero agendar um horário.",
+  "svcTitle": "Serviços",
+  "nav2": "Agendar",
+  "bkh": "Agende em 30 segundos",
+  "g": [
+   [
+    "Serviço",
+    "@itens"
+   ],
+   [
+    "Dia",
+    "@dias"
+   ],
+   [
+    "Período",
+    [
+     "Manhã",
+     "Tarde",
+     "Noite"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido de horário",
+  "bkMsg": "Quero agendar:",
+  "pal": [
+   "#0E1A2B",
+   "#F2EDE4",
+   "#B3122B"
+  ],
+  "photos": [
+   "1647140655214-e4a2d914971f",
+   "1599351431202-1e0f0137899a",
+   "1585747860715-2ba37e788b70",
+   "1657105052497-f996284ffff8",
+   "1621605815971-fbc98d665033",
+   "1605497788044-5a32c7078486"
+  ]
+ },
+ "Salão de beleza": {
+  "items": [
+   [
+    "Corte feminino",
+    "Lavar, cortar e finalizar",
+    "A partir de R$ 70"
+   ],
+   [
+    "Escova",
+    "Lisa ou modelada",
+    "A partir de R$ 50"
+   ],
+   [
+    "Coloração",
+    "Raiz ou global",
+    "A partir de R$ 120"
+   ],
+   [
+    "Mechas e luzes",
+    "Com tonalização",
+    "Sob avaliação"
+   ],
+   [
+    "Hidratação",
+    "Tratamento para os fios",
+    "A partir de R$ 60"
+   ],
+   [
+    "Manicure e pedicure",
+    "Pé e mão",
+    "A partir de R$ 45"
+   ]
+  ],
+  "w2h": "Hora marcada",
+  "w2p": "Você escolhe o serviço e o horário e chega na sua vez.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Salão de beleza em {bairro}, {cidade}.",
+  "cta1": "Agendar pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Serviços",
+  "svcSub": "",
+  "nav2": "Agendar",
+  "bkh": "Agende em 30 segundos",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Serviço",
+    "@itens"
+   ],
+   [
+    "Dia",
+    "@dias"
+   ],
+   [
+    "Período",
+    [
+     "Manhã",
+     "Tarde",
+     "Noite"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido de horário",
+  "bkMsg": "Quero agendar:",
+  "seg": "Salão de beleza",
+  "pal": [
+   "#1F1418",
+   "#F6EFEA",
+   "#B4235A"
+  ],
+  "photos": [
+   "1633681926022-84c23e8cb2d6",
+   "1580618672591-eb180b1a973f",
+   "1595475884562-073c30d45670",
+   "1634449571010-02389ed0f9b0",
+   "1600948836101-f9ffda59d250",
+   "1560869713-7d0a29430803"
+  ],
+  "t": {
+   "fim": "Bora marcar o próximo?",
+   "ic": null
+  },
+  "model": "beleza",
+  "x": {
+   "fim": "Bora marcar o próximo?"
+  }
+ },
+ "Nail designer": {
+  "items": [
+   [
+    "Alongamento em gel",
+    "Fibra ou molde",
+    "A partir de R$ 150"
+   ],
+   [
+    "Manutenção",
+    "A cada 20 a 25 dias",
+    "A partir de R$ 100"
+   ],
+   [
+    "Esmaltação em gel",
+    "Dura até 3 semanas",
+    "A partir de R$ 60"
+   ],
+   [
+    "Manicure",
+    "Cutilagem e esmaltação",
+    "A partir de R$ 35"
+   ],
+   [
+    "Pedicure",
+    "Pés bem cuidados",
+    "A partir de R$ 40"
+   ],
+   [
+    "Nail art",
+    "Decoração por unha",
+    "Consulte"
+   ]
+  ],
+  "w2h": "Hora marcada",
+  "w2p": "Escolha o serviço e o horário e chegue na sua vez.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Nail designer em {bairro}, {cidade}.",
+  "cta1": "Agendar pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Serviços",
+  "svcSub": "",
+  "nav2": "Agendar",
+  "bkh": "Agende em 30 segundos",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Serviço",
+    "@itens"
+   ],
+   [
+    "Dia",
+    "@dias"
+   ],
+   [
+    "Período",
+    [
+     "Manhã",
+     "Tarde",
+     "Noite"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido de horário",
+  "bkMsg": "Quero agendar:",
+  "seg": "Nail designer",
+  "pal": [
+   "#1F1418",
+   "#F6EFEA",
+   "#B4235A"
+  ],
+  "photos": [
+   "1632345031435-8727f6897d53",
+   "1610992015762-45dca7fa3a85",
+   "1630843599725-32ead7671867",
+   "1519014816548-bf5fe059798b",
+   "1604902396830-aca29e19b067",
+   "1610992015836-7c249d75782d"
+  ],
+  "t": {
+   "amb": "Trabalhos",
+   "ic": "s"
+  },
+  "model": "beleza",
+  "x": {
+   "amb": "Trabalhos"
+  }
+ },
+ "Pet shop": {
+  "items": [
+   [
+    "Banho",
+    "Porte pequeno, médio ou grande",
+    "A partir de R$ 50"
+   ],
+   [
+    "Banho e tosa",
+    "Tosa na máquina ou tesoura",
+    "A partir de R$ 80"
+   ],
+   [
+    "Tosa higiênica",
+    "Patas, barriga e rosto",
+    "A partir de R$ 35"
+   ],
+   [
+    "Hidratação",
+    "Pelo macio e brilhante",
+    "A partir de R$ 30"
+   ],
+   [
+    "Corte de unhas",
+    "Rápido e com cuidado",
+    "A partir de R$ 20"
+   ],
+   [
+    "Leva e traz",
+    "Buscamos e entregamos",
+    "Consulte"
+   ]
+  ],
+  "w2h": "Hora marcada",
+  "w2p": "Escolha o serviço e o horário. Seu pet não espera na fila.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Pet shop em {bairro}, {cidade}.",
+  "cta1": "Agendar pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Serviços",
+  "svcSub": "",
+  "nav2": "Agendar",
+  "bkh": "Agende em 30 segundos",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Serviço",
+    "@itens"
+   ],
+   [
+    "Porte",
+    [
+     "Pequeno",
+     "Médio",
+     "Grande"
+    ]
+   ],
+   [
+    "Dia",
+    "@dias"
+   ]
+  ],
+  "bkBtn": "Enviar pedido de horário",
+  "bkMsg": "Quero agendar:",
+  "seg": "Pet shop",
+  "pal": [
+   "#10201F",
+   "#F2EEE6",
+   "#0E7C6B"
+  ],
+  "photos": [
+   "1719464454959-9cf304ef4774",
+   "1534361960057-19889db9621e",
+   "1560807707-8cc77767d783",
+   "1588943211346-0908a1fb0b01",
+   "1782022491533-267c13b410bf",
+   "1548199973-03cce0bbc87b"
+  ],
+  "t": {
+   "hero": "Escolha o serviço e o porte do seu pet. O pedido de horário chega pronto no WhatsApp.",
+   "amb": "Nossos clientes",
+   "fim": "Bora marcar o banho?",
+   "ic": "p"
+  },
+  "model": "pet",
+  "x": {
+   "hero": "Escolha o serviço e o porte do seu pet. O pedido de horário chega pronto no WhatsApp.",
+   "amb": "Nossos clientes",
+   "fim": "Bora marcar o banho?"
+  }
+ },
+ "Oficina mecânica": {
+  "items": [
+   [
+    "Revisão completa",
+    "Checklist de itens e fluidos",
+    "A partir de R$ 180"
+   ],
+   [
+    "Troca de óleo e filtro",
+    "Óleo indicado pelo fabricante",
+    "A partir de R$ 120"
+   ],
+   [
+    "Freios",
+    "Pastilhas, discos e fluido",
+    "A partir de R$ 150"
+   ],
+   [
+    "Suspensão",
+    "Amortecedores, buchas e pivôs",
+    "Sob orçamento"
+   ],
+   [
+    "Injeção eletrônica",
+    "Diagnóstico com scanner",
+    "A partir de R$ 90"
+   ],
+   [
+    "Embreagem",
+    "Kit completo",
+    "Sob orçamento"
+   ]
+  ],
+  "w2h": "Orçamento antes de mexer",
+  "w2p": "Você aprova o valor pelo WhatsApp antes de qualquer serviço.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Oficina mecânica em {bairro}, {cidade}.",
+  "cta1": "Pedir orçamento no WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Serviços",
+  "svcSub": "",
+  "nav2": "Orçamento",
+  "bkh": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Serviço",
+    "@itens"
+   ],
+   [
+    "Dia",
+    "@dias"
+   ],
+   [
+    "Período",
+    [
+     "Manhã",
+     "Tarde",
+     "Noite"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido de orçamento",
+  "bkMsg": "Quero um orçamento:",
+  "seg": "Oficina mecânica",
+  "pal": [
+   "#111827",
+   "#EEF0F2",
+   "#E0A100"
+  ],
+  "photos": [
+   "1767681092416-bccf9410bda4",
+   "1619642751034-765dfdf7c58e",
+   "1637640125496-31852f042a60",
+   "1645445522156-9ac06bc7a767",
+   "1615906655593-ad0386982a0f",
+   "1486262715619-67b85e0b08d3"
+  ],
+  "t": {
+   "hero": "Diga o que o carro está fazendo e peça seu orçamento direto no WhatsApp da oficina.",
+   "svcp": "Valores de referência. Toque num serviço para já pedir o orçamento.",
+   "amb": "A oficina",
+   "bk": "Peça seu orçamento",
+   "fim": "Carro dando sinal?",
+   "fimp": "Mande uma mensagem e traga para uma avaliação.",
+   "foot": "Orçamento e agendamento pelo WhatsApp.",
+   "ic": "w"
+  },
+  "model": "auto",
+  "x": {
+   "hero": "Diga o que o carro está fazendo e peça seu orçamento direto no WhatsApp da oficina.",
+   "svcp": "Valores de referência. Toque num serviço para já pedir o orçamento.",
+   "amb": "A oficina",
+   "bk": "Peça seu orçamento",
+   "fim": "Carro dando sinal?",
+   "fimp": "Mande uma mensagem e traga para uma avaliação.",
+   "foot": "Orçamento e agendamento pelo WhatsApp.",
+   "chips": [
+    "Revisão",
+    "Barulho estranho",
+    "Luz no painel",
+    "Freio",
+    "Não liga",
+    "Outro"
+   ]
+  }
+ },
+ "Estética automotiva": {
+  "items": [
+   [
+    "Lavagem simples",
+    "Externa e aspiração",
+    "A partir de R$ 50"
+   ],
+   [
+    "Lavagem completa",
+    "Por dentro e por fora",
+    "A partir de R$ 90"
+   ],
+   [
+    "Higienização interna",
+    "Bancos, teto e carpete",
+    "A partir de R$ 250"
+   ],
+   [
+    "Polimento",
+    "Tira riscos e devolve o brilho",
+    "A partir de R$ 350"
+   ],
+   [
+    "Vitrificação",
+    "Proteção da pintura",
+    "Sob orçamento"
+   ],
+   [
+    "Lavagem de motor",
+    "Com produto próprio",
+    "A partir de R$ 60"
+   ]
+  ],
+  "w2h": "Sem fila",
+  "w2p": "Marque pelo WhatsApp e deixe o carro na hora combinada.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Estética automotiva em {bairro}, {cidade}.",
+  "cta1": "Agendar pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Serviços",
+  "svcSub": "",
+  "nav2": "Agendar",
+  "bkh": "Agende em 30 segundos",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Serviço",
+    "@itens"
+   ],
+   [
+    "Dia",
+    "@dias"
+   ],
+   [
+    "Período",
+    [
+     "Manhã",
+     "Tarde",
+     "Noite"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido de horário",
+  "bkMsg": "Quero agendar:",
+  "seg": "Estética automotiva",
+  "pal": [
+   "#111827",
+   "#EEF0F2",
+   "#E0A100"
+  ],
+  "photos": [
+   "1767681092416-bccf9410bda4",
+   "1619642751034-765dfdf7c58e",
+   "1637640125496-31852f042a60",
+   "1645445522156-9ac06bc7a767",
+   "1615906655593-ad0386982a0f",
+   "1486262715619-67b85e0b08d3"
+  ],
+  "t": {
+   "hero": "Escolha o serviço e o dia. Seu horário chega pronto no WhatsApp.",
+   "amb": "O resultado",
+   "fim": "Bora deixar o carro novo?",
+   "ic": "s"
+  },
+  "model": "auto",
+  "x": {
+   "hero": "Escolha o serviço e o dia. Seu horário chega pronto no WhatsApp.",
+   "amb": "O resultado",
+   "fim": "Bora deixar o carro novo?",
+   "chips": [
+    "Lavagem",
+    "Higienização",
+    "Polimento",
+    "Vitrificação",
+    "Motor",
+    "Outro"
+   ],
+   "q": "O que o carro precisa?",
+   "qmsg": "Queria saber sobre:",
+   "c2t": "Horário marcado",
+   "c2": "Você escolhe o dia e deixa o carro na hora combinada.",
+   "c3t": "Carro pronto",
+   "c3": "A gente avisa pelo WhatsApp quando terminar."
+  }
+ },
+ "Funilaria e pintura": {
+  "items": [
+   [
+    "Funilaria",
+    "Amassados e batidas",
+    "Sob orçamento"
+   ],
+   [
+    "Pintura de peça",
+    "Para-choque, porta, capô",
+    "A partir de R$ 350"
+   ],
+   [
+    "Martelinho de ouro",
+    "Sem pintura, quando dá",
+    "A partir de R$ 150"
+   ],
+   [
+    "Polimento",
+    "Tira riscos leves e devolve o brilho",
+    "A partir de R$ 250"
+   ],
+   [
+    "Retoque de riscos",
+    "Pintura localizada",
+    "A partir de R$ 120"
+   ],
+   [
+    "Sinistro",
+    "Atendemos seguradoras",
+    "Sob orçamento"
+   ]
+  ],
+  "w2h": "Mande a foto",
+  "w2p": "Mande uma foto do amassado pelo WhatsApp e receba uma estimativa.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Funilaria e pintura em {bairro}, {cidade}.",
+  "cta1": "Pedir orçamento no WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Serviços",
+  "svcSub": "",
+  "nav2": "Orçamento",
+  "bkh": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Serviço",
+    "@itens"
+   ],
+   [
+    "Dia",
+    "@dias"
+   ],
+   [
+    "Período",
+    [
+     "Manhã",
+     "Tarde",
+     "Noite"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido de orçamento",
+  "bkMsg": "Quero um orçamento:",
+  "seg": "Funilaria e pintura",
+  "pal": [
+   "#111827",
+   "#EEF0F2",
+   "#E0A100"
+  ],
+  "photos": [
+   "1767681092416-bccf9410bda4",
+   "1619642751034-765dfdf7c58e",
+   "1637640125496-31852f042a60",
+   "1645445522156-9ac06bc7a767",
+   "1615906655593-ad0386982a0f",
+   "1486262715619-67b85e0b08d3"
+  ],
+  "t": {
+   "hero": "Mande a foto do amassado ou do risco e receba uma estimativa pelo WhatsApp.",
+   "svcp": "Valores de referência. Toque num serviço para já pedir o orçamento.",
+   "amb": "O trabalho",
+   "bk": "Peça seu orçamento",
+   "fim": "Bateu? A gente desamassa.",
+   "fimp": "Mande a foto e combine a avaliação.",
+   "foot": "Orçamento pelo WhatsApp com foto.",
+   "ic": "w"
+  },
+  "model": "auto",
+  "x": {
+   "hero": "Mande a foto do amassado ou do risco e receba uma estimativa pelo WhatsApp.",
+   "svcp": "Valores de referência. Toque num serviço para já pedir o orçamento.",
+   "amb": "O trabalho",
+   "bk": "Peça seu orçamento",
+   "fim": "Bateu? A gente desamassa.",
+   "fimp": "Mande a foto e combine a avaliação.",
+   "foot": "Orçamento pelo WhatsApp com foto.",
+   "chips": [
+    "Amassado",
+    "Risco",
+    "Batida",
+    "Pintura",
+    "Polimento",
+    "Outro"
+   ],
+   "q": "O que aconteceu com o carro?"
+  }
+ },
+ "Eletricista": {
+  "items": [
+   [
+    "Instalação elétrica",
+    "Casa, apartamento ou comércio",
+    "Sob orçamento"
+   ],
+   [
+    "Troca de disjuntores",
+    "Quadro de distribuição",
+    "Sob orçamento"
+   ],
+   [
+    "Tomadas e interruptores",
+    "Instalação e troca",
+    "A partir de R$ 40"
+   ],
+   [
+    "Chuveiro",
+    "Troca e resistência",
+    "A partir de R$ 80"
+   ],
+   [
+    "Iluminação",
+    "Luminárias, spots e LED",
+    "Sob orçamento"
+   ],
+   [
+    "Padrão de entrada",
+    "Ligação nova e aumento de carga",
+    "Sob orçamento"
+   ]
+  ],
+  "w2h": "Orçamento sem compromisso",
+  "w2p": "Explique o serviço ou mande uma foto pelo WhatsApp.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Eletricista em {bairro}, {cidade}.",
+  "cta1": "Pedir orçamento no WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Serviços",
+  "svcSub": "",
+  "nav2": "Orçamento",
+  "bkh": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Serviço",
+    "@itens"
+   ],
+   [
+    "Local",
+    [
+     "Casa",
+     "Apartamento",
+     "Comércio"
+    ]
+   ],
+   [
+    "Quando",
+    [
+     "Urgente",
+     "Esta semana",
+     "Sem pressa"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido de orçamento",
+  "bkMsg": "Quero um orçamento:",
+  "seg": "Eletricista",
+  "pal": [
+   "#16161A",
+   "#F1EFEA",
+   "#CA8A04"
+  ],
+  "photos": [
+   "1682345262055-8f95f3c513ea",
+   "1621905251189-08b45d6a269e",
+   "1758101755915-462eddc23f57",
+   "1660330589693-99889d60181e",
+   "1759542877886-39d81e8f2eee",
+   "1635335874521-7987db781153"
+  ],
+  "t": {
+   "hero": "Diga o que precisa e peça o orçamento pelo WhatsApp. Pode mandar foto.",
+   "svcp": "Valores de referência. Toque num serviço para já pedir o orçamento.",
+   "amb": "Serviços feitos",
+   "bk": "Peça seu orçamento",
+   "fim": "Faltou luz? Chama.",
+   "fimp": "Mande uma mensagem com o que está acontecendo.",
+   "foot": "Orçamento pelo WhatsApp.",
+   "ic": "m"
+  },
+  "model": "obra",
+  "x": {
+   "hero": "Diga o que precisa e peça o orçamento pelo WhatsApp. Pode mandar foto.",
+   "svcp": "Valores de referência. Toque num serviço para já pedir o orçamento.",
+   "amb": "Serviços feitos",
+   "bk": "Peça seu orçamento",
+   "fim": "Faltou luz? Chama.",
+   "fimp": "Mande uma mensagem com o que está acontecendo.",
+   "foot": "Orçamento pelo WhatsApp."
+  }
+ },
+ "Despachante": {
+  "items": [
+   [
+    "Transferência de veículo",
+    "Rápida e sem fila",
+    "Sob consulta"
+   ],
+   [
+    "Licenciamento",
+    "CRLV em dia",
+    "Sob consulta"
+   ],
+   [
+    "Primeiro emplacamento",
+    "Carro zero",
+    "Sob consulta"
+   ],
+   [
+    "CNH",
+    "Renovação e segunda via",
+    "Sob consulta"
+   ],
+   [
+    "Placa Mercosul",
+    "Troca de placa",
+    "Sob consulta"
+   ],
+   [
+    "Regularização",
+    "Multas e pendências",
+    "Sob consulta"
+   ]
+  ],
+  "w2h": "Sem fila",
+  "w2p": "Mande os dados pelo WhatsApp e a gente resolve.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Despachante em {bairro}, {cidade}.",
+  "cta1": "Falar pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Serviços",
+  "svcSub": "",
+  "nav2": "Contato",
+  "bkh": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Serviço",
+    "@itens"
+   ],
+   [
+    "Veículo",
+    [
+     "Carro",
+     "Moto",
+     "Caminhão",
+     "Não se aplica"
+    ]
+   ],
+   [
+    "Quando",
+    [
+     "Urgente",
+     "Esta semana",
+     "Sem pressa"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pelo WhatsApp",
+  "bkMsg": "Preciso de:",
+  "seg": "Despachante",
+  "pal": [
+   "#14171F",
+   "#F3EFE7",
+   "#A16207"
+  ],
+  "photos": [
+   "1704655295066-681e61ecca6b",
+   "1631557777232-a2632ae3c67d",
+   "1632152133952-98b268dc4b86",
+   "1544377193-33dcf4d68fb5",
+   "1606327054536-e37e655d4f4a",
+   "1592976595777-b9e870eabdce"
+  ],
+  "t": {
+   "hero": "Diga o que precisa e resolva a documentação pelo WhatsApp.",
+   "svcp": "Toque num serviço para já falar com a gente.",
+   "amb": "O escritório",
+   "bk": "Diga o que precisa",
+   "fim": "Documento pendente?",
+   "fimp": "Resolva pelo WhatsApp, sem fila.",
+   "foot": "Atendimento pelo WhatsApp.",
+   "ic": "b"
+  },
+  "model": "pro",
+  "x": {
+   "hero": "Diga o que precisa e resolva a documentação pelo WhatsApp.",
+   "svcp": "Toque num serviço para já falar com a gente.",
+   "amb": "O escritório",
+   "bk": "Diga o que precisa",
+   "fim": "Documento pendente?",
+   "fimp": "Resolva pelo WhatsApp, sem fila.",
+   "foot": "Atendimento pelo WhatsApp."
+  }
+ },
+ "Hamburgueria": {
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "svcSub": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "items": [
+   [
+    "X-Burger",
+    "Pão, carne 150g, queijo",
+    "R$ 25"
+   ],
+   [
+    "X-Bacon",
+    "Com bacon crocante",
+    "R$ 30"
+   ],
+   [
+    "X-Salada",
+    "Alface, tomate e maionese da casa",
+    "R$ 28"
+   ],
+   [
+    "Combo",
+    "Lanche + batata + refri",
+    "R$ 42"
+   ],
+   [
+    "Batata frita",
+    "Porção",
+    "R$ 20"
+   ],
+   [
+    "Refrigerante",
+    "Lata",
+    "R$ 7"
+   ]
+  ],
+  "w2h": "Pedido fácil",
+  "w2p": "Escolha no cardápio e mande o pedido pronto no WhatsApp. Retirada ou entrega.",
+  "seg": "Hamburgueria",
+  "lead": "Hamburgueria em {bairro}, {cidade}.",
+  "cta1": "Pedir pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e quero fazer um pedido.",
+  "svcTitle": "Cardápio",
+  "nav2": "Pedir",
+  "bkh": "Monte seu pedido",
+  "g": [
+   [
+    "O que vai querer",
+    "@itens"
+   ],
+   [
+    "Como",
+    [
+     "Retirada",
+     "Entrega"
+    ]
+   ],
+   [
+    "Quando",
+    [
+     "Agora",
+     "Mais tarde",
+     "Agendar para amanhã"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido",
+  "bkMsg": "Quero pedir:",
+  "pal": [
+   "#1C1512",
+   "#F3EDE3",
+   "#C2410C"
+  ],
+  "photos": [
+   "1651981109119-47bb742c1576",
+   "1550547660-d9450f859349",
+   "1610970878459-a0e464d7592b",
+   "1773772465965-1a0a5482727a",
+   "1466978913421-dad2ebd01d17",
+   "1554919428-20d72fa44a99"
+  ]
+ },
+ "Massoterapia": {
+  "items": [
+   [
+    "Massagem relaxante",
+    "60 minutos",
+    "A partir de R$ 120"
+   ],
+   [
+    "Massagem terapêutica",
+    "Dores e tensões",
+    "A partir de R$ 130"
+   ],
+   [
+    "Drenagem linfática",
+    "Corpo todo",
+    "A partir de R$ 120"
+   ],
+   [
+    "Pedras quentes",
+    "Relaxamento profundo",
+    "A partir de R$ 150"
+   ],
+   [
+    "Quick massage",
+    "Na cadeira, 20 minutos",
+    "A partir de R$ 50"
+   ],
+   [
+    "Reflexologia",
+    "Nos pés",
+    "A partir de R$ 90"
+   ]
+  ],
+  "w2h": "Hora marcada",
+  "w2p": "Escolha a massagem e o horário. A confirmação vem pelo WhatsApp.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Massoterapia em {bairro}, {cidade}.",
+  "cta1": "Agendar pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Massagens",
+  "svcSub": "",
+  "nav2": "Agendar",
+  "bkh": "Agende em 30 segundos",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Massagem",
+    "@itens"
+   ],
+   [
+    "Dia",
+    "@dias"
+   ],
+   [
+    "Período",
+    [
+     "Manhã",
+     "Tarde",
+     "Noite"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido de horário",
+  "bkMsg": "Quero agendar:",
+  "seg": "Massoterapia",
+  "pal": [
+   "#1E1A1C",
+   "#F5EFEA",
+   "#A8556A"
+  ],
+  "photos": [
+   "1741522509438-a120c0bb5e88",
+   "1757689314932-bec6e9c39e51",
+   "1515377905703-c4788e51af15",
+   "1775133262667-316bd4d9e5b5",
+   "1745327883508-b6cd32e5dde5",
+   "1519823551278-64ac92734fb1"
+  ],
+  "t": {
+   "hero": "Escolha a massagem e o dia. Seu pedido de horário chega pronto no WhatsApp.",
+   "svc": "Massagens",
+   "svcp": "Valores de referência. Toque numa massagem para já marcar o horário.",
+   "amb": "O espaço",
+   "ic": "s"
+  },
+  "model": "beleza",
+  "x": {
+   "hero": "Escolha a massagem e o dia. Seu pedido de horário chega pronto no WhatsApp.",
+   "svc": "Massagens",
+   "svcp": "Valores de referência. Toque numa massagem para já marcar o horário.",
+   "amb": "O espaço"
+  }
+ },
+ "Autoelétrica": {
+  "items": [
+   [
+    "Bateria",
+    "Teste e troca na hora",
+    "A partir de R$ 380"
+   ],
+   [
+    "Alternador e motor de partida",
+    "Revisão e troca",
+    "Sob orçamento"
+   ],
+   [
+    "Diagnóstico elétrico",
+    "Luz acesa no painel? A gente descobre",
+    "A partir de R$ 90"
+   ],
+   [
+    "Faróis e lâmpadas",
+    "Troca e regulagem",
+    "A partir de R$ 40"
+   ],
+   [
+    "Vidro e trava elétrica",
+    "Conserto de máquina e motor",
+    "A partir de R$ 120"
+   ],
+   [
+    "Som e alarme",
+    "Instalação",
+    "Sob orçamento"
+   ]
+  ],
+  "w2h": "Diagnóstico rápido",
+  "w2p": "Conte o problema pelo WhatsApp e já combine o horário.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Autoelétrica em {bairro}, {cidade}.",
+  "cta1": "Pedir orçamento no WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Serviços",
+  "svcSub": "",
+  "nav2": "Orçamento",
+  "bkh": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Serviço",
+    "@itens"
+   ],
+   [
+    "Dia",
+    "@dias"
+   ],
+   [
+    "Período",
+    [
+     "Manhã",
+     "Tarde",
+     "Noite"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido de orçamento",
+  "bkMsg": "Quero um orçamento:",
+  "seg": "Autoelétrica",
+  "pal": [
+   "#111827",
+   "#EEF0F2",
+   "#E0A100"
+  ],
+  "photos": [
+   "1767681092416-bccf9410bda4",
+   "1619642751034-765dfdf7c58e",
+   "1637640125496-31852f042a60",
+   "1645445522156-9ac06bc7a767",
+   "1615906655593-ad0386982a0f",
+   "1486262715619-67b85e0b08d3"
+  ],
+  "t": {
+   "hero": "Bateria, alternador, luz no painel. Explique o problema e peça orçamento no WhatsApp.",
+   "svcp": "Valores de referência. Toque num serviço para já pedir o orçamento.",
+   "amb": "A oficina",
+   "bk": "Peça seu orçamento",
+   "fim": "Carro não pegou?",
+   "fimp": "Chame no WhatsApp e explique o que aconteceu.",
+   "foot": "Orçamento e agendamento pelo WhatsApp.",
+   "ic": "w"
+  },
+  "model": "auto",
+  "x": {
+   "hero": "Bateria, alternador, luz no painel. Explique o problema e peça orçamento no WhatsApp.",
+   "svcp": "Valores de referência. Toque num serviço para já pedir o orçamento.",
+   "amb": "A oficina",
+   "bk": "Peça seu orçamento",
+   "fim": "Carro não pegou?",
+   "fimp": "Chame no WhatsApp e explique o que aconteceu.",
+   "foot": "Orçamento e agendamento pelo WhatsApp.",
+   "chips": [
+    "Bateria",
+    "Não dá partida",
+    "Luz no painel",
+    "Farol",
+    "Vidro elétrico",
+    "Outro"
+   ]
+  }
+ },
+ "Reformas e construção": {
+  "items": [
+   [
+    "Reforma completa",
+    "Do projeto à entrega",
+    "Sob orçamento"
+   ],
+   [
+    "Alvenaria",
+    "Paredes, muros e ampliações",
+    "Sob orçamento"
+   ],
+   [
+    "Pisos e revestimentos",
+    "Porcelanato, cerâmica e rodapé",
+    "Sob orçamento"
+   ],
+   [
+    "Reboco e contrapiso",
+    "Base bem feita",
+    "Sob orçamento"
+   ],
+   [
+    "Banheiro e cozinha",
+    "Reforma com acabamento",
+    "Sob orçamento"
+   ],
+   [
+    "Pequenos reparos",
+    "Trincas, goteiras e consertos",
+    "Sob orçamento"
+   ]
+  ],
+  "w2h": "Visita para orçamento",
+  "w2p": "Combine a visita pelo WhatsApp e receba o orçamento por escrito.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Reformas e construção em {bairro}, {cidade}.",
+  "cta1": "Pedir orçamento no WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Serviços",
+  "svcSub": "",
+  "nav2": "Orçamento",
+  "bkh": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Serviço",
+    "@itens"
+   ],
+   [
+    "Local",
+    [
+     "Casa",
+     "Apartamento",
+     "Comércio"
+    ]
+   ],
+   [
+    "Quando",
+    [
+     "Este mês",
+     "Próximo mês",
+     "Só orçando"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido de orçamento",
+  "bkMsg": "Quero um orçamento:",
+  "seg": "Reformas e construção",
+  "pal": [
+   "#1A1712",
+   "#F2EEE6",
+   "#C2410C"
+  ],
+  "photos": [
+   "1580587771525-78b9dba3b914",
+   "1517581177682-a085bb7ffb15",
+   "1772442198624-4fc4d7281e89",
+   "1768839725085-829e6ac7ac26",
+   "1634586648651-f1fb9ec10d90",
+   "1618832515490-e181c4794a45"
+  ],
+  "t": {
+   "hero": "Conte o que quer reformar e peça seu orçamento pelo WhatsApp.",
+   "svcp": "Toque num serviço para já pedir o orçamento.",
+   "amb": "Obras entregues",
+   "bk": "Peça seu orçamento",
+   "fim": "Bora tirar a obra do papel?",
+   "fimp": "Mande fotos e medidas e receba o orçamento.",
+   "foot": "Orçamento pelo WhatsApp.",
+   "ic": "m"
+  },
+  "model": "obra",
+  "x": {
+   "hero": "Conte o que quer reformar e peça seu orçamento pelo WhatsApp.",
+   "svcp": "Toque num serviço para já pedir o orçamento.",
+   "amb": "Obras entregues",
+   "bk": "Peça seu orçamento",
+   "fim": "Bora tirar a obra do papel?",
+   "fimp": "Mande fotos e medidas e receba o orçamento.",
+   "foot": "Orçamento pelo WhatsApp."
+  }
+ },
+ "Hotel para cães": {
+  "items": [
+   [
+    "Hospedagem",
+    "Diária com cuidado o dia todo",
+    "A partir de R$ 70"
+   ],
+   [
+    "Creche",
+    "Day care com recreação",
+    "A partir de R$ 50"
+   ],
+   [
+    "Pacote de feriado",
+    "Reserve com antecedência",
+    "Consulte"
+   ],
+   [
+    "Banho na saída",
+    "Volta pra casa cheiroso",
+    "A partir de R$ 50"
+   ],
+   [
+    "Adaptação",
+    "Primeiro dia para conhecer",
+    "Consulte"
+   ],
+   [
+    "Leva e traz",
+    "Buscamos e entregamos",
+    "Consulte"
+   ]
+  ],
+  "w2h": "Fotos durante a estadia",
+  "w2p": "Combine pelo WhatsApp e acompanhe seu pet enquanto viaja.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Hotel para cães em {bairro}, {cidade}.",
+  "cta1": "Reservar pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Serviços",
+  "svcSub": "",
+  "nav2": "Reservar",
+  "bkh": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Serviço",
+    "@itens"
+   ],
+   [
+    "Porte",
+    [
+     "Pequeno",
+     "Médio",
+     "Grande"
+    ]
+   ],
+   [
+    "Quando",
+    [
+     "Esta semana",
+     "Fim de semana",
+     "Feriado",
+     "Outra data"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido de reserva",
+  "bkMsg": "Quero reservar:",
+  "seg": "Hotel para cães",
+  "pal": [
+   "#10201F",
+   "#F2EEE6",
+   "#0E7C6B"
+  ],
+  "photos": [
+   "1719464454959-9cf304ef4774",
+   "1534361960057-19889db9621e",
+   "1560807707-8cc77767d783",
+   "1588943211346-0908a1fb0b01",
+   "1782022491533-267c13b410bf",
+   "1548199973-03cce0bbc87b"
+  ],
+  "t": {
+   "hero": "Vai viajar? Reserve a estadia do seu cão pelo WhatsApp.",
+   "svcp": "Valores de referência. Toque num serviço para já pedir a reserva.",
+   "amb": "O espaço",
+   "bk": "Reserve a vaga",
+   "fim": "Vai viajar?",
+   "fimp": "Garanta a vaga do seu pet pelo WhatsApp.",
+   "foot": "Reservas pelo WhatsApp.",
+   "ic": "p"
+  },
+  "model": "pet",
+  "x": {
+   "hero": "Vai viajar? Reserve a estadia do seu cão pelo WhatsApp.",
+   "svcp": "Valores de referência. Toque num serviço para já pedir a reserva.",
+   "amb": "O espaço",
+   "bk": "Reserve a vaga",
+   "fim": "Vai viajar?",
+   "fimp": "Garanta a vaga do seu pet pelo WhatsApp.",
+   "foot": "Reservas pelo WhatsApp.",
+   "bkbtn": "Reservar vaga",
+   "badge": "Fotos durante a estadia"
+  }
+ },
+ "Contabilidade": {
+  "items": [
+   [
+    "Abertura de empresa",
+    "CNPJ, alvará e inscrições",
+    "Sob consulta"
+   ],
+   [
+    "MEI",
+    "Declaração e regularização",
+    "Sob consulta"
+   ],
+   [
+    "Contabilidade mensal",
+    "Simples, Presumido e Real",
+    "Sob consulta"
+   ],
+   [
+    "Imposto de Renda",
+    "Pessoa física",
+    "Sob consulta"
+   ],
+   [
+    "Departamento pessoal",
+    "Folha, férias e rescisões",
+    "Sob consulta"
+   ],
+   [
+    "Troca de contador",
+    "Sem dor de cabeça",
+    "Sob consulta"
+   ]
+  ],
+  "w2h": "Atendimento direto",
+  "w2p": "Tire dúvidas pelo WhatsApp e marque uma reunião.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Contabilidade em {bairro}, {cidade}.",
+  "cta1": "Falar pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Serviços",
+  "svcSub": "",
+  "nav2": "Contato",
+  "bkh": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Assunto",
+    "@itens"
+   ],
+   [
+    "Empresa",
+    [
+     "MEI",
+     "Simples Nacional",
+     "Lucro Presumido",
+     "Ainda não tenho"
+    ]
+   ],
+   [
+    "Período",
+    [
+     "Manhã",
+     "Tarde",
+     "Noite"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pelo WhatsApp",
+  "bkMsg": "Gostaria de falar sobre:",
+  "seg": "Contabilidade",
+  "pal": [
+   "#14171F",
+   "#F3EFE7",
+   "#A16207"
+  ],
+  "photos": [
+   "1704655295066-681e61ecca6b",
+   "1631557777232-a2632ae3c67d",
+   "1632152133952-98b268dc4b86",
+   "1544377193-33dcf4d68fb5",
+   "1606327054536-e37e655d4f4a",
+   "1592976595777-b9e870eabdce"
+  ],
+  "t": {
+   "hero": "Escolha o assunto e fale com o escritório pelo WhatsApp.",
+   "svcp": "Toque num serviço para já falar com a gente.",
+   "amb": "O escritório",
+   "bk": "Fale com a gente",
+   "fim": "Empresa em dia?",
+   "fimp": "Fale com a gente pelo WhatsApp.",
+   "foot": "Atendimento pelo WhatsApp.",
+   "ic": "b"
+  },
+  "model": "pro",
+  "x": {
+   "hero": "Escolha o assunto e fale com o escritório pelo WhatsApp.",
+   "svcp": "Toque num serviço para já falar com a gente.",
+   "amb": "O escritório",
+   "bk": "Fale com a gente",
+   "fim": "Empresa em dia?",
+   "fimp": "Fale com a gente pelo WhatsApp.",
+   "foot": "Atendimento pelo WhatsApp."
+  }
+ },
+ "Marmitaria": {
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "svcSub": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "items": [
+   [
+    "Marmita pequena",
+    "Arroz, feijão, mistura e salada",
+    "R$ 18"
+   ],
+   [
+    "Marmita média",
+    "",
+    "R$ 22"
+   ],
+   [
+    "Marmita grande",
+    "",
+    "R$ 26"
+   ],
+   [
+    "Fitness",
+    "Grelhado e legumes",
+    "R$ 25"
+   ],
+   [
+    "Feijoada",
+    "Sábado",
+    "R$ 30"
+   ],
+   [
+    "Suco natural",
+    "500 ml",
+    "R$ 8"
+   ]
+  ],
+  "w2h": "Pedido fácil",
+  "w2p": "Escolha no cardápio e mande o pedido pronto no WhatsApp. Retirada ou entrega.",
+  "seg": "Marmitaria",
+  "lead": "Marmitaria em {bairro}, {cidade}.",
+  "cta1": "Pedir pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e quero fazer um pedido.",
+  "svcTitle": "Cardápio",
+  "nav2": "Pedir",
+  "bkh": "Monte seu pedido",
+  "g": [
+   [
+    "O que vai querer",
+    "@itens"
+   ],
+   [
+    "Como",
+    [
+     "Retirada",
+     "Entrega"
+    ]
+   ],
+   [
+    "Quando",
+    [
+     "Agora",
+     "Mais tarde",
+     "Agendar para amanhã"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido",
+  "bkMsg": "Quero pedir:",
+  "pal": [
+   "#13201A",
+   "#F4EFE6",
+   "#B3261E"
+  ],
+  "photos": [
+   "1628521061262-19b5cdb7eee5",
+   "1653681472495-0a62d97e37fb",
+   "1626379907504-327b925f4b79",
+   "1562967914-70f9865b4c2f",
+   "1709114107937-6dec855d9ab5",
+   "1511690656952-34342bb7c2f2"
+  ]
+ },
+ "Psicologia": {
+  "items": [
+   [
+    "Psicoterapia individual",
+    "Adultos",
+    "Sob consulta"
+   ],
+   [
+    "Terapia de casal",
+    "Sessões a dois",
+    "Sob consulta"
+   ],
+   [
+    "Adolescentes",
+    "Escuta e acolhimento",
+    "Sob consulta"
+   ],
+   [
+    "Atendimento online",
+    "De onde você estiver",
+    "Sob consulta"
+   ],
+   [
+    "Ansiedade",
+    "Acompanhamento",
+    "Sob consulta"
+   ],
+   [
+    "Primeira conversa",
+    "Para se conhecerem",
+    "Sob consulta"
+   ]
+  ],
+  "w2h": "Sigilo e acolhimento",
+  "w2p": "Marque pelo WhatsApp, com discrição.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Psicologia em {bairro}, {cidade}.",
+  "cta1": "Agendar pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Atendimentos",
+  "svcSub": "",
+  "nav2": "Agendar",
+  "bkh": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Atendimento",
+    "@itens"
+   ],
+   [
+    "Formato",
+    [
+     "Presencial",
+     "Online"
+    ]
+   ],
+   [
+    "Período",
+    [
+     "Manhã",
+     "Tarde",
+     "Noite"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido de horário",
+  "bkMsg": "Gostaria de agendar:",
+  "seg": "Psicologia",
+  "pal": [
+   "#1A1D1B",
+   "#F4F1EC",
+   "#3F7D5C"
+  ],
+  "photos": [
+   "1541976844346-f18aeac57b06",
+   "1551847677-dc82d764e1eb",
+   "1637245048732-adf1a547835e",
+   "1758273241078-8eec353836be",
+   "1604881991664-593b31b88488",
+   "1550504630-cc20eca3b23e"
+  ],
+  "t": {
+   "hero": "Escolha o atendimento e o formato. O pedido de horário chega pronto no WhatsApp.",
+   "svc": "Atendimentos",
+   "svcp": "Toque num atendimento para já pedir o horário.",
+   "amb": "O consultório",
+   "bk": "Agende sua sessão",
+   "fim": "Que tal dar o primeiro passo?",
+   "fimp": "Marque um horário pelo WhatsApp.",
+   "foot": "Atendimento com hora marcada.",
+   "ic": "b"
+  },
+  "model": "pro",
+  "x": {
+   "hero": "Escolha o atendimento e o formato. O pedido de horário chega pronto no WhatsApp.",
+   "svc": "Atendimentos",
+   "svcp": "Toque num atendimento para já pedir o horário.",
+   "amb": "O consultório",
+   "bk": "Agende sua sessão",
+   "fim": "Que tal dar o primeiro passo?",
+   "fimp": "Marque um horário pelo WhatsApp.",
+   "foot": "Atendimento com hora marcada.",
+   "faq": [
+    [
+     "Como marco a primeira sessão?",
+     "Pelo WhatsApp. Escolha o atendimento e a mensagem já vai pronta."
+    ],
+    [
+     "Tem atendimento online?",
+     "Pergunte pelo WhatsApp. Lá combinamos o formato que for melhor para você."
+    ],
+    [
+     "É sigiloso?",
+     "Sim. O que é falado nas sessões fica entre você e o profissional."
+    ]
+   ]
+  }
+ },
+ "Estética": {
+  "items": [
+   [
+    "Limpeza de pele",
+    "Com extração e máscara",
+    "A partir de R$ 150"
+   ],
+   [
+    "Drenagem linfática",
+    "Corpo todo",
+    "A partir de R$ 120"
+   ],
+   [
+    "Massagem modeladora",
+    "Pacotes com desconto",
+    "A partir de R$ 110"
+   ],
+   [
+    "Depilação",
+    "Cera ou laser",
+    "Consulte"
+   ],
+   [
+    "Peeling",
+    "Renovação da pele",
+    "Sob avaliação"
+   ],
+   [
+    "Avaliação",
+    "Para montar seu tratamento",
+    "Consulte"
+   ]
+  ],
+  "w2h": "Avaliação antes",
+  "w2p": "Marque uma avaliação e saiba qual tratamento é para você.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Estética em {bairro}, {cidade}.",
+  "cta1": "Agendar pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Procedimentos",
+  "svcSub": "",
+  "nav2": "Agendar",
+  "bkh": "Agende em 30 segundos",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Procedimento",
+    "@itens"
+   ],
+   [
+    "Dia",
+    "@dias"
+   ],
+   [
+    "Período",
+    [
+     "Manhã",
+     "Tarde",
+     "Noite"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido de horário",
+  "bkMsg": "Quero agendar:",
+  "seg": "Estética",
+  "pal": [
+   "#1E1A1C",
+   "#F5EFEA",
+   "#A8556A"
+  ],
+  "photos": [
+   "1570172619644-dfd03ed5d881",
+   "1643684391140-c5056cfd3436",
+   "1761718209835-c8586b7dcac0",
+   "1559185590-fcf099ac62c5",
+   "1598556146869-aeb261893c35",
+   "1616394584738-fc6e612e71b9"
+  ],
+  "t": {
+   "hero": "Escolha o procedimento e o dia. Seu pedido de horário chega pronto no WhatsApp.",
+   "svc": "Procedimentos",
+   "svcp": "Valores de referência. Toque num procedimento para já marcar o horário.",
+   "amb": "O espaço",
+   "ic": "s"
+  },
+  "model": "beleza",
+  "x": {
+   "hero": "Escolha o procedimento e o dia. Seu pedido de horário chega pronto no WhatsApp.",
+   "svc": "Procedimentos",
+   "svcp": "Valores de referência. Toque num procedimento para já marcar o horário.",
+   "amb": "O espaço"
+  }
+ },
+ "Arquitetura": {
+  "items": [
+   [
+    "Projeto residencial",
+    "Casa nova do zero",
+    "Sob orçamento"
+   ],
+   [
+    "Projeto de interiores",
+    "Ambientes sob medida",
+    "Sob orçamento"
+   ],
+   [
+    "Reforma",
+    "Projeto e acompanhamento",
+    "Sob orçamento"
+   ],
+   [
+    "Projeto comercial",
+    "Lojas e escritórios",
+    "Sob orçamento"
+   ],
+   [
+    "Regularização",
+    "Aprovação na prefeitura",
+    "Sob orçamento"
+   ],
+   [
+    "Consultoria",
+    "Uma visita para orientar",
+    "Sob orçamento"
+   ]
+  ],
+  "w2h": "Primeira conversa",
+  "w2p": "Conte sua ideia pelo WhatsApp e marque uma reunião.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Arquitetura em {bairro}, {cidade}.",
+  "cta1": "Conversar pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Projetos",
+  "svcSub": "",
+  "nav2": "Conversar",
+  "bkh": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Projeto",
+    "@itens"
+   ],
+   [
+    "Imóvel",
+    [
+     "Casa",
+     "Apartamento",
+     "Comércio",
+     "Terreno"
+    ]
+   ],
+   [
+    "Quando",
+    [
+     "Este mês",
+     "Próximos meses",
+     "Só pesquisando"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido de conversa",
+  "bkMsg": "Quero conversar sobre:",
+  "seg": "Arquitetura",
+  "pal": [
+   "#1B1B1A",
+   "#F3F0EA",
+   "#9A3412"
+  ],
+  "photos": [
+   "1599696848652-f0ff23bc911f",
+   "1502005097973-6a7082348e28",
+   "1602872029708-84d970d3382b",
+   "1758800601052-37b407129be1",
+   "1520587393050-c5298e1a8486",
+   "1758565811176-ccd94357a844"
+  ],
+  "t": {
+   "hero": "Conte sua ideia e marque uma primeira conversa pelo WhatsApp.",
+   "svc": "Projetos",
+   "svcp": "Toque num projeto para já marcar a conversa.",
+   "amb": "Projetos",
+   "bk": "Marque uma conversa",
+   "fim": "Tem uma ideia em mente?",
+   "fimp": "Conte pelo WhatsApp e marque uma reunião.",
+   "foot": "Reuniões com hora marcada pelo WhatsApp.",
+   "ic": "h"
+  },
+  "model": "obra",
+  "x": {
+   "hero": "Conte sua ideia e marque uma primeira conversa pelo WhatsApp.",
+   "svc": "Projetos",
+   "svcp": "Toque num projeto para já marcar a conversa.",
+   "amb": "Projetos",
+   "bk": "Marque uma conversa",
+   "fim": "Tem uma ideia em mente?",
+   "fimp": "Conte pelo WhatsApp e marque uma reunião.",
+   "foot": "Reuniões com hora marcada pelo WhatsApp."
+  }
+ },
+ "Pintura residencial": {
+  "items": [
+   [
+    "Pintura interna",
+    "Salas, quartos e cozinhas",
+    "Sob orçamento"
+   ],
+   [
+    "Pintura externa",
+    "Fachadas e muros",
+    "Sob orçamento"
+   ],
+   [
+    "Textura e grafiato",
+    "Acabamento decorativo",
+    "Sob orçamento"
+   ],
+   [
+    "Massa corrida",
+    "Parede lisinha",
+    "Sob orçamento"
+   ],
+   [
+    "Portas e grades",
+    "Esmalte e verniz",
+    "Sob orçamento"
+   ],
+   [
+    "Pintura comercial",
+    "Lojas e escritórios",
+    "Sob orçamento"
+   ]
+  ],
+  "w2h": "Visita para orçamento",
+  "w2p": "Combine a visita pelo WhatsApp e receba o orçamento.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Pintura residencial em {bairro}, {cidade}.",
+  "cta1": "Pedir orçamento no WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Serviços",
+  "svcSub": "",
+  "nav2": "Orçamento",
+  "bkh": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Serviço",
+    "@itens"
+   ],
+   [
+    "Local",
+    [
+     "Casa",
+     "Apartamento",
+     "Comércio"
+    ]
+   ],
+   [
+    "Quando",
+    [
+     "Este mês",
+     "Próximo mês",
+     "Só orçando"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido de orçamento",
+  "bkMsg": "Quero um orçamento:",
+  "seg": "Pintura residencial",
+  "pal": [
+   "#1A1712",
+   "#F2EEE6",
+   "#C2410C"
+  ],
+  "photos": [
+   "1580587771525-78b9dba3b914",
+   "1517581177682-a085bb7ffb15",
+   "1772442198624-4fc4d7281e89",
+   "1768839725085-829e6ac7ac26",
+   "1634586648651-f1fb9ec10d90",
+   "1618832515490-e181c4794a45"
+  ],
+  "t": {
+   "hero": "Diga o que quer pintar e peça seu orçamento pelo WhatsApp.",
+   "svcp": "Toque num serviço para já pedir o orçamento.",
+   "amb": "Obras entregues",
+   "bk": "Peça seu orçamento",
+   "fim": "Bora renovar a casa?",
+   "fimp": "Mande as fotos dos cômodos e receba o orçamento.",
+   "foot": "Orçamento pelo WhatsApp.",
+   "ic": "m"
+  },
+  "model": "obra",
+  "x": {
+   "hero": "Diga o que quer pintar e peça seu orçamento pelo WhatsApp.",
+   "svcp": "Toque num serviço para já pedir o orçamento.",
+   "amb": "Obras entregues",
+   "bk": "Peça seu orçamento",
+   "fim": "Bora renovar a casa?",
+   "fimp": "Mande as fotos dos cômodos e receba o orçamento.",
+   "foot": "Orçamento pelo WhatsApp."
+  }
+ },
+ "Guincho": {
+  "items": [
+   [
+    "Guincho",
+    "Carro, utilitário ou moto",
+    "Sob orçamento"
+   ],
+   [
+    "Auto socorro",
+    "Pane na rua ou na estrada",
+    "Sob orçamento"
+   ],
+   [
+    "Carga de bateria",
+    "Chupeta no local",
+    "Sob orçamento"
+   ],
+   [
+    "Troca de pneu",
+    "Atendimento no local",
+    "Sob orçamento"
+   ],
+   [
+    "Transporte de veículo",
+    "Para oficina ou outra cidade",
+    "Sob orçamento"
+   ],
+   [
+    "Pane seca",
+    "Levamos combustível",
+    "Sob orçamento"
+   ]
+  ],
+  "w2h": "Atendimento rápido",
+  "w2p": "Mande a localização pelo WhatsApp e saiba o valor antes.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Guincho em {bairro}, {cidade}.",
+  "cta1": "Chamar o guincho no WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Serviços",
+  "svcSub": "",
+  "nav2": "Chamar",
+  "bkh": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Serviço",
+    "@itens"
+   ],
+   [
+    "Veículo",
+    [
+     "Carro",
+     "Utilitário",
+     "Moto",
+     "Caminhonete"
+    ]
+   ],
+   [
+    "Quando",
+    [
+     "Agora",
+     "Hoje mais tarde",
+     "Agendar"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido de guincho",
+  "bkMsg": "Preciso de:",
+  "seg": "Guincho",
+  "pal": [
+   "#111827",
+   "#EEF0F2",
+   "#E0A100"
+  ],
+  "photos": [
+   "1686966933735-305bd8fe0a77",
+   "1730514784243-f0e7f09c9f50",
+   "1761917904658-2a9ecb84a169",
+   "1742069029207-0aacf8fa4401",
+   "1730514785075-b065c757b653",
+   "1601508836900-ee2aa7840a7b"
+  ],
+  "t": {
+   "hero": "Ficou na mão? Mande sua localização pelo WhatsApp e saiba o valor na hora.",
+   "svcp": "Toque num serviço e mande o pedido pelo WhatsApp.",
+   "amb": "Nossa frota",
+   "bk": "Peça o guincho",
+   "fim": "Ficou na mão?",
+   "fimp": "Mande a localização e já saia com o valor.",
+   "foot": "Atendimento pelo WhatsApp com localização.",
+   "ic": "w"
+  },
+  "model": "auto",
+  "x": {
+   "hero": "Ficou na mão? Mande sua localização pelo WhatsApp e saiba o valor na hora.",
+   "svcp": "Toque num serviço e mande o pedido pelo WhatsApp.",
+   "amb": "Nossa frota",
+   "bk": "Peça o guincho",
+   "fim": "Ficou na mão?",
+   "fimp": "Mande a localização e já saia com o valor.",
+   "foot": "Atendimento pelo WhatsApp com localização.",
+   "chips": [
+    "Carro parado",
+    "Pneu furado",
+    "Bateria",
+    "Acidente",
+    "Transporte",
+    "Outro"
+   ],
+   "q": "O que aconteceu?",
+   "qmsg": "Preciso de ajuda:",
+   "c1": "Manda a localização e conta o que aconteceu.",
+   "c2t": "Valor na hora",
+   "c2": "Você sabe quanto fica antes de sair.",
+   "c3t": "A caminho",
+   "c3": "O guincho vai até você e leva aonde precisar."
+  }
+ },
+ "Clínica veterinária": {
+  "items": [
+   [
+    "Consulta",
+    "Clínico geral",
+    "Sob consulta"
+   ],
+   [
+    "Vacinas",
+    "V10, raiva e outras",
+    "Sob consulta"
+   ],
+   [
+    "Exames",
+    "Sangue, imagem e mais",
+    "Sob consulta"
+   ],
+   [
+    "Castração",
+    "Cães e gatos",
+    "Sob consulta"
+   ],
+   [
+    "Cirurgias",
+    "Com anestesia segura",
+    "Sob consulta"
+   ],
+   [
+    "Banho e tosa",
+    "Para os pacientes da casa",
+    "Consulte"
+   ]
+  ],
+  "w2h": "Consulta marcada",
+  "w2p": "Marque pelo WhatsApp e evite espera.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Clínica veterinária em {bairro}, {cidade}.",
+  "cta1": "Agendar pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Atendimentos",
+  "svcSub": "",
+  "nav2": "Agendar",
+  "bkh": "Agende em 30 segundos",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Atendimento",
+    "@itens"
+   ],
+   [
+    "Pet",
+    [
+     "Cão",
+     "Gato",
+     "Outro"
+    ]
+   ],
+   [
+    "Dia",
+    "@dias"
+   ]
+  ],
+  "bkBtn": "Enviar pedido de horário",
+  "bkMsg": "Quero agendar:",
+  "seg": "Clínica veterinária",
+  "pal": [
+   "#0F1E24",
+   "#F1F0EA",
+   "#0E7490"
+  ],
+  "photos": [
+   "1654895716780-b4664497420d",
+   "1630438994394-3deff7a591bf",
+   "1700665537604-412e89a285c3",
+   "1644675272883-0c4d582528d8",
+   "1770836037793-95bdbf190f71",
+   "1630359486912-4b085e38f1e7"
+  ],
+  "t": {
+   "hero": "Escolha o atendimento e o dia. Seu pedido de consulta chega pronto no WhatsApp.",
+   "svc": "Atendimentos",
+   "svcp": "Valores no atendimento. Toque num item para já pedir o horário.",
+   "amb": "A clínica",
+   "bk": "Marque a consulta",
+   "fim": "Seu pet precisa de cuidado?",
+   "fimp": "Chame no WhatsApp e marque a consulta.",
+   "foot": "Consultas com hora marcada pelo WhatsApp.",
+   "ic": "p"
+  },
+  "model": "pet",
+  "x": {
+   "hero": "Escolha o atendimento e o dia. Seu pedido de consulta chega pronto no WhatsApp.",
+   "svc": "Atendimentos",
+   "svcp": "Valores no atendimento. Toque num item para já pedir o horário.",
+   "amb": "A clínica",
+   "bk": "Marque a consulta",
+   "fim": "Seu pet precisa de cuidado?",
+   "fimp": "Chame no WhatsApp e marque a consulta.",
+   "foot": "Consultas com hora marcada pelo WhatsApp.",
+   "vet": true,
+   "bkbtn": "Agendar consulta",
+   "badge": "Cuidado com o seu pet",
+   "p1t": "Atendimento com calma",
+   "p1": "Explicamos tudo antes de qualquer procedimento."
+  }
+ },
+ "Ar-condicionado": {
+  "items": [
+   [
+    "Instalação",
+    "Split de 9.000 a 36.000 BTUs",
+    "A partir de R$ 450"
+   ],
+   [
+    "Limpeza e higienização",
+    "Ar mais saudável",
+    "A partir de R$ 150"
+   ],
+   [
+    "Manutenção preventiva",
+    "Contratos para empresas",
+    "Sob orçamento"
+   ],
+   [
+    "Carga de gás",
+    "Com teste de vazamento",
+    "Sob orçamento"
+   ],
+   [
+    "Conserto",
+    "Diagnóstico e reparo",
+    "Sob orçamento"
+   ],
+   [
+    "Desinstalação",
+    "Para mudança",
+    "A partir de R$ 150"
+   ]
+  ],
+  "w2h": "Orçamento rápido",
+  "w2p": "Diga o modelo e o local pelo WhatsApp e receba o valor.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Ar-condicionado em {bairro}, {cidade}.",
+  "cta1": "Pedir orçamento no WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Serviços",
+  "svcSub": "",
+  "nav2": "Orçamento",
+  "bkh": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Serviço",
+    "@itens"
+   ],
+   [
+    "Local",
+    [
+     "Casa",
+     "Apartamento",
+     "Comércio"
+    ]
+   ],
+   [
+    "Quando",
+    [
+     "Urgente",
+     "Esta semana",
+     "Sem pressa"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido de orçamento",
+  "bkMsg": "Quero um orçamento:",
+  "seg": "Ar-condicionado",
+  "pal": [
+   "#0F1C22",
+   "#EEF2F2",
+   "#0E7490"
+  ],
+  "photos": [
+   "1718203862467-c33159fdc504",
+   "1698479603408-1a66a6d9e80f",
+   "1665826254141-bfa10685e002",
+   "1651474738521-efacfb201039",
+   "1726614846573-c1ac2e6161d1",
+   "1621905251189-08b45d6a269e"
+  ],
+  "t": {
+   "hero": "Instalação, limpeza ou conserto. Peça seu orçamento pelo WhatsApp.",
+   "svcp": "Valores de referência. Toque num serviço para já pedir o orçamento.",
+   "amb": "Instalações",
+   "bk": "Peça seu orçamento",
+   "fim": "Calor chegando?",
+   "fimp": "Garanta a instalação antes do pico do verão.",
+   "foot": "Orçamento pelo WhatsApp.",
+   "ic": "m"
+  },
+  "model": "obra",
+  "x": {
+   "hero": "Instalação, limpeza ou conserto. Peça seu orçamento pelo WhatsApp.",
+   "svcp": "Valores de referência. Toque num serviço para já pedir o orçamento.",
+   "amb": "Instalações",
+   "bk": "Peça seu orçamento",
+   "fim": "Calor chegando?",
+   "fimp": "Garanta a instalação antes do pico do verão.",
+   "foot": "Orçamento pelo WhatsApp."
+  }
+ },
+ "Acessórios automotivos": {
+  "items": [
+   [
+    "Som automotivo",
+    "Rádio, alto-falantes e módulos",
+    "Sob orçamento"
+   ],
+   [
+    "Alarme e trava",
+    "Instalação",
+    "A partir de R$ 250"
+   ],
+   [
+    "Central multimídia",
+    "Com câmera de ré",
+    "Sob orçamento"
+   ],
+   [
+    "Sensor de estacionamento",
+    "Instalação",
+    "A partir de R$ 220"
+   ],
+   [
+    "Iluminação LED",
+    "Faróis e interna",
+    "A partir de R$ 150"
+   ],
+   [
+    "Acessórios",
+    "Tapetes, capas e mais",
+    "Consulte"
+   ]
+  ],
+  "w2h": "Instalação na hora",
+  "w2p": "Combine pelo WhatsApp e saia com tudo instalado.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Acessórios automotivos em {bairro}, {cidade}.",
+  "cta1": "Pedir orçamento no WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Serviços",
+  "svcSub": "",
+  "nav2": "Orçamento",
+  "bkh": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Serviço",
+    "@itens"
+   ],
+   [
+    "Dia",
+    "@dias"
+   ],
+   [
+    "Período",
+    [
+     "Manhã",
+     "Tarde",
+     "Noite"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido de orçamento",
+  "bkMsg": "Quero um orçamento:",
+  "seg": "Acessórios automotivos",
+  "pal": [
+   "#111827",
+   "#EEF0F2",
+   "#E0A100"
+  ],
+  "photos": [
+   "1767681092416-bccf9410bda4",
+   "1619642751034-765dfdf7c58e",
+   "1637640125496-31852f042a60",
+   "1645445522156-9ac06bc7a767",
+   "1615906655593-ad0386982a0f",
+   "1486262715619-67b85e0b08d3"
+  ],
+  "t": {
+   "hero": "Escolha o que quer instalar e peça seu orçamento no WhatsApp.",
+   "amb": "A loja",
+   "bk": "Peça seu orçamento",
+   "ic": "w"
+  },
+  "model": "auto",
+  "x": {
+   "hero": "Escolha o que quer instalar e peça seu orçamento no WhatsApp.",
+   "amb": "A loja",
+   "bk": "Peça seu orçamento",
+   "chips": [
+    "Som",
+    "Multimídia",
+    "Alarme",
+    "Sensor de ré",
+    "LED",
+    "Outro"
+   ],
+   "q": "O que quer instalar?",
+   "qmsg": "Queria um orçamento:"
+  }
+ },
+ "Consultoria empresarial": {
+  "items": [
+   [
+    "Diagnóstico da empresa",
+    "Onde está o gargalo",
+    "Sob consulta"
+   ],
+   [
+    "Gestão financeira",
+    "Fluxo de caixa e preço",
+    "Sob consulta"
+   ],
+   [
+    "Processos",
+    "Organizar a rotina",
+    "Sob consulta"
+   ],
+   [
+    "Vendas",
+    "Estratégia e equipe",
+    "Sob consulta"
+   ],
+   [
+    "Planejamento",
+    "Metas para o ano",
+    "Sob consulta"
+   ],
+   [
+    "Mentoria",
+    "Para donos de negócio",
+    "Sob consulta"
+   ]
+  ],
+  "w2h": "Primeira conversa",
+  "w2p": "Conte o desafio pelo WhatsApp e marque uma reunião.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Consultoria empresarial em {bairro}, {cidade}.",
+  "cta1": "Falar pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Serviços",
+  "svcSub": "",
+  "nav2": "Contato",
+  "bkh": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Assunto",
+    "@itens"
+   ],
+   [
+    "Empresa",
+    [
+     "Até 5 pessoas",
+     "6 a 20",
+     "Mais de 20"
+    ]
+   ],
+   [
+    "Período",
+    [
+     "Manhã",
+     "Tarde",
+     "Noite"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pelo WhatsApp",
+  "bkMsg": "Gostaria de falar sobre:",
+  "seg": "Consultoria empresarial",
+  "pal": [
+   "#14171F",
+   "#F3EFE7",
+   "#A16207"
+  ],
+  "photos": [
+   "1497366754035-f200968a6e72",
+   "1505664194779-8beaceb93744",
+   "1562564055-71e051d33c19",
+   "1479142506502-19b3a3b7ff33",
+   "1450101499163-c8848c66ca85",
+   "1487017159836-4e23ece2e4cf"
+  ],
+  "t": {
+   "hero": "Conte o desafio da sua empresa e marque uma conversa pelo WhatsApp.",
+   "svcp": "Toque num serviço para já marcar a conversa.",
+   "amb": "O escritório",
+   "bk": "Marque uma conversa",
+   "fim": "Bora organizar a empresa?",
+   "fimp": "Marque uma conversa pelo WhatsApp.",
+   "foot": "Reuniões com hora marcada.",
+   "ic": "b"
+  },
+  "model": "pro",
+  "x": {
+   "hero": "Conte o desafio da sua empresa e marque uma conversa pelo WhatsApp.",
+   "svcp": "Toque num serviço para já marcar a conversa.",
+   "amb": "O escritório",
+   "bk": "Marque uma conversa",
+   "fim": "Bora organizar a empresa?",
+   "fimp": "Marque uma conversa pelo WhatsApp.",
+   "foot": "Reuniões com hora marcada."
+  }
+ },
+ "Imobiliária": {
+  "items": [
+   [
+    "Comprar",
+    "Casas, apartamentos e terrenos",
+    "Consulte"
+   ],
+   [
+    "Alugar",
+    "Residencial e comercial",
+    "Consulte"
+   ],
+   [
+    "Vender seu imóvel",
+    "Avaliação e divulgação",
+    "Consulte"
+   ],
+   [
+    "Administração de aluguel",
+    "Cuidamos de tudo",
+    "Consulte"
+   ],
+   [
+    "Financiamento",
+    "Ajuda com o banco",
+    "Consulte"
+   ],
+   [
+    "Avaliação",
+    "Quanto vale seu imóvel",
+    "Consulte"
+   ]
+  ],
+  "w2h": "Atendimento direto",
+  "w2p": "Fale com um corretor pelo WhatsApp, sem formulário.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Imobiliária em {bairro}, {cidade}.",
+  "cta1": "Falar com um corretor",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Como ajudamos",
+  "svcSub": "",
+  "nav2": "Falar",
+  "bkh": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Quero",
+    "@itens"
+   ],
+   [
+    "Tipo",
+    [
+     "Casa",
+     "Apartamento",
+     "Terreno",
+     "Comercial"
+    ]
+   ],
+   [
+    "Faixa",
+    [
+     "Até R$ 300 mil",
+     "R$ 300 a 600 mil",
+     "Acima de R$ 600 mil",
+     "Aluguel"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pelo WhatsApp",
+  "bkMsg": "Tenho interesse em:",
+  "seg": "Imobiliária",
+  "pal": [
+   "#0F1A17",
+   "#F2EFE8",
+   "#B45309"
+  ],
+  "photos": [
+   "1570129477492-45c003edd2be",
+   "1605146769289-440113cc3d00",
+   "1572120360610-d971b9d7767c",
+   "1560518883-ce09059eeffa",
+   "1583608205776-bfd35f0d9f83",
+   "1580587771525-78b9dba3b914"
+  ],
+  "t": {
+   "hero": "Diga o que procura e fale direto com um corretor pelo WhatsApp.",
+   "svc": "Como ajudamos",
+   "svcp": "Toque numa opção para já falar com a gente.",
+   "amb": "Imóveis",
+   "bk": "Diga o que procura",
+   "fim": "Procurando imóvel?",
+   "fimp": "Diga bairro e faixa de preço pelo WhatsApp.",
+   "foot": "Atendimento pelo WhatsApp.",
+   "ic": "h"
+  },
+  "model": "imovel",
+  "x": {
+   "hero": "Diga o que procura e fale direto com um corretor pelo WhatsApp.",
+   "svc": "Como ajudamos",
+   "svcp": "Toque numa opção para já falar com a gente.",
+   "amb": "Imóveis",
+   "bk": "Diga o que procura",
+   "fim": "Procurando imóvel?",
+   "fimp": "Diga bairro e faixa de preço pelo WhatsApp.",
+   "foot": "Atendimento pelo WhatsApp."
+  }
+ },
+ "Encanador": {
+  "items": [
+   [
+    "Vazamentos",
+    "Detecção e conserto",
+    "Sob orçamento"
+   ],
+   [
+    "Desentupimento",
+    "Pia, ralo e vaso",
+    "A partir de R$ 120"
+   ],
+   [
+    "Instalação hidráulica",
+    "Obra nova ou reforma",
+    "Sob orçamento"
+   ],
+   [
+    "Caixa d’água",
+    "Limpeza e instalação",
+    "Sob orçamento"
+   ],
+   [
+    "Torneiras e registros",
+    "Troca e conserto",
+    "A partir de R$ 60"
+   ],
+   [
+    "Aquecedor",
+    "Instalação e manutenção",
+    "Sob orçamento"
+   ]
+  ],
+  "w2h": "Orçamento sem compromisso",
+  "w2p": "Explique o problema ou mande uma foto pelo WhatsApp.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Encanador em {bairro}, {cidade}.",
+  "cta1": "Pedir orçamento no WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Serviços",
+  "svcSub": "",
+  "nav2": "Orçamento",
+  "bkh": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Serviço",
+    "@itens"
+   ],
+   [
+    "Local",
+    [
+     "Casa",
+     "Apartamento",
+     "Comércio"
+    ]
+   ],
+   [
+    "Quando",
+    [
+     "Urgente",
+     "Esta semana",
+     "Sem pressa"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido de orçamento",
+  "bkMsg": "Quero um orçamento:",
+  "seg": "Encanador",
+  "pal": [
+   "#0F1A24",
+   "#EFF1F2",
+   "#0369A1"
+  ],
+  "photos": [
+   "1676210134188-4c05dd172f89",
+   "1749532125405-70950966b0e5",
+   "1768321913920-d3ac011e0683",
+   "1542013936693-884638332954",
+   "1558618666-fcd25c85cd64",
+   "1768321918210-a775e4c88f08"
+  ],
+  "t": {
+   "hero": "Vazamento ou entupimento? Peça seu orçamento pelo WhatsApp. Pode mandar foto.",
+   "svcp": "Valores de referência. Toque num serviço para já pedir o orçamento.",
+   "amb": "Serviços feitos",
+   "bk": "Peça seu orçamento",
+   "fim": "Vazou? Chama.",
+   "fimp": "Mande uma mensagem com foto do problema.",
+   "foot": "Orçamento pelo WhatsApp.",
+   "ic": "m"
+  },
+  "model": "obra",
+  "x": {
+   "hero": "Vazamento ou entupimento? Peça seu orçamento pelo WhatsApp. Pode mandar foto.",
+   "svcp": "Valores de referência. Toque num serviço para já pedir o orçamento.",
+   "amb": "Serviços feitos",
+   "bk": "Peça seu orçamento",
+   "fim": "Vazou? Chama.",
+   "fimp": "Mande uma mensagem com foto do problema.",
+   "foot": "Orçamento pelo WhatsApp."
+  }
+ },
+ "Pizzaria": {
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "svcSub": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "items": [
+   [
+    "Calabresa",
+    "Grande, 8 pedaços",
+    "R$ 55"
+   ],
+   [
+    "Marguerita",
+    "Grande",
+    "R$ 55"
+   ],
+   [
+    "Frango com catupiry",
+    "Grande",
+    "R$ 60"
+   ],
+   [
+    "Portuguesa",
+    "Grande",
+    "R$ 60"
+   ],
+   [
+    "Doce de chocolate",
+    "Média",
+    "R$ 45"
+   ],
+   [
+    "Refrigerante 2L",
+    "",
+    "R$ 15"
+   ]
+  ],
+  "w2h": "Pedido fácil",
+  "w2p": "Escolha no cardápio e mande o pedido pronto no WhatsApp. Retirada ou entrega.",
+  "seg": "Pizzaria",
+  "lead": "Pizzaria em {bairro}, {cidade}.",
+  "cta1": "Pedir pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e quero fazer um pedido.",
+  "svcTitle": "Cardápio",
+  "nav2": "Pedir",
+  "bkh": "Monte seu pedido",
+  "g": [
+   [
+    "O que vai querer",
+    "@itens"
+   ],
+   [
+    "Como",
+    [
+     "Retirada",
+     "Entrega"
+    ]
+   ],
+   [
+    "Quando",
+    [
+     "Agora",
+     "Mais tarde",
+     "Agendar para amanhã"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido",
+  "bkMsg": "Quero pedir:",
+  "pal": [
+   "#13201A",
+   "#F4EFE6",
+   "#B3261E"
+  ],
+  "photos": [
+   "1767713362918-d6db856570ba",
+   "1593504049359-74330189a345",
+   "1716237388087-4e47595a6615",
+   "1700760934249-93efbb574d23",
+   "1621538997517-58ce53933faa",
+   "1644917777632-04f68ce502dd"
+  ]
+ },
+ "Confeitaria": {
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "svcSub": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "items": [
+   [
+    "Bolo de aniversário",
+    "Por kg, sob encomenda",
+    "a partir de R$ 90"
+   ],
+   [
+    "Docinhos",
+    "Cento",
+    "R$ 120"
+   ],
+   [
+    "Torta",
+    "Fatia",
+    "R$ 15"
+   ],
+   [
+    "Brownie",
+    "Unidade",
+    "R$ 10"
+   ],
+   [
+    "Cento de salgados",
+    "Para festa",
+    "R$ 90"
+   ],
+   [
+    "Café",
+    "Expresso",
+    "R$ 6"
+   ]
+  ],
+  "w2h": "Pedido fácil",
+  "w2p": "Escolha no cardápio e mande o pedido pronto no WhatsApp. Retirada ou entrega.",
+  "seg": "Confeitaria",
+  "lead": "Confeitaria em {bairro}, {cidade}.",
+  "cta1": "Pedir pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e quero fazer um pedido.",
+  "svcTitle": "Cardápio",
+  "nav2": "Pedir",
+  "bkh": "Monte seu pedido",
+  "g": [
+   [
+    "O que vai querer",
+    "@itens"
+   ],
+   [
+    "Como",
+    [
+     "Retirada",
+     "Entrega"
+    ]
+   ],
+   [
+    "Quando",
+    [
+     "Agora",
+     "Mais tarde",
+     "Agendar para amanhã"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido",
+  "bkMsg": "Quero pedir:",
+  "pal": [
+   "#24151A",
+   "#F7EFE8",
+   "#C2185B"
+  ],
+  "photos": [
+   "1771333054308-472f74829d70",
+   "1621303837174-89787a7d4729",
+   "1583338917451-face2751d8d5",
+   "1558961363-fa8fdf82db35",
+   "1765692799769-a5d4924921fc",
+   "1787788629825-720de3cc5b38"
+  ]
+ },
+ "Advocacia": {
+  "items": [
+   [
+    "Direito de família",
+    "Divórcio, pensão e guarda",
+    ""
+   ],
+   [
+    "Direito trabalhista",
+    "Para empregados e empresas",
+    ""
+   ],
+   [
+    "Direito previdenciário",
+    "Aposentadoria e benefícios do INSS",
+    ""
+   ],
+   [
+    "Direito do consumidor",
+    "Cobranças e produtos com defeito",
+    ""
+   ],
+   [
+    "Direito civil",
+    "Contratos e indenizações",
+    ""
+   ],
+   [
+    "Inventário",
+    "Partilha de bens",
+    ""
+   ]
+  ],
+  "w2h": "Atendimento marcado",
+  "w2p": "Marque um horário pelo WhatsApp.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Advocacia em {bairro}, {cidade}.",
+  "cta1": "Falar pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Áreas de atuação",
+  "svcSub": "",
+  "nav2": "Contato",
+  "bkh": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Área",
+    "@itens"
+   ],
+   [
+    "Dia",
+    "@dias"
+   ],
+   [
+    "Período",
+    [
+     "Manhã",
+     "Tarde",
+     "Noite"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido de atendimento",
+  "bkMsg": "Gostaria de atendimento sobre:",
+  "seg": "Advocacia",
+  "pal": [
+   "#14171F",
+   "#F3EFE7",
+   "#A16207"
+  ],
+  "photos": [
+   "1497366754035-f200968a6e72",
+   "1505664194779-8beaceb93744",
+   "1562564055-71e051d33c19",
+   "1479142506502-19b3a3b7ff33",
+   "1450101499163-c8848c66ca85",
+   "1487017159836-4e23ece2e4cf"
+  ],
+  "t": {
+   "hero": "Escolha a área e marque um atendimento pelo WhatsApp.",
+   "svc": "Áreas de atuação",
+   "svcp": "Toque numa área para já pedir o atendimento.",
+   "amb": "O escritório",
+   "bk": "Marque um atendimento",
+   "fim": "Precisa de orientação?",
+   "fimp": "Marque um horário pelo WhatsApp.",
+   "foot": "Atendimento com hora marcada.",
+   "ic": "b"
+  },
+  "model": "pro",
+  "x": {
+   "hero": "Escolha a área e marque um atendimento pelo WhatsApp.",
+   "svc": "Áreas de atuação",
+   "svcp": "Toque numa área para já pedir o atendimento.",
+   "amb": "O escritório",
+   "bk": "Marque um atendimento",
+   "fim": "Precisa de orientação?",
+   "fimp": "Marque um horário pelo WhatsApp.",
+   "foot": "Atendimento com hora marcada.",
+   "faq": [
+    [
+     "Como marco um atendimento?",
+     "Pelo WhatsApp. Escolha a área e a mensagem já vai pronta."
+    ],
+    [
+     "Onde fica o escritório?",
+     "O endereço e a rota estão logo abaixo."
+    ],
+    [
+     "Preciso levar algum documento?",
+     "Pergunte pelo WhatsApp. A gente orienta o que separar para o primeiro atendimento."
+    ]
+   ]
+  }
+ },
+ "Açaíteria": {
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "svcSub": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "items": [
+   [
+    "Açaí 300 ml",
+    "Com 3 acompanhamentos",
+    "R$ 16"
+   ],
+   [
+    "Açaí 500 ml",
+    "Com 4 acompanhamentos",
+    "R$ 22"
+   ],
+   [
+    "Açaí 700 ml",
+    "Com 5 acompanhamentos",
+    "R$ 28"
+   ],
+   [
+    "Barca",
+    "Para dividir",
+    "R$ 60"
+   ],
+   [
+    "Cupuaçu 500 ml",
+    "",
+    "R$ 22"
+   ],
+   [
+    "Adicional",
+    "Nutella, leite ninho",
+    "R$ 5"
+   ]
+  ],
+  "w2h": "Pedido fácil",
+  "w2p": "Escolha no cardápio e mande o pedido pronto no WhatsApp. Retirada ou entrega.",
+  "seg": "Açaíteria",
+  "lead": "Açaíteria em {bairro}, {cidade}.",
+  "cta1": "Pedir pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e quero fazer um pedido.",
+  "svcTitle": "Cardápio",
+  "nav2": "Pedir",
+  "bkh": "Monte seu pedido",
+  "g": [
+   [
+    "O que vai querer",
+    "@itens"
+   ],
+   [
+    "Como",
+    [
+     "Retirada",
+     "Entrega"
+    ]
+   ],
+   [
+    "Quando",
+    [
+     "Agora",
+     "Mais tarde",
+     "Agendar para amanhã"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido",
+  "bkMsg": "Quero pedir:",
+  "pal": [
+   "#1B1024",
+   "#F3EEF5",
+   "#7C3AED"
+  ],
+  "photos": [
+   "1627308594190-a057cd4bfac8",
+   "1590301157411-8686d4a34f10",
+   "1684403620650-81dc661a69db",
+   "1674316037121-5210009059f5",
+   "1533324050617-905a80c167eb",
+   "1672959202028-51e3b71255bd"
+  ]
+ },
+ "Design de sobrancelha": {
+  "items": [
+   [
+    "Design de sobrancelha",
+    "Com pinça e linha",
+    "A partir de R$ 40"
+   ],
+   [
+    "Design com henna",
+    "Preenche falhas",
+    "A partir de R$ 55"
+   ],
+   [
+    "Brow lamination",
+    "Fios alinhados por semanas",
+    "A partir de R$ 120"
+   ],
+   [
+    "Micropigmentação",
+    "Fio a fio ou shadow",
+    "Sob avaliação"
+   ],
+   [
+    "Lash lifting",
+    "Curvatura natural dos cílios",
+    "A partir de R$ 120"
+   ],
+   [
+    "Buço",
+    "Cera ou linha",
+    "A partir de R$ 20"
+   ]
+  ],
+  "w2h": "Hora marcada",
+  "w2p": "Escolha o serviço e o horário e chegue na sua vez.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Design de sobrancelha em {bairro}, {cidade}.",
+  "cta1": "Agendar pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Serviços",
+  "svcSub": "",
+  "nav2": "Agendar",
+  "bkh": "Agende em 30 segundos",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Serviço",
+    "@itens"
+   ],
+   [
+    "Dia",
+    "@dias"
+   ],
+   [
+    "Período",
+    [
+     "Manhã",
+     "Tarde",
+     "Noite"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido de horário",
+  "bkMsg": "Quero agendar:",
+  "seg": "Design de sobrancelha",
+  "pal": [
+   "#1E1A1C",
+   "#F5EFEA",
+   "#A8556A"
+  ],
+  "photos": [
+   "1570172619644-dfd03ed5d881",
+   "1643684391140-c5056cfd3436",
+   "1761718209835-c8586b7dcac0",
+   "1559185590-fcf099ac62c5",
+   "1598556146869-aeb261893c35",
+   "1616394584738-fc6e612e71b9"
+  ],
+  "t": {
+   "amb": "Trabalhos",
+   "ic": "s"
+  },
+  "model": "beleza",
+  "x": {
+   "amb": "Trabalhos"
+  }
+ },
+ "Insulfilm": {
+  "items": [
+   [
+    "Insulfilm automotivo",
+    "Carro completo",
+    "A partir de R$ 250"
+   ],
+   [
+    "Película de segurança",
+    "Mais proteção nos vidros",
+    "Sob orçamento"
+   ],
+   [
+    "Película nano cerâmica",
+    "Barra o calor sem escurecer demais",
+    "Sob orçamento"
+   ],
+   [
+    "Para-brisa",
+    "Faixa ou película total",
+    "A partir de R$ 120"
+   ],
+   [
+    "Insulfilm residencial",
+    "Janelas e sacadas",
+    "Sob orçamento"
+   ],
+   [
+    "Troca de película",
+    "Remoção da antiga",
+    "A partir de R$ 100"
+   ]
+  ],
+  "w2h": "Dentro da lei",
+  "w2p": "Películas com a transparência permitida pelo Contran.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Insulfilm em {bairro}, {cidade}.",
+  "cta1": "Agendar pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Serviços",
+  "svcSub": "",
+  "nav2": "Agendar",
+  "bkh": "Agende em 30 segundos",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Serviço",
+    "@itens"
+   ],
+   [
+    "Dia",
+    "@dias"
+   ],
+   [
+    "Período",
+    [
+     "Manhã",
+     "Tarde",
+     "Noite"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido de horário",
+  "bkMsg": "Quero agendar:",
+  "seg": "Insulfilm",
+  "pal": [
+   "#111827",
+   "#EEF0F2",
+   "#E0A100"
+  ],
+  "photos": [
+   "1767681092416-bccf9410bda4",
+   "1619642751034-765dfdf7c58e",
+   "1637640125496-31852f042a60",
+   "1645445522156-9ac06bc7a767",
+   "1615906655593-ad0386982a0f",
+   "1486262715619-67b85e0b08d3"
+  ],
+  "t": {
+   "hero": "Escolha a película e o dia. Seu horário chega pronto no WhatsApp.",
+   "amb": "O resultado",
+   "ic": "w"
+  },
+  "model": "auto",
+  "x": {
+   "hero": "Escolha a película e o dia. Seu horário chega pronto no WhatsApp.",
+   "amb": "O resultado",
+   "chips": [
+    "Carro completo",
+    "Para-brisa",
+    "Nano cerâmica",
+    "Residencial",
+    "Trocar película",
+    "Outro"
+   ],
+   "q": "Onde vai a película?",
+   "qmsg": "Queria um orçamento de insulfilm:"
+  }
+ },
+ "Sorveteria": {
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "svcSub": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "items": [
+   [
+    "Sorvete de massa",
+    "1, 2 ou 3 bolas",
+    "R$ 12"
+   ],
+   [
+    "Casquinha",
+    "Na casquinha crocante",
+    "R$ 8"
+   ],
+   [
+    "Milk-shake",
+    "300 ou 500 ml",
+    "R$ 18"
+   ],
+   [
+    "Açaí",
+    "Com acompanhamentos",
+    "R$ 20"
+   ],
+   [
+    "Sundae",
+    "Com calda e farofa",
+    "R$ 16"
+   ],
+   [
+    "Pote de 1 litro",
+    "Para levar",
+    "R$ 35"
+   ]
+  ],
+  "w2h": "Pedido fácil",
+  "w2p": "Escolha no cardápio e mande o pedido pronto no WhatsApp. Retirada ou entrega.",
+  "seg": "Sorveteria",
+  "lead": "Sorveteria em {bairro}, {cidade}.",
+  "cta1": "Pedir pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e quero fazer um pedido.",
+  "svcTitle": "Cardápio",
+  "nav2": "Pedir",
+  "bkh": "Monte seu pedido",
+  "g": [
+   [
+    "O que vai querer",
+    "@itens"
+   ],
+   [
+    "Como",
+    [
+     "Retirada",
+     "Entrega"
+    ]
+   ],
+   [
+    "Quando",
+    [
+     "Agora",
+     "Mais tarde",
+     "Agendar para amanhã"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido",
+  "bkMsg": "Quero pedir:",
+  "pal": [
+   "#1B1024",
+   "#F3EEF5",
+   "#DB2777"
+  ],
+  "photos": [
+   "1567206563064-6f60f40a2b57",
+   "1560801619-01d71da0f70c",
+   "1564801629778-eabf6ed7d440",
+   "1757763006278-d0fa5d582d0d",
+   "1765073665687-b8150aacd064",
+   "1567206563064-6f60f40a2b57"
+  ]
+ },
+ "Adestramento": {
+  "items": [
+   [
+    "Avaliação comportamental",
+    "Primeiro encontro",
+    "Consulte"
+   ],
+   [
+    "Obediência básica",
+    "Senta, fica, junto",
+    "Sob consulta"
+   ],
+   [
+    "Correção de comportamento",
+    "Latido, puxão, ansiedade",
+    "Sob consulta"
+   ],
+   [
+    "Filhotes",
+    "Socialização desde cedo",
+    "Sob consulta"
+   ],
+   [
+    "Passeio educativo",
+    "Na rua, sem puxar",
+    "Sob consulta"
+   ],
+   [
+    "Aulas em casa",
+    "Atendimento na sua casa",
+    "Consulte"
+   ]
+  ],
+  "w2h": "Aula marcada",
+  "w2p": "Combine o melhor horário pelo WhatsApp.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Adestramento em {bairro}, {cidade}.",
+  "cta1": "Agendar pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Serviços",
+  "svcSub": "",
+  "nav2": "Agendar",
+  "bkh": "Agende em 30 segundos",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Serviço",
+    "@itens"
+   ],
+   [
+    "Dia",
+    "@dias"
+   ],
+   [
+    "Período",
+    [
+     "Manhã",
+     "Tarde",
+     "Noite"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido de horário",
+  "bkMsg": "Quero agendar:",
+  "seg": "Adestramento",
+  "pal": [
+   "#10201F",
+   "#F2EEE6",
+   "#0E7C6B"
+  ],
+  "photos": [
+   "1719464454959-9cf304ef4774",
+   "1534361960057-19889db9621e",
+   "1560807707-8cc77767d783",
+   "1588943211346-0908a1fb0b01",
+   "1782022491533-267c13b410bf",
+   "1548199973-03cce0bbc87b"
+  ],
+  "t": {
+   "hero": "Conte como é seu cão e marque uma avaliação pelo WhatsApp.",
+   "amb": "Nossos alunos",
+   "fim": "Bora educar o seu cão?",
+   "ic": "p"
+  },
+  "model": "pet",
+  "x": {
+   "hero": "Conte como é seu cão e marque uma avaliação pelo WhatsApp.",
+   "amb": "Nossos alunos",
+   "fim": "Bora educar o seu cão?",
+   "bkbtn": "Marcar avaliação",
+   "badge": "Educação com respeito"
+  }
+ },
+ "Pastelaria": {
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "svcSub": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "items": [
+   [
+    "Pastel de carne",
+    "",
+    "R$ 10"
+   ],
+   [
+    "Pastel de queijo",
+    "",
+    "R$ 10"
+   ],
+   [
+    "Pastel especial",
+    "Carne, queijo e ovo",
+    "R$ 14"
+   ],
+   [
+    "Prato feito",
+    "Almoço",
+    "R$ 22"
+   ],
+   [
+    "Caldo de cana",
+    "500 ml",
+    "R$ 8"
+   ],
+   [
+    "Porção de pastéis",
+    "Mini, 20 un.",
+    "R$ 35"
+   ]
+  ],
+  "w2h": "Pedido fácil",
+  "w2p": "Escolha no cardápio e mande o pedido pronto no WhatsApp. Retirada ou entrega.",
+  "seg": "Pastelaria",
+  "lead": "Pastelaria em {bairro}, {cidade}.",
+  "cta1": "Pedir pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e quero fazer um pedido.",
+  "svcTitle": "Cardápio",
+  "nav2": "Pedir",
+  "bkh": "Monte seu pedido",
+  "g": [
+   [
+    "O que vai querer",
+    "@itens"
+   ],
+   [
+    "Como",
+    [
+     "Retirada",
+     "Entrega"
+    ]
+   ],
+   [
+    "Quando",
+    [
+     "Agora",
+     "Mais tarde",
+     "Agendar para amanhã"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido",
+  "bkMsg": "Quero pedir:",
+  "pal": [
+   "#13201A",
+   "#F4EFE6",
+   "#B3261E"
+  ],
+  "photos": [
+   "1774971343509-d575ec6bd3af",
+   "1769254870299-338bfd99aabd",
+   "1762207654337-73ccc93a80c4",
+   "1548228586-171fb0887ac0",
+   "1624128082323-beb6b8b508db",
+   "1679310249395-ae267ae0d273"
+  ]
+ },
+ "Espetinho": {
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "svcSub": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "items": [
+   [
+    "Espeto de carne",
+    "",
+    "R$ 10"
+   ],
+   [
+    "Espeto de frango",
+    "",
+    "R$ 9"
+   ],
+   [
+    "Medalhão",
+    "Frango com bacon",
+    "R$ 12"
+   ],
+   [
+    "Pão de alho",
+    "",
+    "R$ 8"
+   ],
+   [
+    "Kit família",
+    "10 espetos + farofa",
+    "R$ 90"
+   ],
+   [
+    "Refrigerante",
+    "Lata",
+    "R$ 7"
+   ]
+  ],
+  "w2h": "Pedido fácil",
+  "w2p": "Escolha no cardápio e mande o pedido pronto no WhatsApp. Retirada ou entrega.",
+  "seg": "Espetinho",
+  "lead": "Espetinho em {bairro}, {cidade}.",
+  "cta1": "Pedir pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e quero fazer um pedido.",
+  "svcTitle": "Cardápio",
+  "nav2": "Pedir",
+  "bkh": "Monte seu pedido",
+  "g": [
+   [
+    "O que vai querer",
+    "@itens"
+   ],
+   [
+    "Como",
+    [
+     "Retirada",
+     "Entrega"
+    ]
+   ],
+   [
+    "Quando",
+    [
+     "Agora",
+     "Mais tarde",
+     "Agendar para amanhã"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido",
+  "bkMsg": "Quero pedir:",
+  "pal": [
+   "#1A1410",
+   "#F2ECE2",
+   "#C2410C"
+  ],
+  "photos": [
+   "1529262365544-55d1707e64e6",
+   "1603360946369-dc9bb6258143",
+   "1534797258760-1bd2cc95a5bd",
+   "1555939594-58d7cb561ad1",
+   "1626323109252-0adb3b46692b",
+   "1632158930341-46604b637a0f"
+  ]
+ },
+ "Passeador de cães": {
+  "items": [
+   [
+    "Passeio de 30 min",
+    "Individual",
+    "Consulte"
+   ],
+   [
+    "Passeio de 1 hora",
+    "Individual",
+    "Consulte"
+   ],
+   [
+    "Passeio em grupo",
+    "Com cães do bairro",
+    "Consulte"
+   ],
+   [
+    "Pacote mensal",
+    "Dias fixos na semana",
+    "Consulte"
+   ],
+   [
+    "Pet sitter",
+    "Visita em casa",
+    "Consulte"
+   ],
+   [
+    "Leva e traz",
+    "Ao banho ou veterinário",
+    "Consulte"
+   ]
+  ],
+  "w2h": "Rotina combinada",
+  "w2p": "Combine dias e horários pelo WhatsApp.",
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "lead": "Passeador de cães em {bairro}, {cidade}.",
+  "cta1": "Agendar pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Passeios",
+  "svcSub": "",
+  "nav2": "Agendar",
+  "bkh": "Agende em 30 segundos",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "g": [
+   [
+    "Serviço",
+    "@itens"
+   ],
+   [
+    "Porte",
+    [
+     "Pequeno",
+     "Médio",
+     "Grande"
+    ]
+   ],
+   [
+    "Período",
+    [
+     "Manhã",
+     "Tarde",
+     "Noite"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido de horário",
+  "bkMsg": "Quero agendar:",
+  "seg": "Passeador de cães",
+  "pal": [
+   "#10201F",
+   "#F2EEE6",
+   "#0E7C6B"
+  ],
+  "photos": [
+   "1719464454959-9cf304ef4774",
+   "1534361960057-19889db9621e",
+   "1560807707-8cc77767d783",
+   "1588943211346-0908a1fb0b01",
+   "1782022491533-267c13b410bf",
+   "1548199973-03cce0bbc87b"
+  ],
+  "t": {
+   "hero": "Escolha o passeio e o horário. Seu pedido chega pronto no WhatsApp.",
+   "svc": "Passeios",
+   "amb": "Nossos clientes",
+   "fim": "Seu cão merece sair",
+   "ic": "p"
+  },
+  "model": "pet",
+  "x": {
+   "hero": "Escolha o passeio e o horário. Seu pedido chega pronto no WhatsApp.",
+   "svc": "Passeios",
+   "amb": "Nossos clientes",
+   "fim": "Seu cão merece sair",
+   "bkbtn": "Agendar passeio",
+   "badge": "Passeios seguros"
+  }
+ },
+ "Academia": {
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "svcSub": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "items": [
+   [
+    "Musculação",
+    "Acompanhamento de professor",
+    "A partir de R$ 99/mês"
+   ],
+   [
+    "Plano anual",
+    "O mais escolhido",
+    "A partir de R$ 89/mês"
+   ],
+   [
+    "Funcional",
+    "Aulas em grupo",
+    "Consulte"
+   ],
+   [
+    "Aula experimental",
+    "Venha conhecer",
+    "Consulte"
+   ],
+   [
+    "Avaliação física",
+    "Para montar seu treino",
+    "Consulte"
+   ],
+   [
+    "Personal",
+    "Treino individual",
+    "Consulte"
+   ]
+  ],
+  "w2h": "Horário estendido",
+  "w2p": "Confirme os horários e venha treinar.",
+  "lead": "Academia em {bairro}, {cidade}.",
+  "cta1": "Agendar aula experimental",
+  "waMsg": "Olá! Vi o site da {nome} e gostaria de mais informações.",
+  "svcTitle": "Planos",
+  "nav2": "Aula grátis",
+  "bkh": "",
+  "g": [
+   [
+    "Interesse",
+    "@itens"
+   ],
+   [
+    "Dia",
+    "@dias"
+   ],
+   [
+    "Período",
+    [
+     "Manhã",
+     "Tarde",
+     "Noite"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pelo WhatsApp",
+  "bkMsg": "Quero saber sobre:",
+  "seg": "Academia",
+  "pal": [
+   "#121212",
+   "#F1EFEA",
+   "#DC2626"
+  ],
+  "photos": [
+   "1517836357463-d25dfeac3438",
+   "1526506118085-60ce8714f8c5",
+   "1605296867304-46d5465a13f1",
+   "1581009146145-b5ef050c2e1e",
+   "1689877020200-403d8542d95d",
+   "1550345332-09e3ac987658"
+  ],
+  "t": {
+   "hero": "Escolha o plano e marque sua aula experimental pelo WhatsApp.",
+   "svc": "Planos",
+   "svcp": "Valores de referência. Toque num plano para já falar com a gente.",
+   "amb": "A academia",
+   "bk": "Venha conhecer",
+   "fim": "Bora treinar?",
+   "fimp": "Marque sua aula experimental pelo WhatsApp.",
+   "foot": "Atendimento pelo WhatsApp.",
+   "ic": "s"
+  }
+ },
+ "Sushi": {
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "svcSub": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "items": [
+   [
+    "Combinado 20 peças",
+    "Sushi, sashimi e hot",
+    "R$ 60"
+   ],
+   [
+    "Combinado 40 peças",
+    "Para dividir",
+    "R$ 110"
+   ],
+   [
+    "Hot roll",
+    "10 unidades",
+    "R$ 28"
+   ],
+   [
+    "Temaki",
+    "Salmão ou skin",
+    "R$ 26"
+   ],
+   [
+    "Yakisoba",
+    "Carne ou frango",
+    "R$ 35"
+   ],
+   [
+    "Sashimi",
+    "10 fatias",
+    "R$ 40"
+   ]
+  ],
+  "w2h": "Pedido fácil",
+  "w2p": "Escolha no cardápio e mande o pedido pronto no WhatsApp. Retirada ou entrega.",
+  "seg": "Sushi",
+  "lead": "Sushi em {bairro}, {cidade}.",
+  "cta1": "Pedir pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e quero fazer um pedido.",
+  "svcTitle": "Cardápio",
+  "nav2": "Pedir",
+  "bkh": "Monte seu pedido",
+  "g": [
+   [
+    "O que vai querer",
+    "@itens"
+   ],
+   [
+    "Como",
+    [
+     "Retirada",
+     "Entrega"
+    ]
+   ],
+   [
+    "Quando",
+    [
+     "Agora",
+     "Mais tarde",
+     "Agendar para amanhã"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido",
+  "bkMsg": "Quero pedir:",
+  "pal": [
+   "#141414",
+   "#F3EFE8",
+   "#B91C1C"
+  ],
+  "photos": [
+   "1579584425555-c3ce17fd4351",
+   "1761314025602-d9a27593476f",
+   "1579871494447-9811cf80d66c",
+   "1615361200141-f45040f367be",
+   "1553621042-f6e147245754",
+   "1579584425555-c3ce17fd4351"
+  ]
+ },
+ "Lanchonete": {
+  "mapq": "{nome}, {bairro}, {cidade} - PR",
+  "svcSub": "",
+  "bkp": "Escolha as opções. A mensagem já vai pronta para o WhatsApp.",
+  "items": [
+   [
+    "X-Salada",
+    "",
+    "R$ 22"
+   ],
+   [
+    "X-Tudo",
+    "O mais pedido",
+    "R$ 32"
+   ],
+   [
+    "Cachorro-quente",
+    "Completo",
+    "R$ 18"
+   ],
+   [
+    "Porção de fritas",
+    "",
+    "R$ 22"
+   ],
+   [
+    "Combo",
+    "Lanche + fritas + refri",
+    "R$ 38"
+   ],
+   [
+    "Refrigerante",
+    "Lata",
+    "R$ 7"
+   ]
+  ],
+  "w2h": "Pedido fácil",
+  "w2p": "Escolha no cardápio e mande o pedido pronto no WhatsApp. Retirada ou entrega.",
+  "seg": "Lanchonete",
+  "lead": "Lanchonete em {bairro}, {cidade}.",
+  "cta1": "Pedir pelo WhatsApp",
+  "waMsg": "Olá! Vi o site da {nome} e quero fazer um pedido.",
+  "svcTitle": "Cardápio",
+  "nav2": "Pedir",
+  "bkh": "Monte seu pedido",
+  "g": [
+   [
+    "O que vai querer",
+    "@itens"
+   ],
+   [
+    "Como",
+    [
+     "Retirada",
+     "Entrega"
+    ]
+   ],
+   [
+    "Quando",
+    [
+     "Agora",
+     "Mais tarde",
+     "Agendar para amanhã"
+    ]
+   ]
+  ],
+  "bkBtn": "Enviar pedido",
+  "bkMsg": "Quero pedir:",
+  "pal": [
+   "#1C1512",
+   "#F3EDE3",
+   "#C2410C"
+  ],
+  "photos": [
+   "1795032062017-51ee1921c40f",
+   "1789878551856-f8599cfbb8ca",
+   "1466978913421-dad2ebd01d17",
+   "1651981109119-47bb742c1576",
+   "1773772465965-1a0a5482727a",
+   "1610970878459-a0e464d7592b"
+  ]
+ }
+}

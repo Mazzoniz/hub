@@ -11,7 +11,12 @@ def raiz():
             if os.path.exists(os.path.join(d, 'One Block Supremo', 'build.py')): return os.path.join(d, 'One Block Supremo')
             d = None if os.path.dirname(d) == d else os.path.dirname(d)
     sys.exit('Nao achei "One Block Supremo". Defina HUB com o caminho do hub.')
-R = raiz(); QUESTS = ('quests.js', 'quests_data.js', 'quests_names.js')
+R = raiz()
+if os.path.exists(os.path.join(R, '.pacote')):  # instalada como skill: trabalha numa copia na pasta atual, sem mexer no modelo
+    d = os.path.join(os.getcwd(), 'One Block Supremo')
+    if not os.path.exists(d): shutil.copytree(R, d, ignore=shutil.ignore_patterns('.pacote')); print('Copia de trabalho em', d)
+    R = d
+QUESTS = ('quests.js', 'quests_data.js', 'quests_names.js')
 # imita o pedaco da API do Minecraft que os scripts usam
 MOCK = '''const nada=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k===Symbol.iterator?function*(){}:nada(),apply:()=>nada(),construct:()=>nada(),set:()=>true});
 export class ItemStack{constructor(id,n=1){if(typeof id!=='string')throw Error('item sem id');if(!(n>=1&&n<=64))throw Error('quantidade invalida: '+id+' '+n);this.typeId=id;this.amount=n;this.enc=[]}getComponent(c){return /enchantable/.test(c)?{addEnchantment:e=>this.enc.push([e.type.id,e.level])}:undefined}}

@@ -14,7 +14,9 @@ function hub() {
   sai('Não achei a pasta "Anime Curtas". Defina HUB com o caminho do hub.');
 }
 const RAIZ = hub(), [, , acao, nome, extra] = process.argv;
-const pasta = n => { if (!n || !/^[\w-]+$/.test(n)) sai('Diga o nome do curta (letras, números e hífen).'); return path.join(RAIZ, n); };
+// instalada como skill, os modelos vêm junto (arquivo .pacote) e o curta novo nasce na pasta onde você está
+const AQUI = fs.existsSync(path.join(RAIZ, '.pacote')) ? process.cwd() : RAIZ;
+const pasta = n => { if (!n || !/^[\w-]+$/.test(n)) sai('Diga o nome do curta (letras, números e hífen).'); const p = path.join(AQUI, n); return fs.existsSync(p) || !fs.existsSync(path.join(RAIZ, n)) ? p : path.join(RAIZ, n); };
 const existe = n => { const p = pasta(n); if (!fs.existsSync(path.join(p, 'cena.html'))) sai(`Não existe o curta "${n}". Veja: node anime.js lista`); return p; };
 const dur = p => +(fs.readFileSync(path.join(p, 'render.js'), 'utf8').match(/DUR = ([\d.]+)/) || [])[1];
 const roda = (cmd, args, cwd) => { const r = spawnSync(cmd, args, { cwd, stdio: 'inherit' }); if (r.error) sai(`Não consegui rodar ${cmd}: ${r.error.message}`); if (r.status) process.exit(r.status); };
