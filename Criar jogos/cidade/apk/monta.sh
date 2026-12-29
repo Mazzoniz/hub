@@ -7,7 +7,7 @@ AQUI="$(cd "$(dirname "$0")" && pwd)"; JOGO="$AQUI/.."; SAIDA="$(realpath -m "${
 T="${TRABALHO:-/tmp/cidade-apk}"; JAR="${ANDROID_JAR:-/usr/lib/android-sdk/platforms/android-23/android.jar}"
 rm -rf "$T/jogo" "$T/pacote" "$T/classes" "$T/falsas"; mkdir -p "$T"/{jogo/img,pacote,classes,falsas}
 # 1. só o que o jogo usa
-cp "$JOGO"/{index.html,jogo.css} "$JOGO"/*.js "$T/jogo/"; cp "$JOGO"/img/{rec-*,zitcent}.webp "$T/jogo/img/"; cp -r "$JOGO"/{m3d,fontes,sons} "$T/jogo/"; rm -f "$T/jogo/sons/ORIGEM.md"
+cp "$JOGO"/{index.html,jogo.css} "$JOGO"/*.js "$T/jogo/"; cp "$JOGO"/img/{rec-*,fun-*,zitcent}.webp "$T/jogo/img/"; cp -r "$JOGO"/{m3d,fontes,sons} "$T/jogo/"; rm -f "$T"/jogo/sons/*.{md,mp3}
 # a peça do 3D não fica no hub: vem de THREE (padrão: ../mecha/node_modules/three/build). Sem ela o aplicativo para em "Abrindo a cidade..."
 TRES="${THREE:-$JOGO/../mecha/node_modules/three/build}"; cp "$TRES"/three.{core,module}.js "$T/jogo/" || { echo "faltou a peça do 3D: defina THREE com a pasta three/build"; exit 1; }
 # 2. bibliotecas do Android: aqui só o nome delas, o celular tem as verdadeiras

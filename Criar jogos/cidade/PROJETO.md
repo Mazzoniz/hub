@@ -20,7 +20,8 @@ Os monstros se chamam **Zits** e as moedas **Zit Cents** (28/12). No código, `m
 - `jogo.js`: slime, câmera, clique, lupa, bairros fechados, dia e noite
 - `apk/`: o aplicativo de Android em Rust. O pronto para baixar é `CidadeDaLua.apk`; troque a cada versão. `apk/monta.sh saida.apk` monta, testa e assina; o que instalar está no começo do arquivo
 - `bairros.js`: onde fica cada coisa; `pecas.js`: casas, postes, árvores; `motor.js`: o desenho
-- `som.js`: toca os sons (tabela `SONS`); `ferramentas/sons.sh` refaz os arquivos a partir dos pacotes grátis da Kenney. Os .mp3 não vão para o hub
+- `som.js`: toca os sons (tabela `SONS`; `TOQUE` diz o som de cada botão; `voz` é a fala de cada família). `ferramentas/sons.py` monta os 77 sons a partir do pacote livre game-sound-effects; o jogo lê `sons/todos.bin`; .mp3 e .bin não vão para o hub (cópia em `/mnt/project-files/rpg/sons/`)
+- `ferramentas/vista.mjs`: acha de que lado olhar cada rival sem nada tampando (tabela `VISTA` em `palco.js`); rodar quando a cidade mudar
 - `GUIA-VISUAL.md`: regras de forma, cor, botão, movimento e som, com a avaliação do jogo. Ler antes de criar algo novo
 - `ferramentas/confere-blocos.js`: acha faces coladas que piscam e casas que se atravessam
 - `img/`: `rec-` são os retratos dos 45 monstros aprovados; `cen-` são fundos da luta antiga, sem uso
@@ -54,3 +55,15 @@ Versão 13 (29/12/2026): casa que tampa o slime some inteira aos poucos, como at
 Versão 12 (29/12/2026): o .apk da 11 saiu sem `three.*.js` e parava em "Abrindo a cidade..."; `monta.sh` agora exige a peça (variável `THREE`) e só monta se o jogo abrir de verdade num navegador. Se algo falhar ao abrir, a tela diz o motivo.
 
 Versão 11 (29/12/2026): todos os Zits com ossos, golpes, defesa, esquiva, queda e vitória próprios; rastro, poeira, onda e espinhos na luta; Vigia de volta às cores aprovadas (estava cinza no jogo). O .apk usa chave de teste guardada em `/mnt/project-files/rpg/chave-teste/` (copiar para `~/.cidade-teste.jks` antes de montar); os anteriores tinham outra chave, então quem já instalou precisa tirar o velho antes.
+
+Versão 14 (29/12/2026): o fundo do cartão de batalha é o lugar da cidade onde o rival fica (escolha dele); sem caixa escura, com balão de fala e botões redondos (4 estilos enviados para ele escolher, em `/mnt/project-files/rpg/botoes/`); um som gravado próprio para cada ação, elemento, efeito e família (antes quase tudo era porta).
+
+Versão 15 (29/12/2026): ele escolheu a placa de madeira, e pediu que o estilo acompanhe o lugar. Botões do cartão pelo bairro (classes `.b1` a `.b5` em `jogo.css`): placa de rua no Centro, madeira na Mata Velha, casco de barco com corda no Porto, chapa com faixa de aviso na Usina, pedra e cristal na Mina. "Vencendo, ganha" virou "Recompensa".
+
+Versão 16 (29/12/2026): ele não gostou dos botões por bairro e pediu "da primeira forma"; voltaram os redondos, sem caixa, com "Recompensa". O estilo por bairro ficou guardado em `/mnt/project-files/rpg/botoes/por-lugar-jogo.css`.
+
+Versão 17 (29/12/2026): figurinhas com o lugar do elemento atrás (aprovado, "top"). Desenho em `ferramentas/fundos.js`, imagens `img/fun-*.webp` feitas por `ferramentas/foto-fundos.mjs`; no código, `pele(k)` dá a cor e o fundo. Nos círculos do time, o símbolo do elemento fica no alto, no meio (`simbolo(k)` em `dados.js`).
+
+Versão 18 (29/12/2026): antes da luta (`escolheTime` em `telas.js`, `escolha3d` em `palco.js`) os dois times ficam frente a frente. Cada rival mostra símbolo, nível, para quem perde e quem da equipe é forte contra ele; cada Zit seu mostra setas verde/vermelha contra os três; "Ver tabela" abre o quadro inteiro. Base: no Teeny Titans dá para ver o time rival e o quadro de forças antes da luta (levelwinner.com).
+
+Mãos e braços (29/12/2026): ele reclamou de braço de massinha e dedo solto do corpo. `mao()` em `../mecha/inventados.js` faz palma, nós e dedos em duas partes; `userData.preso = 'B0'` diz em que osso a peça vai. O `exporta3d.mjs` encosta sozinho a peça pequena que ficou flutuando. Depois de mexer em qualquer corpo, rode `ferramentas/confere-soltos.mjs` (mostra o que está desgrudado, parado e em cada golpe; pedras do Núcleo, bolhas do Pote e folhas flutuam de propósito) e refaça as figuras com `node ../mecha/gerar.js retratos img lodo-1,facho-2`.

@@ -10,12 +10,12 @@ await c.exposeFunction('_le',()=>fs.readFileSync(T,'utf8'));await c.exposeFuncti
 await c.addInitScript(()=>{window.showOpenFilePicker=async()=>[{requestPermission:async()=>'granted',getFile:async()=>({text:()=>_le()}),createWritable:async()=>{let x='';return{write:async t=>{x+=t},close:()=>_gr(x)}}}]});
 await p.close();p=await abre();const bt=t=>p.getByRole('button',{name:t,exact:true}).first();
 const assunto=async n=>{await bt('Assuntos').click();await p.locator('#tela').getByRole('button',{name:'Novo'}).click();await p.fill('#f-nome',n);await p.locator('#dlg').getByRole('button',{name:'Salvar'}).click();await p.locator('#dlg').waitFor({state:'hidden'})};
-await p.locator('#abas button').first().waitFor();await bt('Assuntos').click();const ini=await p.locator('.ab button').count();await assunto('Xadrez </script><b>&');
+await p.locator('#abas button').first().waitFor();await bt('Assuntos').click();const ini=await p.locator('.ab:not(.tr) button').count();await assunto('Xadrez </script><b>&');
 assert((await p.textContent('#sv')).includes('não salvas'));assert.equal(fs.readFileSync(T,'utf8'),orig);
 await p.locator('#salvar').click();await bt('Escolher arquivo').click();await p.getByText(/Salvo às/).waitFor();
 await assunto('Salva sozinho');await p.waitForTimeout(400);await p.getByText(/Salvo às/).waitFor({timeout:5000});
 assert.deepEqual(p.erros,[]);await p.close();
-for(let i=0;i<2;i++){p=await abre();await bt('Assuntos').click();await p.locator('.ab button').nth(ini+1).waitFor();assert.equal(await p.locator('.ab button').count(),ini+2);assert.equal(await p.locator('.ab button>span:nth-child(2) b').nth(ini).textContent(),'Xadrez </script><b>&');assert.equal(await p.locator('script').count(),3);
+for(let i=0;i<2;i++){p=await abre();await bt('Assuntos').click();await p.locator('.ab:not(.tr) button').nth(ini+1).waitFor();assert.equal(await p.locator('.ab:not(.tr) button').count(),ini+2);assert.equal(await p.locator('.ab:not(.tr) button>span:nth-child(2) b').nth(ini).textContent(),'Xadrez </script><b>&');assert.equal(await p.locator('script').count(),5);
  if(!i){await p.screenshot({path:'/tmp/fotos/arquivo.png'});await p.locator('#salvar').click();await bt('Escolher arquivo').click();await p.getByText(/Salvo às/).waitFor();await p.close()}}
 // recupera o que não foi salvo
 await assunto('Rascunho');await p.close({runBeforeUnload:false});p=await abre();await bt('Assuntos').click();await p.locator('.ab b',{hasText:'Rascunho'}).waitFor();assert((await p.textContent('#sv')).includes('Recuperei'));

@@ -27,14 +27,10 @@ Cidade de colecionador ao entardecer: oficinas, lojas de rua, ferro e latão. Es
 - Movimento de tela existe para contar algo (chegou, bateu, ganhou). Se não conta nada, sai.
 
 ## Cartão de batalha (29/12/2026)
-O que a pesquisa mostrou e o que virou regra:
-- Rival grande e com silhueta limpa: fundo apagado atrás dele, cor viva só no que importa. Aqui, a lua cheia faz o recorte.
-- A fala fica embaixo, em caixa escura de texto claro, em até um terço da tela no computador; um toque completa a frase, outro passa.
-- Time e níveis do rival à vista antes de aceitar; lutar e sair sempre no mesmo lugar, sem precisar ler tudo.
-- Movimento só na chegada e um golpe de exibição do rival. Tela que se mexe o tempo todo cansa.
-- Fontes: [formas de mostrar quem está atrás](https://automaton-media.com/en/news/do-you-make-the-tree-fade-or-show-the-characters-silhouette-game-developers-discuss-best-way-to-depict-foreground-objects/), [caixa de fala](https://www.abratabia.com/game-ui-design/dialogue-ui.php), [telas do Persona 5 X](https://note.com/togetogedesign/n/n0ace0a33a221?hl=en), [telas que cansam](https://www.pcgamer.com/games/rpg/persona-and-metaphor-refantazios-ui-designer-is-open-to-accessibility-options-for-players-who-find-the-stylish-menus-overstimulating-that-is-something-we-understand-well-need-to-work-on-and-provide-in-the-future/), [rival que reage na tela de confronto](https://www.pushsquare.com/news/2022/06/literally-face-off-against-opponents-in-street-fighter-6-with-interactive-versus-screen).
+O rival aparece no lugar da cidade onde vive, de dia. Ele não gostou da lua à noite, da caixa escura nem dos botões chapados dela. Agora: balão de fala em cima, nome, time e prêmio embaixo à esquerda, botões embaixo à direita, nada de caixa. Botões redondos. Placas com o material de cada bairro foram feitas e recusadas. Nada de estilo Persona.
 
 ## Som
+Pesquisa de 29/12/2026 (soundi.si, sfxengine.com, asoundeffect.com): som em camadas (ataque, corpo, resto); começo sem silêncio; 2 a 5 tomadas nos sons repetidos, com tom variando pouco; tela mais baixa que golpe; criatura com voz feita do material do corpo. Porta só toca ao entrar num prédio. Cada família tem voz própria, mais fina na 1ª forma e mais grossa na 3ª. Som novo: receita em `ferramentas/sons.py`, que avisa se dois ficaram parecidos.
 Só gravações, nunca som sintetizado. Um som por ação, no instante do contato, com tomadas sorteadas. Golpe tem dois sons: a pancada (mais grave quanto mais pesado) e o material do elemento.
 
 ## Avaliação de 28/12/2026 (do mais grave ao menos)
