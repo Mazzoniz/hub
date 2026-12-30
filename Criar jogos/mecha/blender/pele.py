@@ -84,6 +84,17 @@ def malha(f, lo, hi, c):
         e = np.eye(3, dtype=int)[ax]; u, w = np.eye(3, dtype=int)[(ax + 1) % 3], np.eye(3, dtype=int)[(ax + 2) % 3]; s0 = S[tuple(slice(0, S.shape[i] - e[i]) for i in range(3))]; s1 = S[tuple(slice(e[i], None) for i in range(3))]; E = np.argwhere(s0 != s1); E = E[(E[:, (ax + 1) % 3] > 0) & (E[:, (ax + 2) % 3] > 0)]; inv = s0[tuple(E.T)]
         q = [ix[tuple((E - x).T)] for x in (0 * u, u, u + w, w)]; ok = np.min(q, 0) >= 0; q = np.stack(q, 1)[ok]; inv = inv[ok]; q[~inv] = q[~inv][:, ::-1]; T += [q[:, [0, 1, 2]], q[:, [0, 2, 3]]]
     return P, np.concatenate(T)
+def talha(P, T, faces, passo):
+    """Pele lisa vira poucas faces grandes (o talhe dos Zits), cada uma repartida em pedaços pequenos para a pintura sair limpa. Devolve pontos, triângulos e a normal de cada um"""
+    import bpy
+    me = bpy.data.meshes.new('t'); me.from_pydata(P.tolist(), [], T.tolist()); me.update(); o = bpy.data.objects.new('t', me); bpy.context.collection.objects.link(o); m = o.modifiers.new('d', 'DECIMATE'); m.ratio = min(1, faces / len(T)); m.use_collapse_triangulate = True
+    e = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); Q = np.array([v.co[:] for v in e.vertices]); F = np.array([p.vertices[:] for p in e.polygons]); bpy.data.objects.remove(o)
+    a, b, c = Q[F[:, 0]], Q[F[:, 1]], Q[F[:, 2]]; n = np.cross(b - a, c - a); L = N(n, axis=1); ok = L > 1e-7; a, b, c, n = a[ok], b[ok], c[ok], n[ok] / L[ok][:, None]; V = np.stack([a, b, c], 1)
+    while True:
+        l = np.stack([N(V[:, i] - V[:, (i + 1) % 3], axis=1) for i in range(3)], 1); g = l.max(1) > passo
+        if not g.any(): break
+        i = l[g].argmax(1); r = np.arange(g.sum()); W = V[g]; x, y, z = W[r, i], W[r, (i + 1) % 3], W[r, (i + 2) % 3]; k = (x + y) / 2; V = np.concatenate([V[~g], np.stack([x, k, z], 1), np.stack([k, y, z], 1)]); n = np.concatenate([n[~g], n[g], n[g]])
+    return V.reshape(-1, 3), np.arange(len(V) * 3).reshape(-1, 3), n
 def grad(f, p, e=.012): g = np.stack([f(p + e * np.eye(3)[i]) - f(p - e * np.eye(3)[i]) for i in range(3)], 1); return g / (N(g, axis=1)[:, None] + 1e-9)
 def corta(P, T, C, h, cor):
     """Pinta de cor onde h < 0, cortando os triângulos bem na borda"""
@@ -97,19 +108,25 @@ def chao(p): p[:, 1] = np.maximum(p[:, 1], 0); return p
 class Pele:
     def __init__(s): s.out = []; s.quadro()
     def quadro(s, c=(0, 0, 0), R=None, k=1): s.q = (A(*c), np.eye(3) if R is None else R, k)  # tudo o que vier depois nasce neste lugar, giro e tamanho
-    def massa(s, l, cor, k=.3, sim=0, menos=(), km=.12, cel=.085, fuso=0, pintas=(), tipo='pele', plano=0):
-        """fuso=1: as formas valem para os dois lados e saem numa pele só. sim=1: duas peças espelhadas. plano=1: faces retas (gelo, pedra)"""
+    def massa(s, l, cor, k=.3, sim=0, menos=(), km=.12, cel=.085, fuso=0, pintas=(), tipo='pele', faces=0):
+        """fuso=1: as formas valem para os dois lados e saem numa pele só. sim=1: duas peças espelhadas. faces=400: talha a pele em mais ou menos 400 faces grandes"""
         g = campo(l, k, menos, km); f = (lambda p: g(p * A(0, 1, 1) + np.abs(p) * A(1, 0, 0))) if fuso else g; lo, hi = caixa_de(l)
         if fuso: m = max(abs(lo[0]), abs(hi[0])); lo[0], hi[0] = -m, m
         P, T = malha(f, lo - .1, hi + .1, cel); cores = [cor]; C = np.zeros(len(T), int)
         for _ in range(2): P = P - np.clip(f(P), -cel, cel)[:, None] * grad(f, P)
+        nf = None
+        if faces: P, T, nf = talha(P, T, faces, cel * 1.6); C = np.zeros(len(T), int)
         for q, c in pintas:
             if isinstance(q, Olho): lista = q.pintas()
             else: lista = [(campo(q.formas(g) if isinstance(q, risco) else q, 0 if isinstance(q, risco) else .15), c)]
             for h, c2 in lista:
                 if c2 not in cores: cores.append(c2)
                 X = np.abs(P) * A(1, 0, 0) + P * A(0, 1, 1) if fuso else P; P, T, C = corta(P, T, C, h(X), cores.index(c2))
-        n = grad(f, P); c0, R0, k0 = s.q; ok = N(np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]), axis=1) > 1e-9; T, C = T[ok], C[ok]
+        if faces: G = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]])
+        c0, R0, k0 = s.q
+        if faces: ok = N(G, axis=1) > 1e-10; T, C, G = T[ok], C[ok], G[ok]; P = P[T].reshape(-1, 3); n = np.repeat(G / N(G, axis=1)[:, None], 3, 0); T = np.arange(len(P)).reshape(-1, 3)
+        else: n = grad(f, P)
+        ok = N(np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]), axis=1) > 1e-9; T, C = T[ok], C[ok]
         for lado in ((1, -1) if sim else (1,)): e = A(lado, 1, 1); t = T if lado > 0 else T[:, ::-1]; s.out.append(dict(pivo=None, osso='b0', liso=1, tipo=tipo, P=np.round(chao((P * e) @ R0.T * k0 + c0)[t].reshape(-1), 3).tolist(), N=np.round(((n * e) @ R0.T)[t].reshape(-1), 3).tolist(), cores=cores, C=C.tolist()))
     def facetas(s, vs, fs, cor, sim=0, tipo='pele', cores=None):
         """Peça de faces retas: gelo, pedra, metal"""
@@ -125,4 +142,8 @@ class Pele:
         a, d = A(*a), uni(A(*d)); X = uni(np.cross(d, (0, 0, 1) if abs(d[2]) < .8 else (0, 1, 0))); Y = np.cross(d, X); an = [gira + i * math.tau / lados for i in range(lados)]
         vs = [a + (X * math.cos(t) + Y * math.sin(t)) * r * base for t in an] + [a + d * L * cintura * (1 + .09 * (-1) ** i) + (X * math.cos(t) + Y * math.sin(t)) * r for i, t in enumerate(an)] + [a + d * L + X * r * .12]; n = lados
         s.facetas(vs, [list(range(n))] + [[i, (i + 1) % n, n + (i + 1) % n] for i in range(n)] + [[i, n + (i + 1) % n, n + i] for i in range(n)] + [[n + i, n + (i + 1) % n, 2 * n] for i in range(n)], None, sim, tipo, cores)
+    def prisma(s, c, n, r, h, cores, lados=6, gira=0, sim=0, ponta=.82):
+        """Chapa de faces retas virada para n: fivela, rebite, placa"""
+        c, n = A(*c), uni(A(*n)); X = uni(np.cross((0, 1, 0) if abs(n[1]) < .9 else (0, 0, 1), n)); Y = np.cross(n, X); an = [gira + i * math.tau / lados for i in range(lados)]; L = lados
+        an = [[c + n * z + (X * math.cos(t) + Y * math.sin(t)) * q for t in an] for z, q in ((-h, r), (h * .4, r), (h, r * ponta))]; vs = sum(an, []); s.facetas(vs, [list(range(L)), list(range(2 * L, 3 * L))] + [[k * L + i, k * L + (i + 1) % L, (k + 1) * L + (i + 1) % L, (k + 1) * L + i] for k in (0, 1) for i in range(L)], cores[0], sim, cores=cores)
     def salva(s, arq): json.dump(s.out, open(arq, 'w'), separators=(',', ':')); print(arq, 'triângulos', sum(len(x['C']) for x in s.out), 'peças', len(s.out))
