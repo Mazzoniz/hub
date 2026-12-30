@@ -3,7 +3,7 @@ python folha.py saida.png "Gelo|frente.png|lados.png|Fio,Gume,Invernal|360,520,6
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../skills/modelar-personagem-3d/ferramentas'))
 from PIL import Image, ImageDraw, ImageChops
 from confere_modelo import letra
-def rec(im): return im.crop(ImageChops.difference(im, Image.new('RGB', im.size, im.getpixel((2, 2)))).convert('L').point(lambda v: 255 * (v > 12)).getbbox())
+def rec(im): return im.crop(ImageChops.difference(im, Image.new('RGB', im.size, im.getpixel((2, 2)))).convert('L').point(lambda v: 255 * (v > 3)).getbbox())
 def cabe(im, w, h): k = min(w / im.width, h / im.height); return im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
 F = [a.split('|') for a in sys.argv[2:]]; H = 950; W = Image.new('RGB', (1900, H * len(F)), Image.open(F[0][1]).convert('RGB').getpixel((2, 2))); D = ImageDraw.Draw(W)
 for r, (el, f, l, nomes, alt) in enumerate(F):

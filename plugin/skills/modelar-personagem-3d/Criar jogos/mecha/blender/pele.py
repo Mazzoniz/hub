@@ -146,4 +146,4 @@ class Pele:
         """Chapa de faces retas virada para n: fivela, rebite, placa"""
         c, n = A(*c), uni(A(*n)); X = uni(np.cross((0, 1, 0) if abs(n[1]) < .9 else (0, 0, 1), n)); Y = np.cross(n, X); an = [gira + i * math.tau / lados for i in range(lados)]; L = lados
         an = [[c + n * z + (X * math.cos(t) + Y * math.sin(t)) * q for t in an] for z, q in ((-h, r), (h * .4, r), (h, r * ponta))]; vs = sum(an, []); s.facetas(vs, [list(range(L)), list(range(2 * L, 3 * L))] + [[k * L + i, k * L + (i + 1) % L, (k + 1) * L + (i + 1) % L, (k + 1) * L + i] for k in (0, 1) for i in range(L)], cores[0], sim, cores=cores)
-    def salva(s, arq): json.dump(s.out, open(arq, 'w'), separators=(',', ':')); print(arq, 'triângulos', sum(len(x['C']) for x in s.out), 'peças', len(s.out))
+    def salva(s, arq): json.dump(s.out, open(arq, 'w'), separators=(',', ':')); print(arq, 'triângulos', sum(len(x.get('C', ())) for x in s.out), 'peças', len(s.out))

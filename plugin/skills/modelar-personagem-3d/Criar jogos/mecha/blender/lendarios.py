@@ -19,6 +19,10 @@ def lamina(B, a, d, lado, L, w, cores, sim=0, tipo='pele', ponta=.72, grosso=.12
     for m0, m1, m2 in ((7, 8, 9), (10, 11, 12)): f += [[0, 2, m1, m0], [1, 3, m1, m0], [2, 4, m2, m1], [3, 5, m2, m1], [4, 6, m2], [5, 6, m2]]
     c0, c1, c2 = (list(cores) * 3)[:3]; B.facetas(vs, f, None, sim, tipo, [c0, c1, c0, c1, c2, c2] * 2)
 def argola(B, c, n, R, r, cor, faces=200, tipo='pele', cel=None): B.massa([aro(tuple(c), tuple(n), R, r)], cor, 0, cel=cel or r * .75, faces=faces, tipo=tipo)
+def estica(B, eixo, a, b, k):
+    """Alonga o modelo pronto só entre a e b (y = pernas, z = lombo); o resto anda junto sem deformar"""
+    for q in B.out:
+        P = np.array(q['P']).reshape(-1, 3); P[:, eixo] += (np.clip(P[:, eixo], a, b) - a) * (k - 1) - (0 if eixo == 1 else (b - a) * (k - 1) / 2); T = P.reshape(-1, 3, 3); n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); n /= N(n, axis=1)[:, None] + 1e-9; q['P'] = np.round(P.reshape(-1), 3).tolist(); q['N'] = np.round(np.repeat(n, 3, 0).reshape(-1), 3).tolist()
 def soliao():
     """Leão feito de noite por fora e de sol por dentro: a juba é a coroa solar"""
     B = Pele(); PE, PC, PS = '#3a2a3f', '#5b4157', '#231829'; FO, FC, FE_ = '#ff9a1f', '#ffd24a', '#e2571a'
@@ -40,19 +44,23 @@ def soliao():
     # juba: três coroas de labareda, da brasa ao branco
     c = A(0, 6.3, 2.75)
     for z, r0, L, w, n, cor, gi in ((-1.1, 1.0, 3.3, .62, 17, [FE_, '#c23c16', '#f0701f'], 0), (-.55, 1.0, 2.6, .52, 16, [FO, FE_, '#ffb43a'], .2), (-.02, 1.05, 1.7, .42, 16, [FC, '#ffb52e', '#ffe680'], .1), (.3, 1.32, 1.05, .36, 15, ['#ffe680', FC, '#fff6cf'], 0)):
-        for i in range(n): g = i * math.tau / n + gi; dw = .5 - .5 * math.cos(g); d = A(math.sin(g), math.cos(g), -.38); LL = L * (1.0 + .22 * dw + .16 * (-1) ** i); a = c + A(math.sin(g) * r0, math.cos(g) * r0, z); lamina(B, tuple(a), tuple(d + A(0, .12, 0)), tuple(np.cross(d, (0, 0, 1))), LL, w, cor, 0, 'luz', .62)
+        for i in range(n):
+            g = i * math.tau / n + gi
+            if z < -.5 and math.cos(g) < -.6: continue   # sem labareda pendurada entre as pernas
+            dw = .5 - .5 * math.cos(g); d = A(math.sin(g), math.cos(g), -.38); LL = L * (1.0 + .22 * dw + .16 * (-1) ** i) * (1 - .45 * max(0, -math.cos(g) - .35)); a = c + A(math.sin(g) * r0, math.cos(g) * r0, z); lamina(B, tuple(a), tuple(d + A(0, .12, 0)), tuple(np.cross(d, (0, 0, 1))), LL, w, cor, 0, 'luz', .62)
     # halo: aro de ouro com raios soltos no ar
     h = c + A(0, .1, -2.4); B.massa(curva([tuple(h + 4.55 * A(math.sin(g), math.cos(g), -.1)) + (.13 if abs(g) < 2.2 else .05,) for g in np.linspace(-2.35, 2.35, 15)], 5), OURO[0], 0, cel=.1, faces=300)
     for i in range(-4, 5):
         g = i * math.tau / 12; d = A(math.sin(g), math.cos(g), -.1); B.cristal(tuple(h + d * 4.75), tuple(d), 1.15 if i % 3 == 0 else .7, .26 if i % 3 == 0 else .18, OURO, 0, 4, base=.6, cintura=.3)
         if i % 3 == 0: B.cristal(tuple(h + d * 4.55 - A(0, 0, -.12)), (0, .1, 1), .28, .26, LUZ, 0, 6, base=1, cintura=.5, tipo='luz')
     # cabeça: focinho largo, máscara de ouro na testa, olho aceso
-    B.quadro((0, 6.3, 2.95), gira(5, 14, 0), 1.26)
+    B.quadro((0, 6.35, 2.9), gira(4, 14, 0), 1.12)
     B.massa([ovo((0, .1, -.1), (1.2, 1.15, 1.1)), osso((0, -.15, .6), (0, -.3, 1.45), .72, .56), ovo((.4, -.42, 1.45), (.46, .38, .42)), ovo((.75, -.3, .4), (.5, .55, .6)), osso((.12, .4, 1.05), (.98, .72, .55), .24, .18), ovo((0, -.85, .95), (.5, .34, .6))], PE, .16, fuso=1, cel=.045, faces=340, pintas=[([ovo((.66, .14, .95), (.56, .34, .5), (0, 0, 14))], PS), ([ovo((0, -.45, 1.75), (.95, .42, .55))], PC), (risco([(0, -.72, 1.95), (.35, -.72, 1.75), (.72, -.6, 1.3), (.9, -.42, .95)], .05, 1), '#ffb43a'), (risco([(0, -.35, 2.0), (0, -.72, 1.95)], .04, 1), PS), (risco([(.95, -.05, .85), (1.05, -.4, .6), (.95, -.75, .4)], .06, 1), FO), aceso((.62, .15, 1.0), (.42, .02, 1), .4, '#ffe45c')])
     B.massa([ovo((0, -.1, 1.92), (.34, .2, .18))], '#1b1220', 0, cel=.04, faces=36); dentes(B, [((.42, -.7, 1.62), (.05, -1, .08), .32, .13)], OURO)
     B.facetas([(0, .28, 1.32), (.3, .55, 1.2), (.26, 1.02, .86), (0, 1.36, .5), (-.26, 1.02, .86), (-.3, .55, 1.2), (0, .74, 1.24), (0, .5, .9), (0, 1.2, .5)], [[0, 1, 6], [1, 2, 6], [2, 3, 6], [3, 4, 6], [4, 5, 6], [5, 0, 6], [0, 7, 1], [1, 7, 8, 2], [2, 8, 3], [3, 8, 4], [4, 8, 7, 5], [5, 7, 0]], None, 0, cores=OURO); B.cristal((0, .78, 1.18), (0, .45, 1), .13, .17, LUZ, 0, 6, base=1, cintura=.4, tipo='luz')
     [lamina(B, (x, -1.0, .95 - abs(x) * .4), (x * .6, -1, .15), (1, 0, 0), 1.05 - abs(x) * .7, .26, [FC, FO, '#ffe680'], 0, 'luz') for x in (0, .32, -.32, .62, -.62)]   # barba de fogo
-    B.massa([ovo((.98, .82, -.1), (.36, .4, .16), (0, 30, -35))], PE, 0, sim=1, cel=.05, faces=40, pintas=[([ovo((1.02, .82, .06), (.22, .26, .14), (0, 30, -35))], FO)]); B.quadro(); return B
+    B.massa([ovo((.98, .82, -.1), (.36, .4, .16), (0, 30, -35))], PE, 0, sim=1, cel=.05, faces=40, pintas=[([ovo((1.02, .82, .06), (.22, .26, .14), (0, 30, -35))], FO)]); B.quadro()
+    estica(B, 1, 1.5, 3.3, 1.68); estica(B, 2, -1.6, .2, 1.5); return B   # porte de fera adulta: perna comprida e lombo longo
 def fase(B, c, R, k, claro, escuro):
     """Disco da lua virado para a frente. k: 1 cheia, 0 meia, -1 nova; aresta curva entre claro e escuro"""
     c = A(*c); B.prisma(tuple(c), (0, 0, 1), R, .1, [escuro], 14); g = np.linspace(-math.pi / 2, math.pi / 2, 9); a = [c + A(math.cos(x) * R * .84, math.sin(x) * R * .84, .13) for x in g]; b = [c + A(-math.cos(x) * R * .84 * k, math.sin(x) * R * .84, .13) for x in g]
