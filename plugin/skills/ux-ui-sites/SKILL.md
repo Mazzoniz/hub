@@ -137,6 +137,21 @@ Mazoni não quer todos os sites na mesma fórmula. As cores, a tipografia, os bo
 - Num site de cliente fechado, inclua: CNPJ e razão social no rodapé, política de privacidade e termos simples, aviso de cookies se houver analytics, fotos com direito de uso, nenhuma coleta de CPF nem pagamento no site (o WhatsApp resolve) e contraste e textos alternativos acessíveis. A lista completa de 19 itens está em `demos/referencias-reels.md`.
 - Textos curtos, do ponto de vista do cliente final, em português do Brasil, com verbos claros nos botões ("Agendar pelo WhatsApp", "Abrir rota no Google Maps").
 
+## Os 10 pedidos para tirar a cara de IA (@hally_silvaa, visto em 29/12/2026)
+
+Confira um por um antes de entregar uma demo nova:
+
+1. **Sem etiqueta em cima do título.**
+2. **Fonte com a cara da marca**, nunca a mesma em todos os sites.
+3. **O título diz o que o negócio vende** ("Torta de limão feita hoje"), não frase vaga ("Feito para os momentos que importam"). Se o nome gigante for o título, a frase logo abaixo cumpre esse papel.
+4. **Título grande**, e depois aumente mais um pouco sem cortar no celular.
+5. **Cor forte da marca no lugar do bege.** Vale o veto do Mazoni a cor viva "infantil" (azul royal).
+6. **Uma foto grande do produto no topo**, saindo da moldura quando der.
+7. **Um botão só por tela**, com texto do cliente ("Quero a minha"), sem "Saiba mais".
+8. **Sem os três cartões iguais** (Qualidade, Tradição, Carinho). Troque por informação útil ou apague.
+9. **Nenhum número que o cliente não deu** ("+10 mil clientes"). Avaliações do Google só com o número real.
+10. **Preço à vista**, em selo perto da foto. Só preço real: sem ele, use "Consulte" (o item 9 vence o 10).
+
 ## 9. Conferência antes de entregar
 
 - Tire prints no PC (1440x900) e no celular (390x844) com Playwright. No servidor, as fotos e o mapa não carregam: troque as imagens por um placeholder com `page.route`.
