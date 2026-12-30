@@ -1,0 +1,9 @@
+{"assuntos":{
+"ingles":{"nome":"Inglês","objetivo":"Do zero até conversar com desenvoltura.","cor":5,"icone":"idiomas","ordem":1,"notas":"","criado":0},
+"libras":{"nome":"Libras","objetivo":"Do zero até conversar com pessoas surdas.","cor":6,"icone":"mao","ordem":2,"notas":"","criado":0},
+"japones":{"nome":"Japonês","objetivo":"Ler, escrever e conversar, do zero: hiragana, katakana e kanji.","cor":8,"icone":"kanji","ordem":3,"notas":"","criado":0},
+"inteligencia":{"nome":"Ficar mais inteligente","objetivo":"","cor":1,"icone":"cerebro","ordem":4,"notas":"","criado":0},
+"matematica":{"nome":"Matemática","objetivo":"","cor":7,"icone":"conta","ordem":5,"notas":"","criado":0},
+"instrumentos":{"nome":"Violão","objetivo":"Do zero até tocar músicas inteiras.","cor":0,"icone":"violao","ordem":6,"notas":"","criado":0},
+"teclado":{"nome":"Teclado","objetivo":"Para quem já toca o básico e quer subir de nível.","cor":4,"icone":"teclado","ordem":7,"notas":"","criado":0},
+"violino":{"nome":"Violino","objetivo":"Os primeiros passos.","cor":2,"icone":"violino","ordem":8,"notas":"","criado":0}}}

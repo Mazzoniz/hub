@@ -27,6 +27,10 @@ O progresso de cada app fica em `config/app-ouvido` e `config/app-matematica`, n
 - Pesquisa e fontes: `pesquisa/relatorio.md` e `pesquisa/notas/`. Links de vídeo não foram assistidos
 - `testes/aulas.cjs` (com `japones` no fim, testa só o japonês): faz aulas, revisão, prova e metas com um banco de mentira
 
+## Link para outras pessoas (30/12/2026)
+- https://mazzoniz.github.io/demos/estudos/ (repositório `demos`, pasta `estudos/`, público, fora do Google). Sem os dados de Mazoni; o progresso de cada pessoa fica no aparelho dela (`localStorage`, chave `estudos-2027`), com cópia para guardar em Assuntos
+- Atualizar: `node ferramentas/montar-web.cjs <demos>/estudos`, `node testes/web.cjs <demos>/estudos`, commit e push no `demos`. Os assuntos iniciais estão em `ferramentas/inicio-web.json`. Mudou o site de Mazoni? O link não muda sozinho
+
 ## Skill
 Visual: `sistema-imersivo` (ícones, animações e transições). Não usar o padrão de site de `ux-ui-sites`: Mazoni recusou. Ícones Lucide (licença ISC), fonte Onest. Conteúdo do reel: `estudar-reels`
 
