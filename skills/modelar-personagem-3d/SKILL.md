@@ -21,6 +21,8 @@ Precisa de `pip install bpy numpy pillow`. Leva cerca de 3 segundos por modelo.
 | `pe`, `toco` | pé no ar, tornozelo fora do pé, sola menor que o tornozelo |
 | `equilibrio` | peso caindo fora dos pés |
 
+Só esboço a lápis (frente, lado e costas do mesmo corpo, uns 10 segundos por bicho): `python "Criar jogos/mecha/esboco/esboco.py" folha.png bigorna,manta`. Cada bicho é uma função curta em `curios.py`; copie uma e mude os pontos. Precisa de gcc, numpy e pillow. Bom para ele escolher antes de esculpir.
+
 Para esculpir: `Criar jogos/mecha/blender/kit.py` (blocos talhados) e `cerne.py` (exemplo com 3 evoluções). Peças soltas durante os golpes: `Criar jogos/cidade/ferramentas/confere-soltos.mjs` no hub.
 
 ## Regras do Mazoni
