@@ -1,0 +1,215 @@
+## 0 | Antes de sinalizar | Explique para alguém, com suas palavras, por que Libras não é português com as mãos.
+# O que é Libras
+> Libras é a Língua Brasileira de Sinais: uma língua completa, com gramática própria, usada pela comunidade surda do Brasil. Não é mímica nem português feito com as mãos.
+> A Lei 10.436, de 2002, reconheceu a Libras como meio legal de comunicação e expressão.
+? Libras é... | uma língua com gramática própria | português feito com gestos | um código igual no mundo todo || Tem vocabulário e gramática próprios.
+? As línguas de sinais são iguais em todos os países? | Não, cada país costuma ter a sua | Sim, é uma língua universal | Só mudam os números || A americana é a ASL, por exemplo, e não é entendida como Libras.
+? A Lei 10.436, de 2002... | reconheceu a Libras como meio legal de comunicação | tornou a Libras a língua oficial única | criou a Libras || A língua já existia; a lei a reconheceu.
+? Qual termo é adequado? | pessoa surda | surdo-mudo | mudinho || Surdez não é mudez, e "surdo-mudo" é considerado inadequado.
+! Procure um vídeo de uma pessoa surda contando a própria história e assista com legenda.
+@ Página do Manuário e da TV INES | https://debasi.ines.gov.br/tv-ines/manu%C3%A1rio
+# As cinco partes de um sinal
+> Todo sinal tem partes, e mudar uma pode mudar o sentido: a forma da mão, o lugar, o movimento, a direção da palma e a expressão do rosto e do corpo.
+> Quem começa costuma errar mais a forma da mão. E cuidado com sinais que "parecem o que são": a gente pega o sentido e descuida da forma.
+? Quais são os cinco parâmetros? | forma da mão, lugar, movimento, orientação da palma e expressão | mão direita, mão esquerda, boca, pé e olhar | letra, sílaba, palavra, frase e texto || São os parâmetros descritos para a Libras.
+? Pesquisas mostram que iniciantes erram mais... | a forma da mão | o número de sinais | a ordem das letras || Depois vêm movimento e lugar.
+? A expressão do rosto em Libras... | faz parte da gramática | é só enfeite | é opcional || Ela marca pergunta, negação e intensidade.
+! No dicionário, compare dois sinais parecidos e descubra qual parte muda.
+@ Dicionário de Libras da UFV, com vídeos | https://sistemas.cead.ufv.br/capes/dicionario/
+# Como estudar uma língua que se vê
+> O modelo tem que ser vídeo de gente, de preferência pessoa surda. Avatar de computador ainda erra e quem está começando não percebe.
+> O ciclo é: ver, reparar em cada parte, imitar, gravar-se, comparar, usar com alguém e revisar em outro dia.
+> Não fale português enquanto sinaliza. Isso puxa a ordem do português.
+? Qual o melhor modelo para imitar? | vídeo de pessoa surda sinalizando | avatar de aplicativo | desenho em apostila || O movimento aprendido com quem não é fluente sai pior.
+? Durante a prática, falar português junto... | atrapalha | ajuda a memorizar | é obrigatório || As duas línguas têm ordens diferentes.
+? Cerca de metade dos alunos de um estudo sobre a língua de sinais americana... | achava que entendia mais do que entendia | subestimava o que sabia | acertava tudo || Por isso, teste-se sem legenda.
+! Deixe o celular apoiado, na altura do peito, com boa luz. É o seu espaço de gravação.
+@ Curso Introdução à Libras (gratuito, 60 h) | https://www.escolavirtual.gov.br/curso/11
+## A1 | O básico do básico | Grave 1 minuto se apresentando em Libras e peça para uma pessoa surda ou professor corrigir.
+# Alfabeto manual
+> A datilologia soletra palavras com a mão: nomes, lugares e palavras sem sinal. Ela não substitui os sinais.
+> Leia pela forma geral da palavra, e não letra por letra. Mão firme, sem dar pulinhos.
+~ seu nome, letra por letra | sua cidade, letra por letra | A, E, I, O, U | B, C, D, F | L, M, N, R | S, T, V, X
+? A datilologia serve principalmente para... | nomes próprios e palavras sem sinal | falar tudo | escrever no papel || Conversar só soletrando é lento e não é Libras.
+? Para entender alguém soletrando, o melhor é... | olhar a forma da palavra inteira | contar as letras | olhar só para o dedão || É como ler: a gente não junta letra por letra.
+! Soletre o nome de cinco pessoas da família. Grave e confira cada letra.
+@ Libras em Contexto, livro do aluno (PDF) | https://unijales.edu.br/library/downebook/id:216
+# Cumprimentar e se apresentar
+> Na comunidade surda, cada pessoa tem um sinal próprio, o sinal pessoal. Quem dá o sinal é uma pessoa surda: não invente o seu.
+~ oi | tudo bem | bom dia | boa tarde | boa noite | obrigado | por favor | desculpa | nome | sinal (pessoal) | prazer em conhecer | tchau
+? Quem dá o seu sinal pessoal? | uma pessoa surda | você mesmo inventa | o aplicativo || É um costume importante da comunidade.
+? Para chamar a atenção de uma pessoa surda, você pode... | acenar no campo de visão ou tocar de leve no ombro | gritar | puxar o rosto dela || Acenar, tocar de leve no ombro ou piscar a luz são formas comuns.
+! Monte: oi, meu nome (soletrado), prazer em conhecer. Repita até sair sem parar.
+# Eu, você, ele, meu, seu
+> Os pronomes usam a apontação: aponta-se para a pessoa ou para um ponto no espaço que a representa.
+~ eu | você | ele ou ela | nós | vocês | meu | seu | dele | quem | este | aquele
+? Apontar para pessoas em Libras... | é gramática: são os pronomes | é falta de educação | é proibido || Em Libras a apontação faz o papel de eu, você e ele.
+? Se a pessoa não está presente, dá para... | marcar um ponto no espaço e apontar para ele | não falar dela | escrever num papel || O ponto fica valendo por ela na conversa.
+! Aponte objetos da casa e diga de quem é cada um.
+# Afirmar, negar, perguntar
+> O rosto e a cabeça mudam a frase. A mesma sequência de sinais pode ser afirmação, pergunta ou negação.
+> Pesquisas com brasileiros ouvintes mostram que olhar, rosto e corpo são o mais difícil, e mudam o sentido.
+~ sim | não | querer | não querer | gostar | não gostar | saber | não saber | entender | não entender | ter | não ter
+? O que diferencia muitas perguntas de afirmações em Libras? | a expressão do rosto e da cabeça | um sinal no começo | a velocidade || A expressão acompanha a frase.
+? A expressão deve aparecer... | junto com a frase | só antes de começar | só no fim || Iniciantes costumam fazer cedo demais.
+! Grave a mesma frase três vezes: afirmando, perguntando e negando. Assista sem som e veja se dá para notar a diferença.
+# Números e idade
+> Em Libras, os números mudam conforme o uso: quantidade, ordem e identificação podem ter formas diferentes. Confira nos vídeos.
+~ 1 a 5 | 6 a 10 | 20 | 50 | 100 | idade | quantos anos | telefone
+? Os números em Libras... | podem mudar de forma conforme o uso | são sempre iguais | só vão até dez || Quantidade e código, por exemplo, têm formas diferentes.
+! Diga em Libras sua idade, o número da casa e a data de hoje.
+# Família
+~ família | mãe | pai | irmão | irmã | filho | filha | avó | avô | marido | esposa | amigo | bebê
+> Os sinais de família variam bastante entre regiões. Se achar dois diferentes, anote os dois.
+? Se dois dicionários mostram sinais diferentes para a mesma palavra... | pode ser variação regional | um deles está sempre errado | Libras não tem regra || Pergunte a um surdo da sua região qual se usa aí.
+! Apresente sua família em Libras, apontando para fotos.
+# Dias e tempo
+> O tempo costuma aparecer no começo da frase, com sinais como ontem, hoje e amanhã. O verbo não muda como em português.
+~ hoje | ontem | amanhã | agora | segunda-feira | sexta-feira | sábado | domingo | semana | mês | ano | hora
+? Como a Libras costuma marcar o passado? | com sinais de tempo, como ontem | mudando o final do verbo | com um som || Os sinais de tempo situam a frase.
+! Diga o que faz em cada dia da semana, um sinal de atividade por dia.
+# Casa e coisas
+~ casa | quarto | cozinha | banheiro | mesa | cadeira | cama | porta | computador | celular | água | chave
+> Alguns sinais de coisas mostram o formato ou o uso delas. Aprenda a forma exata, não só a ideia.
+? Um sinal que lembra o objeto... | também precisa da forma certa da mão | pode ser feito de qualquer jeito | não é Libras || Justamente nesses a gente mais descuida.
+! Mostre os cômodos da sua casa num vídeo, sinalizando cada um.
+# Comida e bebida
+~ comer | beber | café | pão | arroz | feijão | carne | fruta | leite | açúcar | fome | gostoso
+? Para dizer que algo é muito gostoso, a Libras usa... | rosto e movimento mais intensos | o sinal repetido dez vezes | a palavra "muito" soletrada || A intensidade aparece na expressão e no movimento.
+! Conte o que você comeu hoje, com o que gostou e o que não gostou.
+# Cores e roupas
+> Entram aqui os primeiros classificadores: formas de mão que descrevem tamanho, formato e jeito das coisas.
+~ vermelho | azul | verde | amarelo | preto | branco | camisa | calça | sapato | vestido | listrado | bonito
+? Classificadores são... | formas de mão que representam formato, tamanho ou movimento | uma lista de cores | regras de educação || Eles descrevem o que está sendo visto.
+! Descreva a roupa de três pessoas em fotos.
+# Sentimentos
+~ feliz | triste | chorar | cansado | bravo | medo | saudade | amor | preocupado | calmo | doente
+? Sinalizar "triste" sorrindo... | confunde quem vê | não faz diferença | é mais educado || O rosto precisa combinar com o sentido.
+! Diga como você está hoje e por quê. Confira seu rosto no vídeo.
+# Perguntas do dia a dia
+~ o que | quem | onde | quando | como | por que | qual | quantos | onde você mora | qual o seu nome
+? Para perguntas em Libras, além do sinal, é preciso... | a expressão de pergunta | falar em voz alta | desenhar um ponto de interrogação || Rosto e cabeça fazem parte da pergunta.
+! Prepare cinco perguntas para fazer a uma pessoa surda.
+# Socorro na conversa
+> Errar é normal. Estas frases mantêm a conversa viva sem fugir para o português.
+~ não entendi | repete | devagar | eu estou aprendendo Libras | como é o sinal? | certo | errado | ajudar | esperar
+? Se você não sabe o sinal, o melhor é... | soletrar, mostrar ou explicar com outros sinais | falar mais alto | desistir || E depois pergunte qual é o sinal.
+! Decore estas frases antes de ir a um encontro com surdos.
+# Primeira conversa
+> Junte tudo: cumprimento, nome, idade, família, onde mora, do que gosta.
+~ morar | trabalhar | estudar | conhecer | surdo | ouvinte | intérprete | encontrar de novo
+? Olhar para as mãos de quem sinaliza... | o foco principal fica no rosto | é o certo o tempo todo | é proibido || Olhando o rosto, você ainda vê as mãos, e não perde a gramática da expressão.
+! Marque uma conversa: associação de surdos da sua cidade, curso, igreja com ministério de surdos ou evento. Vá como aprendiz.
+@ Curso gratuito do INES (veja se há edital aberto) | https://www.gov.br/pt-br/servicos/realizar-matricula-no-curso-de-libras-do-ines
+## A2 | Já me viro | Converse 3 minutos com uma pessoa surda e entenda 10 palavras soletradas.
+# Trabalho e profissões
+~ trabalho | professor | médico | motorista | vendedor | chefe | reunião | salário | desempregado | empresa
+? A profissão de intérprete de Libras... | tem lei e exige formação | é de quem sabe alguns sinais | não existe || A Lei 12.319, de 2010, regula a profissão.
+! Conte onde trabalha, o que faz e do que gosta no trabalho.
+@ Curso intermediário da ENAP, apostila | https://repositorio.enap.gov.br/handle/1/4316
+# Escola e estudo
+~ escola | aprender | ensinar | ler | escrever | prova | livro | matemática | inglês | faculdade | fácil | difícil
+? Na história da educação de surdos, o Congresso de Milão, em 1880... | defendeu o ensino pela fala e prejudicou os sinais | criou a Libras | proibiu escolas || Por muito tempo os sinais foram barrados nas escolas.
+! Fale sobre o que você está estudando neste ano.
+# Compras e dinheiro
+~ dinheiro | comprar | vender | caro | barato | pagar | cartão | desconto | troco | quanto custa
+? "Mais caro" e "caro demais" se diferenciam por... | comparação, movimento e expressão | soletração | nada || A intensidade muda o movimento e o rosto.
+! Encene uma compra, dos dois lados.
+# Transporte e caminhos
+> No espaço à sua frente dá para montar um mapa. Os lugares marcados ali continuam valendo na conversa.
+~ ônibus | carro | bicicleta | avião | rua | esquerda | direita | perto | longe | ir | voltar | parar
+? Para ensinar um caminho em Libras, usa-se bem... | o espaço, como um mapa | só palavras soletradas | os números || O espaço faz parte da gramática.
+! Explique o caminho da sua casa até o mercado.
+# Saúde
+~ dor | febre | remédio | hospital | consulta | gripe | alergia | gravidez | urgente | melhorar
+? Se você sabe só o básico, numa consulta médica de uma pessoa surda... | deve haver intérprete profissional | você pode traduzir tudo | basta escrever bilhetes || Erro em saúde é grave. Ajude a conseguir um intérprete.
+! Descreva um resfriado: o que dói, desde quando, o que tomou.
+# Verbos que mudam de direção
+> Em alguns verbos, o movimento vai de quem faz para quem recebe. Assim, o próprio sinal mostra quem fez o quê.
+~ eu aviso você | você me avisa | eu pergunto para ele | ele me ajuda | eu dou para você | você me dá
+? Em verbos com concordância, quem faz e quem recebe aparecem... | na direção do movimento | numa palavra a mais | no tamanho da mão || O início e o fim do movimento apontam as pessoas.
+? Todos os verbos da Libras mudam de direção? | Não, só alguns | Sim, todos | Nenhum || Há verbos simples, que não mudam.
+! Sinalize pares: eu para você e você para mim, com cada verbo da aula.
+# Comparar e intensificar
+~ maior | menor | igual | diferente | melhor | pior | muito | pouco | mais | menos
+? Intensidade em Libras costuma vir de... | mudança no movimento e na expressão | um sinal fixo de "muito" em tudo | volume da voz || O próprio sinal fica mais intenso.
+! Compare duas cidades e duas pessoas famosas.
+# Lazer e música
+~ filme | jogo | futebol | praia | viajar | dançar | festa | tocar violão | descansar | internet
+? Pessoas surdas e música: | muitas curtem pela vibração, pelo ritmo e pela visão | nenhuma se interessa | é ofensivo falar disso || Cada pessoa tem sua relação. Pergunte, não suponha.
+! Conte o seu fim de semana ideal.
+# Animais e natureza
+> Bons para treinar classificadores: o jeito de andar, o formato, o tamanho.
+~ cachorro | gato | pássaro | peixe | cavalo | árvore | flor | chuva | sol | rio
+? Mostrar como um animal anda usando a mão é um uso de... | classificador | datilologia | número || A mão representa o animal e o movimento.
+! Descreva um animal sem usar o sinal dele. Alguém tem que adivinhar.
+# Soletração com ritmo
+> Palavras soletradas muitas vezes viram um movimento só, com ritmo próprio. Treine ler palavras inteiras.
+~ sol | lei | pai | oi | uva | rua
+? Um estudo com universitários mostrou que treinar as formas da soletração... | melhorou a compreensão | não mudou nada | piorou || Foi com a língua de sinais americana e poucas pessoas, mas o treino é simples.
+! Peça para alguém soletrar dez palavras curtas. Anote o que entendeu.
+## B1 | Contar e opinar | Conte uma história de 3 minutos e peça a avaliação de uma pessoa surda.
+# Pessoas no espaço
+> Marque cada pessoa da história num ponto e volte a esse ponto sempre que falar dela.
+~ o homem (à direita) | a mulher (à esquerda) | ele pergunta para ela | ela responde para ele
+? Trocar os pontos no meio da história... | confunde quem está vendo | deixa mais bonito | é obrigatório || O ponto é o "nome" da pessoa ali.
+! Conte uma conversa entre duas pessoas, mantendo os pontos.
+# Assumir o papel
+> Na troca de papel, você muda o corpo, o olhar e o rosto para mostrar quem está falando ou agindo.
+? A troca de papel serve para... | mostrar a fala ou ação de cada personagem | descansar os braços | fazer perguntas || É uma das partes mais difíceis para quem é ouvinte.
+? O que muda na troca de papel? | corpo, olhar e expressão | só a mão direita | o alfabeto || Pequenas viradas já bastam.
+! Conte uma fábula fazendo os dois personagens.
+@ Séries da TV INES | https://debasi.ines.gov.br/tv-ines/manu%C3%A1rio
+# Descrever cenas
+~ uma pessoa andando | duas pessoas se encontrando | um carro subindo o morro | um copo caindo | uma fila de gente
+> Escolha a forma de mão certa para pessoa, veículo ou objeto. Entender é mais fácil do que produzir: grave e confira.
+? Erro mais comum de alunos com classificadores: | escolher a forma de mão errada | fazer devagar | usar as duas mãos || Eles entendem bem, mas erram ao produzir.
+! Assista a uma cena de filme sem som e reconte em Libras.
+# Se acontecer
+~ se chover, fico em casa | se você quiser, eu ajudo | se ele não vier, eu vou embora
+? A condição, em Libras, é marcada também... | pela expressão e por uma pequena pausa | por um som | por soletração || Observe isso nos vídeos.
+! Faça três planos com condição.
+# Opinar
+~ eu acho | concordar | discordar | verdade | mentira | importante | certeza | dúvida | exemplo | problema
+? Discordar com o rosto neutro... | pode deixar a frase confusa | é o ideal | é proibido || Expressão e sinal andam juntos.
+! Dê sua opinião sobre um filme, com dois motivos.
+# História do povo surdo
+> A escola que hoje é o INES nasceu no Rio de Janeiro em 1857, com o professor surdo francês Ernest Huet. O primeiro dicionário de sinais do Brasil é de 1875, de Flausino da Gama.
+? O Dia Nacional do Surdo é... | 26 de setembro | 7 de setembro | 2 de abril || A data lembra a fundação da escola que virou o INES.
+? O INES nasceu com a ajuda de... | um professor surdo francês | um médico inglês | um padre italiano || Ernest Huet, no século 19.
+! Conte essa história em Libras para alguém.
+# Notícias
+~ notícia | governo | lei | acidente de carro | economia | guerra | eleição | ganhar | perder
+> Assista uma vez sem legenda, anote o que entendeu, depois confira com legenda. Só então repita sem.
+? A melhor ordem para treinar compreensão é... | sem legenda, com legenda, sem legenda | só com legenda | só lendo || Assim você descobre o que realmente entende.
+! Resuma uma notícia curta em Libras.
+# Atender bem uma pessoa surda
+~ posso ajudar | esperar um pouco | documento | assinar | endereço | problema resolvido
+? Havendo intérprete, você deve olhar para... | a pessoa surda | o intérprete | o papel || A conversa é com ela.
+? Todo surdo lê lábios bem? | Não, e mesmo quem lê perde muita coisa | Sim | Só crianças || Não conte com isso.
+! Encene um atendimento completo, do cumprimento à despedida.
+## B2 | Falar com desenvoltura | Converse 20 minutos em ritmo normal com uma pessoa surda, sem recorrer ao português.
+# Debater
+> A partir daqui a aula é a convivência. O sistema organiza o treino, mas quem corrige é gente.
+~ argumento | direito | acessibilidade | respeito | preconceito | solução | proposta | consequência
+? Qual meta faz sentido agora? | conversar toda semana com pessoas surdas | decorar mais listas | usar mais o avatar || Fluência vem do uso com quem usa a língua.
+! Discuta um tema por 10 minutos com alguém fluente.
+# Humor e metáforas
+? Piadas em Libras costumam brincar com... | imagens, formas e situações do povo surdo | rimas de som | trocadilhos do português || O jogo é visual.
+! Peça para uma pessoa surda te ensinar uma piada em Libras. Depois reconte.
+# Variação regional
+? Um surdo de outro estado usa um sinal diferente do seu. Você... | aprende e registra os dois | corrige a pessoa | ignora || Variação é normal em qualquer língua.
+! Descubra três sinais que mudam entre o seu estado e outro.
+@ Spread the Sign, comparação de sinais | https://www.spreadthesign.com/en.us/search/
+# Ordem da frase
+> A Libras usa muito colocar o assunto primeiro e comentar depois. Observe em conversas reais, em vez de montar a frase em português na cabeça.
+? Pensar a frase em português e trocar cada palavra por um sinal gera... | português sinalizado, não Libras | Libras perfeita | tradução profissional || A ordem e a gramática são outras.
+! Transcreva um minuto de vídeo de uma pessoa surda, sinal por sinal, e estude a ordem.
+# Vocabulário da sua área
+> Escolha um tema que você ama e monte seu glossário com vídeo. O da UFSC tem áreas acadêmicas.
+? Para sinais técnicos, o melhor é buscar... | glossários feitos com pessoas surdas da área | inventar um sinal | soletrar sempre || Sinais nascem na comunidade.
+! Dê uma miniaula de 5 minutos em Libras sobre música ou outro tema seu.
+@ Glossário de Libras da UFSC | https://glossario.libras.ufsc.br/
+# Literatura surda
+? Poesia em Libras trabalha com... | ritmo, simetria e formas de mão | rimas de som | letras do alfabeto apenas || É arte visual, feita na própria língua.
+! Assista a um poema em Libras três vezes e tente reproduzir um trecho.

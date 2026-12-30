@@ -16,6 +16,16 @@ Site (artifact do Claude) para Mazoni se guiar e estudar em 2027: uma aba por as
 ## Apps dentro do sistema
 O progresso de cada app fica em `config/app-ouvido` e `config/app-matematica`, no formato do próprio app. O tempo de uso vira estudo do dia: matemática no assunto Matemática; ouvido no instrumento escolhido lá dentro (Teclado, Violão ou Violino). Mudou um dos apps? Rode de novo o `montar-apps.cjs` e atualize o site e o arquivo. O progresso feito nos endereços públicos dos apps não vem sozinho: copie o código na tela Progresso de lá e cole na de cá.
 
+## Aulas e metas diárias (30/12/2026)
+- 164 aulas em sequência, do básico: Inglês 51 (A1 a B2), Libras 41, Violão 15, Teclado 13, Violino 12, Ficar mais inteligente 32. Matemática usa os 55 degraus do app dela. "Melhorar no que já sei" espera Mazoni dizer a habilidade
+- Textos em `aulas/*.txt`. Mudou? `node ferramentas/montar-aulas.cjs` (confere o formato e põe dentro de `estudos.html`). O formato está explicado no começo desse arquivo. Não mude o título de uma aula já feita: o progresso é guardado pelo título
+- Qual assunto usa qual curso: `CUR`, em `estudos.html`. Progresso em `trilhas/<curso>`, pontos em `pontos/<dia>`, meta em `config/diaria`, tempo em `sessoes/aula-...`
+- Regras: aula, revisão ou prova vale 10 pontos, e mais 5 sem erros; treino e cronômetro, 1 por minuto. Metas de 10, 20, 30 ou 50 por dia. A cada 7 dias seguidos ganha um escudo (até 2), que cobre um dia sem estudo. A aula volta em 1, 3, 7, 16, 35 e 90 dias. Prova do nível: 80% e a tarefa final. A Bíblia não dá pontos, de propósito
+- Libras: nunca descrever de memória como se faz um sinal. Cada sinal leva ao vídeo no dicionário da UFV; `SINAIS` lista os que têm página lá (visto em 30/12/2026). Não usar a busca daquele site: ela mostra propaganda de cassino. Falta a revisão de uma pessoa surda
+- Voz do inglês: a do Claude no site; no arquivo, a do aparelho, se houver
+- Pesquisa e fontes: `pesquisa/relatorio.md` e `pesquisa/notas/`. Links de vídeo não foram assistidos
+- `testes/aulas.cjs`: faz aulas, revisão, prova e metas com um banco de mentira
+
 ## Skill
 Visual: `sistema-imersivo` (ícones, animações e transições). Não usar o padrão de site de `ux-ui-sites`: Mazoni recusou. Ícones Lucide (licença ISC), fonte Onest. Conteúdo do reel: `estudar-reels`
 

@@ -1,0 +1,91 @@
+## 1 | Descobrir onde você está | Grave uma música sua hoje. No fim do nível, grave a mesma e compare.
+# Diagnóstico
+> Você já toca, então não faz sentido começar do zero. Esta aula descobre onde está a primeira falha, e é dali que se segue.
+! Grave uma música que você toca bem, do começo ao fim, sem parar.
+! Toque as escalas de Dó, Ré, Si bemol e Mi menor com as duas mãos.
+! Tire de ouvido as primeiras 10 notas de uma melodia conhecida.
+? Qual parte foi mais difícil? Essa é... | o seu ponto de partida | um sinal para desistir | algo para esconder || Treinar o que já sai fácil dá prazer, mas ensina pouco.
+* Anotei nas Anotações o que saiu e o que travou.
+# Mão solta e som parejo
+> Dedos curvos, punho na altura das teclas, ombro caído. Todas as notas com o mesmo peso, inclusive as do anelar e do mínimo.
+p Dó maior C4 D4 E4 F4 G4 A4 B4 C5
+> Mão direita em Dó maior: 1 2 3, passa o polegar, 1 2 3 4 5. Mão esquerda subindo: 5 4 3 2 1, passa o 3, 3 2 1.
+m 60
+? Na mão direita, subindo Dó maior, o polegar passa depois de... | Mi | Ré | Sol || 1-2-3 em Dó-Ré-Mi e o polegar cai em Fá.
+? Tensão no antebraço é sinal de... | parar, soltar e ir mais devagar | esforço bem feito | teclado ruim || Som bom sai de mão solta.
+! Dó maior, mãos separadas e depois juntas, cinco vezes limpas.
+* As notas saem com volume parecido.
+# Ler um pouco todo dia
+> Cinco minutos de partitura que você nunca viu, bem mais fácil do que você toca. Não pare para corrigir.
+p Clave de sol, linhas E4 G4 B4 D5 F5
+? As linhas da clave de sol, de baixo para cima: | Mi Sol Si Ré Fá | Fá Lá Dó Mi | Sol Si Ré Fá Lá || Fá Lá Dó Mi são os espaços.
+? As linhas da clave de fá, de baixo para cima: | Sol Si Ré Fá Lá | Mi Sol Si Ré Fá | Lá Dó Mi Sol || E os espaços são Lá Dó Mi Sol.
+? Na leitura à primeira vista, se errar... | siga em frente, no tempo | volte ao começo | pare || O treino é manter o fluxo.
+! Leia 8 compassos fáceis e novos, com as duas mãos.
+* Fiz isso em três dias diferentes.
+# Inversões
+> O mesmo acorde com as notas em outra ordem. Serve para a mão quase não andar.
+p Dó C4 E4 G4 | Dó, 1ª inversão E4 G4 C5 | Dó, 2ª inversão G4 C5 E5
+? Dó maior com Mi embaixo é... | primeira inversão | segunda inversão | posição fundamental || Terça no baixo da mão: primeira inversão.
+? De C para F com pouco movimento: mantenha... | o Dó, que é comum aos dois | o Sol | nada || C é Dó Mi Sol; F é Fá Lá Dó.
+! Toque C, F, G, C sem a mão sair do lugar mais do que duas teclas.
+* Faço isso em Dó, Sol e Fá.
+# Sétimas
+p G7 G3 B3 D4 F4 | Dm7 D4 F4 A4 C5 | Cmaj7 C4 E4 G4 B4
+> A sequência Dm7, G7, Cmaj7 aparece em bossa, jazz, gospel e pop. É a famosa dois-cinco-um.
+? Notas do G7: | Sol Si Ré Fá | Sol Si Ré Fá sustenido | Sol Si bemol Ré Fá || Com Fá sustenido seria Gmaj7.
+? O dois-cinco-um de Fá maior é... | Gm7, C7, F | Dm7, G7, C | Am7, D7, G || Segundo, quinto e primeiro graus de Fá.
+! Dm7, G7, Cmaj7 nas duas mãos. Depois em Fá e em Sol.
+* Toco os três tons sem pensar nas notas.
+## 2 | Independência e ouvido | Toque uma melodia de ouvido, com acordes seus, em dois tons diferentes.
+# Mãos independentes
+> Treine a mão esquerda até sair sem atenção. Só então junte a direita.
+p Baixo de Alberti C4 G4 E4 G4
+m 70
+? No baixo de Alberti, a ordem do acorde de Dó é... | Dó Sol Mi Sol | Dó Mi Sol Mi | Sol Mi Dó Mi || Grave, aguda, média, aguda.
+? Duas mãos não encaixam. O melhor é... | um compasso, bem devagar | a música inteira de novo | acelerar || Pedaço pequeno, certo, várias vezes.
+! Baixo de Alberti na esquerda, escala lenta na direita, 3 minutos.
+* Consigo falar enquanto a mão esquerda toca.
+# Pôr acordes numa melodia
+> Para uma melodia em Dó maior, teste primeiro C, F e G. Escolha o acorde que contém a nota forte do compasso.
+? A melodia para em Lá, no tom de Dó. Que acorde testar primeiro? | F | G | B || F tem Fá, Lá e Dó.
+? Os três acordes básicos de Sol maior: | G, C, D | G, A, B | G, F, C || Primeiro, quarto e quinto graus.
+! Pegue um hino ou cantiga e descubra os acordes sozinho.
+* Harmonizei uma melodia inteira.
+# Mudar de tom
+> Pense em graus, não em letras: 1, 4, 5. Em Dó é C, F, G. Em Ré é D, G, A.
+? C, Am, F, G um tom acima vira... | D, Bm, G, A | D, Am, G, A | E, C#m, A, B || Todos sobem dois semitons.
+? Por que mudar de tom? | para caber na voz de quem canta | para ficar mais difícil | por regra || É a situação mais comum.
+! Toque uma música sua um tom acima e um tom abaixo.
+* Transpus sem escrever.
+# Intensidade e pedal
+> A melodia canta, o acompanhamento sussurra. Toque a direita mais forte que a esquerda. O pedal troca junto com o acorde.
+? O pedal deve ser trocado... | quando muda o acorde | só no fim da música | a cada nota || Senão os acordes se misturam.
+! Toque a mesma frase de três jeitos: forte, suave e crescendo.
+* Na gravação, a melodia aparece mais.
+# Treino de ouvido
+> O treino de ouvido do sistema serve direto aqui. Dez minutos por dia, com intervalos e acordes.
+? Dó a Sol é uma... | quinta | quarta | terça || Conte: Dó Ré Mi Fá Sol, cinco.
+? Um acorde maior e um menor diferem na... | terça | quinta | oitava || A terça menor fica meio tom abaixo.
+! Abra o Treino de ouvido e faça uma sessão.
+* Reconheço maior e menor sem olhar.
+## 3 | Tocar de verdade | Apresente duas músicas, uma clássica e uma popular.
+# Improvisar 8 compassos
+p Escala blues de Dó C4 Eb4 F4 Gb4 G4 Bb4 C5
+> Improvisar é conversar: frase curta, silêncio, resposta.
+m 80
+? A escala blues de Dó tem... | Dó Mi♭ Fá Sol♭ Sol Si♭ | Dó Ré Mi Fá Sol | Dó Mi Sol Si || A nota "azul" é o Sol bemol.
+! Oito compassos: toque dois, cale dois, toque dois, cale dois.
+* Gravei um improviso e gostei de um pedaço.
+# Dominantes que surpreendem
+> D7 antes de G, A7 antes de Dm, E7 antes de Am: cada um "prepara" o acorde seguinte.
+? Qual acorde prepara Am? | E7 | F | C7 || O quinto grau de Lá, com sétima.
+? E qual prepara Dm? | A7 | G7 | B7 || Lá é o quinto grau de Ré.
+! Ponha dois acordes de preparação numa música que você já toca.
+* Senti a diferença e escolhi onde usar.
+# Duas músicas novas
+> Escolha um degrau acima do que você toca, não três.
+? Peça difícil demais costuma... | ensinar tensão e erro | acelerar tudo | ser o único jeito || Um pouco acima do seu nível é onde se cresce.
+! Divida cada música em trechos de 4 compassos. Comece pelo mais difícil.
+! Toque as duas para alguém.
+* Toquei as duas em outro dia, de primeira.

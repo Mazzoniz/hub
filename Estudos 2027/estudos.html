@@ -150,6 +150,30 @@ form{display:grid;gap:16px}label{display:grid;gap:6px;font-weight:600}
 #treino iframe{flex:1;width:100%;border:0;min-height:0;background:var(--dom)}
 #treino.ab1{animation:circ .4s var(--sai)}
 @media(max-width:900px){#treino{left:0;z-index:9}}
+/* aulas */
+.so{display:contents}.mdia{display:flex;gap:20px;align-items:center;margin-bottom:16px}.mdia p{display:flex;gap:8px;align-items:center;color:var(--mut)}.mdia .of{font-size:24px;color:var(--ink)}.mdia .of svg{width:28px;height:28px;color:var(--mut)}.mdia .chama svg{color:#e2762b}.mdia .ring b{display:grid;justify-items:center;font-size:27px;line-height:1.05}.mdia .ring small{font-size:14px;font-weight:400;color:var(--mut)}
+.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;font-size:14px;color:var(--mut);text-align:center}.dias i{display:grid;place-items:center;height:36px;width:36px;margin:0 auto 4px;border-radius:50%;background:var(--n0);font-style:normal;color:var(--ink);font-size:14px}.dias .ok{background:var(--acc);color:var(--acct)}.dias .me{box-shadow:inset 0 0 0 2px var(--acc)}.dias .es{color:var(--acc)}.dias .h{color:var(--ink);font-weight:700}
+.alvos{display:grid;grid-template-columns:1fr 1fr;gap:8px}.alvos button{display:grid;justify-content:start;align-content:center;justify-items:start;gap:0;text-align:start;min-height:64px}.alvos small{font-weight:400}.alvos button[aria-pressed=true]{background:var(--acc);color:var(--acct)}
+.conq{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px 16px}.conq>span{display:flex;gap:10px;align-items:center;color:var(--mut)}.conq>span>svg{width:40px;height:40px;padding:9px;border-radius:12px;background:var(--n0)}.conq .ok{color:var(--ink)}.conq .ok>svg{background:var(--falta);color:#141a17}.conq small{display:block;font-size:14px;color:var(--mut)}
+.rv{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:16px}.rv h2{display:flex;gap:10px}.rv p,.hon{color:var(--mut)}.hon{max-width:68ch;margin-bottom:20px}
+.un{margin-bottom:28px}.un header{background:var(--c);color:#fff;border-radius:18px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}.un header h2{font-size:20px}.un header small{font-size:14px}.un header button{background:#ffffff29;color:#fff}.un header :focus-visible{outline-color:#fff}
+.un ol{list-style:none;margin:0;padding:26px 0 6px;display:grid;gap:20px;justify-items:center}.un li{display:grid;justify-items:center;gap:12px;padding:0;border:0;text-align:center;max-width:210px;transform:translateX(calc(var(--d)*clamp(34px,9vw,64px)))}.un li>span{font-size:15px;line-height:1.3;color:var(--mut);text-wrap:balance}
+.no{width:72px;height:66px;border-radius:50%;padding:0;background:var(--n0);color:var(--mut);box-shadow:0 7px 0 color-mix(in oklab,var(--n0),#000 16%);transition:transform .12s,box-shadow .12s!important}.no svg{width:30px;height:30px}.no:active{transform:translateY(6px)!important;box-shadow:0 1px 0 color-mix(in oklab,var(--n0),#000 16%)}
+.no.ok,.no.at{background:var(--c)!important;color:#fff;box-shadow:0 7px 0 color-mix(in oklab,var(--c),#000 30%)}.no.ok svg{stroke-width:3}.no.re{background:var(--falta)!important;color:#141a17;box-shadow:0 7px 0 color-mix(in oklab,var(--falta),#000 28%)}.no.pv{border-radius:22px;width:78px}
+.no.at{outline:4px solid color-mix(in oklab,var(--mk) 38%,transparent);outline-offset:7px;margin-top:8px}.no.at svg{color:#fff;fill:#fff}.no.at~span{color:var(--ink);font-weight:700;margin-top:10px}.un em{display:block;font-style:normal;color:var(--mk)}
+.no.at{animation:chama2 2s ease-in-out infinite}@keyframes chama2{50%{outline-offset:12px}}
+#aula{position:fixed;inset:var(--tb) 0 0;z-index:21;background:var(--bg);display:flex;flex-direction:column;--mk:light-dark(var(--c),color-mix(in oklab,var(--c) 62%,#fff))}#aula.ab1{animation:circ .4s var(--sai)}
+#aula>header{display:flex;gap:10px;align-items:center;padding:10px 20px 6px 8px;max-width:760px;width:100%;margin:auto;margin-block:0}#aula>header .b{flex:1;height:14px;margin:0;border-radius:7px}#aula>header small{color:var(--mut);font-size:14px;max-width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pal{flex:1;overflow:hidden auto;display:grid;align-items:center}.mi{max-width:640px;width:100%;margin:auto;padding:18px 20px;display:grid;gap:16px}.nv .mi{animation:lado2 .28s var(--sai)}@keyframes lado2{from{opacity:0;transform:translateX(30px)}}.mi h2{font-size:clamp(23px,5vw,30px);line-height:1.25;letter-spacing:-.02em;text-wrap:balance;display:flex;gap:8px;align-items:center}.mi p{color:var(--mut)}.mi .ex{color:var(--ink);font-size:18px;line-height:1.55;max-width:60ch}.mi .gde{font-size:clamp(36px,10vw,56px);overflow-wrap:anywhere}
+.mi h3{margin:0}.frs li{padding:8px 0}.frs .t>span{font-size:18px}.frs a{padding-left:0}.vz1{color:var(--mk)!important;background:var(--n0)!important;border-radius:50%!important}
+.ops{display:grid;gap:10px}.ops button{justify-content:flex-start;text-align:start;gap:14px;background:var(--sup);min-height:58px;font-size:17px;font-weight:500;border:2px solid var(--linha);opacity:1}.ops i{font-style:normal;font-size:14px;color:var(--mut);width:26px;height:26px;border-radius:8px;border:2px solid var(--linha);display:grid;place-items:center;flex:none}.ops .ce{border-color:var(--acc);background:color-mix(in oklab,var(--sup),var(--acc) 16%)}.ops .er{border-color:#c43d2f;background:color-mix(in oklab,var(--sup),#c43d2f 14%)}.ops .ce{animation:pula2 .3s var(--mola)}@keyframes pula2{40%{transform:scale(1.03)}}.ops .er{animation:treme .3s}@keyframes treme{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#aula button:disabled{cursor:default}#aula footer .f:disabled{color:var(--acct)}.lin{min-height:64px;border-bottom:2px solid var(--linha);display:flex;flex-wrap:wrap;gap:8px;padding-bottom:8px;align-items:end}.lin button,.pcs button{background:var(--sup);border:2px solid var(--linha);font-weight:500;font-size:17px}.pcs button:disabled{opacity:.25}.gde2{min-height:64px;padding-inline:28px}#esc{font-size:20px;min-height:60px;background:var(--sup)}
+#aula footer{border-top:1px solid var(--linha);background:var(--sup)}#aula footer>div{max-width:760px;margin:auto;padding:14px 20px calc(14px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px;align-items:center}#aula footer .gr{flex:1 1 150px;min-height:54px;font-size:17px}#aula footer:has(.gr:only-child) .gr{max-width:none}#aula footer button:disabled{opacity:.45}#aula footer.ce{background:color-mix(in oklab,var(--sup),var(--acc) 18%)}#aula footer.er{background:color-mix(in oklab,var(--sup),#c43d2f 16%)}.fb{flex:1 1 300px;animation:chega .25s var(--sai)}.fb b{display:flex;gap:8px;align-items:center;font-size:18px}.ops button.ce,.ops button.er{color:var(--ink)}
+.acos{display:flex;flex-wrap:wrap;gap:8px 14px}figure{margin:0}.aco{width:104px;text-align:center;font-weight:700;font-size:18px}.aco svg{width:100%;stroke:currentColor;stroke-width:1.4;fill:none}.aco .d{fill:var(--mk);stroke:none}.aco path.d{stroke:var(--mk);stroke-linecap:round}.aco text{fill:light-dark(#fff,#08130f);stroke:none;font-size:10px;text-anchor:middle}
+.tec>svg{width:100%;max-width:420px;max-height:120px;display:block}.tec .br{fill:#fff;stroke:#8b968f}.tec .pr{fill:#1c2421}.tec .d{fill:var(--mk);stroke:var(--sup)}.tec figcaption{display:flex;gap:10px;align-items:center;justify-content:space-between;max-width:420px;margin-top:6px}.tec figcaption b{display:block}.tec figcaption button{flex:none}
+.tabl{margin:0;font:15px/1.35 ui-monospace,Consolas,monospace;overflow-x:auto;background:var(--sup);padding:12px;border-radius:12px}.metr{display:flex;gap:12px;align-items:center}.metr input{flex:1;padding:0;border:0;background:none;accent-color:var(--mk)}.metr b{min-width:36px;text-align:end;font-variant-numeric:tabular-nums}
+.fimA{display:grid;gap:14px;justify-items:center;text-align:center}.fimA .tl{animation:nasce .5s var(--mola);width:88px;height:88px;border-radius:26px}.fimA .tl svg{width:46px;height:46px}.fimA p{display:flex;gap:8px;align-items:center}.fimA ul{width:100%}.fimA li{justify-content:center}.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}.tri span{background:var(--sup);border-radius:16px;padding:14px 6px;color:var(--mut);font-size:14px}.tri b{display:block;font-size:26px;color:var(--ink);line-height:1.2}
+@media(max-width:900px){li [data-a=aula]:not(.no){width:44px;padding:0;border-radius:50%;color:var(--acc)}.so{display:none}#aula{inset:var(--tb) 0 0}}
 /* movimento: ligado por padrão, com botão para desligar */
 :root[data-mov=nao] *{transition:none!important;animation:none!important}
 .b i{transition:width .7s var(--sai)}.sem i{transition:height .7s var(--sai)}.ring .r1{transition:stroke-dashoffset .9s var(--sai)}
@@ -189,8 +213,1378 @@ dialog::backdrop{backdrop-filter:blur(4px)}dialog[open]{animation:nasce .3s var(
 <main id="tela"></main>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <div id="treino" role="region" aria-label="Treino" hidden></div>
+<div id="aula" role="dialog" aria-modal="true" aria-label="Aula" hidden></div>
 <div id="foco" role="region" aria-label="Modo foco" hidden></div>
 <div id="aviso" role="status" hidden></div>
+<!-- aulas -->
+<script type="text/plain" id="au-ingles">
+## A1 | O básico do básico | Grave 1 minuto falando seu nome, de onde você é, sua família e sua rotina, sem ler.
+# Oi e tchau
+> Para começar: cumprimentar e dizer seu nome. "I'm" é o jeito curto de "I am" (eu sou, eu estou).
+> Diga cada frase em voz alta. No começo soa estranho, e é assim mesmo.
+= Hello! | Olá!
+= Good morning. | Bom dia.
+= Good night. | Boa noite.
+= Goodbye! | Tchau!
+= Please. | Por favor.
+= Thank you. | Obrigado.
+= I'm Ana. | Eu sou a Ana.
+= What's your name? | Qual é o seu nome?
+= My name is Leo. | Meu nome é Leo.
+= Nice to meet you. | Prazer em conhecer você.
+= How are you? | Como você está?
+= I'm fine, thank you. | Estou bem, obrigado.
+? "Good night" é usado para... | se despedir ou ir dormir | cumprimentar quem chega à noite | dizer boa tarde || Ao chegar à noite, diz-se "Good evening".
+! Fale em voz alta: Hello! I'm (seu nome). Nice to meet you. Repita até sair sem ler.
+@ Lição 1 da VOA, em vídeo | https://learningenglish.voanews.com/a/lets-learn-english-lesson-one/3111026.html
+@ Verbo to be, com exercícios | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple-be
+# Eu, você, ele, ela
+> O verbo "to be" quer dizer ser e estar. I am, you are, he is, she is, we are, they are.
+> Em inglês a frase quase sempre precisa dizer quem: não existe "Is tired", e sim "He is tired".
+= I am Brazilian. | Eu sou brasileiro.
+= You are my friend. | Você é meu amigo.
+= He is tired. | Ele está cansado.
+= She is happy. | Ela está feliz.
+= We are at home. | Nós estamos em casa.
+= They are students. | Eles são estudantes.
+= I'm not hungry. | Não estou com fome.
+= Are you ready? | Você está pronto?
+= Where are you from? | De onde você é?
+= I'm from Brazil. | Eu sou do Brasil.
+= She is from Japan. | Ela é do Japão.
+= Do you speak English? | Você fala inglês?
+? Qual está certa? | It is hot today. | Is hot today. | Hot is today. || Em inglês o "it" não pode sumir, mesmo quando em português não dizemos nada.
+! Aponte para três pessoas em fotos e diga: He is... She is... They are...
+@ De onde você é (VOA) | https://learningenglish.voanews.com/a/lets-learn-english-lesson-16-where-are-you-from/3355849.html
+# O que é isto?
+> "This" é o que está perto; "that" é o que está longe. "A" vem antes de som de consoante, "an" antes de som de vogal: a book, an apple.
+= This is a book. | Isto é um livro.
+= That is a car. | Aquilo é um carro.
+= What is this? | O que é isto?
+= It's a phone. | É um telefone.
+= It's an apple. | É uma maçã.
+= These are my keys. | Estas são as minhas chaves.
+= Those are birds. | Aqueles são pássaros.
+= The door is red. | A porta é vermelha.
+= My bag is black. | Minha bolsa é preta.
+= a blue chair | uma cadeira azul
+= a small house | uma casa pequena
+= a big dog | um cachorro grande
+? Como se diz "carro vermelho"? | red car | car red | reds car || A característica vem antes da coisa, e não ganha plural.
+! Ande pela casa e diga o nome de dez coisas: This is a...
+@ Artigos a e an | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2-grammar/articles-a-an-the
+# Números, horas e dias
+> "At" para hora (at seven), "on" para dia (on Monday), "in" para mês, ano e parte do dia (in May, in the morning).
+= one, two, three | um, dois, três
+= four, five, six | quatro, cinco, seis
+= seven, eight, nine, ten | sete, oito, nove, dez
+= twenty | vinte
+= What time is it? | Que horas são?
+= It's seven o'clock. | São sete horas.
+= It's half past two. | São duas e meia.
+= on Monday | na segunda-feira
+= on Friday | na sexta-feira
+= in the morning | de manhã
+= See you tomorrow. | Até amanhã.
+= My birthday is in May. | Meu aniversário é em maio.
+? Complete: The class is ___ Tuesday. | on | in | at || Dia da semana usa "on".
+! Toda vez que olhar as horas hoje, diga em inglês.
+@ At, in e on para tempo | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2-grammar/prepositions-of-time-at-in-on
+# Minha família
+> Para dizer de quem é, use 's: "Ana's house" é a casa da Ana. My, your, his, her, our, their mostram o dono.
+= mother | mãe
+= father | pai
+= brother | irmão
+= sister | irmã
+= son and daughter | filho e filha
+= husband and wife | marido e esposa
+= This is my mother. | Esta é a minha mãe.
+= His name is Paul. | O nome dele é Paul.
+= Her brother is a doctor. | O irmão dela é médico.
+= I have two sisters. | Eu tenho duas irmãs.
+= Ana's house is big. | A casa da Ana é grande.
+= Do you have children? | Você tem filhos?
+? "Her car" é... | o carro dela | o carro dele | o seu carro || Her é dela, his é dele.
+! Mostre fotos da família para alguém (ou para o espelho) e apresente cada pessoa.
+@ O 's de posse | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/possessive-s
+# Minha rotina
+> Para o que acontece sempre, use o verbo simples: I work. Com he, she e it, o verbo ganha s: she works.
+> Esse s final é um dos sons que brasileiros mais esquecem. Pronuncie.
+= I wake up at six. | Eu acordo às seis.
+= I drink coffee. | Eu tomo café.
+= I go to work. | Eu vou para o trabalho.
+= She works at a bank. | Ela trabalha em um banco.
+= He studies at night. | Ele estuda à noite.
+= We have lunch at noon. | Nós almoçamos ao meio-dia.
+= I take a shower. | Eu tomo banho.
+= They watch TV. | Eles assistem TV.
+= I go to bed early. | Eu vou dormir cedo.
+= He likes music. | Ele gosta de música.
+= I don't eat meat. | Eu não como carne.
+= She doesn't drive. | Ela não dirige.
+? Qual está certa? | She lives here. | She live here. | She living here. || He, she e it pedem o s no verbo.
+! Conte sua manhã em quatro frases, na ordem em que acontece.
+@ Presente simples | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple
+@ Conversa sobre rotina, com áudio | https://elllo.org/english/grammar/A1-04-Verbs-Nat-Todd-Schedule.htm
+# Sempre, às vezes, nunca
+> Always, usually, often, sometimes, never. Ficam antes do verbo (I always run), mas depois de am, is, are (I am never late).
+= I always read at night. | Eu sempre leio à noite.
+= She usually walks. | Ela geralmente vai a pé.
+= We often cook. | Nós cozinhamos com frequência.
+= He sometimes forgets. | Ele às vezes esquece.
+= I never smoke. | Eu nunca fumo.
+= I'm never late. | Eu nunca me atraso.
+= every day | todo dia
+= once a week | uma vez por semana
+= twice a month | duas vezes por mês
+= How often do you train? | Com que frequência você treina?
+? Qual está certa? | I am always tired. | I always am tired. | Always I tired. || Depois do verbo to be, antes dos outros.
+! Diga algo que você sempre faz, algo que às vezes faz e algo que nunca faz.
+@ Ela sempre faz isso (VOA) | https://learningenglish.voanews.com/a/lets-learn-english-lesson-18-she-always-does-that/3357748.html
+# Fazer perguntas
+> Para perguntar, ponha do ou does antes de quem: Do you...? Does she...? O verbo depois de does volta ao normal, sem s.
+= What do you do? | O que você faz da vida?
+= Where do you live? | Onde você mora?
+= When do you study? | Quando você estuda?
+= Who is that man? | Quem é aquele homem?
+= Why are you here? | Por que você está aqui?
+= How do you spell it? | Como se soletra?
+= Does she work here? | Ela trabalha aqui?
+= Do they like it? | Eles gostam disso?
+= Can you repeat, please? | Pode repetir, por favor?
+= I don't understand. | Eu não entendo.
+= What does it mean? | O que isso significa?
+= Speak slowly, please. | Fale devagar, por favor.
+? Qual está certa? | Does he like coffee? | Does he likes coffee? | Do he like coffee? || O s já está no does.
+! Decore as quatro últimas frases. Elas salvam qualquer conversa de iniciante.
+@ Como formar perguntas | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/question-forms
+# Gostos
+> Depois de like, love e hate, o verbo costuma ganhar -ing: I like reading.
+= I like music. | Eu gosto de música.
+= I love reading. | Eu amo ler.
+= I hate waiting. | Eu odeio esperar.
+= Do you like dancing? | Você gosta de dançar?
+= Yes, I do. | Sim, gosto.
+= No, I don't. | Não, não gosto.
+= What's your favorite food? | Qual é a sua comida favorita?
+= My favorite color is green. | Minha cor favorita é verde.
+= She loves playing the guitar. | Ela ama tocar violão.
+= I don't like cold weather. | Não gosto de tempo frio.
+? Qual está certa? | I like it very much. | I like very much it. | I very much like. || "It" fica colado no verbo.
+! Faça uma lista falada: três coisas que você ama, duas que não gosta.
+@ Verbo com -ing ou to | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/verbs-followed-ing-or-infinitive
+# Onde fica?
+> "There is" para uma coisa, "there are" para várias. É o nosso "tem" ou "há". Nunca use have para isso.
+= There is a bank here. | Tem um banco aqui.
+= There are two chairs. | Há duas cadeiras.
+= Is there a bathroom? | Tem banheiro?
+= in the kitchen | na cozinha
+= on the table | em cima da mesa
+= under the bed | embaixo da cama
+= next to the school | ao lado da escola
+= between the shops | entre as lojas
+= Where is the station? | Onde fica a estação?
+= Turn left. | Vire à esquerda.
+= Turn right. | Vire à direita.
+= Go straight ahead. | Siga em frente.
+? "Tem um gato no telhado" é... | There is a cat on the roof. | Have a cat on the roof. | It has a cat in the roof. || Existir é there is, não have.
+! Descreva o cômodo em que você está com cinco frases de There is e There are.
+@ There is e there are | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/using-there-there-are
+# Agora mesmo
+> Para o que acontece agora: am, is ou are, mais o verbo com -ing. I am studying.
+= I'm studying now. | Estou estudando agora.
+= She's cooking. | Ela está cozinhando.
+= What are you doing? | O que você está fazendo?
+= They're sleeping. | Eles estão dormindo.
+= It's raining. | Está chovendo.
+= It's sunny today. | Está ensolarado hoje.
+= He isn't listening. | Ele não está ouvindo.
+= We're waiting for you. | Estamos esperando você.
+= I'm looking for my phone. | Estou procurando meu telefone.
+= Are you working today? | Você está trabalhando hoje?
+? "Eu moro aqui" (sempre) é... | I live here. | I am live here. | I living here. || O que é permanente fica no presente simples.
+! Narre o que você está fazendo por um minuto, como se fosse um filme.
+@ O que você está fazendo? (VOA) | https://learningenglish.voanews.com/a/lets-learn-english-lesson-7-what-are-you-doing/3240468.html
+# Eu sei fazer
+> Can serve para saber, poder e pedir. Não muda nunca: I can, she can. Na negativa, can't.
+= I can swim. | Eu sei nadar.
+= She can play the piano. | Ela sabe tocar piano.
+= I can't drive. | Eu não sei dirigir.
+= Can you help me? | Você pode me ajudar?
+= Can I sit here? | Posso me sentar aqui?
+= Yes, of course. | Sim, claro.
+= Sorry, I can't. | Desculpe, não posso.
+= Can he cook? | Ele sabe cozinhar?
+= Let's go! | Vamos!
+= Do you want to dance? | Quer dançar?
+? Qual está certa? | She can speak English. | She cans speak English. | She can to speak English. || Depois de can, o verbo vem puro.
+! Diga cinco coisas que você sabe fazer e duas que quer aprender.
+@ O que você sabe fazer? (VOA) | https://learningenglish.voanews.com/a/lets-learn-english-lesson-20-what-can-you-do/3384429.html
+# Comprar e pedir comida
+> "I'd like" é o jeito educado de "eu quero". Much é para o que não se conta (water), many para o que se conta (apples).
+= I'd like a coffee, please. | Eu queria um café, por favor.
+= How much is it? | Quanto custa?
+= It's five dollars. | São cinco dólares.
+= Can I have the menu? | Pode me trazer o cardápio?
+= bread and cheese | pão com queijo
+= rice and beans | arroz e feijão
+= a glass of water | um copo de água
+= Do you have any milk? | Você tem leite?
+= I'd like some eggs. | Eu queria alguns ovos.
+= The bill, please. | A conta, por favor.
+= It's too expensive. | É caro demais.
+= Can I pay by card? | Posso pagar com cartão?
+? How ___ apples do you want? | many | much | any || Maçã se conta, então many.
+! Faça o papel do cliente e do garçom, em voz alta, até o pagamento.
+@ O que se conta e o que não se conta | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/nouns-countable-uncountable
+# Ontem
+> O passado de to be é was (I, he, she, it) e were (you, we, they). Muitos verbos ganham -ed; os mais usados têm forma própria: go vira went.
+= I was tired yesterday. | Eu estava cansado ontem.
+= They were at school. | Eles estavam na escola.
+= I worked last night. | Eu trabalhei ontem à noite.
+= She called me. | Ela me ligou.
+= We went to the beach. | Nós fomos à praia.
+= I had a good time. | Eu me diverti.
+= He bought a new car. | Ele comprou um carro novo.
+= I saw a good movie. | Eu vi um filme bom.
+= Did you sleep well? | Você dormiu bem?
+= I didn't go. | Eu não fui.
+= two days ago | dois dias atrás
+= last week | semana passada
+? Qual está certa? | Did you go there? | Did you went there? | You did went there? || O did já marca o passado; o verbo volta ao normal.
+! Conte o seu dia de ontem em cinco frases.
+@ Ontem foi incrível (VOA) | https://learningenglish.voanews.com/a/lets-learn-english-lesson-24-yesterday-was-amazing/3439164.html
+# Meus planos
+> "I'm going to" mais verbo é o plano já decidido: I'm going to travel.
+= I'm going to travel. | Eu vou viajar.
+= She's going to call you. | Ela vai te ligar.
+= Are you going to study? | Você vai estudar?
+= We aren't going to stay. | Nós não vamos ficar.
+= next weekend | no próximo fim de semana
+= tomorrow morning | amanhã de manhã
+= What are you going to do? | O que você vai fazer?
+= I want to learn English. | Eu quero aprender inglês.
+= I need to practice. | Eu preciso praticar.
+= See you soon. | Até logo.
+? "Eu vou estudar" é... | I'm going to study. | I going study. | I go to studying. || Faltando o am, a frase quebra.
+! Diga três planos para esta semana.
+@ Planos (VOA) | https://learningenglish.voanews.com/a/lets-learn-english-lesson-22/3397314.html
+## A2 | Já me viro | Conte o seu último fim de semana por 2 minutos, gravado, e converse 5 minutos com alguém de verdade.
+# Contar o fim de semana
+> Os verbos irregulares mais usados precisam sair sem pensar. Aprenda pelas frases, não por tabela.
+= I got up late. | Eu levantei tarde.
+= We ate at a restaurant. | Nós comemos em um restaurante.
+= She made dinner. | Ela fez o jantar.
+= He took the bus. | Ele pegou o ônibus.
+= I met an old friend. | Encontrei um velho amigo.
+= They came home early. | Eles vieram para casa cedo.
+= I forgot my keys. | Esqueci minhas chaves.
+= What did you do? | O que você fez?
+? O passado de "think" é... | thought | thinked | thank || Irregular: I thought (eu pensei).
+! Escreva seis frases sobre o fim de semana. Depois conte sem olhar.
+@ Passado, com áudio | https://elllo.org/english/grammar/A2-06-Past-Tense.htm
+# Contar uma história
+> "Was/were + -ing" pinta o cenário; o passado simples é o que aconteceu no meio: I was sleeping when you called.
+= I was walking home. | Eu estava andando para casa.
+= It was raining. | Estava chovendo.
+= I was sleeping when you called. | Eu estava dormindo quando você ligou.
+= While she was cooking, he slept. | Enquanto ela cozinhava, ele dormiu.
+= Suddenly, the light went out. | De repente, a luz apagou.
+= First, we ate. | Primeiro, nós comemos.
+= Then we left. | Depois nós saímos.
+= Finally, we found it. | Finalmente, nós achamos.
+? I ___ when the phone rang. | was reading | read | am reading || O cenário em andamento usa was + -ing.
+! Conte algo engraçado que aconteceu com você, com cenário e acontecimento.
+@ Passado contínuo | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/past-continuous-past-simple
+# Comparar
+> Palavra curta ganha -er e -est: taller, the tallest. Palavra longa usa more e the most.
+= Rio is hotter than London. | O Rio é mais quente que Londres.
+= This is more expensive. | Isto é mais caro.
+= She is the tallest. | Ela é a mais alta.
+= the best day of my life | o melhor dia da minha vida
+= the worst movie ever | o pior filme de todos
+= He is as old as me. | Ele é tão velho quanto eu.
+= better than yesterday | melhor que ontem
+= It's less difficult. | É menos difícil.
+? "Mais bonita" é... | more beautiful | beautifuler | most beautiful than || Palavras longas usam more.
+! Compare duas cidades, dois amigos e duas comidas.
+@ Comparativos | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/comparative-adjectives
+# Sentimentos
+> -ed é como você se sente; -ing é o que causa isso. I'm bored: estou entediado. I'm boring: eu sou chato!
+= I'm bored. | Estou entediado.
+= The class is boring. | A aula é chata.
+= I'm excited about the trip. | Estou animado com a viagem.
+= She's worried about work. | Ela está preocupada com o trabalho.
+= He's afraid of dogs. | Ele tem medo de cachorros.
+= I'm good at math. | Sou bom em matemática.
+= Are you interested in music? | Você se interessa por música?
+= I'm proud of you. | Tenho orgulho de você.
+? O filme cansa. O filme é... | tiring | tired | tire || Quem causa é -ing.
+! Diga como você se sentiu hoje em três momentos e por quê.
+@ -ed e -ing | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/adjectives-ending-ed-ing
+# Em geral ou aquele?
+> Falando em geral, não se usa the: "Life is good". Em português dizemos "a vida"; em inglês, não.
+= I love animals. | Eu amo animais.
+= Life is short. | A vida é curta.
+= The food here is great. | A comida daqui é ótima.
+= I have a few friends here. | Tenho alguns amigos aqui.
+= There's a little milk. | Tem um pouco de leite.
+= Few people know this. | Pouca gente sabe disso.
+= Most people agree. | A maioria das pessoas concorda.
+= I don't have much time. | Não tenho muito tempo.
+? "O amor é importante" é... | Love is important. | The love is important. | A love is important. || Ideia geral, sem the.
+! Fale cinco frases gerais: Children..., Coffee..., Music...
+@ Com the ou sem | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2-grammar/articles-the-or-no-article
+# Futuro
+> Will: decisão na hora ou promessa. Going to: plano. Present continuous: compromisso marcado.
+= I'll help you. | Eu te ajudo.
+= I'll call you later. | Eu te ligo mais tarde.
+= I'm meeting Ana at eight. | Vou encontrar a Ana às oito.
+= It's going to rain. | Vai chover.
+= I think she will win. | Acho que ela vai ganhar.
+= Don't worry, I won't forget. | Não se preocupe, não vou esquecer.
+= What are you doing tonight? | O que você vai fazer hoje à noite?
+= Maybe I'll go. | Talvez eu vá.
+? O telefone toca e você decide atender: | I'll get it. | I'm going to get it. | I get it. || Decisão no momento usa will.
+! Marque um encontro imaginário com dia, hora e lugar.
+@ Formas de futuro | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/future-forms-will-be-going-present-continuous
+# Pedir com educação
+> Could é mais educado que can. May é formal. "Borrow" é pegar emprestado; "lend" é emprestar.
+= Could you open the window? | Você poderia abrir a janela?
+= May I come in? | Posso entrar?
+= Can I borrow your pen? | Me empresta a sua caneta?
+= Could you lend me ten dollars? | Você poderia me emprestar dez dólares?
+= Would you like some tea? | Aceita um chá?
+= Excuse me, is this seat free? | Com licença, este lugar está livre?
+= Go ahead. | Fique à vontade.
+= I'm afraid not. | Infelizmente não.
+? "Me empresta seu livro?" é... | Can I borrow your book? | Can I lend your book? | Can you borrow me your book? || Quem pega usa borrow.
+! Transforme cinco ordens do seu dia em pedidos educados.
+@ Posso pegar emprestado? (VOA) | https://learningenglish.voanews.com/a/lets-learn-english-lesson-46-may-i-borrow-that/3723588.html
+# Obrigação e conselho
+> Have to: obrigação. Should: conselho. Mustn't: proibido. Don't have to: não precisa. Os dois últimos são bem diferentes.
+= I have to work tomorrow. | Eu tenho que trabalhar amanhã.
+= You should rest. | Você deveria descansar.
+= You shouldn't worry. | Você não deveria se preocupar.
+= You must stop at the red light. | Você deve parar no sinal vermelho.
+= You don't have to pay. | Você não precisa pagar.
+= You mustn't touch it. | Você não pode tocar nisso.
+= Do I have to go? | Eu tenho que ir?
+= She had to leave. | Ela teve que sair.
+? "You don't have to come" quer dizer... | você não precisa vir | você não pode vir | você não deve vir || Falta de obrigação, não proibição.
+! Dê três conselhos a alguém que quer aprender um instrumento.
+@ Obrigação e permissão | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/modals-permission-obligation
+# Para quê?
+> Para dizer a finalidade, use to e o verbo: I study to learn. Não use "for" com verbo aqui.
+= I study to learn. | Estudo para aprender.
+= I went out to buy bread. | Saí para comprar pão.
+= She called to say sorry. | Ela ligou para pedir desculpas.
+= I'm saving to travel. | Estou guardando dinheiro para viajar.
+= He runs to stay healthy. | Ele corre para ficar saudável.
+= It's too late to call. | É tarde demais para ligar.
+= I need something to eat. | Preciso de algo para comer.
+= It's easy to understand. | É fácil de entender.
+? I came here ___ you. | to help | for help | to helping || Finalidade com verbo: to + verbo puro.
+! Explique para que você estuda cada tema deste sistema.
+@ Finalidade | https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/infinitive-purpose
+# Dar instruções
+> Instrução é o verbo puro: Cut the onion. Para negar: Don't cut it.
+= Cut the onion. | Corte a cebola.
+= Boil the water. | Ferva a água.
+= Add some salt. | Acrescente um pouco de sal.
+= Mix everything. | Misture tudo.
+= Don't open the oven. | Não abra o forno.
+= Wait ten minutes. | Espere dez minutos.
+= After that, serve it hot. | Depois disso, sirva quente.
+= Be careful! | Cuidado!
+? Como se diz "não toque"? | Don't touch. | No touch you. | Not to touch. || Negativa de ordem: don't + verbo.
+! Ensine uma receita em voz alta, passo a passo.
+@ Vamos fazer o jantar (VOA) | https://learningenglish.voanews.com/a/lets-learn-english-lesson-35-lets-make-dinner/3571922.html
+# Você já...?
+> "Have you ever...?" pergunta se aconteceu alguma vez na vida. Se disser quando, volte ao passado simples: I went there in 2020.
+= Have you ever been to Bahia? | Você já foi à Bahia?
+= I've never seen snow. | Eu nunca vi neve.
+= She has traveled a lot. | Ela já viajou muito.
+= I have lost my wallet. | Perdi minha carteira.
+= We've met before. | Nós já nos conhecemos.
+= Have you finished? | Você já terminou?
+= Not yet. | Ainda não.
+= I've already eaten. | Eu já comi.
+? Qual está certa? | I saw him yesterday. | I have seen him yesterday. | I have saw him yesterday. || Com yesterday, passado simples.
+! Faça a alguém três perguntas com Have you ever...?
+@ Você já...? (VOA) | https://learningenglish.voanews.com/a/lets-learn-english-lesson-48-have-you-ever/3753664.html
+# Se isso, então aquilo
+> Verdade geral: If you heat ice, it melts. Possibilidade real: If it rains, I will stay home. Depois do if, nada de will.
+= If it rains, I'll stay home. | Se chover, vou ficar em casa.
+= If you study, you'll learn. | Se você estudar, vai aprender.
+= If you heat ice, it melts. | Se você aquece gelo, ele derrete.
+= I'll go if you go. | Eu vou se você for.
+= What will you do if he calls? | O que você vai fazer se ele ligar?
+= If I have time, I'll cook. | Se eu tiver tempo, vou cozinhar.
+= Unless you hurry, we'll be late. | Se você não se apressar, vamos nos atrasar.
+= When I get home, I'll text you. | Quando eu chegar em casa, te mando mensagem.
+? If she ___, tell me. | calls | will call | called || Depois do if, presente.
+! Diga três planos com condição para o fim de semana.
+@ Condicionais | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/conditionals-zero-first-second
+## B1 | Conversa de verdade | Converse 15 minutos com alguém sobre um filme ou notícia, sem trocar para o português.
+# Já, ainda, acabei de
+= I've just arrived. | Acabei de chegar.
+= She hasn't answered yet. | Ela ainda não respondeu.
+= I still don't know. | Eu ainda não sei.
+= Have you eaten yet? | Você já comeu?
+= They've already left. | Eles já foram embora.
+= He's still working. | Ele ainda está trabalhando.
+> Just: agora há pouco. Already: já. Yet: já (em pergunta) ou ainda não (em negativa). Still: continua.
+? "Ainda não terminei" é... | I haven't finished yet. | I didn't finish still. | I haven't already finished. || Negativa com yet no fim.
+! Diga o que você já fez hoje, o que acabou de fazer e o que falta.
+@ Just, yet, still, already | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/present-perfect-just-yet-still-already
+# Há quanto tempo
+> Algo que começou antes e continua: have been + -ing. For é duração (for two years); since é o ponto de partida (since 2020).
+= I've been waiting for an hour. | Estou esperando há uma hora.
+= How long have you been here? | Há quanto tempo você está aqui?
+= I've lived here since 2020. | Moro aqui desde 2020.
+= She's been studying all day. | Ela está estudando o dia todo.
+= We've known each other for years. | Nós nos conhecemos há anos.
+= It has been raining since Monday. | Está chovendo desde segunda.
+? I've played the piano ___ ten years. | for | since | from || Duração usa for.
+! Conte há quanto tempo você faz cinco coisas da sua vida.
+@ Simples ou contínuo | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/present-perfect-simple-continuous
+# Como era antes
+> Used to é o que você fazia e não faz mais.
+= I used to play soccer. | Eu jogava futebol.
+= She used to live here. | Ela morava aqui.
+= I didn't use to like coffee. | Eu não gostava de café.
+= Did you use to walk to school? | Você ia a pé para a escola?
+= We would play all afternoon. | A gente brincava a tarde toda.
+= I'm used to waking up early. | Estou acostumado a acordar cedo.
+? "I'm used to it" quer dizer... | estou acostumado com isso | eu usava isso | eu costumava isso || Be used to é estar acostumado.
+! Fale da sua infância por dois minutos usando used to.
+@ Hábitos do passado | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2-grammar/past-habits-used-to-would-past-simple
+# Antes daquilo
+> O que veio antes de outro fato do passado usa had: When I arrived, she had left.
+= When I arrived, she had left. | Quando cheguei, ela já tinha saído.
+= I had never seen it before. | Eu nunca tinha visto aquilo antes.
+= He was sad because he had lost. | Ele estava triste porque tinha perdido.
+= Had you met her before? | Você já a conhecia?
+= We had already eaten. | Nós já tínhamos comido.
+= By then, it had stopped raining. | Àquela altura, tinha parado de chover.
+? The film ___ when we got there. | had started | has started | starts || O começo veio antes da chegada.
+! Conte uma vez em que você chegou atrasado e o que já tinha acontecido.
+@ Past perfect | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/past-perfect
+# Explicar o que é
+> Quando faltar a palavra, explique: It's a thing that... It's a person who... It's a place where...
+= the man who lives next door | o homem que mora ao lado
+= the book that I bought | o livro que eu comprei
+= the place where I was born | o lugar onde eu nasci
+= It's a thing that opens bottles. | É uma coisa que abre garrafas.
+= the girl whose dog ran away | a garota cujo cachorro fugiu
+= Someone who helps you | Alguém que te ajuda
+? A teacher is a person ___ teaches. | who | which | where || Pessoa usa who.
+! Descreva cinco objetos sem dizer o nome. Alguém tem que adivinhar.
+@ Orações relativas | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/relative-clauses-defining-relative-clauses
+# Opinião e contraste
+> Although vem com uma frase inteira; despite vem com uma coisa ou -ing.
+= In my opinion, it's a good idea. | Na minha opinião, é uma boa ideia.
+= I agree with you. | Eu concordo com você.
+= I see your point, but... | Entendo o que você diz, mas...
+= Although it was late, we went. | Embora fosse tarde, nós fomos.
+= Despite the rain, we went out. | Apesar da chuva, nós saímos.
+= However, there is a problem. | No entanto, há um problema.
+? "Eu concordo" é... | I agree. | I'm agree. | I am agreeing with. || Agree já é verbo; não leva am.
+! Defenda uma opinião e depois defenda o contrário.
+@ Although e despite | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/contrasting-ideas-although-despite-others
+# Confirmar na conversa
+> A perguntinha do fim troca o sinal: frase positiva, pergunta negativa. É o nosso "né?".
+= It's cold, isn't it? | Está frio, né?
+= You like it, don't you? | Você gosta, não gosta?
+= She didn't call, did she? | Ela não ligou, ligou?
+= Do you know what I mean? | Entende o que quero dizer?
+= So you mean that... | Então você quer dizer que...
+= Sorry, I missed that. | Desculpe, não peguei essa parte.
+? You are tired, ___? | aren't you | are you | don't you || Positiva com are pede aren't.
+! Numa conversa, use pelo menos duas frases desta aula para confirmar que entendeu.
+@ Question tags | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/question-tags
+# Demais, tão, o bastante
+> Enough vem depois do adjetivo e antes da coisa: good enough, enough money.
+= It's so beautiful! | É tão bonito!
+= It was such a good day. | Foi um dia tão bom.
+= It's too hot to sleep. | Está quente demais para dormir.
+= I'm not old enough. | Não tenho idade suficiente.
+= We have enough food. | Temos comida suficiente.
+= He's so tired that he can't walk. | Ele está tão cansado que não consegue andar.
+? Qual está certa? | It isn't big enough. | It isn't enough big. | It isn't bigger enough. || Enough depois do adjetivo.
+! Reclame com humor de três coisas: too..., not ... enough.
+@ So e such | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/intensifiers-so-such
+# Deduzir
+> Must be: quase certeza que sim. Can't be: quase certeza que não. Might be: talvez.
+= She must be at work. | Ela deve estar no trabalho.
+= It can't be true. | Não pode ser verdade.
+= He might be sick. | Ele talvez esteja doente.
+= You must be tired. | Você deve estar cansado.
+= They could be brothers. | Eles podem ser irmãos.
+= There must be a reason. | Deve haver um motivo.
+? A luz está acesa. They ___ be home. | must | can't | mustn't || Há sinal de que sim.
+! Olhe uma foto de desconhecidos e deduza quem são.
+@ Deduções | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/modals-deductions-about-present
+# Imaginar
+> Situação imaginária: If + passado, would. If I had money, I would travel.
+= If I had time, I would help. | Se eu tivesse tempo, ajudaria.
+= If I were you, I'd wait. | Se eu fosse você, esperaria.
+= What would you do? | O que você faria?
+= I'd love to go. | Eu adoraria ir.
+= If she knew, she'd be angry. | Se ela soubesse, ficaria brava.
+= Would you live abroad? | Você moraria fora?
+? If I ___ rich, I would travel. | were | would be | am || Depois do if, passado.
+! Responda em voz alta: o que você faria com um ano livre?
+@ Condicionais | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/conditionals-zero-first-second
+# Contar o que disseram
+> Ao relatar, o verbo volta um passo: "I'm tired" vira He said he was tired. Tell pede a pessoa; say, não.
+= She said she was busy. | Ela disse que estava ocupada.
+= He told me he would come. | Ele me disse que viria.
+= They said they had lost. | Eles disseram que tinham perdido.
+= She asked where I lived. | Ela perguntou onde eu morava.
+= He asked if I was okay. | Ele perguntou se eu estava bem.
+= I told her to wait. | Eu disse para ela esperar.
+? Qual está certa? | He told me the truth. | He said me the truth. | He told to me the truth. || Tell + pessoa, direto.
+! Conte uma conversa que você teve hoje, relatando o que cada um disse.
+@ Discurso indireto | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/reported-speech-statements
+# Como é feito
+> Passiva: importa o que foi feito, não quem fez. Be + particípio.
+= It is made in Brazil. | É feito no Brasil.
+= The house was built in 1950. | A casa foi construída em 1950.
+= My bike was stolen. | Minha bicicleta foi roubada.
+= English is spoken here. | Fala-se inglês aqui.
+= The work will be finished soon. | O trabalho será terminado em breve.
+= The song was written by her. | A música foi escrita por ela.
+? This book ___ in 1990. | was written | wrote | was write || Be + particípio (written).
+! Explique como algo é feito: café, pão ou um móvel.
+@ Passiva | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/passives
+# Verbos com duas partes
+> Phrasal verbs são a fala do dia a dia. Aprenda cada um dentro de uma frase.
+= I gave up smoking. | Parei de fumar.
+= Turn off the light. | Apague a luz.
+= I'm looking forward to it. | Estou ansioso por isso.
+= She grew up in Recife. | Ela cresceu no Recife.
+= Let's find out. | Vamos descobrir.
+= I ran out of money. | Fiquei sem dinheiro.
+? "Give up" quer dizer... | desistir | entregar | levantar || Give up é desistir ou largar um hábito.
+! Escolha três e crie uma frase verdadeira sobre você com cada um.
+@ Phrasal verbs | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/phrasal-verbs
+# Se eu tivesse...
+> Passado que não dá para mudar: If + had, would have.
+= If I had known, I would have come. | Se eu soubesse, teria vindo.
+= I would have helped you. | Eu teria te ajudado.
+= If we had left early, we'd have arrived. | Se tivéssemos saído cedo, teríamos chegado.
+= I should have studied more. | Eu deveria ter estudado mais.
+= You could have told me. | Você podia ter me contado.
+= She might have forgotten. | Talvez ela tenha esquecido.
+? "Eu deveria ter ligado" é... | I should have called. | I should called. | I must had call. || Should have + particípio.
+! Conte uma decisão antiga e o que teria mudado.
+@ Terceira condicional | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/conditionals-third-mixed
+## B2 | Falar com desenvoltura | Converse 20 minutos com um falante de inglês e resuma um vídeo sem legenda.
+# Narrar com detalhe
+> Misture os passados: cenário (was doing), fato (did), antes (had done), esforço anterior (had been doing).
+= I had been driving for hours. | Eu estava dirigindo fazia horas.
+= She was exhausted because she had been working. | Ela estava exausta porque vinha trabalhando.
+= As soon as I sat down, the phone rang. | Assim que me sentei, o telefone tocou.
+= By the time we arrived, it was over. | Quando chegamos, já tinha acabado.
+= It turned out to be a mistake. | No fim, era um engano.
+= I ended up staying. | Acabei ficando.
+? "Acabei comprando" é... | I ended up buying it. | I finished to buy it. | I ended to buy it. || End up + -ing.
+! Conte uma história de 3 minutos, gravada. Ouça e corrija os tempos.
+@ Past perfect, revisão | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/past-perfect
+# Especular sobre o passado
+= She must have forgotten. | Ela deve ter esquecido.
+= He can't have done it. | Não é possível que ele tenha feito.
+= They might have missed the bus. | Talvez tenham perdido o ônibus.
+= It could have been worse. | Podia ter sido pior.
+= You needn't have worried. | Você não precisava ter se preocupado.
+= Someone must have taken it. | Alguém deve ter pegado.
+> Must have: quase certeza de que foi. Can't have: quase certeza de que não foi.
+? O chão está molhado. It ___ last night. | must have rained | must rain | can't have rained || Dedução sobre o passado.
+! Pegue um mistério do noticiário e levante três hipóteses.
+@ Deduções sobre o passado | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/modals-deductions-about-past
+# Desejos e arrependimentos
+> Wish + passado: queria que fosse diferente agora. Wish + had: queria que tivesse sido diferente.
+= I wish I had more time. | Queria ter mais tempo.
+= I wish I had studied. | Queria ter estudado.
+= If only I knew! | Quem me dera saber!
+= I wish you would listen. | Queria que você ouvisse.
+= I regret saying that. | Me arrependo de ter dito aquilo.
+= It's time we left. | Está na hora de irmos.
+? "Queria falar japonês" é... | I wish I spoke Japanese. | I wish I speak Japanese. | I wish to spoke Japanese. || Wish + passado para o presente irreal.
+! Diga três coisas que você gostaria que fossem diferentes.
+@ Wish e if only | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/wishes-wish-if-only
+# Hipóteses que cruzam o tempo
+> Causa no passado, resultado agora: If I had studied, I would be a doctor now.
+= If I had moved, I'd be happier now. | Se eu tivesse me mudado, seria mais feliz hoje.
+= If she weren't shy, she would have spoken. | Se ela não fosse tímida, teria falado.
+= Had I known, I'd have stayed. | Se eu soubesse, teria ficado.
+= Otherwise, we would be lost. | Senão, estaríamos perdidos.
+= as long as you try | desde que você tente
+= provided that it's safe | contanto que seja seguro
+? If I had slept, I ___ tired now. | wouldn't be | wouldn't have been | won't be || O resultado é agora.
+! Mude um fato da história e diga como seria o mundo hoje.
+@ Condicionais mistas | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/conditionals-third-mixed
+# Prever com graus
+= It's likely to rain. | É provável que chova.
+= She's bound to win. | É certo que ela ganhe.
+= I doubt he'll come. | Duvido que ele venha.
+= This time tomorrow, I'll be flying. | Amanhã a esta hora estarei voando.
+= By 2030, I'll have finished. | Até 2030, terei terminado.
+= There's a good chance of that. | Há uma boa chance disso.
+> Will be doing: estará acontecendo. Will have done: já terá acontecido até lá.
+? By Friday, I ___ the book. | will have read | will be read | will reading || Pronto até lá: will have + particípio.
+! Faça cinco previsões para daqui a dez anos, com graus diferentes de certeza.
+@ Graus de certeza | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/future-degrees-certainty
+# Acrescentar informação
+> Informação extra vai entre vírgulas e nunca usa that: My brother, who lives in Lisbon, is a chef.
+= My brother, who lives in Lisbon, is a chef. | Meu irmão, que mora em Lisboa, é chef.
+= It rained, which was a shame. | Choveu, o que foi uma pena.
+= the reason why I left | o motivo pelo qual saí
+= most of whom were young | dos quais a maioria era jovem
+= What I mean is this. | O que quero dizer é isto.
+= That's exactly what I needed. | Era exatamente disso que eu precisava.
+? He was late, ___ annoyed me. | which | that | what || Comentando a frase inteira: which.
+! Apresente três pessoas, encaixando uma informação extra em cada frase.
+@ Relativas explicativas | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/relative-clauses-non-defining-relative-clauses
+# Relatar com precisão
+> Troque o "said" pelo verbo exato: admit, deny, suggest, insist, promise, warn.
+= She admitted making a mistake. | Ela admitiu ter errado.
+= He denied taking the money. | Ele negou ter pegado o dinheiro.
+= I suggested leaving earlier. | Sugeri sair mais cedo.
+= They warned us not to go. | Eles nos avisaram para não ir.
+= She promised to call. | Ela prometeu ligar.
+= He insisted on paying. | Ele insistiu em pagar.
+? She suggested ___ a taxi. | taking | to take | me to take || Suggest + -ing.
+! Resuma uma discussão que você viu, sem usar said.
+@ Verbos de relato | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/reported-speech-reporting-verbs
+# Avaliar com nuance
+= It's absolutely freezing. | Está absolutamente gelado.
+= It's fairly good. | É razoavelmente bom.
+= far more interesting | muito mais interessante
+= slightly better | ligeiramente melhor
+= not nearly as good | nem de longe tão bom
+= The more I read, the more I learn. | Quanto mais leio, mais aprendo.
+> Very não combina com palavras que já são extremas: diga absolutely freezing, não very freezing.
+? Qual está certa? | absolutely perfect | very perfect | fairly perfect || Perfect já é extremo.
+! Avalie um filme com cinco graus diferentes.
+@ Modificar comparações | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/modifying-comparatives
+# Um verbo, dois sentidos
+> Stop to smoke: parar para fumar. Stop smoking: parar de fumar.
+= I stopped to rest. | Parei para descansar.
+= I stopped working. | Parei de trabalhar.
+= Remember to call her. | Lembre-se de ligar para ela.
+= I remember calling her. | Eu me lembro de ter ligado para ela.
+= Try to open it. | Tente abrir.
+= Try opening the window. | Experimente abrir a janela.
+? "Eu me lembro de ter visto" é... | I remember seeing it. | I remember to see it. | I remember see it. || Lembrança do passado: -ing.
+! Crie dois pares de frases que mudem de sentido com stop e remember.
+@ Mudança de sentido | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/verbs-followed-ing-or-infinitive-change-meaning
+# Argumentar e resumir
+> Aqui o ganho vem do uso: ler, ouvir, discutir. As frases são andaimes.
+= On the one hand, it's cheap. | Por um lado, é barato.
+= On the other hand, it's slow. | Por outro lado, é lento.
+= That's a fair point. | É um bom argumento.
+= Let me put it another way. | Deixe-me dizer de outro jeito.
+= To sum up, it works. | Resumindo, funciona.
+= It depends on the context. | Depende do contexto.
+? "It depends ___ you." | on | of | from || Depend on, sempre.
+! Escolha um tema difícil, leia um texto e explique os dois lados em 3 minutos.
+@ Fala, nível B2 | https://learnenglish.britishcouncil.org/free-resources/speaking/b2
+@ Escrita, nível B2 | https://learnenglish.britishcouncil.org/free-resources/writing/b2
+</script>
+<script type="text/plain" id="au-inteligencia">
+## 1 | Aprender a aprender | Ensine para alguém, em 3 minutos, como estudar melhor, sem olhar anotações.
+# O que dá para prometer
+> Nenhum jogo, instrumento ou aplicativo provou aumentar a inteligência geral de forma confiável. O que estudar faz, e muito, é dar conhecimento, memória e raciocínio nos assuntos que você estuda.
+> Anos de escola aparecem ligados a ganhos pequenos de QI, mas isso é escola, não aplicativo.
+? Aulas de música aumentam o QI? | Os estudos com boa comparação não mostram isso | Sim, sempre | Só violino || O ganho some quando o grupo de comparação também faz algo interessante.
+? Quem treina jogo de memória fica bom em... | naquele jogo | tudo na vida | matemática || Passar para outras áreas é raro.
+! Escreva nas Anotações: "Quero entender ... porque ...". Três frases.
+@ Resumo das técnicas de estudo que funcionam (em inglês) | https://www.psychologicalscience.org/news/releases/which-study-strategies-make-the-grade.html
+# Testar a si mesmo
+> Fechar o livro e tentar lembrar é uma das técnicas de estudo com melhor apoio. Reler e grifar dão sensação de saber, mas ajudam pouco.
+? Qual técnica tem melhor apoio? | tentar lembrar sem olhar | reler várias vezes | grifar com cores || Foi uma das duas melhores numa revisão de dez técnicas.
+? A sensação de que o texto está fácil quer dizer... | que ele ficou familiar, não que você sabe | que você já sabe | que pode parar || Familiar não é o mesmo que lembrar.
+! Feche tudo e escreva o que lembra da aula anterior.
+# Espalhar no tempo
+> Rever em dias diferentes vence estudar tudo de uma vez. Este sistema faz isso por você: a lição volta depois de 1, 3, 7, 16, 35 e 90 dias.
+? Quatro horas de estudo rendem mais... | divididas em vários dias | todas no mesmo dia | na véspera || O intervalo obriga a lembrar.
+? Errou na revisão. O que faz sentido? | rever mais cedo | desistir | ignorar || Por isso a lição volta para o primeiro intervalo.
+! Escolha algo do mês passado e tente lembrar agora.
+# Explicar com suas palavras
+> Se você não consegue explicar simples, há um buraco. Explique a uma criança imaginária e volte ao texto só onde travou.
+? Travou na explicação. Isso é... | a pista do que estudar | prova de incapacidade | motivo para decorar || É o mapa do que falta.
+! Escolha um assunto e explique em voz alta por 2 minutos.
+# Atenção
+> A mente não faz duas tarefas difíceis ao mesmo tempo: ela troca de uma para outra, e a troca custa. Celular longe vale mais que força de vontade.
+? Estudar respondendo mensagens é... | trocar de tarefa o tempo todo | fazer duas coisas ao mesmo tempo | treino de foco || E cada troca cobra tempo e erros.
+! Faça 15 minutos no modo foco do sistema, com o celular em outro cômodo.
+## 2 | Pensar com clareza | Pegue uma notícia e diga: o que afirma, qual a prova, o que falta.
+# Afirmação, prova, conclusão
+> Três perguntas para tudo: o que estão dizendo? Qual é a prova? A prova leva mesmo a essa conclusão?
+? "Meu tio fumou e viveu 90 anos, logo fumar não faz mal." O problema é... | um caso não prova a regra | o tio mentiu | falta a idade || Um exemplo não anula o conjunto.
+? "Todos sabem que..." é... | uma afirmação sem prova | uma prova forte | um dado || Muita gente repetindo não demonstra nada.
+! Separe afirmação, prova e conclusão num texto de hoje.
+# Coincidência não é causa
+> Sorvete e afogamento sobem juntos no verão. Um não causa o outro: o calor explica os dois.
+? Cidades com mais bombeiros têm mais incêndios. O que explica? | o tamanho da cidade | bombeiros causam fogo | o clima || É o terceiro fator.
+? Para saber se algo causa um efeito, o melhor é... | comparar grupos parecidos, sorteados | perguntar a quem gostou | olhar um caso || O sorteio equilibra as diferenças.
+! Ache uma manchete que confunde coincidência com causa.
+# Chance
+> Pergunte sempre "de quantos?". "O risco dobrou" pode ser de 1 para 2 em um milhão.
+? O risco foi de 1 para 2 em 10.000. Ele... | dobrou, e continua baixo | é altíssimo | não mudou || As duas informações importam.
+? A moeda deu cara 5 vezes. A próxima tem chance de... | metade | quase certeza de coroa | quase certeza de cara || A moeda não tem memória.
+! Reescreva uma notícia com o número absoluto.
+# Doença rara, teste bom
+> Uma doença atinge 1 em 1.000. O teste acerta todos os doentes e erra em 5% dos saudáveis. De 1.000 pessoas, 1 está doente e cerca de 50 saudáveis dão positivo.
+? Seu teste deu positivo. A chance de estar doente é de cerca de... | 2% | 95% | 50% || 1 doente em cerca de 51 positivos.
+? O que faltava na conta de quem respondeu 95%? | quão rara é a doença | a idade | o preço do teste || Comece sempre pela frequência de base.
+! Refaça a conta para uma doença que atinge 1 em 100.
+# Os tropeços da mente
+> Viés de confirmação: procurar só o que concorda com a gente. Ancoragem: o primeiro número puxa os seguintes. Retrospecto: "eu já sabia".
+? Ler só quem pensa igual a você alimenta... | o viés de confirmação | a ancoragem | a memória || Procure de propósito o melhor argumento contrário.
+? "De R$ 500 por R$ 199" usa... | ancoragem | retrospecto | estatística || O 500 está ali para o 199 parecer pouco.
+! Escreva o melhor argumento contra uma opinião sua.
+# Argumentos bons e ruins
+> Um argumento pode ter forma correta e partir de algo falso. Cheque os dois.
+? "Se chove, a rua molha. A rua está molhada. Logo, choveu." | não é garantido | está certo | é mentira || Alguém pode ter lavado a rua.
+? "Você não estudou medicina, então está errado" ataca... | a pessoa, não o argumento | a prova | a conclusão || É o ataque à pessoa.
+? Distorcer o que o outro disse para rebater mais fácil é... | espantalho | analogia | síntese || O boneco cai, o argumento original fica de pé.
+! Encontre um desses erros num debate.
+## 3 | Mente e comportamento | Desminta um mito sobre o cérebro para um amigo, com a fonte.
+# O cérebro em 5 minutos
+> Neurônios se comunicam por sinais elétricos e químicos. O ponto de contato é a sinapse. Aprender muda a força dessas ligações.
+? Sinapse é... | o ponto de contato entre neurônios | um tipo de neurônio | uma parte do crânio || É ali que a mensagem passa.
+? Aprender muda... | as ligações entre neurônios | o tamanho da cabeça | o tipo sanguíneo || É a chamada plasticidade.
+! Desenhe dois neurônios e explique a conversa entre eles.
+# Mitos do cérebro
+> Usamos o cérebro todo, não 10%. E separar pessoas em "visuais" e "auditivas" não mostrou melhorar o aprendizado.
+? "Usamos só 10% do cérebro" é... | mito | verdade | verdade só em adultos || Exames mostram atividade no cérebro inteiro.
+? Escolher o formato da aula deve depender... | do conteúdo | do seu "tipo" | da sorte || Mapa se vê, música se ouve.
+! Pergunte a três pessoas sobre os 10%. Explique.
+# Memória
+> A memória reconstrói, não grava. A cada lembrança ela pode mudar um pouco, e a certeza não garante o acerto.
+? Lembrar com muita certeza quer dizer que... | não necessariamente está certo | está certo | foi gravado || Pessoas sinceras podem lembrar errado.
+? A memória de curto prazo guarda... | poucas coisas por vez | tudo por dias | só imagens || Por isso agrupar ajuda.
+! Compare com alguém a lembrança de um mesmo dia.
+# Emoções
+> Emoções informam, mas não decidem sozinhas. Dar nome ao que sente ajuda a pensar antes de agir.
+? Uma resposta impulsiva melhora com... | uma pausa antes de agir | mais rapidez | silêncio para sempre || A pausa dá tempo de escolher.
+! Hoje, dê nome a três emoções no momento em que aparecem.
+# Hábitos
+> Um hábito cresce ligado a uma deixa: depois do café, uma lição. Pequeno e repetido vence grande e raro.
+? A melhor meta para começar é... | tão pequena que não dá para recusar | a maior possível | sem horário nem deixa || Por isso a meta mínima daqui é uma lição.
+? Faltou um dia. O melhor é... | voltar no dia seguinte | recomeçar no mês que vem | compensar com 5 horas || Um dia perdido não apaga o hábito.
+! Escreva: "Depois de ..., eu faço uma lição."
+## 4 | Grandes ideias | Escreva uma página sobre uma pergunta que te incomoda, com fontes, e defenda em voz alta.
+# Sócrates e a pergunta
+> Sócrates não deixou nada escrito: conhecemos por Platão e outros. O método era perguntar até a pessoa ver o que não sabia.
+? Conhecemos Sócrates principalmente por... | Platão | seus próprios livros | Aristóteles apenas || Ele nada escreveu.
+! Faça três "por quê?" seguidos sobre uma opinião sua.
+# O que é saber
+> Achar, ter certeza e saber são coisas diferentes. Descartes procurou algo de que não pudesse duvidar e chegou a "penso, logo existo".
+? "Penso, logo existo" é de... | Descartes | Kant | Platão || René Descartes, século 17.
+? Acertar um palpite é saber? | Não, falta uma boa razão | Sim | Só se repetir || Saber pede boa razão, não só acerto.
+! Diga uma coisa que você sabe e como sabe.
+# Certo e errado
+> Três jeitos de pensar: olhar as consequências, os deveres ou o caráter. Os três iluminam partes diferentes.
+? Julgar pelo resultado é típico do... | consequencialismo | dever de Kant | estoicismo || O utilitarismo é o exemplo mais famoso.
+? Aristóteles põe o foco em... | formar um bom caráter | obedecer regras | somar prazeres || É a ética das virtudes.
+! Analise um dilema real pelos três caminhos.
+# Estoicos
+> Epicteto separava o que depende de nós (escolhas, atitudes) do que não depende (clima, opinião dos outros).
+? Para Epicteto, depende de nós... | a nossa atitude | a opinião dos outros | o tempo || Energia vai para onde ela funciona.
+! Liste preocupações em duas colunas: depende de mim, não depende.
+# De onde vêm as palavras
+> Grande parte do português veio do latim falado; muitas palavras de ciência têm peças gregas. Conhecer as peças ajuda a adivinhar.
+? "Bio" vem do grego e quer dizer... | vida | terra | livro || Biologia, biografia.
+? "Fotografia" junta... | luz e escrita | papel e tinta | olho e imagem || Phos, luz; graphein, escrever.
+? "Democracia" junta... | povo e poder | casa e lei | rei e povo || Demos e kratos.
+! Descubra a origem de três palavras num dicionário, não em corrente de internet.
+# Palavras do Brasil
+> O português daqui recebeu muito do tupi (abacaxi, pipoca, capivara), de línguas africanas (moleque, caçula, dengo) e do árabe, ainda em Portugal (açúcar, almofada, azeite).
+? "Pipoca" vem do... | tupi | latim | árabe || Como muitos nomes de comida, planta e bicho.
+? Muitas palavras começadas em "al", como almofada, vêm do... | árabe | grego | tupi || "Al" era o artigo árabe.
+? "Moleque" tem origem em... | línguas africanas | tupi | francês || Vem do quimbundo.
+! Ache cinco palavras de origem indígena no seu bairro ou mesa.
+# Mitos gregos
+> Mito é história que uma cultura usa para falar de si. Os gregos tinham várias versões do mesmo mito.
+? O deus grego dos mares: | Poseidon | Hades | Apolo || Hades cuidava do mundo dos mortos.
+? Ícaro caiu porque... | voou perto demais do sol | faltou vento | Zeus o empurrou || A cera das asas derreteu.
+? Quem roubou o fogo dos deuses? | Prometeu | Hércules | Orfeu || E entregou aos humanos.
+! Conte um mito a alguém e discutam o que ele ensina.
+# Outros mitos
+> Nórdicos: Odin, Thor, Loki. Iorubás: orixás como Iemanjá e Xangô, que são também religião viva, e pedem respeito. Povos indígenas do Brasil têm centenas de tradições próprias.
+? Odin deu um olho em troca de... | sabedoria | força | ouro || Para beber do poço de Mimir.
+? Os orixás... | fazem parte de religiões vivas hoje | são só personagens antigos | vêm da Grécia || Candomblé e umbanda, por exemplo.
+? Falar em "a mitologia indígena" é impreciso porque... | são muitos povos e tradições | não há mitos | é tudo igual || Diga de qual povo é a história.
+! Procure uma história de um povo indígena, com o nome do povo.
+# Sua grande pergunta
+> Hora de juntar tudo: escolha uma pergunta, leia duas fontes que discordam, escreva uma página e defenda.
+? Duas fontes discordam. Você... | compara as provas de cada uma | escolhe a mais bonita | desiste || A discordância é onde está o interessante.
+! Escreva a página nas Anotações. Depois explique em voz alta, sem ler.
+! Peça uma crítica e melhore um ponto.
+## 5 | Símbolos e história das ideias | Explique um destes temas em 3 minutos, separando o que é história, o que é crença e o que é ciência.
+# O corpo que respira
+> O sistema nervoso autônomo tem dois lados que se equilibram: o simpático acelera, o parassimpático acalma. Soltar o ar devagar costuma ajudar a acalmar.
+? O sistema que prepara o corpo para agir depressa é o... | simpático | parassimpático | digestivo || Coração acelera, pupila abre.
+? Respiração lenta é tratamento para tudo? | Não, é uma ajuda para se acalmar | Sim | Só para crianças || Sofrimento que não passa pede um profissional.
+! Dois minutos: puxe o ar contando 4, solte contando 6. Note o que muda.
+# As perguntas mais básicas
+> Metafísica é a parte da filosofia que pergunta o que existe e o que faz algo ser o que é. O navio de Teseu trocou todas as tábuas: ainda é o mesmo navio?
+? A metafísica pergunta principalmente... | o que existe e o que é ser | como ganhar debates | quanto pesa a alma || O nome vem de "depois da Física", de Aristóteles.
+? O navio de Teseu é um problema sobre... | identidade ao longo do tempo | navegação | guerra || Vale para navios, bandas e pessoas.
+! Você é a mesma pessoa de dez anos atrás? Defenda sim e depois não.
+# Mitos do Egito, da Suméria e da Índia
+> Egito: Osíris, morto e refeito, vira senhor dos mortos. Suméria e Babilônia: Gilgamesh, uma das histórias mais antigas que temos por escrito, busca a imortalidade. Índia: o Mahabharata e o Ramayana, dentro de uma religião viva.
+? Gilgamesh procura... | a imortalidade | ouro | uma ilha || E volta sem ela, mais sábio.
+? No Egito, o coração do morto era pesado contra... | uma pena | uma pedra | uma coroa || A pena de Maat, a verdade e a ordem.
+! Compare a história do dilúvio de Gilgamesh com a de Noé: o que é igual, o que muda?
+# Jung: arquétipos e sombra
+> Carl Jung propôs que certas figuras se repetem em mitos e sonhos: os arquétipos. A sombra é a parte de nós que não queremos ver. São ideias influentes na cultura, mas difíceis de testar em laboratório.
+? Para Jung, a sombra é... | o que não aceitamos em nós | um fantasma | o medo do escuro || Reconhecer a própria sombra é o convite dele.
+? Sincronicidade é... | coincidência que parece ter sentido | uma lei da física | um relógio || Jung propôs; a ciência não confirmou.
+? As ideias de Jung hoje... | influenciam a cultura, mas são pouco testáveis | são leis comprovadas | foram proibidas || Conhecer não é o mesmo que aceitar.
+! Descreva algo que te irrita nos outros e pergunte se há um pedaço disso em você.
+# Hermetismo
+> Conjunto de textos atribuídos a Hermes Trismegisto, escritos em grego no Egito dos primeiros séculos da nossa era. O Renascimento achava que eram muito mais antigos; em 1614, Isaac Casaubon mostrou pela linguagem que não.
+? Os textos herméticos foram escritos... | nos primeiros séculos da nossa era | antes das pirâmides | na Idade Moderna || A análise da língua revelou a data.
+? O Caibalion, famoso livro das "sete leis", é de... | 1908 | 300 a.C. | 1614 || É moderno, embora se apresente como sabedoria antiga.
+! Explique como a linguagem de um texto pode revelar sua idade.
+# Alquimia
+> Mistura de laboratório, filosofia e símbolos. Não transformou chumbo em ouro, mas deixou aparelhos e técnicas que a química aproveitou. Newton escreveu muito sobre ela.
+? A alquimia contribuiu para a química com... | técnicas e aparelhos de laboratório | a tabela periódica | o ouro artificial || Destilação, por exemplo.
+? Quem também estudou alquimia? | Isaac Newton | Albert Einstein | Marie Curie || Ele deixou muitos manuscritos sobre o tema.
+! Ache três símbolos alquímicos e descubra o que representavam.
+# Números como símbolos
+> Gematria: no hebraico, cada letra tem valor numérico, e palavras de mesmo valor são aproximadas na interpretação de textos. Numerologia: crença de que números revelam o destino. São parte da história das ideias; não há prova de que prevejam algo.
+? Na gematria... | letras valem números | números viram notas musicais | sorteia-se a sorte || "Chai", vida, soma 18.
+? Há prova de que a numerologia prevê o futuro? | Não | Sim | Só com data de nascimento || Conhecer a crença é diferente de tratá-la como ciência.
+? Se você procurar muito, encontra "coincidências" em qualquer número. Isso é... | viés de confirmação | prova | sorte || Lembra da unidade 2?
+! Descubra o que o 7 e o 13 significam em duas culturas diferentes.
+</script>
+<script type="text/plain" id="au-libras">
+## 0 | Antes de sinalizar | Explique para alguém, com suas palavras, por que Libras não é português com as mãos.
+# O que é Libras
+> Libras é a Língua Brasileira de Sinais: uma língua completa, com gramática própria, usada pela comunidade surda do Brasil. Não é mímica nem português feito com as mãos.
+> A Lei 10.436, de 2002, reconheceu a Libras como meio legal de comunicação e expressão.
+? Libras é... | uma língua com gramática própria | português feito com gestos | um código igual no mundo todo || Tem vocabulário e gramática próprios.
+? As línguas de sinais são iguais em todos os países? | Não, cada país costuma ter a sua | Sim, é uma língua universal | Só mudam os números || A americana é a ASL, por exemplo, e não é entendida como Libras.
+? A Lei 10.436, de 2002... | reconheceu a Libras como meio legal de comunicação | tornou a Libras a língua oficial única | criou a Libras || A língua já existia; a lei a reconheceu.
+? Qual termo é adequado? | pessoa surda | surdo-mudo | mudinho || Surdez não é mudez, e "surdo-mudo" é considerado inadequado.
+! Procure um vídeo de uma pessoa surda contando a própria história e assista com legenda.
+@ Página do Manuário e da TV INES | https://debasi.ines.gov.br/tv-ines/manu%C3%A1rio
+# As cinco partes de um sinal
+> Todo sinal tem partes, e mudar uma pode mudar o sentido: a forma da mão, o lugar, o movimento, a direção da palma e a expressão do rosto e do corpo.
+> Quem começa costuma errar mais a forma da mão. E cuidado com sinais que "parecem o que são": a gente pega o sentido e descuida da forma.
+? Quais são os cinco parâmetros? | forma da mão, lugar, movimento, orientação da palma e expressão | mão direita, mão esquerda, boca, pé e olhar | letra, sílaba, palavra, frase e texto || São os parâmetros descritos para a Libras.
+? Pesquisas mostram que iniciantes erram mais... | a forma da mão | o número de sinais | a ordem das letras || Depois vêm movimento e lugar.
+? A expressão do rosto em Libras... | faz parte da gramática | é só enfeite | é opcional || Ela marca pergunta, negação e intensidade.
+! No dicionário, compare dois sinais parecidos e descubra qual parte muda.
+@ Dicionário de Libras da UFV, com vídeos | https://sistemas.cead.ufv.br/capes/dicionario/
+# Como estudar uma língua que se vê
+> O modelo tem que ser vídeo de gente, de preferência pessoa surda. Avatar de computador ainda erra e quem está começando não percebe.
+> O ciclo é: ver, reparar em cada parte, imitar, gravar-se, comparar, usar com alguém e revisar em outro dia.
+> Não fale português enquanto sinaliza. Isso puxa a ordem do português.
+? Qual o melhor modelo para imitar? | vídeo de pessoa surda sinalizando | avatar de aplicativo | desenho em apostila || O movimento aprendido com quem não é fluente sai pior.
+? Durante a prática, falar português junto... | atrapalha | ajuda a memorizar | é obrigatório || As duas línguas têm ordens diferentes.
+? Cerca de metade dos alunos de um estudo sobre a língua de sinais americana... | achava que entendia mais do que entendia | subestimava o que sabia | acertava tudo || Por isso, teste-se sem legenda.
+! Deixe o celular apoiado, na altura do peito, com boa luz. É o seu espaço de gravação.
+@ Curso Introdução à Libras (gratuito, 60 h) | https://www.escolavirtual.gov.br/curso/11
+## A1 | O básico do básico | Grave 1 minuto se apresentando em Libras e peça para uma pessoa surda ou professor corrigir.
+# Alfabeto manual
+> A datilologia soletra palavras com a mão: nomes, lugares e palavras sem sinal. Ela não substitui os sinais.
+> Leia pela forma geral da palavra, e não letra por letra. Mão firme, sem dar pulinhos.
+~ seu nome, letra por letra | sua cidade, letra por letra | A, E, I, O, U | B, C, D, F | L, M, N, R | S, T, V, X
+? A datilologia serve principalmente para... | nomes próprios e palavras sem sinal | falar tudo | escrever no papel || Conversar só soletrando é lento e não é Libras.
+? Para entender alguém soletrando, o melhor é... | olhar a forma da palavra inteira | contar as letras | olhar só para o dedão || É como ler: a gente não junta letra por letra.
+! Soletre o nome de cinco pessoas da família. Grave e confira cada letra.
+@ Libras em Contexto, livro do aluno (PDF) | https://unijales.edu.br/library/downebook/id:216
+# Cumprimentar e se apresentar
+> Na comunidade surda, cada pessoa tem um sinal próprio, o sinal pessoal. Quem dá o sinal é uma pessoa surda: não invente o seu.
+~ oi | tudo bem | bom dia | boa tarde | boa noite | obrigado | por favor | desculpa | nome | sinal (pessoal) | prazer em conhecer | tchau
+? Quem dá o seu sinal pessoal? | uma pessoa surda | você mesmo inventa | o aplicativo || É um costume importante da comunidade.
+? Para chamar a atenção de uma pessoa surda, você pode... | acenar no campo de visão ou tocar de leve no ombro | gritar | puxar o rosto dela || Acenar, tocar de leve no ombro ou piscar a luz são formas comuns.
+! Monte: oi, meu nome (soletrado), prazer em conhecer. Repita até sair sem parar.
+# Eu, você, ele, meu, seu
+> Os pronomes usam a apontação: aponta-se para a pessoa ou para um ponto no espaço que a representa.
+~ eu | você | ele ou ela | nós | vocês | meu | seu | dele | quem | este | aquele
+? Apontar para pessoas em Libras... | é gramática: são os pronomes | é falta de educação | é proibido || Em Libras a apontação faz o papel de eu, você e ele.
+? Se a pessoa não está presente, dá para... | marcar um ponto no espaço e apontar para ele | não falar dela | escrever num papel || O ponto fica valendo por ela na conversa.
+! Aponte objetos da casa e diga de quem é cada um.
+# Afirmar, negar, perguntar
+> O rosto e a cabeça mudam a frase. A mesma sequência de sinais pode ser afirmação, pergunta ou negação.
+> Pesquisas com brasileiros ouvintes mostram que olhar, rosto e corpo são o mais difícil, e mudam o sentido.
+~ sim | não | querer | não querer | gostar | não gostar | saber | não saber | entender | não entender | ter | não ter
+? O que diferencia muitas perguntas de afirmações em Libras? | a expressão do rosto e da cabeça | um sinal no começo | a velocidade || A expressão acompanha a frase.
+? A expressão deve aparecer... | junto com a frase | só antes de começar | só no fim || Iniciantes costumam fazer cedo demais.
+! Grave a mesma frase três vezes: afirmando, perguntando e negando. Assista sem som e veja se dá para notar a diferença.
+# Números e idade
+> Em Libras, os números mudam conforme o uso: quantidade, ordem e identificação podem ter formas diferentes. Confira nos vídeos.
+~ 1 a 5 | 6 a 10 | 20 | 50 | 100 | idade | quantos anos | telefone
+? Os números em Libras... | podem mudar de forma conforme o uso | são sempre iguais | só vão até dez || Quantidade e código, por exemplo, têm formas diferentes.
+! Diga em Libras sua idade, o número da casa e a data de hoje.
+# Família
+~ família | mãe | pai | irmão | irmã | filho | filha | avó | avô | marido | esposa | amigo | bebê
+> Os sinais de família variam bastante entre regiões. Se achar dois diferentes, anote os dois.
+? Se dois dicionários mostram sinais diferentes para a mesma palavra... | pode ser variação regional | um deles está sempre errado | Libras não tem regra || Pergunte a um surdo da sua região qual se usa aí.
+! Apresente sua família em Libras, apontando para fotos.
+# Dias e tempo
+> O tempo costuma aparecer no começo da frase, com sinais como ontem, hoje e amanhã. O verbo não muda como em português.
+~ hoje | ontem | amanhã | agora | segunda-feira | sexta-feira | sábado | domingo | semana | mês | ano | hora
+? Como a Libras costuma marcar o passado? | com sinais de tempo, como ontem | mudando o final do verbo | com um som || Os sinais de tempo situam a frase.
+! Diga o que faz em cada dia da semana, um sinal de atividade por dia.
+# Casa e coisas
+~ casa | quarto | cozinha | banheiro | mesa | cadeira | cama | porta | computador | celular | água | chave
+> Alguns sinais de coisas mostram o formato ou o uso delas. Aprenda a forma exata, não só a ideia.
+? Um sinal que lembra o objeto... | também precisa da forma certa da mão | pode ser feito de qualquer jeito | não é Libras || Justamente nesses a gente mais descuida.
+! Mostre os cômodos da sua casa num vídeo, sinalizando cada um.
+# Comida e bebida
+~ comer | beber | café | pão | arroz | feijão | carne | fruta | leite | açúcar | fome | gostoso
+? Para dizer que algo é muito gostoso, a Libras usa... | rosto e movimento mais intensos | o sinal repetido dez vezes | a palavra "muito" soletrada || A intensidade aparece na expressão e no movimento.
+! Conte o que você comeu hoje, com o que gostou e o que não gostou.
+# Cores e roupas
+> Entram aqui os primeiros classificadores: formas de mão que descrevem tamanho, formato e jeito das coisas.
+~ vermelho | azul | verde | amarelo | preto | branco | camisa | calça | sapato | vestido | listrado | bonito
+? Classificadores são... | formas de mão que representam formato, tamanho ou movimento | uma lista de cores | regras de educação || Eles descrevem o que está sendo visto.
+! Descreva a roupa de três pessoas em fotos.
+# Sentimentos
+~ feliz | triste | chorar | cansado | bravo | medo | saudade | amor | preocupado | calmo | doente
+? Sinalizar "triste" sorrindo... | confunde quem vê | não faz diferença | é mais educado || O rosto precisa combinar com o sentido.
+! Diga como você está hoje e por quê. Confira seu rosto no vídeo.
+# Perguntas do dia a dia
+~ o que | quem | onde | quando | como | por que | qual | quantos | onde você mora | qual o seu nome
+? Para perguntas em Libras, além do sinal, é preciso... | a expressão de pergunta | falar em voz alta | desenhar um ponto de interrogação || Rosto e cabeça fazem parte da pergunta.
+! Prepare cinco perguntas para fazer a uma pessoa surda.
+# Socorro na conversa
+> Errar é normal. Estas frases mantêm a conversa viva sem fugir para o português.
+~ não entendi | repete | devagar | eu estou aprendendo Libras | como é o sinal? | certo | errado | ajudar | esperar
+? Se você não sabe o sinal, o melhor é... | soletrar, mostrar ou explicar com outros sinais | falar mais alto | desistir || E depois pergunte qual é o sinal.
+! Decore estas frases antes de ir a um encontro com surdos.
+# Primeira conversa
+> Junte tudo: cumprimento, nome, idade, família, onde mora, do que gosta.
+~ morar | trabalhar | estudar | conhecer | surdo | ouvinte | intérprete | encontrar de novo
+? Olhar para as mãos de quem sinaliza... | o foco principal fica no rosto | é o certo o tempo todo | é proibido || Olhando o rosto, você ainda vê as mãos, e não perde a gramática da expressão.
+! Marque uma conversa: associação de surdos da sua cidade, curso, igreja com ministério de surdos ou evento. Vá como aprendiz.
+@ Curso gratuito do INES (veja se há edital aberto) | https://www.gov.br/pt-br/servicos/realizar-matricula-no-curso-de-libras-do-ines
+## A2 | Já me viro | Converse 3 minutos com uma pessoa surda e entenda 10 palavras soletradas.
+# Trabalho e profissões
+~ trabalho | professor | médico | motorista | vendedor | chefe | reunião | salário | desempregado | empresa
+? A profissão de intérprete de Libras... | tem lei e exige formação | é de quem sabe alguns sinais | não existe || A Lei 12.319, de 2010, regula a profissão.
+! Conte onde trabalha, o que faz e do que gosta no trabalho.
+@ Curso intermediário da ENAP, apostila | https://repositorio.enap.gov.br/handle/1/4316
+# Escola e estudo
+~ escola | aprender | ensinar | ler | escrever | prova | livro | matemática | inglês | faculdade | fácil | difícil
+? Na história da educação de surdos, o Congresso de Milão, em 1880... | defendeu o ensino pela fala e prejudicou os sinais | criou a Libras | proibiu escolas || Por muito tempo os sinais foram barrados nas escolas.
+! Fale sobre o que você está estudando neste ano.
+# Compras e dinheiro
+~ dinheiro | comprar | vender | caro | barato | pagar | cartão | desconto | troco | quanto custa
+? "Mais caro" e "caro demais" se diferenciam por... | comparação, movimento e expressão | soletração | nada || A intensidade muda o movimento e o rosto.
+! Encene uma compra, dos dois lados.
+# Transporte e caminhos
+> No espaço à sua frente dá para montar um mapa. Os lugares marcados ali continuam valendo na conversa.
+~ ônibus | carro | bicicleta | avião | rua | esquerda | direita | perto | longe | ir | voltar | parar
+? Para ensinar um caminho em Libras, usa-se bem... | o espaço, como um mapa | só palavras soletradas | os números || O espaço faz parte da gramática.
+! Explique o caminho da sua casa até o mercado.
+# Saúde
+~ dor | febre | remédio | hospital | consulta | gripe | alergia | gravidez | urgente | melhorar
+? Se você sabe só o básico, numa consulta médica de uma pessoa surda... | deve haver intérprete profissional | você pode traduzir tudo | basta escrever bilhetes || Erro em saúde é grave. Ajude a conseguir um intérprete.
+! Descreva um resfriado: o que dói, desde quando, o que tomou.
+# Verbos que mudam de direção
+> Em alguns verbos, o movimento vai de quem faz para quem recebe. Assim, o próprio sinal mostra quem fez o quê.
+~ eu aviso você | você me avisa | eu pergunto para ele | ele me ajuda | eu dou para você | você me dá
+? Em verbos com concordância, quem faz e quem recebe aparecem... | na direção do movimento | numa palavra a mais | no tamanho da mão || O início e o fim do movimento apontam as pessoas.
+? Todos os verbos da Libras mudam de direção? | Não, só alguns | Sim, todos | Nenhum || Há verbos simples, que não mudam.
+! Sinalize pares: eu para você e você para mim, com cada verbo da aula.
+# Comparar e intensificar
+~ maior | menor | igual | diferente | melhor | pior | muito | pouco | mais | menos
+? Intensidade em Libras costuma vir de... | mudança no movimento e na expressão | um sinal fixo de "muito" em tudo | volume da voz || O próprio sinal fica mais intenso.
+! Compare duas cidades e duas pessoas famosas.
+# Lazer e música
+~ filme | jogo | futebol | praia | viajar | dançar | festa | tocar violão | descansar | internet
+? Pessoas surdas e música: | muitas curtem pela vibração, pelo ritmo e pela visão | nenhuma se interessa | é ofensivo falar disso || Cada pessoa tem sua relação. Pergunte, não suponha.
+! Conte o seu fim de semana ideal.
+# Animais e natureza
+> Bons para treinar classificadores: o jeito de andar, o formato, o tamanho.
+~ cachorro | gato | pássaro | peixe | cavalo | árvore | flor | chuva | sol | rio
+? Mostrar como um animal anda usando a mão é um uso de... | classificador | datilologia | número || A mão representa o animal e o movimento.
+! Descreva um animal sem usar o sinal dele. Alguém tem que adivinhar.
+# Soletração com ritmo
+> Palavras soletradas muitas vezes viram um movimento só, com ritmo próprio. Treine ler palavras inteiras.
+~ sol | lei | pai | oi | uva | rua
+? Um estudo com universitários mostrou que treinar as formas da soletração... | melhorou a compreensão | não mudou nada | piorou || Foi com a língua de sinais americana e poucas pessoas, mas o treino é simples.
+! Peça para alguém soletrar dez palavras curtas. Anote o que entendeu.
+## B1 | Contar e opinar | Conte uma história de 3 minutos e peça a avaliação de uma pessoa surda.
+# Pessoas no espaço
+> Marque cada pessoa da história num ponto e volte a esse ponto sempre que falar dela.
+~ o homem (à direita) | a mulher (à esquerda) | ele pergunta para ela | ela responde para ele
+? Trocar os pontos no meio da história... | confunde quem está vendo | deixa mais bonito | é obrigatório || O ponto é o "nome" da pessoa ali.
+! Conte uma conversa entre duas pessoas, mantendo os pontos.
+# Assumir o papel
+> Na troca de papel, você muda o corpo, o olhar e o rosto para mostrar quem está falando ou agindo.
+? A troca de papel serve para... | mostrar a fala ou ação de cada personagem | descansar os braços | fazer perguntas || É uma das partes mais difíceis para quem é ouvinte.
+? O que muda na troca de papel? | corpo, olhar e expressão | só a mão direita | o alfabeto || Pequenas viradas já bastam.
+! Conte uma fábula fazendo os dois personagens.
+@ Séries da TV INES | https://debasi.ines.gov.br/tv-ines/manu%C3%A1rio
+# Descrever cenas
+~ uma pessoa andando | duas pessoas se encontrando | um carro subindo o morro | um copo caindo | uma fila de gente
+> Escolha a forma de mão certa para pessoa, veículo ou objeto. Entender é mais fácil do que produzir: grave e confira.
+? Erro mais comum de alunos com classificadores: | escolher a forma de mão errada | fazer devagar | usar as duas mãos || Eles entendem bem, mas erram ao produzir.
+! Assista a uma cena de filme sem som e reconte em Libras.
+# Se acontecer
+~ se chover, fico em casa | se você quiser, eu ajudo | se ele não vier, eu vou embora
+? A condição, em Libras, é marcada também... | pela expressão e por uma pequena pausa | por um som | por soletração || Observe isso nos vídeos.
+! Faça três planos com condição.
+# Opinar
+~ eu acho | concordar | discordar | verdade | mentira | importante | certeza | dúvida | exemplo | problema
+? Discordar com o rosto neutro... | pode deixar a frase confusa | é o ideal | é proibido || Expressão e sinal andam juntos.
+! Dê sua opinião sobre um filme, com dois motivos.
+# História do povo surdo
+> A escola que hoje é o INES nasceu no Rio de Janeiro em 1857, com o professor surdo francês Ernest Huet. O primeiro dicionário de sinais do Brasil é de 1875, de Flausino da Gama.
+? O Dia Nacional do Surdo é... | 26 de setembro | 7 de setembro | 2 de abril || A data lembra a fundação da escola que virou o INES.
+? O INES nasceu com a ajuda de... | um professor surdo francês | um médico inglês | um padre italiano || Ernest Huet, no século 19.
+! Conte essa história em Libras para alguém.
+# Notícias
+~ notícia | governo | lei | acidente de carro | economia | guerra | eleição | ganhar | perder
+> Assista uma vez sem legenda, anote o que entendeu, depois confira com legenda. Só então repita sem.
+? A melhor ordem para treinar compreensão é... | sem legenda, com legenda, sem legenda | só com legenda | só lendo || Assim você descobre o que realmente entende.
+! Resuma uma notícia curta em Libras.
+# Atender bem uma pessoa surda
+~ posso ajudar | esperar um pouco | documento | assinar | endereço | problema resolvido
+? Havendo intérprete, você deve olhar para... | a pessoa surda | o intérprete | o papel || A conversa é com ela.
+? Todo surdo lê lábios bem? | Não, e mesmo quem lê perde muita coisa | Sim | Só crianças || Não conte com isso.
+! Encene um atendimento completo, do cumprimento à despedida.
+## B2 | Falar com desenvoltura | Converse 20 minutos em ritmo normal com uma pessoa surda, sem recorrer ao português.
+# Debater
+> A partir daqui a aula é a convivência. O sistema organiza o treino, mas quem corrige é gente.
+~ argumento | direito | acessibilidade | respeito | preconceito | solução | proposta | consequência
+? Qual meta faz sentido agora? | conversar toda semana com pessoas surdas | decorar mais listas | usar mais o avatar || Fluência vem do uso com quem usa a língua.
+! Discuta um tema por 10 minutos com alguém fluente.
+# Humor e metáforas
+? Piadas em Libras costumam brincar com... | imagens, formas e situações do povo surdo | rimas de som | trocadilhos do português || O jogo é visual.
+! Peça para uma pessoa surda te ensinar uma piada em Libras. Depois reconte.
+# Variação regional
+? Um surdo de outro estado usa um sinal diferente do seu. Você... | aprende e registra os dois | corrige a pessoa | ignora || Variação é normal em qualquer língua.
+! Descubra três sinais que mudam entre o seu estado e outro.
+@ Spread the Sign, comparação de sinais | https://www.spreadthesign.com/en.us/search/
+# Ordem da frase
+> A Libras usa muito colocar o assunto primeiro e comentar depois. Observe em conversas reais, em vez de montar a frase em português na cabeça.
+? Pensar a frase em português e trocar cada palavra por um sinal gera... | português sinalizado, não Libras | Libras perfeita | tradução profissional || A ordem e a gramática são outras.
+! Transcreva um minuto de vídeo de uma pessoa surda, sinal por sinal, e estude a ordem.
+# Vocabulário da sua área
+> Escolha um tema que você ama e monte seu glossário com vídeo. O da UFSC tem áreas acadêmicas.
+? Para sinais técnicos, o melhor é buscar... | glossários feitos com pessoas surdas da área | inventar um sinal | soletrar sempre || Sinais nascem na comunidade.
+! Dê uma miniaula de 5 minutos em Libras sobre música ou outro tema seu.
+@ Glossário de Libras da UFSC | https://glossario.libras.ufsc.br/
+# Literatura surda
+? Poesia em Libras trabalha com... | ritmo, simetria e formas de mão | rimas de som | letras do alfabeto apenas || É arte visual, feita na própria língua.
+! Assista a um poema em Libras três vezes e tente reproduzir um trecho.
+</script>
+<script type="text/plain" id="au-teclado">
+## 1 | Descobrir onde você está | Grave uma música sua hoje. No fim do nível, grave a mesma e compare.
+# Diagnóstico
+> Você já toca, então não faz sentido começar do zero. Esta aula descobre onde está a primeira falha, e é dali que se segue.
+! Grave uma música que você toca bem, do começo ao fim, sem parar.
+! Toque as escalas de Dó, Ré, Si bemol e Mi menor com as duas mãos.
+! Tire de ouvido as primeiras 10 notas de uma melodia conhecida.
+? Qual parte foi mais difícil? Essa é... | o seu ponto de partida | um sinal para desistir | algo para esconder || Treinar o que já sai fácil dá prazer, mas ensina pouco.
+* Anotei nas Anotações o que saiu e o que travou.
+# Mão solta e som parejo
+> Dedos curvos, punho na altura das teclas, ombro caído. Todas as notas com o mesmo peso, inclusive as do anelar e do mínimo.
+p Dó maior C4 D4 E4 F4 G4 A4 B4 C5
+> Mão direita em Dó maior: 1 2 3, passa o polegar, 1 2 3 4 5. Mão esquerda subindo: 5 4 3 2 1, passa o 3, 3 2 1.
+m 60
+? Na mão direita, subindo Dó maior, o polegar passa depois de... | Mi | Ré | Sol || 1-2-3 em Dó-Ré-Mi e o polegar cai em Fá.
+? Tensão no antebraço é sinal de... | parar, soltar e ir mais devagar | esforço bem feito | teclado ruim || Som bom sai de mão solta.
+! Dó maior, mãos separadas e depois juntas, cinco vezes limpas.
+* As notas saem com volume parecido.
+# Ler um pouco todo dia
+> Cinco minutos de partitura que você nunca viu, bem mais fácil do que você toca. Não pare para corrigir.
+p Clave de sol, linhas E4 G4 B4 D5 F5
+? As linhas da clave de sol, de baixo para cima: | Mi Sol Si Ré Fá | Fá Lá Dó Mi | Sol Si Ré Fá Lá || Fá Lá Dó Mi são os espaços.
+? As linhas da clave de fá, de baixo para cima: | Sol Si Ré Fá Lá | Mi Sol Si Ré Fá | Lá Dó Mi Sol || E os espaços são Lá Dó Mi Sol.
+? Na leitura à primeira vista, se errar... | siga em frente, no tempo | volte ao começo | pare || O treino é manter o fluxo.
+! Leia 8 compassos fáceis e novos, com as duas mãos.
+* Fiz isso em três dias diferentes.
+# Inversões
+> O mesmo acorde com as notas em outra ordem. Serve para a mão quase não andar.
+p Dó C4 E4 G4 | Dó, 1ª inversão E4 G4 C5 | Dó, 2ª inversão G4 C5 E5
+? Dó maior com Mi embaixo é... | primeira inversão | segunda inversão | posição fundamental || Terça no baixo da mão: primeira inversão.
+? De C para F com pouco movimento: mantenha... | o Dó, que é comum aos dois | o Sol | nada || C é Dó Mi Sol; F é Fá Lá Dó.
+! Toque C, F, G, C sem a mão sair do lugar mais do que duas teclas.
+* Faço isso em Dó, Sol e Fá.
+# Sétimas
+p G7 G3 B3 D4 F4 | Dm7 D4 F4 A4 C5 | Cmaj7 C4 E4 G4 B4
+> A sequência Dm7, G7, Cmaj7 aparece em bossa, jazz, gospel e pop. É a famosa dois-cinco-um.
+? Notas do G7: | Sol Si Ré Fá | Sol Si Ré Fá sustenido | Sol Si bemol Ré Fá || Com Fá sustenido seria Gmaj7.
+? O dois-cinco-um de Fá maior é... | Gm7, C7, F | Dm7, G7, C | Am7, D7, G || Segundo, quinto e primeiro graus de Fá.
+! Dm7, G7, Cmaj7 nas duas mãos. Depois em Fá e em Sol.
+* Toco os três tons sem pensar nas notas.
+## 2 | Independência e ouvido | Toque uma melodia de ouvido, com acordes seus, em dois tons diferentes.
+# Mãos independentes
+> Treine a mão esquerda até sair sem atenção. Só então junte a direita.
+p Baixo de Alberti C4 G4 E4 G4
+m 70
+? No baixo de Alberti, a ordem do acorde de Dó é... | Dó Sol Mi Sol | Dó Mi Sol Mi | Sol Mi Dó Mi || Grave, aguda, média, aguda.
+? Duas mãos não encaixam. O melhor é... | um compasso, bem devagar | a música inteira de novo | acelerar || Pedaço pequeno, certo, várias vezes.
+! Baixo de Alberti na esquerda, escala lenta na direita, 3 minutos.
+* Consigo falar enquanto a mão esquerda toca.
+# Pôr acordes numa melodia
+> Para uma melodia em Dó maior, teste primeiro C, F e G. Escolha o acorde que contém a nota forte do compasso.
+? A melodia para em Lá, no tom de Dó. Que acorde testar primeiro? | F | G | B || F tem Fá, Lá e Dó.
+? Os três acordes básicos de Sol maior: | G, C, D | G, A, B | G, F, C || Primeiro, quarto e quinto graus.
+! Pegue um hino ou cantiga e descubra os acordes sozinho.
+* Harmonizei uma melodia inteira.
+# Mudar de tom
+> Pense em graus, não em letras: 1, 4, 5. Em Dó é C, F, G. Em Ré é D, G, A.
+? C, Am, F, G um tom acima vira... | D, Bm, G, A | D, Am, G, A | E, C#m, A, B || Todos sobem dois semitons.
+? Por que mudar de tom? | para caber na voz de quem canta | para ficar mais difícil | por regra || É a situação mais comum.
+! Toque uma música sua um tom acima e um tom abaixo.
+* Transpus sem escrever.
+# Intensidade e pedal
+> A melodia canta, o acompanhamento sussurra. Toque a direita mais forte que a esquerda. O pedal troca junto com o acorde.
+? O pedal deve ser trocado... | quando muda o acorde | só no fim da música | a cada nota || Senão os acordes se misturam.
+! Toque a mesma frase de três jeitos: forte, suave e crescendo.
+* Na gravação, a melodia aparece mais.
+# Treino de ouvido
+> O treino de ouvido do sistema serve direto aqui. Dez minutos por dia, com intervalos e acordes.
+? Dó a Sol é uma... | quinta | quarta | terça || Conte: Dó Ré Mi Fá Sol, cinco.
+? Um acorde maior e um menor diferem na... | terça | quinta | oitava || A terça menor fica meio tom abaixo.
+! Abra o Treino de ouvido e faça uma sessão.
+* Reconheço maior e menor sem olhar.
+## 3 | Tocar de verdade | Apresente duas músicas, uma clássica e uma popular.
+# Improvisar 8 compassos
+p Escala blues de Dó C4 Eb4 F4 Gb4 G4 Bb4 C5
+> Improvisar é conversar: frase curta, silêncio, resposta.
+m 80
+? A escala blues de Dó tem... | Dó Mi♭ Fá Sol♭ Sol Si♭ | Dó Ré Mi Fá Sol | Dó Mi Sol Si || A nota "azul" é o Sol bemol.
+! Oito compassos: toque dois, cale dois, toque dois, cale dois.
+* Gravei um improviso e gostei de um pedaço.
+# Dominantes que surpreendem
+> D7 antes de G, A7 antes de Dm, E7 antes de Am: cada um "prepara" o acorde seguinte.
+? Qual acorde prepara Am? | E7 | F | C7 || O quinto grau de Lá, com sétima.
+? E qual prepara Dm? | A7 | G7 | B7 || Lá é o quinto grau de Ré.
+! Ponha dois acordes de preparação numa música que você já toca.
+* Senti a diferença e escolhi onde usar.
+# Duas músicas novas
+> Escolha um degrau acima do que você toca, não três.
+? Peça difícil demais costuma... | ensinar tensão e erro | acelerar tudo | ser o único jeito || Um pouco acima do seu nível é onde se cresce.
+! Divida cada música em trechos de 4 compassos. Comece pelo mais difícil.
+! Toque as duas para alguém.
+* Toquei as duas em outro dia, de primeira.
+</script>
+<script type="text/plain" id="au-violao">
+## 1 | Primeiros acordes | Toque uma música inteira de 3 acordes, sem parar, para alguém ouvir.
+# Afinar e segurar
+> Sente-se com as costas retas e o violão apoiado na perna. O polegar da mão esquerda fica atrás do braço, solto. Dedos perto do ferrinho (traste), mas não em cima dele.
+> As cordas soltas, da mais grossa para a mais fina: Mi, Lá, Ré, Sol, Si, Mi. Afine sempre antes de tocar.
+n Mi E2 | Lá A2 | Ré D3 | Sol G3 | Si B3 | Mi E4
+? Qual é a corda mais grossa? | Mi grave, a sexta | Mi agudo, a primeira | Lá, a quinta || As cordas são contadas da mais fina (1ª) para a mais grossa (6ª).
+? Onde o dedo aperta para o som sair limpo? | logo atrás do traste, bem perto dele | no meio da casa | em cima do traste || Perto do traste precisa de menos força.
+? Ponta do dedo dolorida no começo é comum. E dor forte, formigamento ou dormência? | é sinal de parar e procurar ajuda | é normal, continue | passa com mais força || Aumente o tempo de treino aos poucos.
+! Afine as seis cordas ouvindo as notas desta aula ou um afinador. Diga o nome de cada uma.
+* Afinei sozinho, sem dor na mão.
+@ Curso de iniciante do Justin Guitar (em inglês, gratuito) | https://www.justinguitar.com/begin
+# Ré e Lá maior
+> Os números são os dedos: 1 indicador, 2 médio, 3 anelar, 4 mínimo. O X é corda que não toca; a bolinha vazia é corda solta.
+c D xx0232 000132 | A x02220 001230
+> Toque corda por corda. Se uma não soa, ajeite o dedo em vez de apertar mais.
+m 60
+? No acorde de Ré, quais cordas não tocam? | as duas mais grossas | as duas mais finas | nenhuma || Comece a batida na quarta corda.
+? Uma corda do acorde ficou abafada. O primeiro ajuste é... | curvar o dedo e chegar perto do traste | apertar com toda a força | trocar de violão || Quase sempre é um dedo encostando na corda ao lado.
+! Monte Ré, solte a mão, monte de novo. Dez vezes. Depois o mesmo com Lá.
+! Ré, 4 batidas para baixo; Lá, 4 batidas. Fique 3 minutos, devagar, com o metrônomo.
+* As cordas de cada acorde soam limpas.
+# Mi maior e a troca de acordes
+c E 022100 023100 | A x02220 001230 | D xx0232 000132
+> Trocar é o difícil. Treine só a troca: olhe para onde os dedos vão antes de sair do acorde atual.
+> Treino do minuto: conte quantas trocas limpas você faz em 60 segundos. Anote.
+m 60
+? O melhor jeito de acelerar a troca é... | treinar só a troca, devagar e limpa | tocar a música toda rápido | trocar de cordas || Acertar devagar ensina a mão; errar rápido também ensina, só que errado.
+? O acorde de Mi maior usa... | as seis cordas | quatro cordas | só as finas || Todas tocam.
+! Um minuto de Ré para Lá, um de Lá para Mi, um de Mi para Ré. Anote as três contagens.
+* 30 trocas por minuto em pelo menos um par.
+# Mi menor, Lá menor e a batida
+c Em 022000 023000 | Am x02210 002310
+> Acorde menor costuma soar mais triste. Compare Mi maior e Mi menor: muda um dedo só.
+> Batida: conte "1 e 2 e 3 e 4 e". Para baixo nos números, para cima no "e". A mão não para nunca, mesmo quando não encosta na corda.
+m 70
+? De Mi maior para Mi menor, o que muda? | tira-se o dedo 1 | tiram-se todos os dedos | soma-se um dedo || Uma nota só muda o clima do acorde.
+? Na contagem "1 e 2 e", a batida para cima cai... | no "e" | no número | antes de começar || Baixo no número, cima no "e".
+! Baixo, baixo, cima, cima, baixo, cima: devagar, só em Mi menor, por 3 minutos.
+* A mão direita não para na troca de acorde.
+# Ré menor e a leitura de cifra e tablatura
+c Dm xx0231 000231 | Am x02210 002310
+> Cifra: a letra em cima da letra da música mostra o acorde. C dó, D ré, E mi, F fá, G sol, A lá, B si. O "m" minúsculo é menor.
+> Tablatura: seis linhas, uma para cada corda; a de baixo é a mais grossa. O número diz a casa.
+? A cifra G é... | sol | dó | si || A lá, B si, C dó, D ré, E mi, F fá, G sol.
+? Na tablatura, a linha de baixo é... | a corda mais grossa | a corda mais fina | o ritmo || Parece de cabeça para baixo, como se você olhasse o violão no colo.
+? Am quer dizer... | lá menor | lá maior | si menor || O m é de menor.
+! Escolha uma música com Am, Dm e E. Toque só uma batida por acorde, sem parar.
+* Li a cifra de uma música sem ajuda.
+# Dó maior e Sol maior
+c C x32010 032010 | G 320003 210003
+> Este par é o muro de quase todo iniciante. Faça pouco tempo, muitos dias.
+> Uma sequência que serve para muita música: G, D, Em, C.
+m 60
+? No acorde de Dó, a corda que não toca é... | a mais grossa | a mais fina | a do meio || Comece a batida na quinta corda.
+? Para um trecho difícil, é melhor... | 5 minutos por dia, vários dias | 2 horas num dia só | deixar para depois || O intervalo entre os treinos ajuda a fixar.
+! G, D, Em, C: quatro batidas em cada, 5 minutos.
+! Toque uma música inteira que você ama, mesmo devagar.
+* Tenho 3 músicas que toco do começo ao fim.
+## 2 | Soltar as mãos | Monte uma lista de 5 músicas e toque uma delas de memória.
+# Escala de Dó e as notas do braço
+> Escala é o caminho das notas. Dó maior, começando na quinta corda, casa 3: Dó, Ré, Mi, Fá, Sol, Lá, Si, Dó.
+t e|-----------------| B|-------------0-1-| G|---------0-2-----| D|---0-2-3---------| A|-3---------------| E|-----------------|
+> Use um dedo por casa e alterne a mão direita: indicador, médio, indicador, médio.
+m 60
+? Entre Mi e Fá há... | meio tom, uma casa | um tom, duas casas | dois tons || Mi-Fá e Si-Dó são os vizinhos de uma casa só.
+? Para acertar uma escala, o primeiro objetivo é... | som limpo e tempo regular | velocidade | tocar de olhos fechados || A velocidade vem depois.
+! Suba e desça a escala cinco vezes sem erro. Errou? Conte de novo, mais devagar.
+* Digo o nome de cada nota enquanto toco.
+# Tirar uma melodia de ouvido
+> Cante primeiro. Depois procure a primeira nota no violão. A seguinte sobe, desce ou repete? Vá uma por uma.
+? O primeiro passo para tirar uma melodia é... | cantar a melodia | procurar a cifra | tocar rápido || Se você consegue cantar, consegue achar.
+? Se a nota que você tocou soa mais baixa que a música, você deve... | subir uma ou mais casas | descer casas | mudar o ritmo || Casa mais perto do corpo do violão é mais aguda.
+! Tire "Parabéns para você" ou "Asa Branca" sem olhar nada. Só as primeiras 10 notas já valem.
+* Tirei um trecho de ouvido.
+# Acordes com sétima e compasso de três
+c B7 x21202 021304 | D7 xx0212 000213 | G7 320001 320001
+> A sétima pede para voltar para casa: G7 quer ir para C, D7 quer ir para G.
+> No compasso de três, como a valsa, conte "UM dois três". O um é mais forte.
+m 80
+? G7 costuma levar para... | C | F | B || É a tensão que se resolve.
+? Na valsa, quantas batidas tem o compasso? | três | quatro | duas || UM dois três, UM dois três.
+! Toque C, G7, C em valsa por 3 minutos.
+* Sinto o tempo forte sem contar alto.
+# Dedilhado
+> Polegar (P) nas três cordas grossas, indicador (I) na terceira, médio (M) na segunda, anelar (A) na primeira. Padrão básico: P I M A M I.
+m 60
+? No dedilhado básico, o anelar toca... | a corda mais fina | a mais grossa | qualquer uma || P nas graves, I na 3ª, M na 2ª, A na 1ª.
+? Ao trocar de acorde no dedilhado, a mão direita... | mantém o mesmo padrão | para e recomeça | muda de dedos || Quem muda é só a corda do polegar.
+! P I M A M I em Am, C, G, Em, dois padrões em cada. Bem devagar.
+* O volume das notas está parecido.
+# Fá, sem sofrer
+> Comece pelo Fá pequeno, de quatro cordas. A pestana completa vem depois, em doses de 2 minutos.
+c F xx3211 003211 | F 133211 134211
+> Na pestana, use a lateral do indicador, perto do traste, e puxe com o peso do braço, não só com o polegar.
+? A pestana é... | um dedo apertando várias cordas | uma batida especial | um tipo de corda || É o indicador deitado.
+? Se a mão doer na pestana... | pare e descanse | aperte mais | toque mais rápido || Dor não é treino.
+! Dois minutos de Fá, três vezes no dia. Só isso.
+* O Fá pequeno soa limpo dentro de uma música.
+# Seu repertório
+> Saber de verdade é tocar bem num outro dia, sem aquecer aquela música antes.
+? Quando uma música está "pronta"? | quando sai bem num outro dia, de primeira | quando sai uma vez | quando você cansa dela || É o teste que importa.
+? Misturar 3 músicas no treino, em vez de repetir uma só... | dá mais trabalho e costuma ajudar a lembrar | não serve | estraga a técnica || Os estudos com músicos ainda são pequenos, mas a direção é essa.
+! Grave cinco músicas. Ouça amanhã e escolha um trecho para consertar em cada.
+* Tenho 5 músicas, uma de memória.
+## 3 | Violão completo | Grave 10 músicas, uma instrumental, e toque com outra pessoa.
+# Acordes com cor
+c Cmaj7 x32000 032000 | Em7 022030 012040 | Dm7 xx0211 000211 | Asus2 x02200 001200
+> São pequenas mudanças nos acordes que você já conhece. Troque C por Cmaj7 numa música e ouça.
+? Cmaj7 é parecido com C, mas... | com o dedo 1 levantado | com pestana | sem a quinta corda || A corda Si fica solta.
+! Refaça uma música sua trocando pelo menos dois acordes.
+* Uso um acorde novo sem parar o ritmo.
+# Escala em duas oitavas
+> Sol maior, na região das três primeiras casas, usando as seis cordas: Sol, Lá, Si, Dó, Ré, Mi, Fá sustenido, Sol.
+t e|-------------------0-2-3-| B|-------------0-1-3-------| G|---------0-2-------------| D|---0-2-4-----------------| A|-0-2-3-------------------| E|-3-----------------------|
+? A escala de Sol maior tem uma nota alterada. Qual? | Fá sustenido | Si bemol | Dó sustenido || É o único sustenido de Sol maior.
+! Suba e desça com metrônomo a 60. Só aumente depois de cinco vezes limpas.
+* Toco em 80, limpo.
+# Tocar com alguém
+> Tocar junto ensina o que nenhum aplicativo ensina: ouvir, seguir e não parar quando erra.
+? Errou no meio da música, tocando com outra pessoa. Você... | segue no tempo | para e recomeça | pede desculpas e volta || O tempo é compartilhado.
+! Combine uma música com um amigo, na igreja ou numa roda. Uma vez já vale.
+* Toquei uma música inteira com alguém.
+</script>
+<script type="text/plain" id="au-violino">
+## 0 | Antes de comprar | Tenha o violino ajustado e a primeira aula marcada.
+# Escolher o violino
+> Experimente antes ou compre com direito de devolver. Adulto normalmente usa o tamanho 4/4, mas peça para conferirem pelo comprimento do braço.
+> Alugar no começo também é uma boa saída, se houver na sua cidade.
+? O tamanho mais comum para adulto é... | 4/4 | 1/2 | 3/4 || Confirme com o professor ou a loja.
+? O cavalete é... | a peça de madeira que segura as cordas | o estojo | o apoio do ombro || Se estiver torto ou mal ajustado, o som sofre.
+? Quem ajusta o violino? | um luthier | qualquer pessoa em casa | não precisa ajustar || Some o ajuste ao preço antes de comprar.
+! Confira: cavalete em pé, cravelhas que giram e seguram, sem rachaduras, arco reto cuja crina estica e solta, estojo, breu e espaleira.
+* Sei o que olhar e tenho o orçamento do ajuste.
+# Por que ter professor no começo
+> No violino, o erro de postura quase não se percebe sozinho, e corrigir depois custa caro. O caminho recomendado é de 4 a 8 aulas semanais no início; depois pode espaçar.
+> Este sistema organiza o treino, mas não consegue ver seu ombro, seu pulso nem seu arco.
+? O que o aplicativo não consegue fazer? | corrigir sua postura | lembrar você de treinar | guardar seu progresso || Por isso o professor importa aqui mais que nos outros temas.
+? Dor forte, formigamento ou dormência significa... | parar e procurar ajuda | que está funcionando | que falta força || Não insista.
+! Procure professor na sua cidade: escola de música, conservatório, projeto social, igreja ou orquestra jovem.
+* Tenho uma aula marcada.
+## 1 | Som limpo | Toque "Brilha, brilha, estrelinha" afinada, com som firme.
+# Segurar o violino e o arco
+> Violino apoiado na clavícula, ombro baixo, queixo leve. No arco, o polegar fica dobrado e a mão, macia, como quem segura um passarinho.
+? O ombro esquerdo deve ficar... | solto e baixo | erguido para prender | para a frente || A espaleira ajuda a não levantar o ombro.
+? O polegar da mão do arco fica... | dobrado e macio | esticado e duro | fora do arco || Polegar duro trava o som.
+! Segure o violino por 1 minuto sem as mãos fazerem força. Descanse. Cinco vezes.
+! Peça para o professor conferir pescoço, ombro, pulso e polegar.
+* Consigo segurar sem tensão.
+# Cordas soltas
+> Da mais grossa para a mais fina: Sol, Ré, Lá, Mi. Arco reto, entre o cavalete e o espelho, usando do começo ao fim.
+n Sol G3 | Ré D4 | Lá A4 | Mi E5
+m 60
+? As cordas do violino, da grave para a aguda: | Sol Ré Lá Mi | Mi Lá Ré Sol | Ré Sol Si Mi || Cada uma está uma quinta acima da anterior.
+? O som sai arranhado. Verifique primeiro... | peso, velocidade e se o arco está reto | a marca das cordas | a cor do breu || Pressão demais com arco lento arranha.
+! Quatro arcadas longas em cada corda, contando 4 tempos, na frente do espelho.
+* Som parecido do começo ao fim do arco.
+# Primeiros dedos na corda Ré
+> 1º dedo Mi, 2º dedo Fá sustenido, 3º dedo Sol. O 2 e o 3 ficam juntinhos.
+n Ré D4 | Mi E4 | Fá♯ F#4 | Sol G4
+? Na corda Ré, o 3º dedo faz... | Sol | Lá | Fá || Compare com a corda Sol solta: é a mesma nota, uma oitava acima.
+? Como conferir se o Sol está afinado? | comparar com a corda Sol solta | apertar mais | olhar a marca no braço apenas || O ouvido manda, a fita só ajuda.
+! Toque Ré, Mi, Fá♯, Sol e volte. Ouça cada nota de referência antes.
+* Eu mesmo percebo quando desafina.
+# Escala de Ré maior
+> Mesma forma de mão na corda Lá: Si, Dó sustenido, Ré. Juntando as duas cordas, sai a escala inteira.
+n Ré D4 | Mi E4 | Fá♯ F#4 | Sol G4 | Lá A4 | Si B4 | Dó♯ C#5 | Ré D5
+m 46
+? A escala de Ré maior tem quais sustenidos? | Fá e Dó | Só Fá | Dó e Sol || Dois sustenidos.
+! Suba e desça, uma arcada por nota, devagar.
+* Escala afinada três vezes seguidas.
+# A primeira música
+> "Brilha, brilha, estrelinha" em Lá: Lá Lá Mi Mi Fá♯ Fá♯ Mi. Ré Ré Dó♯ Dó♯ Si Si Lá.
+n Lá A4 | Mi E5 | Fá♯ F#5 | Ré D5 | Dó♯ C#5 | Si B4
+? O melhor jeito de aprender a música é... | por frases curtas, devagar | inteira, rápido | só ouvindo || Junte as frases quando cada uma estiver limpa.
+! Aprenda a primeira frase hoje. Só ela.
+! Cante a melodia antes de tocar.
+* Toquei a música inteira para alguém.
+## 2 | Mais música | Toque três músicas curtas, uma lendo a partitura.
+# Lá maior e mudar de corda
+n Lá A4 | Si B4 | Dó♯ C#5 | Ré D5 | Mi E5 | Fá♯ F#5 | Sol♯ G#5 | Lá A5
+> Quem muda de corda é o cotovelo do braço do arco, em bloco, e antes da nota.
+? Lá maior tem... | três sustenidos | um sustenido | nenhum || Fá, Dó e Sol.
+! Alterne Lá e Mi soltas, sem encostar nas vizinhas.
+* Mudo de corda sem ruído.
+# Ler no violino
+> Clave de sol. A nota abaixo da primeira linha é o Ré solto. O Lá solto fica no segundo espaço, o Mi solto no quarto.
+? O Lá solto fica... | no segundo espaço | na primeira linha | acima da pauta || Os espaços são Fá Lá Dó Mi.
+? O Mi da corda solta fica... | no quarto espaço | na primeira linha | no segundo espaço || Na primeira linha está o Mi do 1º dedo na corda Ré.
+! Leia 4 compassos em Ré maior dizendo as notas antes de tocar.
+* Li uma melodia que não conhecia.
+# Ligar duas notas
+> Ligadura: duas notas na mesma arcada. O arco não para; só o dedo muda.
+m 52
+? Na ligadura, o arco... | continua sem parar | para entre as notas | muda de direção || É como falar duas sílabas no mesmo fôlego.
+! Escala de Ré, duas notas por arcada.
+* As duas notas têm o mesmo volume.
+# Segundo dedo recuado
+> Em Mi menor e Sol maior aparece o Fá ou o Dó natural: o 2º dedo encosta no 1º, e não no 3º.
+n Mi E4 | Fá F4 | Fá♯ F#4 | Sol G4
+? Dó natural na corda Lá pede o 2º dedo... | perto do 1º | perto do 3º | na outra corda || Si e Dó são vizinhos de meio tom.
+! Alterne Dó♯ e Dó natural ouvindo a diferença.
+* Acerto os dois sem olhar.
+# Curto, forte, suave
+> Staccato: som curto, com o arco parando na corda. Forte e piano vêm de peso, velocidade e ponto de contato.
+? Mais som sem arranhar pede... | mais velocidade e peso equilibrados | só mais força | menos breu || Os três fatores andam juntos.
+! Toque a mesma música forte, suave e com notas curtas.
+* Dá para ouvir as três versões na gravação.
+</script>
+<!-- fim das aulas -->
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -205,10 +1599,11 @@ const REV=[1,7,30,90];
 // ícones: Lucide (licença ISC); violino desenhado aqui
 const I={"hoje":"<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M8 13h.01\"/><path d=\"M12 13h.01\"/><path d=\"M16 13h.01\"/><path d=\"M8 17h.01\"/><path d=\"M12 17h.01\"/><path d=\"M16 17h.01\"/>","assuntos":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","biblia":"<path d=\"M10 2v7.751a.25.25 0 0 0 .407.195l2.28-1.834a.5.5 0 0 1 .627 0l2.28 1.834A.25.25 0 0 0 16 9.751V2\"/><path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\"/>","metas":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","lembretes":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>","mais":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/>","para":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/>","ok":"<path d=\"M20 6 9 17l-5-5\"/>","lapis":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","relogio":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\"/><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>","chama":"<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\"/>","volta":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","grafico":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>","historico":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>","passos":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","brilho":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","fora":"<path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/>","arquivo":"<path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1\"/><path d=\"M4 15h8\"/><path d=\"m9 18 3-3-3-3\"/>","menor":"<path d=\"m14 10 7-7\"/><path d=\"M20 10h-6V4\"/><path d=\"m3 21 7-7\"/><path d=\"M4 14h6v6\"/>","agenda":"<path d=\"M16 18h6\"/><path d=\"M16 2v3\"/><path d=\"M19 15v6\"/><path d=\"M21 11.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3\"/><path d=\"M3 9h18\"/><path d=\"M8 2v3\"/>","rolo":"<path d=\"M15 12h-5\"/><path d=\"M15 8h-5\"/><path d=\"M19 17V5a2 2 0 0 0-2-2H4\"/><path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\"/>","templo":"<path d=\"M10 18v-7\"/><path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\"/><path d=\"M14 18v-7\"/><path d=\"M18 18v-7\"/><path d=\"M3 22h18\"/><path d=\"M6 18v-7\"/>","pena":"<path d=\"M14.086 18.412A2 2 0 0 1 12.67 19H5v-7.672a2 2 0 0 1 .586-1.414L11.75 3.75a6 6 0 1 1 8.49 8.49z\"/><path d=\"M16 8 2 22\"/><path d=\"M17.488 15H9\"/>","voz":"<path d=\"M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z\"/><path d=\"M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14\"/><path d=\"M8 6v8\"/>","sol":"<path d=\"M12 3v6\"/><path d=\"M16 17a4 4 0 0 0-8 0\"/><path d=\"m19.07 9.93-1.41 1.41\"/><path d=\"M2 17h2\"/><path d=\"M20 17h2\"/><path d=\"M22 21H2\"/><path d=\"m4.93 9.93 1.41 1.41\"/><path d=\"m9 6 3-3 3 3\"/>","carta":"<path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\"/><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/>","coroa":"<path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\"/><path d=\"M5 21h14\"/>","livro":"<path d=\"M12 5v16\"/><path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\"/>","cerebro":"<path d=\"M12 18V5\"/><path d=\"M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4\"/><path d=\"M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294\"/><path d=\"M17.996 5.125a4 4 0 0 1 2.526 5.77\"/><path d=\"M18 18a4 4 0 0 0 2-7.465\"/><path d=\"M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517\"/><path d=\"M6 18a4 4 0 0 1-2-7.465\"/><path d=\"M6.004 5.125a4 4 0 0 0-2.526 5.77\"/>","violao":"<path d=\"m11.9 12.1 4.514-4.514\"/><path d=\"M20.1 2.3a1 1 0 0 0-1.4 0l-1.114 1.114A2 2 0 0 0 17 4.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 17.828 7h1.344a2 2 0 0 0 1.414-.586L21.7 5.3a1 1 0 0 0 0-1.4z\"/><path d=\"m6 16 2 2\"/><path d=\"M8.23 9.85A3 3 0 0 1 11 8a5 5 0 0 1 5 5 3 3 0 0 1-1.85 2.77l-.92.38A2 2 0 0 0 12 18a4 4 0 0 1-4 4 6 6 0 0 1-6-6 4 4 0 0 1 4-4 2 2 0 0 0 1.85-1.23z\"/>","teclado":"<path d=\"M10 13v4\"/><path d=\"M14 13v4\"/><path d=\"M18 13v4\"/><path d=\"M2 13h20\"/><path d=\"M22 11.5A3.5 3.5 0 0 0 18.5 8a3.52 3.52 0 0 1-3.173-2A7 7 0 0 0 2 9v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2z\"/><path d=\"M6 13v4\"/>","subir":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","musica":"<path d=\"M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/><circle cx=\"6\" cy=\"19\" r=\"3\"/>","idiomas":"<path d=\"m5 8 6 6\"/><path d=\"m4 14 6-6 2-3\"/><path d=\"M2 5h12\"/><path d=\"M7 2h1\"/><path d=\"m22 22-5-10-5 10\"/><path d=\"M14 18h6\"/>","treino":"<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\"/><path d=\"m2.5 21.5 1.4-1.4\"/><path d=\"m20.1 3.9 1.4-1.4\"/><path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\"/><path d=\"m9.6 14.4 4.8-4.8\"/>","codigo":"<path d=\"m16 18 6-6-6-6\"/><path d=\"m8 6-6 6 6 6\"/>","arte":"<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\"/><circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","conta":"<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"/><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\"/><path d=\"M16 10h.01\"/><path d=\"M12 10h.01\"/><path d=\"M8 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M8 14h.01\"/><path d=\"M12 18h.01\"/><path d=\"M8 18h.01\"/>","ciencia":"<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\"/><path d=\"M6.453 15h11.094\"/><path d=\"M8.5 2h7\"/>","globo":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>","coracao":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/>","camera":"<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>","violino":"<path d=\"M12 8c-2.6 0-4 1.3-4 3 0 1.300.900 1.800.900 2.700S6.500 15.200 6.500 17.800C6.500 20.400 9 22 12 22s5.500-1.600 5.500-4.200c0-2.600-2.400-3.200-2.400-4.100s.900-1.400.900-2.700c0-1.700-1.400-3-4-3z\"/><path d=\"M12 2v14M10 3.500h4M10.500 17.500h3M20.500 3l-1 17\"/>"};
 const ico=n=>`<svg class="i i-${n}" viewBox="0 0 24 24" aria-hidden="true">${I[n]||I.livro}</svg>`;
+Object.assign(I,{mao:'<path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',som:'<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>',trofeu:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',escudo:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',raio:'<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',estrela:'<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>'});
 I.voltar='<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>';
-const ICA=['livro','cerebro','violao','teclado','violino','musica','subir','idiomas','treino','codigo','arte','conta','ciencia','globo','coracao','camera'];
-const NIC=['Livro','Cérebro','Violão','Teclado','Violino','Música','Evolução','Idiomas','Treino','Código','Arte','Contas','Ciência','Mundo','Coração','Câmera'];
-const icoA=a=>{if(ICA.includes(a?.icone))return a.icone;const n=String(a?.nome||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return n.includes('violao')?'violao':n.includes('violino')?'violino':/teclado|piano/.test(n)?'teclado':/matem/.test(n)?'conta':/intelig/.test(n)?'cerebro':/melhor/.test(n)?'subir':'livro'};
+const ICA=['livro','cerebro','violao','teclado','violino','musica','subir','idiomas','treino','codigo','arte','conta','ciencia','globo','coracao','camera','mao'];
+const NIC=['Livro','Cérebro','Violão','Teclado','Violino','Música','Evolução','Idiomas','Treino','Código','Arte','Contas','Ciência','Mundo','Coração','Câmera','Mão'];
+const icoA=a=>{if(ICA.includes(a?.icone))return a.icone;const n=String(a?.nome||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return n.includes('violao')?'violao':n.includes('violino')?'violino':/teclado|piano/.test(n)?'teclado':/matem/.test(n)?'conta':/libras|sinais/.test(n)?'mao':/ingles/.test(n)?'idiomas':/intelig/.test(n)?'cerebro':/melhor/.test(n)?'subir':'livro'};
 const telha=(a,g)=>`<span class="tl${g?' g':''}" style="background:${cor(a)}">${ico(icoA(a))}</span>`;
 const svgA=(k,v)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="r0" cx="50" cy="50" r="44"/><circle class="r1" data-v="${E(k)}" style="--v:${Math.round(v*10)/10};" cx="50" cy="50" r="44" pathLength="100"/></svg>`;
 const anel=(k,v,s,d)=>`<span class="ring" style="--s:${s}px">${svgA(k,v)}${d}</span>`;
@@ -220,7 +1615,7 @@ const APP={
  ouvido:{n:'Treino de ouvido',ic:'musica',c:'#9a1c2e',tot:21,un:'lições',d:'Notas, acordes e hinos, em 15 instrumentos',conta:v=>Object.values(v.licoes||{}).filter(l=>l.reduce((a,b)=>a+b,0)>=10).length},
  matematica:{n:'Matemática',ic:'conta',c:'#0072a3',tot:55,un:'degraus',d:'Da base ao ENEM, ITA e aplicada',conta:v=>Object.values(v.hab||{}).filter(h=>/^(provavel|aprendida|firme)$/.test(h.st)).length,
   rev:v=>Object.values(v.hab||{}).filter(h=>/^(provavel|aprendida|firme)$/.test(h.st)&&h.prox<=Date.now()).length}};
-const COL=['assuntos','topicos','sessoes','metas','lembretes','materiais','config','biblia'];
+const COL=['assuntos','topicos','sessoes','metas','lembretes','materiais','config','biblia','trilhas','pontos'];
 const D=Object.fromEntries(COL.map(c=>[c,[]]));
 let db=null,pronto=false,aba='hoje',sub='topicos',form=null,relogio=0,tAviso=0;
 
@@ -410,17 +1805,20 @@ const passo=(x,b)=>`<li style="--c:${cor(x.a)}">${telha(x.a)}<div class="t"><spa
 
 function telaHoje(){
   const h=hoje(),s0=seg(h),a27=D.sessoes.filter(s=>s.dia.startsWith('2027')),falta=difer('2027-01-01',h),hr=new Date().getHours();
-  const sm=soma(D.sessoes.filter(s=>s.dia>=s0&&s.dia<=h)),sq=seq(D.sessoes);
+  const sm=soma(D.sessoes.filter(s=>s.dia>=s0&&s.dia<=h)),sq=ofens().n;
   const rev=D.topicos.filter(t=>t.estado===2&&t.prox&&t.prox<=h),lem=ordL(D.lembretes.filter(l=>!l.feito)).slice(0,5);
   const pas=assuntos().map(a=>({a,t:pena(a)})).filter(x=>x.t).sort((x,y)=>(y.t.estado||0)-(x.t.estado||0)),um=pas[0];
   const as=assuntos().map(a=>({a,m:soma(de('sessoes',a.id))})),mx=Math.max(60,...as.map(x=>x.m)),mt=D.metas.filter(m=>!m.feita).slice(0,5);
+  const cs=ultC(),au=cs[0],ax=au&&(revA(au.C)[0]||proxA(au.C)),ar=au&&revA(au.C).length;
   const fato=[sm?`<span>${ico('relogio')}<b>${tempo(sm)}</b> nesta semana</span>`:'',sq?`<span class="chama">${ico('chama')}<b>${pl(sq,'dia','dias')}</b> ${sq===1?'de sequência':'seguidos'}</span>`:'',a27.length?`<span>${ico('grafico')}<b>${tempo(soma(a27))}</b> em 2027</span>`:''].join('');
   nP=0;
   return`<div class="w">${topo(hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite',DSEM[dia(h).getDay()]+', '+dia(h).getDate()+' de '+NMES[dia(h).getMonth()].toLowerCase()+(falta>0?(falta===1?'. 2027 começa amanhã.':'. Faltam '+falta+' dias para 2027.'):'.'),acoes())}<div class="gd">
-  <section class="p c7 fo st" style="--i:${nP++};--c:${um?cor(um.a):'#12805c'}"><div class="fd">${ico(um?icoA(um.a):'livro')}</div>${um?`<div><p>${um.t.estado?'Continue de onde parou':'Seu próximo passo'}</p><h2>${E(um.t.nome)}</h2><p>${E(um.a.nome)}</p></div><div class="ac">${timer()?vivo():`<button class="f" data-a="comeca" data-id="${E(um.a.id)}" data-t="${E(um.t.id)}">${ico('play')}Estudar agora</button>`}</div>`:`<div><p>Seu próximo passo</p><h2>${D.assuntos.length?'Tudo aprendido. Escolha novos tópicos.':'Crie seu primeiro assunto'}</h2></div><div class="ac"><button class="f" data-a="${D.assuntos.length?'aba':'novo'}" data-id="assuntos" data-k="assuntos">${D.assuntos.length?'Ver assuntos':'Criar assunto'}</button></div>`}</section>
+  ${au?`<section class="p c7 fo st" style="--i:${nP++};--c:${cor(au.a)}"><div class="fd">${ico(icoA(au.a))}</div><div><p>${ar?'Hora de revisar':feitaN(au.C)?'Continue de onde parou':'Sua primeira aula'}</p><h2>${E(ax.t)}</h2><p>${E(au.a.nome)}</p></div><div class="ac"><button class="f" data-a="aula" data-k="${au.C.k}" data-id="${ax.id}" ${ar?'data-m="rev"':''}>${ico(ar?'volta':'play')}${ar?'Revisar agora':'Começar aula'}</button></div></section>`:`<section class="p c7 fo st" style="--i:${nP++};--c:${um?cor(um.a):'#12805c'}"><div class="fd">${ico(um?icoA(um.a):'livro')}</div>${um?`<div><p>${um.t.estado?'Continue de onde parou':'Seu próximo passo'}</p><h2>${E(um.t.nome)}</h2><p>${E(um.a.nome)}</p></div><div class="ac">${timer()?vivo():`<button class="f" data-a="comeca" data-id="${E(um.a.id)}" data-t="${E(um.t.id)}">${ico('play')}Estudar agora</button>`}</div>`:`<div><p>Seu próximo passo</p><h2>${D.assuntos.length?'Tudo aprendido. Escolha novos tópicos.':'Crie seu primeiro assunto'}</h2></div><div class="ac"><button class="f" data-a="${D.assuntos.length?'aba':'novo'}" data-id="assuntos" data-k="assuntos">${D.assuntos.length?'Ver assuntos':'Criar assunto'}</button></div>`}</section>`}
+  ${cartaoMeta()}
+  ${cs.length>1?painel('c7','livro','Suas outras aulas',`<ul>${cs.slice(1).map(liAula).join('')}</ul>`):''}
   ${cartaoB()}
   <div class="ab du">${cartao('ouvido',nP++)}${cartao('matematica',nP++)}</div>
-  ${painel('c7','passos','Próximos passos',lista(pas.slice(1),x=>passo(x),pas.length?'Só há um passo em aberto, o que está em destaque.':'Os próximos tópicos de cada assunto aparecem aqui.'))}
+  ${painel('c7','passos','Seus tópicos',lista(au?pas:pas.slice(1),x=>passo(x),pas.length?'Só há um passo em aberto, o que está em destaque.':'Os próximos tópicos de cada assunto aparecem aqui.'))}
   <div class="c5 jt">${painel('','volta','Revisar hoje',lista(rev,t=>`<li style="--c:${cor(ass(t.assunto))}">${telha(ass(t.assunto))}<div class="t"><span>${E(t.nome)}</span><small>${(t.rev||0)+1}ª revisão</small></div><button data-a="revisei" data-id="${E(t.id)}">Revisei</button></li>`,'Nada para revisar. O que você aprende volta aqui em 1, 7, 30 e 90 dias.'))}${painel('','lembretes','Lembretes',lista(lem,l=>liLemb(l,1),'Nenhum lembrete pendente.'),bot('lembretes','Novo'))}</div>
   ${painel('','hoje','Seu 2027',(fato?`<div class="fatos" style="margin-bottom:16px">${fato}</div>`:'')+ano())}
   ${painel('c6','grafico','Tempo por semana',semanas(D.sessoes))}
@@ -429,23 +1827,23 @@ function telaHoje(){
   ${painel('c6','historico','Últimos estudos',lista(ordS(D.sessoes).slice(0,5),s=>liSes(s,1),'Nenhum estudo registrado.'))}
   </div></div>`}
 
-const pctA=a=>{const ts=de('topicos',a.id);return !ts.length&&a.id==='matematica'?appPct('matematica'):ts.length?ts.filter(t=>t.estado===2).length/ts.length*100:0};
-function telaAssuntos(){return`<div class="w">${topo('Assuntos',D.assuntos.length?'Toque em um assunto para abrir.':'',bot('assuntos','Novo'))}<div class="ab">${assuntos().map((a,i)=>{const ts=de('topicos',a.id),ok=ts.filter(t=>t.estado===2).length;return`<button style="--c:${cor(a)};--i:${i}" data-a="aba" data-id="a-${E(a.id)}">${telha(a,1)}<span><b>${E(a.nome)}</b><small>${ts.length?ok+' de '+pl(ts.length,'tópico','tópicos'):a.id==='matematica'?appEst('matematica').f+' de 55 degraus':'Sem tópicos ainda'}, ${tempo(soma(de('sessoes',a.id)))}</small></span>${anel('a-'+a.id,pctA(a),52,`<b style="font-size:14px">${Math.round(pctA(a))}%</b>`)}</button>`}).join('')}</div>${D.assuntos.length?'':vz('Nenhum assunto ainda. Crie o primeiro.')}
+const pctA=a=>{const C=curA(a);if(C)return feitaN(C)/C.l.length*100;const ts=de('topicos',a.id);return !ts.length&&a.id==='matematica'?appPct('matematica'):ts.length?ts.filter(t=>t.estado===2).length/ts.length*100:0};
+function telaAssuntos(){return`<div class="w">${topo('Assuntos',D.assuntos.length?'Toque em um assunto para abrir.':'',bot('assuntos','Novo'))}<div class="ab">${assuntos().map((a,i)=>{const ts=de('topicos',a.id),ok=ts.filter(t=>t.estado===2).length;return`<button style="--c:${cor(a)};--i:${i}" data-a="aba" data-id="a-${E(a.id)}">${telha(a,1)}<span><b>${E(a.nome)}</b><small>${curA(a)?feitaN(curA(a))+' de '+curA(a).l.length+' aulas':ts.length?ok+' de '+pl(ts.length,'tópico','tópicos'):a.id==='matematica'?appEst('matematica').f+' de 55 degraus':'Sem tópicos ainda'}, ${tempo(soma(de('sessoes',a.id)))}</small></span>${anel('a-'+a.id,pctA(a),52,`<b style="font-size:14px">${Math.round(pctA(a))}%</b>`)}</button>`}).join('')}</div>${D.assuntos.length?'':vz('Nenhum assunto ainda. Crie o primeiro.')}
   <h2 style="margin:28px 0 12px">Treinos</h2><div class="ab tr">${cartao('ouvido',5)}${cartao('matematica',6)}</div>
   <section class="p" style="margin-top:28px;--i:7"><h2>Já tem um arquivo Estudos 2027?</h2><p style="margin:4px 0 14px;color:var(--mut)">Traga o progresso dele para cá. O que for igual é atualizado, e nada é apagado.</p><button data-a="traz">${ico('arquivo')}Trazer dados do arquivo</button><input type="file" id="arq" accept=".html,text/html" hidden></section></div>`}
 
 const subs=(l,at)=>`<div class="sub">${l.map(([k,n])=>`<button data-a="sub" data-k="${k}" aria-current="${at===k}">${at===k?'<i class="ind"></i>':''}${n}</button>`).join('')}</div>`;
 function telaAssunto(a){
   const ts=de('topicos',a.id).sort((x,y)=>(x.ordem||0)-(y.ordem||0)),ss=de('sessoes',a.id),ok=ts.filter(t=>t.estado===2).length;
-  const abas={topicos:'Tópicos',estudos:'Estudos',metas:'Metas',lembretes:'Lembretes',materiais:'Materiais',notas:'Anotações'};
-  if(!abas[sub])sub='topicos';let c='';nP=1;
+  const C=curA(a),abas={...(C?{aulas:'Aulas'}:{}),topicos:'Tópicos',estudos:'Estudos',metas:'Metas',lembretes:'Lembretes',materiais:'Materiais',notas:'Anotações'};
+  if(!abas[sub])sub=C?'aulas':'topicos';let c='';nP=1;if(sub==='aulas')c=trilha(a);
   const ap=appDe(a);if(sub==='topicos'){const gr=[...new Set(ts.map(t=>t.grupo||''))];c=painel('','passos','Tópicos',ts.length?gr.map(g=>(g?`<h3>${E(g)}</h3>`:'')+`<ul>${ts.filter(t=>(t.grupo||'')===g).map(liTopico).join('')}</ul>`).join(''):vz('Nenhum tópico ainda. Divida o assunto em partes pequenas: cada uma vira um próximo passo na tela Hoje.'),bot('topicos','Novo tópico'));if(ap)c=`<div class="ab du" style="margin-bottom:16px">${cartao(ap)}</div>`+c}
   if(sub==='estudos')c=painel('','grafico','Tempo por semana',semanas(ss))+'<div style="height:16px"></div>'+painel('','historico','Todos os registros',lista(ordS(ss),s=>liSes(s),'Nenhum estudo registrado neste assunto.'));
   if(sub==='metas')c=painel('','metas','Metas',lista(de('metas',a.id),m=>liMeta(m),'Nenhuma meta neste assunto.'),bot('metas','Nova meta'));
   if(sub==='lembretes')c=painel('','lembretes','Lembretes',lista(ordL(de('lembretes',a.id)),l=>liLemb(l),'Nenhum lembrete neste assunto.'),bot('lembretes','Novo lembrete'));
   if(sub==='materiais')c=painel('','livro','Materiais',lista(de('materiais',a.id),m=>`<li><div class="t">${/^https:\/\//.test(m.url)?`<a class="lk" style="padding:0" href="${E(m.url)}" target="_blank" rel="noopener">${E(m.titulo)}${ico('fora')}</a>`:`<span>${E(m.titulo)}</span>`}${m.nota?`<small>${E(m.nota)}</small>`:''}</div>${lap('materiais',m.id)}</li>`,'Guarde aqui aulas, vídeos e sites deste assunto.'),bot('materiais','Novo link'));
   if(sub==='notas')c=painel('','lapis','<label for="notas">Anotações</label>',`<textarea id="notas">${E(a.notas)}</textarea>`,'<button data-a="notas">Salvar</button>');
-  return`<div class="w" style="--c:${cor(a)}"><section class="capa cor">${telha(a,1)}<div class="t"><h1>${E(a.nome)}</h1>${a.objetivo?`<p>${E(a.objetivo)}</p>`:''}<p>${ts.length?ok+' de '+pl(ts.length,'tópico aprendido','tópicos aprendidos')+', ':''}${tempo(soma(ss))} de estudo</p></div>${ts.length||a.id==='matematica'?anel('a-'+a.id,pctA(a),84,`<b>${Math.round(pctA(a))}%</b>`):''}<div class="ac">${acoes(a.id)}<button data-a="ed" data-k="assuntos" data-id="${E(a.id)}">${ico('lapis')}Editar assunto</button></div></section>${subs(Object.entries(abas),sub)}${c}</div>`}
+  return`<div class="w" style="--c:${cor(a)}"><section class="capa cor">${telha(a,1)}<div class="t"><h1>${E(a.nome)}</h1>${a.objetivo?`<p>${E(a.objetivo)}</p>`:''}<p>${C?feitaN(C)+' de '+C.l.length+' aulas, ':ts.length?ok+' de '+pl(ts.length,'tópico aprendido','tópicos aprendidos')+', ':''}${tempo(soma(ss))} de estudo</p></div>${C||ts.length||a.id==='matematica'?anel('a-'+a.id,pctA(a),84,`<b>${Math.round(pctA(a))}%</b>`):''}<div class="ac">${acoes(a.id)}<button data-a="ed" data-k="assuntos" data-id="${E(a.id)}">${ico('lapis')}Editar assunto</button></div></section>${subs(Object.entries(abas),sub)}${c}</div>`}
 
 // grupos dos livros: [nome, ícone, primeiro, depois do último]
 const GRU=[['Lei','rolo',0,5],['História','templo',5,17],['Poesia e sabedoria','pena',17,22],['Profetas','voz',22,39],['Evangelhos','sol',39,43],['Atos','globo',43,44],['Cartas','carta',44,65],['Apocalipse','coroa',65,66]];
@@ -468,6 +1866,177 @@ function telaBiblia(){
   ${subs([['planilha','Planilha'],['livros','Livros'],['ordem','Ordem']],sb)}${c}</div>`}
 function cartaoB(){const p=plano(),h=hoje(),d=h<p.ini?p.ini:h,l=p.dias[d];if(!l?.length)return'';const n=difer(d,h);
   return`<section class="p c5 st" style="--i:${nP++}"><div class="cab"><h2>${ico('biblia')}${n>0?'Bíblia, a partir de '+br(d):'Bíblia de hoje'}</h2>${anel('biblia',pctB(),52,`<b style="font-size:13px">${numB()}</b>`)}</div><ul>${trechos(l).map(t=>`<li class="${lido(t.cs)?'ok':''}">${ckB(t.cs,t.t)}<div class="t"><span>${E(t.t)}</span></div><a href="${t.url}" target="_blank" rel="noopener" aria-label="Ler ${E(t.t)} na Bible.com">Ler${ico('fora')}</a></li>`).join('')}</ul><button style="width:100%;margin-top:12px" data-a="aba" data-id="biblia">Abrir plano</button></section>`}
+
+// ---------- aulas ----------
+// Os textos ficam em aulas/*.txt; o formato está em ferramentas/montar-aulas.cjs
+const CUR={ingles:'ingles',libras:'libras',instrumentos:'violao',teclado:'teclado',violino:'violino',inteligencia:'inteligencia'};
+const REVA=[1,3,7,16,35,90],PALVO=[[10,'Leve','uma aula por dia'],[20,'Normal','duas aulas'],[30,'Forte','três aulas'],[50,'Intenso','cinco aulas']];
+const HONESTO={ingles:'Conversar com desenvoltura costuma pedir de 500 a 600 horas de estudo. Estas aulas dão a base; ouvir, ler e falar com gente completam.',
+ libras:'Não existe número oficial de horas para Libras. Pela língua de sinais americana, conte em anos, não em meses. O modelo é sempre vídeo de gente, e a fluência vem da convivência com pessoas surdas.',
+ violao:'Pouco tempo em muitos dias rende mais que um treino longo por semana. Uma aula com professor no começo evita vícios de postura.',
+ teclado:'Você já toca. Se uma parte for fácil, faça a prova dela e pule.',violino:'Aqui o professor faz diferença desde o primeiro dia: o sistema não enxerga sua postura.',
+ inteligencia:'Nenhum curso promete QI maior. O que cresce é o que você sabe, lembra e consegue explicar.'};
+const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const curL={};
+function curso(k){if(curL[k])return curL[k];const u=[];let a;
+  for(const l of $('au-'+k).textContent.trim().split('\n')){const[m]=l.split(' ',1),r=l.slice(m.length+1),p=r.split(' | ');
+    if(m==='##')u.push({nv:p[0],t:p[1],prova:p[2],id:'p_'+slug(p[0]+' '+p[1]),aulas:[]});
+    else if(m==='#')u.at(-1).aulas.push(a={id:'a_'+slug(r),t:r,x:[],fr:[],q:[],f:[],cr:[],l:[],s:[],c:[],n:[],p:[],m:0,tab:''});
+    else if(m==='>')a.x.push(r);else if(m==='=')a.fr.push(p);else if(m==='!')a.f.push(r);else if(m==='*')a.cr.push(r);else if(m==='@')a.l.push(p);
+    else if(m==='~')a.s.push(...p);else if(m==='c')a.c.push(...p.map(x=>x.split(' ')));else if(m==='n')a.n.push(...p.map(x=>x.split(' ')));else if(m==='m')a.m=+r;else if(m==='t')a.tab=r;
+    else if(m==='p')a.p.push(...p.map(x=>{const i=x.search(/ [A-G][#b]?\d/);return[x.slice(0,i),x.slice(i+1).split(' ')]}));
+    else if(m==='?'){const[q,e]=r.split(' || '),o=q.split(' | ');a.q.push({p:o[0],o:o.slice(1),e})}}
+  return curL[k]={k,u,l:u.flatMap(x=>x.aulas)}}
+const curA=a=>a&&CUR[a.id]&&$('au-'+CUR[a.id])?curso(CUR[a.id]):null;
+const feitas=k=>D.trilhas.find(t=>t.id===k)||{};
+const feitaN=C=>{const f=feitas(C.k);return C.l.filter(a=>f[a.id]).length};
+const proxA=C=>{const f=feitas(C.k);return C.l.find(a=>!f[a.id])};
+const revA=C=>{const f=feitas(C.k),h=hoje();return C.l.filter(a=>f[a.id]?.prox&&f[a.id].prox<=h)};
+const comCurso=()=>assuntos().map(a=>({a,C:curA(a)})).filter(x=>x.C);
+// pontos: 10 por aula, revisão ou prova, mais 5 sem erros; e 1 por minuto de cronômetro ou treino
+const ptsDia=()=>{const t={};for(const p of D.pontos)t[p.id]=(t[p.id]||0)+(Number(p.p)||0);for(const s of D.sessoes)if(s.app!=='aula')t[s.dia]=(t[s.dia]||0)+(Number(s.min)||0);return t};
+const alvoD=()=>Number(D.config.find(c=>c.id==='diaria')?.alvo)||10;
+// sequência: cada 7 dias seguidos dá um escudo (até 2), que cobre um dia sem estudo
+function ofens(t=ptsDia()){const ds=Object.keys(t).filter(d=>t[d]>0).sort(),h=hoje();let n=0,e=0,mx=0;const cob=new Set();if(!ds.length)return{n,e,mx,cob};
+  for(let d=ds[0];d<=h;d=mais(d,1)){if(t[d]>0){n++;if(n%7===0)e=Math.min(2,e+1);mx=Math.max(mx,n)}else if(d!==h){if(e&&n){e--;cob.add(d)}else n=0}}return{n,e,mx,cob}}
+const nivel=p=>Math.floor(Math.sqrt(p/50))+1,pisoN=n=>50*(n-1)**2;
+function conquistas(){const t=ptsDia(),o=ofens(t),au=comCurso().reduce((s,x)=>s+feitaN(x.C),0),pr=D.trilhas.reduce((s,x)=>s+Object.keys(x).filter(k=>k.startsWith('p_')).length,0),rv=D.trilhas.reduce((s,x)=>s+Object.entries(x).filter(([k,v])=>k.startsWith('a_')&&v.rev>=3).length,0),tm=comCurso().filter(x=>feitaN(x.C)).length;
+  return[['Primeira aula',au,1,'passos'],['7 dias seguidos',o.mx,7,'chama'],['30 dias seguidos',o.mx,30,'chama'],['100 dias seguidos',o.mx,100,'chama'],['25 aulas',au,25,'livro'],['100 aulas',au,100,'livro'],['3 temas começados',tm,3,'assuntos'],['Primeira prova',pr,1,'trofeu'],['10 aulas firmes na memória',rv,10,'volta']]}
+const semanaP=()=>{const t=ptsDia(),o=ofens(t),s=seg(hoje()),al=alvoD();return`<div class="dias">${[...Array(7)].map((_,i)=>{const d=mais(s,i),v=t[d]||0,c=o.cob.has(d);return`<span class="${d===hoje()?'h':''}" title="${br(d)}: ${v} pontos${c?', protegido por escudo':''}"><i class="${v>=al?'ok':v?'me':c?'es':''}">${v>=al?ico('ok'):c?ico('escudo'):v||''}</i>${SEM[dia(d).getDay()]}</span>`}).join('')}</div>`};
+function cartaoMeta(cl='c5 st'){const t=ptsDia(),v=t[hoje()]||0,al=alvoD(),o=ofens(t),pc=Math.min(100,v/al*100);
+  return painel(cl,'metas','Meta do dia',`<div class="mdia">${anel('mdia',pc,104,`<b><span>${v}</span><small>de ${al}</small></b>`)}<div><p class="of ${o.n?'chama':''}">${ico('chama')}<b>${pl(o.n,'dia','dias')}</b></p><p>${v>=al?'Meta batida hoje!':o.n&&!v?'Uma aula hoje mantém a sequência.':'Faltam '+(al-v)+' pontos.'}</p><p>${ico('escudo')}${o.e?pl(o.e,'escudo guardado','escudos guardados'):'Sem escudos ainda'}</p></div></div>${semanaP()}`,`<button class="x" data-a="aba" data-id="metas">Ajustar</button>`)}
+function telaMeta(){const t=ptsDia(),tt=Object.values(t).reduce((a,b)=>a+b,0),n=nivel(tt),a=pisoN(n),b=pisoN(n+1),o=ofens(t);
+  return`<div class="gd" style="margin-bottom:16px">${cartaoMeta('c6 st')}${painel('c6 st','raio','Quanto por dia',`<div class="alvos">${PALVO.map(([p,q,d])=>`<button data-a="alvo" data-id="${p}" aria-pressed="${alvoD()===p}"><b>${q}</b><small>${p} pontos, ${d}</small></button>`).join('')}</div><p class="vz">Uma aula vale 10 pontos, e mais 5 se for sem erros. O treino de ouvido, a matemática e o cronômetro valem 1 ponto por minuto.</p>`)}
+  ${painel('c6 st','subir','Nível '+n,`<p><b>${tt}</b> pontos no total. Faltam ${b-tt} para o nível ${n+1}.</p>${barra('nivel',(tt-a)/(b-a)*100)}<p class="vz">Maior sequência: ${pl(o.mx,'dia','dias')}. A cada 7 dias seguidos você ganha um escudo, que protege um dia sem estudo.</p>`)}
+  ${painel('c6 st','trofeu','Conquistas',`<div class="conq">${conquistas().map(([q,v,m,i])=>`<span class="${v>=m?'ok':''}" title="${Math.min(v,m)} de ${m}">${ico(i)}<span>${q}<small>${v>=m?'Conquistada':v+' de '+m}</small></span></span>`).join('')}</div>`)}</div>`}
+
+// trilha
+const passoTr=[0,1,1.5,1,0,-1,-1.5,-1];
+function trilha(a){const C=curA(a),f=feitas(C.k),px1=proxA(C),h=hoje(),rv=revA(C);let i=0;
+  return`${rv.length?`<section class="p rv" style="--i:1"><div><h2>${ico('volta')}${pl(rv.length,'aula para revisar','aulas para revisar')}</h2><p>Lembrar no dia certo é o que faz ficar na memória.</p></div><button class="f" data-a="aula" data-k="${C.k}" data-id="${rv[0].id}" data-m="rev">Revisar agora</button></section>`:''}<p class="hon">${HONESTO[C.k]}</p>${C.u.map((u,n)=>{const ok=u.aulas.filter(x=>f[x.id]).length,p=f[u.id];
+   return`<section class="un" style="--i:${n+1}"><header><div><small>Nível ${E(u.nv)}, ${ok} de ${u.aulas.length} aulas</small><h2>${E(u.t)}</h2></div>${ok<u.aulas.length&&!p?`<button data-a="prova" data-k="${C.k}" data-id="${u.id}">Já sei esta parte</button>`:''}</header><ol>${u.aulas.map(x=>{const d=f[x.id],re=d?.prox&&d.prox<=h,at=x===px1;
+     return`<li style="--d:${passoTr[i++%8]}"><button class="no ${re?'re':d?'ok':at?'at':''}" ${at?'id="agora"':''} data-a="aula" data-k="${C.k}" data-id="${x.id}" ${d?'data-m="rev"':''} aria-label="${E(x.t)}: ${re?'revisar':d?'feita':at?'próxima aula':'ainda não feita'}">${ico(re?'volta':d?'ok':at?'play':icoA(a))}</button><span>${at?'<em>Começar</em>':''}${E(x.t)}</span></li>`}).join('')}<li style="--d:0"><button class="no pv ${p?'ok':''}" data-a="prova" data-k="${C.k}" data-id="${u.id}" aria-label="Prova do nível ${E(u.nv)}${p?', passou':''}">${ico('trofeu')}</button><span>${p?'Prova vencida':'Prova do nível'}</span></li></ol></section>`}).join('')}`}
+const liAula=({a,C})=>{const r=revA(C),x=r[0]||proxA(C);if(!x)return'';const n=feitaN(C);
+  return`<li style="--c:${cor(a)}">${telha(a)}<div class="t"><span>${E(x.t)}</span><small>${E(a.nome)}, ${r.length?'revisão':n+' de '+C.l.length}</small></div><button data-a="aula" data-k="${C.k}" data-id="${x.id}" ${r.length?'data-m="rev"':''} aria-label="${r.length?'Revisar':'Começar'}: ${E(x.t)}">${ico(r.length?'volta':'play')}<span class="so">${r.length?'Revisar':'Começar'}</span></button></li>`};
+// o destaque da tela Hoje: revisão vencida primeiro, depois o tema estudado por último
+const ultC=()=>{const l=comCurso().filter(x=>proxA(x.C)||revA(x.C).length),em=x=>Math.max(0,...Object.values(feitas(x.C.k)).map(v=>v?.em||0));return l.sort((x,y)=>em(y)-em(x))};
+
+// sons: notas de referência e metrônomo, feitos na hora
+let ac=null,mtr=0;
+const som=()=>{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume?.();return ac};
+const SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11},midi=n=>{const m=/^([A-G])([#b]?)(\d)$/.exec(n);return SEMI[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0)+12*(+m[3]+1)};
+function bipe(f,t,d,v=.25,tipo='triangle'){const c=som(),o=c.createOscillator(),g=c.createGain();o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d)}
+const toca=(ns,junto)=>{const t=som().currentTime+.03;ns.forEach((n,i)=>bipe(440*2**((midi(n)-69)/12),t+(junto?0:i*.42),junto?2:1.6,junto?.13:.25))};
+function paraM(){clearInterval(mtr);mtr=0}
+function ligaM(b){const c=som();let p=c.currentTime+.08,i=0;paraM();const f=()=>{while(p<c.currentTime+.3){bipe(i%4?880:1320,p,.06,.3,'square');p+=60/b;i++}};f();mtr=setInterval(f,100)}
+// desenhos
+const NT={C:'dó',D:'ré',E:'mi',F:'fá',G:'sol',A:'lá',B:'si'},nomeN=n=>NT[n[0]]+(n[1]==='#'?'♯':n[1]==='b'?'♭':'');
+function acorde([n,cs,dd]){const x=i=>16+i*14,y=i=>26+i*18;let s='';for(let i=0;i<6;i++)s+=`<path d="M${x(i)} 26v72"/>`;for(let i=0;i<5;i++)s+=`<path d="M16 ${y(i)}h70" ${i?'':'stroke-width="4"'}/>`;
+  if(/^1.*1$/.test(dd)&&dd.split('1').length>3)s+=`<path d="M16 35h70" stroke-width="13" class="d"/>`;
+  [...cs].forEach((c,i)=>{if(c==='x')s+=`<path d="M${x(i)-4} 12l8 8m0-8l-8 8"/>`;else if(c==='0')s+=`<circle cx="${x(i)}" cy="16" r="4"/>`;else s+=`<circle cx="${x(i)}" cy="${y(+c)-9}" r="6.5" class="d"/><text x="${x(i)}" y="${y(+c)-5.3}">${dd[i]}</text>`});
+  return`<figure class="aco"><svg viewBox="0 0 102 104" role="img" aria-label="Acorde ${E(n)}: ${[...cs].map((c,i)=>'corda '+(6-i)+(c==='x'?' não toca':c==='0'?' solta':' casa '+c)).join(', ')}">${s}</svg><figcaption>${E(n)}</figcaption></figure>`}
+function teclas([n,ns]){const ms=ns.map(midi),a=Math.floor(Math.min(...ms)/12)*12,b=Math.max(a+12,Math.ceil((Math.max(...ms)+1)/12)*12),pr=[1,3,6,8,10];let w=0,s='',t='';
+  for(let m=a;m<=b;m++){const on=ms.includes(m),k=m%12;if(pr.includes(k))t+=`<rect x="${w*18-6}" width="12" height="40" rx="2" class="${on?'d':'pr'}"/>`;else{s+=`<rect x="${w*18+.5}" y=".5" width="17" height="66" rx="3" class="${on?'d':'br'}"/>`;w++}}
+  return`<figure class="tec"><svg viewBox="0 0 ${w*18+1} 67" role="img" aria-label="${E(n)}: ${ns.map(nomeN).join(', ')}">${s}${t}</svg><figcaption><span><b>${E(n)}</b>${ns.map(nomeN).join(' ')}</span><button data-a="toca" data-id="${ns.join(' ')}" data-j="${ns.length>2&&ns.length<5?1:''}">${ico('som')}Ouvir</button></figcaption></figure>`}
+const ferr=a=>(a.c.length?`<div class="acos">${a.c.map(acorde).join('')}</div>`:'')+a.p.map(teclas).join('')+(a.tab?`<pre class="tabl" aria-label="Tablatura">${E(a.tab.replace(/\| (?=[BGDAE]\|)/g,'|\n'))}</pre>`:'')+(a.n.length?`<div class="op">${a.n.map(([n,o])=>`<button data-a="toca" data-id="${o}">${ico('som')}${E(n)}</button>`).join('')}</div>`:'')+(a.m?`<div class="metr"><button data-a="metro" aria-pressed="${!!mtr}">${ico(mtr?'para':'play')}Metrônomo</button><input type="range" id="bpm" min="40" max="160" value="${A?.bpm||a.m}" aria-label="Batidas por minuto"><b id="bpmv">${A?.bpm||a.m}</b></div>`:'');
+
+// voz em inglês: a do Claude no site; no arquivo, a do aparelho
+let vozC=null,vozX=false;
+const vozA=()=>{try{return speechSynthesis.getVoices().find(v=>/^en[-_]/i.test(v.lang))}catch{}};
+const temVoz=()=>!vozX&&!!(vozC||vozA());
+async function fala(t,lento){if(vozC)try{return await vozC.speak(t,{language:'en',rate:lento?.75:1})}catch(e){if(/not_granted|rate_limited|unavailable/.test(e?.code||''))vozC=null;else return}
+  const v=vozA();if(!v)return aviso('A voz não está disponível agora.');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=lento?.6:.92;speechSynthesis.speak(u)}
+const btVoz=t=>temVoz()?`<button class="ic vz1" data-a="fala" data-id="${E(t)}" aria-label="Ouvir: ${E(t)}">${ico('som')}</button>`:'';
+
+// passos da aula
+let A=null;
+const mist=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l};
+const pega=(l,n,fora)=>mist([...new Set(l)].filter(x=>x!==fora)).slice(0,n);
+const pals=s=>s.replace(/[.,!?]/g,'').split(' ');
+const limpo=s=>s.toLowerCase().replace(/[’`´]/g,"'").replace(/\bi'm\b/g,'i am').replace(/\b(you|we|they)'re\b/g,'$1 are').replace(/\b(he|she|it|that|there|what|where|who)'s\b/g,'$1 is').replace(/\b(i|you|he|she|it|we|they)'ll\b/g,'$1 will').replace(/\b(i|you|we|they)'ve\b/g,'$1 have').replace(/\bcan't\b/g,'cannot').replace(/\bwon't\b/g,'will not').replace(/(\w)n't\b/g,'$1 not').replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+function exFr(C,a,f,tipo){const[en,pt]=f,viz=a.fr;
+  if(tipo==='monta'&&(pals(en).length<3||pals(en).length>9))tipo='pten';if(tipo==='ouve'&&!temVoz())tipo='pten';
+  const mc=(p,o,ls,x)=>({k:'mc',p,o,ls,...x});
+  if(tipo==='monta')return{k:'monta',en,pt,ex:mist([...pals(en),...pega(viz.filter(x=>x!==f).flatMap(x=>pals(x[0])).filter(w=>!pals(en).some(y=>limpo(y)===limpo(w))),2)])};
+  if(tipo==='escreve')return{k:'escreve',en,pt};
+  if(tipo==='ouve')return mc('O que você ouviu?',[en,...pega(viz.map(x=>x[0]),2,en)],1,{ouv:en,e:pt});
+  if(tipo==='enpt')return mc(en,[pt,...pega(viz.map(x=>x[1]),2,pt)],1,{en});
+  return mc('Como se diz: '+pt,[en,...pega(viz.map(x=>x[0]),2,en)],1,{e:en+' = '+pt,diz:en})}
+// sinais com página e vídeo próprios no dicionário da UFV, vistos nas listas do site em 30/12/2026
+const SINAIS=new Set('abacate abacaxi abril abrir acalmar acessibilidade acidente-de-carro acordar acreditar acucar adeus adulto advogado agosto agua agulha ainda ainda-nao ajudar alface alguem algum alho almocar alto aluguel amanha amarelo amigo amor ano antes aprender apresentar areia armario arquiteto arroz arvore assembleia assistir aumentar avenida aviao azul bagunca baixo banana bancario banheiro barco barulho batata bebe bege beleza bermuda bicicleta blusa boa-noite boa-tarde boca bola bolo bolsa bom-dia bombeiro bone boneca bota braco branco brasil brincar brinquedo bronze cabeca cabeleireiro cabelo cachorro cadeira cafe caixa calca calendario cama caminhao camisa camiseta caneca carne carro cartao casa cavalo cebola cerveja ceu chamar chapeu chato chave chegar cheque chinelo chocolate chorar chuva chuveiro cidade cinema cinza claro colher comer comida comprar comunidade conhecer conta conversar copo corpo cozinha cozinheiro crianca curto decidir dente descansar desculpar dezembro dia dinheiro doce dormir duro duvidar economia eleicao eletricista elevador emprestimo encontrar endereco enfermeiro engenheiro ensinar entender errado escola escolher escrever escuro escutar espelho esperar esposa esquecer estrela estudar faca falar familia farmacia fazer fechar feijao feio feriado ferias fevereiro ficar filha filho filme fino flor fogao futuro ganhar garganta garrafa geladeira gemeos gostar grupo guerra historia hoje homem hora idade idoso imposto ingresso inverno ir irma irmao janeiro jantar jogar jovem julho junho laranja-fruta lavar lazer lembrar ler libras lilas livro local lua lucro mae maio manha mao mar marco marido marrom me-avisar mecanico meia melancia menina menino mentir mesa metro moeda montanha morrer mostrar moto motorista mudar mulher multa nadar namorado nao-conhecer nao-entender nao-gostar nao-poder nao-querer nao-saber nao-ter natureza navio neto neve nome novembro nuvem obrigado oculos oi olho onibus ontem orelha outono outubro ouvir padaria padeiro pagar pai palestra panela parar parcela parque pedir pedra pensar pera perder perfume perguntar perna pesquisar pessoa piada pintor poder policial politica porta povo praia prato precisar prefeito presidente preto primavera primo professor prometer quarta-feira quarto querer quinta-feira receber relogio remedio responder restaurante reuniao rio roxo saber sabonete saia sala sapato saudade saude secretario seminario sentar sentir setembro short sinal social sofa sol soletrar solteiro sopa sorvete supermercado taxi tchau tempo terminar terra tesoura tia tio tocar tomate trabalhar treinar trem trocar troco tudo tudo-bem uva vendedor vento ver verao verde vereador vermelho vestido viajar vida visitar viver vizinho'.split(' '));
+const SINAIS2={'por-favor':'por-favorcom-licenca',desculpa:'desculpar',cansado:'cansarcansado','nao-entendi':'nao-entender'};
+const sinalOk=w=>SINAIS.has(slug(w))?slug(w):SINAIS2[slug(w)]||'';
+const btSinal=w=>{const s=sinalOk(w);return`<a class="lk" href="https://sistemas.cead.ufv.br/capes/dicionario/${s?'?cadastros='+s:''}" target="_blank" rel="noopener" aria-label="${s?'Ver o vídeo do sinal':'Procurar no dicionário'}: ${E(w)}">${s?'Ver vídeo':'Procurar'}${ico('fora')}</a>`};
+function passosA(C,a,m){const q=a.q.map(q=>({k:'mc',...q})),r=[];
+  if(m==='rev'){const T=['escreve','monta','ouve','pten'];mist(a.fr).slice(0,8).forEach((f,i)=>r.push(exFr(C,a,f,T[i%4])));mist(a.s).slice(0,8).forEach(w=>r.push({k:'sinal',w}));r.push(...mist(q));if(a.cr.length)r.push({k:'faz',t:a.f.at(-1),a});a.cr.forEach(t=>r.push({k:'cr',t,a}));if(!a.fr.length&&!a.s.length&&!a.cr.length&&a.f.length)r.push({k:'faz',t:a.f[0],a});return r}
+  r.push({k:'le',a});const T=['enpt','monta','ouve','pten'];
+  for(let i=0;i<a.fr.length;i+=4){const g=a.fr.slice(i,i+4);r.push({k:'fr',l:g});mist(g).forEach((f,j)=>r.push(exFr(C,a,f,T[(j+i/4)%4])))}
+  for(let i=0;i<a.s.length;i+=4){const g=a.s.slice(i,i+4);r.push({k:'si',l:g});mist(g).forEach(w=>r.push({k:'sinal',w}))}
+  r.push(...q);a.f.forEach(t=>r.push({k:'faz',t,a}));a.cr.forEach(t=>r.push({k:'cr',t,a}));return r}
+function passosP(C,u){const r=[];mist(u.aulas.flatMap(a=>a.fr.map(f=>[a,f]))).slice(0,10).forEach(([a,f],i)=>r.push(exFr(C,a,f,['escreve','monta','ouve','pten'][i%4])));
+  mist(u.aulas.flatMap(a=>a.s)).slice(0,8).forEach(w=>r.push({k:'sinal',w}));mist(u.aulas.flatMap(a=>a.q)).slice(0,r.length?6:12).forEach(q=>r.push({k:'mc',...q}));r.push({k:'cr',t:u.prova,pv:1});return r}
+function abreAula(k,id,m,ja){if(!pronto)return aviso('Espere seus dados abrirem.');const C=curso(k),as=ass(Object.keys(CUR).find(x=>CUR[x]===k)),u=m==='prova'?C.u.find(x=>x.id===id):C.u.find(x=>x.aulas.some(a=>a.id===id)),a=m==='prova'?null:C.l.find(x=>x.id===id);if(!u||!as)return;
+  const fila=m==='prova'?passosP(C,u):passosA(C,a,m);A={C,as,u,a,m:m||'aula',fila,i:0,tot:fila.length,ok:0,erro:0,vis:Date.now(),seg:0,res:null};
+  const e=$('aula');e.style.setProperty('--c',cor(as));e.classList.toggle('ab1',mov);e.style.setProperty('--x',(px??innerWidth/2)+'px');e.style.setProperty('--y',(py??innerHeight/2)+'px');desA();document.body.classList.add('pre');if(!ja)empurra()}
+const empurra=()=>{try{history.pushState({aula:1},'')}catch{}};
+const conta=()=>{const n=Date.now();A.seg+=Math.min(600,(n-A.vis)/1000);A.vis=n};
+const TX={certo:['Isso!','Certo!','Muito bem!','Perfeito!']};
+function desA(){const e=$('aula');if(!A){e.hidden=true;e.innerHTML='';return}
+  const s=A.fila[A.i],pc=A.i/A.fila.length*100;let c='',pe='';const cont=(t='Continuar',d='')=>`<button class="f gr" data-a="segue" ${d}>${t}</button>`;
+  if(A.fim)[c,pe]=telaFim();
+  else if(A.sair){c=`<h2>Sair agora?</h2><p>O que você fez nesta aula ainda não foi guardado. Ela leva poucos minutos.</p>`;pe=`<button class="gr" data-a="saiaula" data-ja="1">Sair</button><button class="f gr" data-a="ficaaula">Continuar a aula</button>`}
+  else if(s.k==='le'){const a=s.a;c=`<h2>${E(a.t)}</h2>${a.x.map(x=>`<p class="ex">${E(x)}</p>`).join('')}${ferr(a)}`;pe=cont('Começar')}
+  else if(s.k==='fr'){c=`<h2>Frases novas</h2><p>${temVoz()?'Ouça e repita em voz alta.':'Leia em voz alta.'}</p><ul class="frs">${s.l.map(([en,pt])=>`<li>${btVoz(en)}<div class="t"><span lang="en">${E(en)}</span><small>${E(pt)}</small></div></li>`).join('')}</ul>`;pe=cont()}
+  else if(s.k==='si'){c=`<h2>Sinais novos</h2><p>Abra cada vídeo, repare na forma da mão, no lugar, no movimento e no rosto, e imite três vezes.</p><ul class="frs">${s.l.map(w=>`<li><div class="t"><span>${E(w)}</span></div>${btSinal(w)}</li>`).join('')}</ul>${s.l.some(w=>!sinalOk(w))?'<p class="vz">Onde está escrito “Procurar”, o dicionário não mostrou um vídeo com esse nome. Procure por partes ou pergunte a uma pessoa surda.</p>':''}`;pe=cont('Já vi e imitei')}
+  else if(s.k==='sinal'){c=`<p>Faça este sinal agora, de memória</p><h2 class="gde">${E(s.w)}</h2>${A.res?`<p>Agora confira no vídeo e responda com sinceridade.</p><p>${btSinal(s.w)}</p>`:''}`;pe=A.res?`<button class="gr" data-a="julga" data-v="0">Errei ou não lembrei</button><button class="f gr" data-a="julga" data-v="1">Fiz igual</button>`:`<button class="f gr" data-a="mostra">Fiz, quero conferir</button>`}
+  else if(s.k==='mc'){s.ord??=mist(s.o.map((_,i)=>i));c=`${s.ouv?`<h2>${E(s.p)}</h2><div class="op">${`<button class="f gde2" data-a="fala" data-id="${E(s.ouv)}">${ico('som')}Ouvir</button><button data-a="fala" data-id="${E(s.ouv)}" data-l="1">Devagar</button>`}</div>`:`<h2 ${s.en?'lang="en"':''}>${s.en?btVoz(s.en):''}${E(s.p)}</h2>`}<div class="ops">${s.ord.map((o,i)=>`<button data-a="opc" data-v="${o}" class="${A.res?(o===0?'ce':A.res.v===o?'er':''):''}" ${A.res?'disabled':''}><i>${i+1}</i><span>${E(s.o[o])}</span></button>`).join('')}</div>${s.ouv&&!A.res?'<button class="x" data-a="semvoz">Não posso ouvir agora</button>':''}`}
+  else if(s.k==='monta'){s.esc??=[];c=`<p>Monte em inglês</p><h2>${E(s.pt)}</h2><div class="lin" aria-live="polite">${s.esc.map((x,j)=>`<button data-a="tira" data-v="${j}" ${A.res?'disabled':''} lang="en">${E(s.ex[x])}</button>`).join('')}</div><div class="op pcs">${s.ex.map((w,i)=>`<button data-a="poe" data-v="${i}" lang="en" ${s.esc.includes(i)||A.res?'disabled':''}>${E(w)}</button>`).join('')}</div>`;if(!A.res)pe=`<button class="f gr" data-a="ver" ${s.esc.length?'':'disabled'}>Verificar</button>`}
+  else if(s.k==='escreve'){c=`<p>Escreva em inglês</p><h2>${E(s.pt)}</h2><input id="esc" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Sua resposta em inglês" value="${E(s.v||'')}" ${A.res?'disabled':''}>`;if(!A.res)pe=`<button data-a="naosei">Não sei</button><button class="f gr" data-a="ver">Verificar</button>`}
+  else if(s.k==='faz'){c=`<p>${A.C.k==='ingles'||A.C.k==='libras'||A.C.k==='inteligencia'?'Agora fora da tela':'Agora no instrumento'}</p><h2>${E(s.t)}</h2>${s.a?ferr(s.a):''}`;pe=`<button data-a="segue">Depois</button><button class="f gr" data-a="julga" data-v="1">Fiz</button>`}
+  else if(s.k==='cr'){c=`<p>${s.pv?'Para fechar o nível, faça isto de verdade':'Seja sincero, só você vê'}</p><h2>${E(s.t)}</h2>${s.a?ferr(s.a):''}`;pe=`<button class="gr" data-a="julga" data-v="0">Ainda não</button><button class="f gr" data-a="julga" data-v="1">${s.pv?'Fiz':'Consigo'}</button>`}
+  if(A.res&&'ok'in A.res){const r=A.res;pe=`<div class="fb" role="status"><b>${ico(r.ok?'ok':'x')}${r.ok?E(r.t):'Quase. O certo é:'}</b>${r.ok?'':`<p ${s.en!==undefined&&s.k!=='mc'?'lang="en"':''}>${E(r.certo)}</p>`}${r.e?`<p>${E(r.e)}</p>`:''}${!r.ok&&s.k==='escreve'&&s.v?'<button class="x" data-a="aceita">A minha também está certa</button>':''}</div>${cont()}`}
+  e.innerHTML=`<header><button class="ic" data-a="saiaula" aria-label="Sair da aula">${ico('x')}</button><span class="b" role="progressbar" aria-label="Progresso da aula" aria-valuenow="${Math.round(A.fim?100:pc)}"><i style="--v:${A.ant??0}"></i></span><small>${E(A.as.nome)}</small></header><div class="pal ${A.novo===false?'':'nv'}"><div class="mi">${c}</div></div><footer class="${A.res&&'ok'in A.res?(A.res.ok?'ce':'er'):''}"><div>${pe}</div></footer>`;
+  e.hidden=false;const b=e.querySelector('header i');b.getBoundingClientRect();A.ant=A.fim?100:pc;b.style.setProperty('--v',A.ant);A.novo=true;
+  const fo=e.querySelector('#esc:not(:disabled)')||e.querySelector('footer .f:not(:disabled)')||e.querySelector('.ops button');fo?.focus({preventScroll:true});
+  if(s?.ouv&&!A.res&&!A.fim&&!A.sair&&!s.foi){s.foi=1;fala(s.ouv)}}
+function responde(ok,o={}){const s=A.fila[A.i];conta();if(!s.volta)ok?A.ok++:A.erro++;if(!ok&&(s.n||0)<2)A.fila.push({...s,ord:null,esc:null,v:'',foi:0,volta:1,n:(s.n||0)+1});
+  if(ok&&o.festa)festa();if(o.pula)return segue();A.res={ok,t:TX.certo[A.i%4],...o};A.novo=false;try{ok&&navigator.vibrate?.(10)}catch{}desA()}
+function segue(){conta();paraM();A.i++;A.res=null;if(A.i>=A.fila.length)return termina();desA();$('aula').querySelector('.pal').scrollTop=0}
+async function termina(){if(A.salvo)return;A.salvo=1;const{C,a,u,m,as}=A,t=A.ok+A.erro,nota=t?Math.round(A.ok/t*100):100,h=hoje(),f=feitas(C.k),ant=a&&f[a.id],passou=m!=='prova'||nota>=80&&A.fila.find(s=>s.pv).sim,pts=passou?10+(nota===100?5:0):5,d={};
+  if(m==='prova'){if(passou){d[u.id]={em:Date.now(),nota};for(const x of u.aulas)if(!f[x.id])d[x.id]={em:Date.now(),rev:0,prox:mais(h,3),nota}}}
+  else{const venc=!ant||ant.prox&&ant.prox<=h,rv=!ant?0:nota<80?0:venc?(ant.rev||0)+1:ant.rev||0;d[a.id]={em:Date.now(),nota,rev:rv,prox:ant&&!venc&&nota>=80?ant.prox:REVA[rv]?mais(h,REVA[rv]):''}}
+  const v0=ptsDia()[h]||0;const o1=ofens({...ptsDia(),[h]:v0+pts}).n;A.fim={nota,pts,passou,n:v0+pts,seq:o1,prox:a&&d[a.id]?.prox,bateu:v0<alvoD()&&v0+pts>=alvoD()};desA();
+  const min=Math.max(1,Math.min(180,Math.round(A.seg/60))),sid='aula-'+as.id+'-'+h,se=D.sessoes.find(s=>s.id===sid),pt=D.pontos.find(p=>p.id===h),guarda=async()=>{
+    if(Object.keys(d).length)await(D.trilhas.some(x=>x.id===C.k)?muda('trilhas',C.k,d):db.doc('trilhas/'+C.k).set(d));
+    await(pt?muda('pontos',h,{p:(pt.p||0)+pts,n:(pt.n||0)+1}):db.doc('pontos/'+h).set({p:pts,n:1}));
+    await(se?muda('sessoes',sid,{min:se.min+min}):db.doc('sessoes/'+sid).set({assunto:as.id,min,dia:h,nota:'Aulas',app:'aula',criado:Date.now()}))};
+  const eu=A;eu.guarda=guarda;eu.fim.salvo=await grava(guarda);if(A===eu){eu.novo=false;desA();if(passou){px=innerWidth/2;py=innerHeight*.3;festa()}}}
+function telaFim(){const f=A.fim,m=A.m,n=f.n;
+  return[`<div class="fimA"><span class="tl g" style="background:var(--c)">${ico(f.passou?m==='prova'?'trofeu':'estrela':'volta')}</span><h2>${!f.passou?'Ainda não foi desta vez':m==='prova'?'Nível concluído!':m==='rev'?'Revisão feita!':'Aula concluída!'}</h2><p>${!f.passou?'Para fechar o nível é preciso acertar 80% e fazer a tarefa final. Reveja as aulas e tente de novo quando quiser.':f.prox?'Ela volta '+quando(f.prox)+' para você não esquecer.':m==='rev'?'Esta já está firme na memória.':'As aulas deste nível foram marcadas como feitas.'}</p>
+  <div class="tri"><span><b>+${f.pts}</b>pontos</span><span><b>${f.nota}%</b>de acerto</span><span><b>${f.seq}</b>${f.seq===1?'dia seguido':'dias seguidos'}</span></div>${f.salvo?`<p>${ico('metas')}${n>=alvoD()?(f.bateu?'Você bateu a meta de hoje!':'Meta de hoje batida.'):'Faltam '+(alvoD()-n)+' pontos para a meta de hoje.'}</p>`:f.salvo===false?'<p class="at">Não consegui guardar. Confira a internet e toque em Guardar de novo.</p>':''}
+  ${A.a?.l.length?`<h3>Para ir além</h3><ul class="frs">${A.a.l.map(([t,u])=>`<li><a href="${E(u)}" target="_blank" rel="noopener">${E(t)}${ico('fora')}</a></li>`).join('')}</ul>`:''}</div>`,
+  f.salvo===false?'<button class="f gr" data-a="guardaula">Guardar de novo</button>':`<button class="${proxA(A.C)?'':'f '}gr" data-a="saiaula" data-ja="1">Terminar por agora</button>${proxA(A.C)?'<button class="f gr" data-a="maisaula">Próxima aula</button>':''}`]}
+function fechaAula(){paraM();try{speechSynthesis.cancel()}catch{}vozC?.stop?.();A=null;desA();if(!focoAberto&&!appA)document.body.classList.remove('pre');desenha();if(history.state?.aula)history.back()}
+addEventListener('popstate',()=>{if(A&&!history.state?.aula){if(A.fim||!A.i)fechaAula();else{empurra();A.sair=1;desA()}}});
+document.addEventListener('input',e=>{if(e.target.id==='bpm'){A.bpm=+e.target.value;$('bpmv').textContent=A.bpm;if(mtr)ligaM(A.bpm)}if(e.target.id==='esc')A.fila[A.i].v=e.target.value});
+addEventListener('keydown',e=>{if(!A||$('dlg').open)return;if(e.key==='Escape')return AC.saiaula({dataset:{}});if(e.key==='Enter'&&e.target.id==='esc'){e.preventDefault();return AC.ver()}
+  const s=A.fila[A.i];if(s?.k==='mc'&&!A.res&&!A.fim&&!A.sair&&/^[1-3]$/.test(e.key))$('aula').querySelectorAll('.ops button')[e.key-1]?.click()});
+const ACA={
+ aula:b=>abreAula(b.dataset.k,b.dataset.id,b.dataset.m),prova:b=>abreAula(b.dataset.k,b.dataset.id,'prova'),segue,
+ saiaula(b){if(!A)return;if(b.dataset.ja||A.fim||!A.i)return fechaAula();A.sair=1;desA()},ficaaula(){A.sair=0;desA()},
+ maisaula(){const k=A.C.k,p=proxA(A.C);paraM();A=null;abreAula(k,p.id,'',1)},
+ async guardaula(){const eu=A;eu.fim.salvo=await grava(eu.guarda);if(A===eu)desA()},
+ opc(b){const s=A.fila[A.i],v=+b.dataset.v;if(A.res)return;if(v===0&&(s.en||s.diz)&&!s.ouv&&temVoz())fala(s.en||s.diz);responde(v===0,{v,certo:s.o[0],e:s.e&&s.e!==s.o[0]?s.e:''})},
+ poe(b){A.fila[A.i].esc.push(+b.dataset.v);A.novo=false;desA()},tira(b){A.fila[A.i].esc.splice(+b.dataset.v,1);A.novo=false;desA()},
+ ver(){const s=A.fila[A.i];if(A.res)return segue();const v=s.k==='monta'?s.esc.map(i=>s.ex[i]).join(' '):$('esc').value;if(!v.trim())return;s.v=v;const ok=limpo(v)===limpo(s.en);if(temVoz())fala(s.en);responde(ok,{certo:s.en,e:ok&&s.k==='escreve'&&v.trim()!==s.en?s.en:''})},
+ naosei(){const s=A.fila[A.i];s.v='';responde(false,{certo:s.en})},
+ aceita(){const s=A.fila[A.i];if(!s.volta){A.erro--;A.ok++}A.fila.pop();segue()},
+ mostra(){A.res={};A.novo=false;desA()},julga(b){const s=A.fila[A.i],v=b.dataset.v==='1';if(s.pv){s.sim=v;return segue()}if(s.k==='faz')return segue();if(s.k==='cr'){s.n=2}responde(v,{pula:1})},
+ semvoz(){vozX=true;for(let i=A.i;i<A.fila.length;i++){const s=A.fila[i];if(s.ouv)A.fila[i]={...s,p:'Como se diz: '+s.e,ouv:'',ord:null}}desA()},
+ fala:b=>fala(b.dataset.id,b.dataset.l),toca:b=>toca(b.dataset.id.split(' '),b.dataset.j),
+ metro(b){if(mtr)paraM();else ligaM(+$('bpm').value);b.innerHTML=ico(mtr?'para':'play')+'Metrônomo';b.setAttribute('aria-pressed',!!mtr)},
+ alvo:b=>grava(()=>db.doc('config/diaria').set({alvo:+b.dataset.id}),'Meta do dia trocada')
+};
 
 // ---------- apps ----------
 let abrirJa='',appA='',appSeg=0,appGuarda=0,appVal=null,appFecha=null;
@@ -528,7 +2097,7 @@ function desenha(){
   $('pe').innerHTML=`<button data-a="mov" aria-pressed="${mov}" aria-label="Animações ${mov?'ligadas':'desligadas'}">${ico('brilho')}<span>Animações ${mov?'ligadas':'desligadas'}</span></button>`;
   if(!pronto){$('tela').innerHTML=`<div class="w" aria-hidden="true"><div class="esq" style="height:44px;max-width:280px;margin-bottom:22px"></div><div class="gd"><div class="esq p c7"></div><div class="esq p c5"></div><div class="esq p"></div></div></div>`;return}
   $('lat').innerHTML=Object.entries(APP).map(([k,a],i)=>`<button data-a="app" data-id="${k}" aria-current="${appA===k}">${appA===k?'<i class="ind"></i>':''}${ico('play')}<span>${k==='ouvido'?'Treinar o ouvido':'Treinar matemática'}</span></button>`).join('')+assuntos().map((a,i)=>`<button${i?'':' class="sep"'} data-a="aba" data-id="a-${E(a.id)}" aria-current="${!appA&&idA()===a.id}">${!appA&&idA()===a.id?'<i class="ind"></i>':''}<i style="color:color-mix(in oklab,${cor(a)} 55%,#fff);display:flex">${ico(icoA(a))}</i><span>${E(a.nome)}</span></button>`).join('')+`<button data-a="novo" data-k="assuntos">${ico('mais')}<span>Novo assunto</span></button>`;
-  $('tela').innerHTML=aba==='hoje'?telaHoje():aba==='assuntos'?telaAssuntos():aba==='biblia'?telaBiblia():aba==='metas'?`<div class="w">${topo('Metas','',bot('metas','Nova'))}<section class="p">${lista([...D.metas].sort((a,b)=>!!a.feita-!!b.feita),m=>liMeta(m,1),'Nenhuma meta ainda. Crie uma de horas, de tópicos ou livre.')}</section></div>`:aba==='lembretes'?`<div class="w">${topo('Lembretes','Aparecem quando você abre o site. Para o celular tocar, use “Pôr na agenda do Google”.',bot('lembretes','Novo'))}<section class="p">${lista(ordL(D.lembretes),l=>liLemb(l,1),'Nenhum lembrete ainda.')}</section></div>`:telaAssunto(ass(idA()));
+  $('tela').innerHTML=aba==='hoje'?telaHoje():aba==='assuntos'?telaAssuntos():aba==='biblia'?telaBiblia():aba==='metas'?`<div class="w">${topo('Metas','',bot('metas','Nova'))}${telaMeta()}<section class="p"><div class="cab"><h2>${ico('metas')}Suas metas</h2></div>${lista([...D.metas].sort((a,b)=>!!a.feita-!!b.feita),m=>liMeta(m,1),'Nenhuma meta ainda. Crie uma de horas, de tópicos ou livre.')}</section></div>`:aba==='lembretes'?`<div class="w">${topo('Lembretes','Aparecem quando você abre o site. Para o celular tocar, use “Pôr na agenda do Google”.',bot('lembretes','Novo'))}<section class="p">${lista(ordL(D.lembretes),l=>liLemb(l,1),'Nenhum lembrete ainda.')}</section></div>`:telaAssunto(ass(idA()));
   if(nova){vista=aba+sub;$('tela').classList.add('entra');clearTimeout(tEntra);tEntra=setTimeout(()=>$('tela').classList.remove('entra'),1300)}
   if(marcado){document.querySelectorAll('.ck').forEach(e=>{if(e.dataset.id===marcado)e.classList.add('agora')});marcado=''}
   // barras e anéis andam do valor antigo até o novo
@@ -539,7 +2108,7 @@ function desenha(){
   desenhaFoco();tique();appTopo();
 }
 function desenhaFoco(){const t=timer(),f=$('foco');if(!t)focoAberto=false;
-  f.hidden=!focoAberto;document.body.classList.toggle('pre',focoAberto||!!appA);if(!focoAberto){f.innerHTML='';return}
+  f.hidden=!focoAberto;document.body.classList.toggle('pre',focoAberto||!!appA||!!A);if(!focoAberto){f.innerHTML='';return}
   const a=ass(t.assunto),p=topAt(),ch=[t.inicio,p?.nome,a?.nome].join();if(f.dataset.ch===ch&&f.innerHTML)return;f.dataset.ch=ch;
   f.style.setProperty('--c',a?cor(a):'#12805c');f.classList.toggle('ab1',focoNovo);
   f.innerHTML=`<div class="ring"><i class="ar"></i>${svgA('foco',0)}<span class="rel" id="rel" role="timer">0:00</span></div><div><h2>${p?E(p.nome):a?E(a.nome):'Estudando'}</h2><p>${p&&a?E(a.nome):'Pode fechar o site, o tempo continua contando.'}</p></div><div class="ac"><button class="f" data-a="para">${ico('para')}Parar e salvar</button><button data-a="menor">${ico('menor')}Minimizar</button></div>`;
@@ -548,7 +2117,7 @@ function desenhaFoco(){const t=timer(),f=$('foco');if(!t)focoAberto=false;
 function troca(f,dir=1){if(!mov||!document.startViewTransition||document.hidden)return f();document.documentElement.style.setProperty('--dir',dir);
   try{const t=document.startViewTransition(f);t.ready.catch(()=>{});t.finished.catch(()=>{})}catch{f()}}
 const lugar=v=>{const i=Object.keys(VIS).indexOf(v);return i<0?1.5:i};
-function vai(v,b){if(appA)fechaApp();const dir=lugar(v)>=lugar(aba)?1:-1;if(v!==aba)sub='topicos';aba=v;const c=v.startsWith('a-')&&b?.closest?.('.ab')?b:null;if(c)c.style.viewTransitionName='capa';
+function vai(v,b){if(appA)fechaApp();const dir=lugar(v)>=lugar(aba)?1:-1;if(v!==aba)sub='';aba=v;const c=v.startsWith('a-')&&b?.closest?.('.ab')?b:null;if(c)c.style.viewTransitionName='capa';
   troca(()=>{if(c)c.style.viewTransitionName='';desenha();scrollTo(0,0)},dir);const h='#'+v;if(/^#[\w-]+$/.test(h)&&location.hash!==h)location.hash=h}
 addEventListener('hashchange',()=>{const v=location.hash.slice(1)||'hoje';if(v.startsWith('treino-')){const k=v.slice(7);if(APP[k])abreApp(k);return}if(appA)fechaApp();if(v!==aba&&(VIS[v]||v.startsWith('a-')))vai(v)});
 function tique(){const t=timer(),r=document.querySelectorAll('.rel');clearTimeout(relogio);if(!t||!r.length)return;const s=Math.max(0,Math.floor((Date.now()-t.inicio)/1000)),h=Math.floor(s/3600);
@@ -608,7 +2177,7 @@ async function salva(){
 }
 function fecha(){form=null;$('dlg').close()}
 
-const AC={
+const AC={...ACA,
  aba:b=>vai(b.dataset.id,b),
  app:b=>abreApp(b.dataset.id),
  async appfecha(){await fechaApp();if(!appA&&location.hash.startsWith('#treino-'))location.hash=aba},
@@ -662,7 +2231,7 @@ $('dlg').addEventListener('submit',e=>{e.preventDefault();salva()});
 $('dlg').addEventListener('change',metaCampos);
 $('dlg').addEventListener('input',()=>{$('erro').hidden=true});
 $('dlg').addEventListener('click',e=>{if(e.target.dataset?.a==='min')$('erro').hidden=true});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dlg').open)focoAberto?AC.menor():appA&&AC.appfecha()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dlg').open&&!A&&!$('aula').dataset.f)focoAberto?AC.menor():appA&&AC.appfecha()});
 $('dlg').addEventListener('cancel',()=>{form=null});
 // virou o dia com o site aberto
 let ult=hoje();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ult!==hoje()){ult=hoje();desenha()}});
@@ -673,6 +2242,7 @@ async function liga(volta){
   const lento=setTimeout(()=>estado('Ainda não consegui abrir seus dados. Confira a internet; vou continuar tentando.'),10000);
   db=await window.claude?.use?.('db')??null;
   if(!db){clearTimeout(lento);estado('Não consegui abrir seus dados. Entre na sua conta do Claude e abra de novo.');return}
+  window.claude.use('tts').then(v=>{vozC=v?.speak?v:null}).catch(()=>{});
   const ok=new Set();
   for(const c of COL)db.collection(c).onSnapshot(s=>{
     D[c]=s.docs.map(d=>({...d.data(),id:d.id}));

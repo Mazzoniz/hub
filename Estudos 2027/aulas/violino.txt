@@ -1,0 +1,83 @@
+## 0 | Antes de comprar | Tenha o violino ajustado e a primeira aula marcada.
+# Escolher o violino
+> Experimente antes ou compre com direito de devolver. Adulto normalmente usa o tamanho 4/4, mas peça para conferirem pelo comprimento do braço.
+> Alugar no começo também é uma boa saída, se houver na sua cidade.
+? O tamanho mais comum para adulto é... | 4/4 | 1/2 | 3/4 || Confirme com o professor ou a loja.
+? O cavalete é... | a peça de madeira que segura as cordas | o estojo | o apoio do ombro || Se estiver torto ou mal ajustado, o som sofre.
+? Quem ajusta o violino? | um luthier | qualquer pessoa em casa | não precisa ajustar || Some o ajuste ao preço antes de comprar.
+! Confira: cavalete em pé, cravelhas que giram e seguram, sem rachaduras, arco reto cuja crina estica e solta, estojo, breu e espaleira.
+* Sei o que olhar e tenho o orçamento do ajuste.
+# Por que ter professor no começo
+> No violino, o erro de postura quase não se percebe sozinho, e corrigir depois custa caro. O caminho recomendado é de 4 a 8 aulas semanais no início; depois pode espaçar.
+> Este sistema organiza o treino, mas não consegue ver seu ombro, seu pulso nem seu arco.
+? O que o aplicativo não consegue fazer? | corrigir sua postura | lembrar você de treinar | guardar seu progresso || Por isso o professor importa aqui mais que nos outros temas.
+? Dor forte, formigamento ou dormência significa... | parar e procurar ajuda | que está funcionando | que falta força || Não insista.
+! Procure professor na sua cidade: escola de música, conservatório, projeto social, igreja ou orquestra jovem.
+* Tenho uma aula marcada.
+## 1 | Som limpo | Toque "Brilha, brilha, estrelinha" afinada, com som firme.
+# Segurar o violino e o arco
+> Violino apoiado na clavícula, ombro baixo, queixo leve. No arco, o polegar fica dobrado e a mão, macia, como quem segura um passarinho.
+? O ombro esquerdo deve ficar... | solto e baixo | erguido para prender | para a frente || A espaleira ajuda a não levantar o ombro.
+? O polegar da mão do arco fica... | dobrado e macio | esticado e duro | fora do arco || Polegar duro trava o som.
+! Segure o violino por 1 minuto sem as mãos fazerem força. Descanse. Cinco vezes.
+! Peça para o professor conferir pescoço, ombro, pulso e polegar.
+* Consigo segurar sem tensão.
+# Cordas soltas
+> Da mais grossa para a mais fina: Sol, Ré, Lá, Mi. Arco reto, entre o cavalete e o espelho, usando do começo ao fim.
+n Sol G3 | Ré D4 | Lá A4 | Mi E5
+m 60
+? As cordas do violino, da grave para a aguda: | Sol Ré Lá Mi | Mi Lá Ré Sol | Ré Sol Si Mi || Cada uma está uma quinta acima da anterior.
+? O som sai arranhado. Verifique primeiro... | peso, velocidade e se o arco está reto | a marca das cordas | a cor do breu || Pressão demais com arco lento arranha.
+! Quatro arcadas longas em cada corda, contando 4 tempos, na frente do espelho.
+* Som parecido do começo ao fim do arco.
+# Primeiros dedos na corda Ré
+> 1º dedo Mi, 2º dedo Fá sustenido, 3º dedo Sol. O 2 e o 3 ficam juntinhos.
+n Ré D4 | Mi E4 | Fá♯ F#4 | Sol G4
+? Na corda Ré, o 3º dedo faz... | Sol | Lá | Fá || Compare com a corda Sol solta: é a mesma nota, uma oitava acima.
+? Como conferir se o Sol está afinado? | comparar com a corda Sol solta | apertar mais | olhar a marca no braço apenas || O ouvido manda, a fita só ajuda.
+! Toque Ré, Mi, Fá♯, Sol e volte. Ouça cada nota de referência antes.
+* Eu mesmo percebo quando desafina.
+# Escala de Ré maior
+> Mesma forma de mão na corda Lá: Si, Dó sustenido, Ré. Juntando as duas cordas, sai a escala inteira.
+n Ré D4 | Mi E4 | Fá♯ F#4 | Sol G4 | Lá A4 | Si B4 | Dó♯ C#5 | Ré D5
+m 46
+? A escala de Ré maior tem quais sustenidos? | Fá e Dó | Só Fá | Dó e Sol || Dois sustenidos.
+! Suba e desça, uma arcada por nota, devagar.
+* Escala afinada três vezes seguidas.
+# A primeira música
+> "Brilha, brilha, estrelinha" em Lá: Lá Lá Mi Mi Fá♯ Fá♯ Mi. Ré Ré Dó♯ Dó♯ Si Si Lá.
+n Lá A4 | Mi E5 | Fá♯ F#5 | Ré D5 | Dó♯ C#5 | Si B4
+? O melhor jeito de aprender a música é... | por frases curtas, devagar | inteira, rápido | só ouvindo || Junte as frases quando cada uma estiver limpa.
+! Aprenda a primeira frase hoje. Só ela.
+! Cante a melodia antes de tocar.
+* Toquei a música inteira para alguém.
+## 2 | Mais música | Toque três músicas curtas, uma lendo a partitura.
+# Lá maior e mudar de corda
+n Lá A4 | Si B4 | Dó♯ C#5 | Ré D5 | Mi E5 | Fá♯ F#5 | Sol♯ G#5 | Lá A5
+> Quem muda de corda é o cotovelo do braço do arco, em bloco, e antes da nota.
+? Lá maior tem... | três sustenidos | um sustenido | nenhum || Fá, Dó e Sol.
+! Alterne Lá e Mi soltas, sem encostar nas vizinhas.
+* Mudo de corda sem ruído.
+# Ler no violino
+> Clave de sol. A nota abaixo da primeira linha é o Ré solto. O Lá solto fica no segundo espaço, o Mi solto no quarto.
+? O Lá solto fica... | no segundo espaço | na primeira linha | acima da pauta || Os espaços são Fá Lá Dó Mi.
+? O Mi da corda solta fica... | no quarto espaço | na primeira linha | no segundo espaço || Na primeira linha está o Mi do 1º dedo na corda Ré.
+! Leia 4 compassos em Ré maior dizendo as notas antes de tocar.
+* Li uma melodia que não conhecia.
+# Ligar duas notas
+> Ligadura: duas notas na mesma arcada. O arco não para; só o dedo muda.
+m 52
+? Na ligadura, o arco... | continua sem parar | para entre as notas | muda de direção || É como falar duas sílabas no mesmo fôlego.
+! Escala de Ré, duas notas por arcada.
+* As duas notas têm o mesmo volume.
+# Segundo dedo recuado
+> Em Mi menor e Sol maior aparece o Fá ou o Dó natural: o 2º dedo encosta no 1º, e não no 3º.
+n Mi E4 | Fá F4 | Fá♯ F#4 | Sol G4
+? Dó natural na corda Lá pede o 2º dedo... | perto do 1º | perto do 3º | na outra corda || Si e Dó são vizinhos de meio tom.
+! Alterne Dó♯ e Dó natural ouvindo a diferença.
+* Acerto os dois sem olhar.
+# Curto, forte, suave
+> Staccato: som curto, com o arco parando na corda. Forte e piano vêm de peso, velocidade e ponto de contato.
+? Mais som sem arranhar pede... | mais velocidade e peso equilibrados | só mais força | menos breu || Os três fatores andam juntos.
+! Toque a mesma música forte, suave e com notas curtas.
+* Dá para ouvir as três versões na gravação.

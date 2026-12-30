@@ -1,0 +1,122 @@
+## 1 | Primeiros acordes | Toque uma música inteira de 3 acordes, sem parar, para alguém ouvir.
+# Afinar e segurar
+> Sente-se com as costas retas e o violão apoiado na perna. O polegar da mão esquerda fica atrás do braço, solto. Dedos perto do ferrinho (traste), mas não em cima dele.
+> As cordas soltas, da mais grossa para a mais fina: Mi, Lá, Ré, Sol, Si, Mi. Afine sempre antes de tocar.
+n Mi E2 | Lá A2 | Ré D3 | Sol G3 | Si B3 | Mi E4
+? Qual é a corda mais grossa? | Mi grave, a sexta | Mi agudo, a primeira | Lá, a quinta || As cordas são contadas da mais fina (1ª) para a mais grossa (6ª).
+? Onde o dedo aperta para o som sair limpo? | logo atrás do traste, bem perto dele | no meio da casa | em cima do traste || Perto do traste precisa de menos força.
+? Ponta do dedo dolorida no começo é comum. E dor forte, formigamento ou dormência? | é sinal de parar e procurar ajuda | é normal, continue | passa com mais força || Aumente o tempo de treino aos poucos.
+! Afine as seis cordas ouvindo as notas desta aula ou um afinador. Diga o nome de cada uma.
+* Afinei sozinho, sem dor na mão.
+@ Curso de iniciante do Justin Guitar (em inglês, gratuito) | https://www.justinguitar.com/begin
+# Ré e Lá maior
+> Os números são os dedos: 1 indicador, 2 médio, 3 anelar, 4 mínimo. O X é corda que não toca; a bolinha vazia é corda solta.
+c D xx0232 000132 | A x02220 001230
+> Toque corda por corda. Se uma não soa, ajeite o dedo em vez de apertar mais.
+m 60
+? No acorde de Ré, quais cordas não tocam? | as duas mais grossas | as duas mais finas | nenhuma || Comece a batida na quarta corda.
+? Uma corda do acorde ficou abafada. O primeiro ajuste é... | curvar o dedo e chegar perto do traste | apertar com toda a força | trocar de violão || Quase sempre é um dedo encostando na corda ao lado.
+! Monte Ré, solte a mão, monte de novo. Dez vezes. Depois o mesmo com Lá.
+! Ré, 4 batidas para baixo; Lá, 4 batidas. Fique 3 minutos, devagar, com o metrônomo.
+* As cordas de cada acorde soam limpas.
+# Mi maior e a troca de acordes
+c E 022100 023100 | A x02220 001230 | D xx0232 000132
+> Trocar é o difícil. Treine só a troca: olhe para onde os dedos vão antes de sair do acorde atual.
+> Treino do minuto: conte quantas trocas limpas você faz em 60 segundos. Anote.
+m 60
+? O melhor jeito de acelerar a troca é... | treinar só a troca, devagar e limpa | tocar a música toda rápido | trocar de cordas || Acertar devagar ensina a mão; errar rápido também ensina, só que errado.
+? O acorde de Mi maior usa... | as seis cordas | quatro cordas | só as finas || Todas tocam.
+! Um minuto de Ré para Lá, um de Lá para Mi, um de Mi para Ré. Anote as três contagens.
+* 30 trocas por minuto em pelo menos um par.
+# Mi menor, Lá menor e a batida
+c Em 022000 023000 | Am x02210 002310
+> Acorde menor costuma soar mais triste. Compare Mi maior e Mi menor: muda um dedo só.
+> Batida: conte "1 e 2 e 3 e 4 e". Para baixo nos números, para cima no "e". A mão não para nunca, mesmo quando não encosta na corda.
+m 70
+? De Mi maior para Mi menor, o que muda? | tira-se o dedo 1 | tiram-se todos os dedos | soma-se um dedo || Uma nota só muda o clima do acorde.
+? Na contagem "1 e 2 e", a batida para cima cai... | no "e" | no número | antes de começar || Baixo no número, cima no "e".
+! Baixo, baixo, cima, cima, baixo, cima: devagar, só em Mi menor, por 3 minutos.
+* A mão direita não para na troca de acorde.
+# Ré menor e a leitura de cifra e tablatura
+c Dm xx0231 000231 | Am x02210 002310
+> Cifra: a letra em cima da letra da música mostra o acorde. C dó, D ré, E mi, F fá, G sol, A lá, B si. O "m" minúsculo é menor.
+> Tablatura: seis linhas, uma para cada corda; a de baixo é a mais grossa. O número diz a casa.
+? A cifra G é... | sol | dó | si || A lá, B si, C dó, D ré, E mi, F fá, G sol.
+? Na tablatura, a linha de baixo é... | a corda mais grossa | a corda mais fina | o ritmo || Parece de cabeça para baixo, como se você olhasse o violão no colo.
+? Am quer dizer... | lá menor | lá maior | si menor || O m é de menor.
+! Escolha uma música com Am, Dm e E. Toque só uma batida por acorde, sem parar.
+* Li a cifra de uma música sem ajuda.
+# Dó maior e Sol maior
+c C x32010 032010 | G 320003 210003
+> Este par é o muro de quase todo iniciante. Faça pouco tempo, muitos dias.
+> Uma sequência que serve para muita música: G, D, Em, C.
+m 60
+? No acorde de Dó, a corda que não toca é... | a mais grossa | a mais fina | a do meio || Comece a batida na quinta corda.
+? Para um trecho difícil, é melhor... | 5 minutos por dia, vários dias | 2 horas num dia só | deixar para depois || O intervalo entre os treinos ajuda a fixar.
+! G, D, Em, C: quatro batidas em cada, 5 minutos.
+! Toque uma música inteira que você ama, mesmo devagar.
+* Tenho 3 músicas que toco do começo ao fim.
+## 2 | Soltar as mãos | Monte uma lista de 5 músicas e toque uma delas de memória.
+# Escala de Dó e as notas do braço
+> Escala é o caminho das notas. Dó maior, começando na quinta corda, casa 3: Dó, Ré, Mi, Fá, Sol, Lá, Si, Dó.
+t e|-----------------| B|-------------0-1-| G|---------0-2-----| D|---0-2-3---------| A|-3---------------| E|-----------------|
+> Use um dedo por casa e alterne a mão direita: indicador, médio, indicador, médio.
+m 60
+? Entre Mi e Fá há... | meio tom, uma casa | um tom, duas casas | dois tons || Mi-Fá e Si-Dó são os vizinhos de uma casa só.
+? Para acertar uma escala, o primeiro objetivo é... | som limpo e tempo regular | velocidade | tocar de olhos fechados || A velocidade vem depois.
+! Suba e desça a escala cinco vezes sem erro. Errou? Conte de novo, mais devagar.
+* Digo o nome de cada nota enquanto toco.
+# Tirar uma melodia de ouvido
+> Cante primeiro. Depois procure a primeira nota no violão. A seguinte sobe, desce ou repete? Vá uma por uma.
+? O primeiro passo para tirar uma melodia é... | cantar a melodia | procurar a cifra | tocar rápido || Se você consegue cantar, consegue achar.
+? Se a nota que você tocou soa mais baixa que a música, você deve... | subir uma ou mais casas | descer casas | mudar o ritmo || Casa mais perto do corpo do violão é mais aguda.
+! Tire "Parabéns para você" ou "Asa Branca" sem olhar nada. Só as primeiras 10 notas já valem.
+* Tirei um trecho de ouvido.
+# Acordes com sétima e compasso de três
+c B7 x21202 021304 | D7 xx0212 000213 | G7 320001 320001
+> A sétima pede para voltar para casa: G7 quer ir para C, D7 quer ir para G.
+> No compasso de três, como a valsa, conte "UM dois três". O um é mais forte.
+m 80
+? G7 costuma levar para... | C | F | B || É a tensão que se resolve.
+? Na valsa, quantas batidas tem o compasso? | três | quatro | duas || UM dois três, UM dois três.
+! Toque C, G7, C em valsa por 3 minutos.
+* Sinto o tempo forte sem contar alto.
+# Dedilhado
+> Polegar (P) nas três cordas grossas, indicador (I) na terceira, médio (M) na segunda, anelar (A) na primeira. Padrão básico: P I M A M I.
+m 60
+? No dedilhado básico, o anelar toca... | a corda mais fina | a mais grossa | qualquer uma || P nas graves, I na 3ª, M na 2ª, A na 1ª.
+? Ao trocar de acorde no dedilhado, a mão direita... | mantém o mesmo padrão | para e recomeça | muda de dedos || Quem muda é só a corda do polegar.
+! P I M A M I em Am, C, G, Em, dois padrões em cada. Bem devagar.
+* O volume das notas está parecido.
+# Fá, sem sofrer
+> Comece pelo Fá pequeno, de quatro cordas. A pestana completa vem depois, em doses de 2 minutos.
+c F xx3211 003211 | F 133211 134211
+> Na pestana, use a lateral do indicador, perto do traste, e puxe com o peso do braço, não só com o polegar.
+? A pestana é... | um dedo apertando várias cordas | uma batida especial | um tipo de corda || É o indicador deitado.
+? Se a mão doer na pestana... | pare e descanse | aperte mais | toque mais rápido || Dor não é treino.
+! Dois minutos de Fá, três vezes no dia. Só isso.
+* O Fá pequeno soa limpo dentro de uma música.
+# Seu repertório
+> Saber de verdade é tocar bem num outro dia, sem aquecer aquela música antes.
+? Quando uma música está "pronta"? | quando sai bem num outro dia, de primeira | quando sai uma vez | quando você cansa dela || É o teste que importa.
+? Misturar 3 músicas no treino, em vez de repetir uma só... | dá mais trabalho e costuma ajudar a lembrar | não serve | estraga a técnica || Os estudos com músicos ainda são pequenos, mas a direção é essa.
+! Grave cinco músicas. Ouça amanhã e escolha um trecho para consertar em cada.
+* Tenho 5 músicas, uma de memória.
+## 3 | Violão completo | Grave 10 músicas, uma instrumental, e toque com outra pessoa.
+# Acordes com cor
+c Cmaj7 x32000 032000 | Em7 022030 012040 | Dm7 xx0211 000211 | Asus2 x02200 001200
+> São pequenas mudanças nos acordes que você já conhece. Troque C por Cmaj7 numa música e ouça.
+? Cmaj7 é parecido com C, mas... | com o dedo 1 levantado | com pestana | sem a quinta corda || A corda Si fica solta.
+! Refaça uma música sua trocando pelo menos dois acordes.
+* Uso um acorde novo sem parar o ritmo.
+# Escala em duas oitavas
+> Sol maior, na região das três primeiras casas, usando as seis cordas: Sol, Lá, Si, Dó, Ré, Mi, Fá sustenido, Sol.
+t e|-------------------0-2-3-| B|-------------0-1-3-------| G|---------0-2-------------| D|---0-2-4-----------------| A|-0-2-3-------------------| E|-3-----------------------|
+? A escala de Sol maior tem uma nota alterada. Qual? | Fá sustenido | Si bemol | Dó sustenido || É o único sustenido de Sol maior.
+! Suba e desça com metrônomo a 60. Só aumente depois de cinco vezes limpas.
+* Toco em 80, limpo.
+# Tocar com alguém
+> Tocar junto ensina o que nenhum aplicativo ensina: ouvir, seguir e não parar quando erra.
+? Errou no meio da música, tocando com outra pessoa. Você... | segue no tempo | para e recomeça | pede desculpas e volta || O tempo é compartilhado.
+! Combine uma música com um amigo, na igreja ou numa roda. Uma vez já vale.
+* Toquei uma música inteira com alguém.
