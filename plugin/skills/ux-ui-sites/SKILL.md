@@ -73,6 +73,8 @@ Mazoni não quer todos os sites na mesma fórmula. As cores, a tipografia, os bo
   - **Academia**: planos com preço e um plano em destaque, mais aula experimental e grade de horários.
   - **Advocacia e contabilidade**: base escura com dourado, "Consulta gratuita" acima da dobra, selos e avaliações.
 
+- **Barbearia "letreiro"** (`modelo/barbearia-letreiro/index.html`, 29/12/2026): Mazoni gostou, mas pediu para **guardar e não usar por enquanto**. Só use quando ele liberar. Página única em HTML puro, com a cor forte da marca no fundo (dourado `#D9A93A`, preto `#0E0D0B`), fonte Rokkitt, foto grande no topo, placa redonda com o preço igual ao letreiro da fachada, tabela de preços, plano mensal e "aberto agora". Os dados e as fotos do exemplo são da Ezau Barbershop, com as fotos só por link: troque tudo antes de usar em outro cliente.
+
 ## 3.1 Estrutura do modelo v6 (barbearia e serviços, nesta ordem)
 
 1. **Aviso de demonstração** (barra fina preta no topo, com botão de fechar). Só nas demos.
