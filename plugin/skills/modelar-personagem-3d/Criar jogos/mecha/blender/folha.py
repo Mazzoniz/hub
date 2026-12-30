@@ -12,6 +12,6 @@ for r, (el, f, l, nomes, alt) in enumerate(F):
     D.text((40, y + 18), el, fill='white', font=letra(38))
     for i, cx in enumerate((300, 860, 1500)):
         c = cabe(rec(A.crop((640 * i, 0, 640 * i + 640, 760))), 700, int(alt.split(',')[i])); W.paste(c, (cx - c.width // 2, y + 650 - c.height)); D.text((cx, y + 664), nomes.split(',')[i], fill='white', font=letra(28), anchor='mt')
-        m = L.width // 1920; S = [rec(L.crop((640 * (m * i + j), 0, 640 * (m * i + j) + 640, 760))) for j in range(m)]; k = min([215 / max(q.height for q in S)] + [560 / sum(q.width + 20 for q in S)]); x = cx - sum(q.width * k + 20 for q in S) / 2 + 10
+        m = L.width // 1920; S = [rec(L.crop((640 * (m * i + j), 0, 640 * (m * i + j) + 640, 760))) for j in range(m)]; k = min([215 / max(q.height for q in S)] + [520 / sum(q.width + 20 for q in S)]); x = cx - sum(q.width * k + 20 for q in S) / 2 + 10
         for q in S: q = q.resize((int(q.width * k), int(q.height * k)), Image.LANCZOS); W.paste(q, (int(x), y + 930 - q.height)); x += q.width + 20
 W.save(sys.argv[1])

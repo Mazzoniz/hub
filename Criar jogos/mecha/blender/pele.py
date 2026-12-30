@@ -35,6 +35,17 @@ class risco:
         u = np.linspace(0, len(s.p) - 1, 6 * (len(s.p) - 1) + 1); P = np.stack([np.interp(u, range(len(s.p)), s.p[:, i]) for i in range(3)], 1)
         for _ in range(12): P = P - (f(P) * .8)[:, None] * grad(f, P)
         n = len(P) - 1; R = [s.w * (1 if s.i else .3 + .7 * math.sin(math.pi * i / n)) for i in range(n + 1)]; return [osso(tuple(P[i]), tuple(P[i + 1]), R[i], R[i + 1]) for i in range(n)]
+def dois(l):
+    """As formas e as suas espelhadas"""
+    r = []
+    for q in l:
+        v = np.array(q[1], float); v[0] *= -1
+        if q[0] in (0, 3, 4): v[3] *= -1
+        elif q[0] in (1, 5): M = v[6:15].reshape(3, 3); M[:, 0] *= -1; v[6:15] = M.reshape(-1)
+        r.append((q[0], v.tolist()) + tuple(q[2:]))
+    return list(l) + r
+def gira(rx=0, ry=0, rz=0):
+    a, b, c = [math.radians(x) for x in (rx, ry, rz)]; X = np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]]); Y = np.array([[math.cos(b), 0, math.sin(b)], [0, 1, 0], [-math.sin(b), 0, math.cos(b)]]); Z = np.array([[math.cos(c), -math.sin(c), 0], [math.sin(c), math.cos(c), 0], [0, 0, 1]]); return Y @ X @ Z
 def campo(l, k=0, menos=(), km=.1):
     if callable(l): return l
     def f(p):
@@ -82,8 +93,10 @@ def corta(P, T, C, h, cor):
     def meio(x, y): t = np.clip(h[x] / (h[x] - h[y]), .02, .98); return P[x] + (P[y] - P[x]) * t[:, None]
     n = len(P); u = n + r; w = n + len(M) + r; P = np.concatenate([P, meio(i, j), meio(i, k)]); um = sm == 1; ci = np.where(um, cor, mc); co = np.where(um, mc, cor)
     return P, np.concatenate([T[~mix], np.stack([i, u, w], 1), np.stack([u, j, k], 1), np.stack([u, k, w], 1)]), np.concatenate([C[~mix], ci, co, co])
+def chao(p): p[:, 1] = np.maximum(p[:, 1], 0); return p
 class Pele:
-    def __init__(s): s.out = []; s.n = 0
+    def __init__(s): s.out = []; s.quadro()
+    def quadro(s, c=(0, 0, 0), R=None, k=1): s.q = (A(*c), np.eye(3) if R is None else R, k)  # tudo o que vier depois nasce neste lugar, giro e tamanho
     def massa(s, l, cor, k=.3, sim=0, menos=(), km=.12, cel=.085, fuso=0, pintas=(), tipo='pele', plano=0):
         """fuso=1: as formas valem para os dois lados e saem numa pele só. sim=1: duas peças espelhadas. plano=1: faces retas (gelo, pedra)"""
         g = campo(l, k, menos, km); f = (lambda p: g(p * A(0, 1, 1) + np.abs(p) * A(1, 0, 0))) if fuso else g; lo, hi = caixa_de(l)
@@ -96,16 +109,16 @@ class Pele:
             for h, c2 in lista:
                 if c2 not in cores: cores.append(c2)
                 X = np.abs(P) * A(1, 0, 0) + P * A(0, 1, 1) if fuso else P; P, T, C = corta(P, T, C, h(X), cores.index(c2))
-        P[:, 1] = np.maximum(P[:, 1], 0); n = grad(f, P); ok = N(np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]), axis=1) > 1e-9; T, C = T[ok], C[ok]
-        for lado in ((1, -1) if sim else (1,)): e = A(lado, 1, 1); t = T if lado > 0 else T[:, ::-1]; s.out.append(dict(pivo=None, osso='b0', liso=1, tipo=tipo, P=np.round((P * e)[t].reshape(-1), 3).tolist(), N=np.round((n * e)[t].reshape(-1), 3).tolist(), cores=cores, C=C.tolist()))
+        n = grad(f, P); c0, R0, k0 = s.q; ok = N(np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]), axis=1) > 1e-9; T, C = T[ok], C[ok]
+        for lado in ((1, -1) if sim else (1,)): e = A(lado, 1, 1); t = T if lado > 0 else T[:, ::-1]; s.out.append(dict(pivo=None, osso='b0', liso=1, tipo=tipo, P=np.round(chao((P * e) @ R0.T * k0 + c0)[t].reshape(-1), 3).tolist(), N=np.round(((n * e) @ R0.T)[t].reshape(-1), 3).tolist(), cores=cores, C=C.tolist()))
     def facetas(s, vs, fs, cor, sim=0, tipo='pele', cores=None):
         """Peça de faces retas: gelo, pedra, metal"""
         vs = np.array(vs, float); m = vs.mean(0)
         for lado in ((1, -1) if sim else (1,)):
             P, No, C = [], [], []; pal = cores or [cor]
             for j, f in enumerate(fs):
-                q = vs[f] * A(lado, 1, 1); n = uni(np.cross(q[1] - q[0], q[2] - q[0]))
-                if n @ (q.mean(0) - m * A(lado, 1, 1)) < 0: q = q[::-1]; n = -n
+                q = (vs[f] * A(lado, 1, 1)) @ s.q[1].T * s.q[2] + s.q[0]; n = uni(np.cross(q[1] - q[0], q[2] - q[0]))
+                if n @ (q.mean(0) - ((m * A(lado, 1, 1)) @ s.q[1].T * s.q[2] + s.q[0])) < 0: q = q[::-1]; n = -n
                 for i in range(1, len(q) - 1): P += [*q[0], *q[i], *q[i + 1]]; No += [*n] * 3; C.append(j % len(pal))
             s.out.append(dict(pivo=None, osso='b0', tipo=tipo, P=np.round(P, 3).tolist(), N=np.round(No, 2).tolist(), cores=pal, C=C))
     def cristal(s, a, d, L, r, cores, sim=0, lados=6, gira=.3, cintura=.62, base=.7, tipo='pele'):
