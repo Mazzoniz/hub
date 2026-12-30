@@ -1,5 +1,5 @@
 """Esboço a lápis de um bicho, visto de frente, de lado e de costas, sempre do mesmo corpo.
-python esboco.py saida.png nome1,nome2,...   (os corpos ficam em curios.py; precisa de gcc, numpy e pillow)"""
+python esboco.py saida.png nome1,nome2,... [altura]   (corpos a lápis em curios.py, coloridos em zits2.py; altura 500 = prova rápida; precisa de gcc, numpy e pillow)"""
 import ctypes as C, math, os, subprocess, sys, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 D = os.path.dirname(os.path.abspath(__file__))
@@ -28,20 +28,29 @@ def ovon(c, n, r, h):
 def tri(a, b, c, t=.06, f=None):
     """Placa que vai de a-b (grossura t) até a ponta c (grossura f)"""
     return (2, [*a, *b, *c, t, min(t, .02) if f is None else f], [(np.array(p, float), t) for p in (a, b, c)])
+def cil(a, b, r, q=.05): return (4, [*a, *b, r, q], [(np.array(a, float), r), (np.array(b, float), r)])
+def caixa(c, h, gira=(0, 0, 0)):
+    """Bloco de cantos macios; h = metade de cada lado"""
+    _, v, _ = ovo(c, h, gira); return (5, v, [(np.array(c, float), float(np.linalg.norm(h)))])
 def aro(c, eixo, R, r): return (3, [*c, *uni(eixo), R, r], [(np.array(c, float), R + r)])
 def folha(b, d, L, w, n=(0, 0, 1), t=.05, m=.4):
     """Lâmina pontuda: nasce em b, cresce para d, a face olha para n"""
     b, d = np.array(b, float), uni(d); s = uni(np.cross(d, n)); q = b + d * L * m; e = b + d * L; k = s * w * .45; return [tri(b - k * .6, b + k * .6, q, t, t), tri(q + s * w, q - s * w, e, t), tri(b + k * .6, q - s * w, q + s * w, t, t), tri(b - k * .6, q + s * w, q - s * w, t, t)]
 def garra(b, d, L, r, cai=(0, -1, 0)): b, d = np.array(b, float), uni(d); m = b + d * L * .55; e = m + uni(d + np.array(cai) * .8) * L * .5; return [osso(b, m, r, r * .72), osso(m, e, r * .72, .02)]
 class Bicho:
-    def __init__(s, nome, tipo): s.nome, s.tipo, s.g, s.p, s.t, s.nid = nome, tipo, [], [], [], 0
+    def __init__(s, nome, tipo): s.nome, s.tipo, s.g, s.p, s.t, s.nid, s.cores = nome, tipo, [], [], [], 0, []
+    def cor(s, c):
+        """Número = tom de grafite; texto = cor de verdade"""
+        if not isinstance(c, str): return c
+        if c not in s.cores: s.cores.append(c)
+        return s.cores.index(c)
     def _poe(s, l, so=0):
         i = len(s.g)
         for t, v, _ in l: v = list(v) + [0] * (16 - len(v)); v[15] = so; s.g.append((t, v))
         return i
     def parte(s, l, k=.3, sim=0, tom=.95, funde=0, menos=(), km=.12):
-        s.nid += 1; i0 = s._poe(l); c0 = s._poe(menos); B = [q for _, _, b in l for q in b]; c = sum(q[0] for q in B) / len(B); s.p.append((s.nid, sim, i0, len(l), c0, len(menos), k, funde, km, *c, max(np.linalg.norm(q[0] - c) + q[1] for q in B) + k * .3 + funde * .3, tom)); return s.nid
-    def pinta(s, l, tom=.6, sim=0, so=0): s.nid += 1; s.t.append((s.nid, sim, s._poe(l, so), len(l), tom)); return s.nid
+        s.nid += 1; i0 = s._poe(l); c0 = s._poe(menos); B = [q for _, _, b in l for q in b]; c = sum(q[0] for q in B) / len(B); s.p.append((s.nid, sim, i0, len(l), c0, len(menos), k, funde, km, *c, max(np.linalg.norm(q[0] - c) + q[1] for q in B) + k * .3 + funde * .3, s.cor(tom))); return s.nid
+    def pinta(s, l, tom=.6, sim=0, so=0): s.nid += 1; s.t.append((s.nid, sim, s._poe(l, so), len(l), s.cor(tom))); return s.nid
     def vista(s, eixo, W, H, x0, y0, esc):
         G = (Pr * len(s.g))(*[Pr(t, (C.c_float * 16)(*v)) for t, v in s.g]); P = (Pa * len(s.p))(*[Pa(*q) for q in s.p]); T = (Ti * max(1, len(s.t)))(*[Ti(*q) for q in s.t]); o = np.zeros((H, W, 7), np.float32)
         cam = (C.c_float * 9)(*{'frente': (1, 0, 0, 0, 1, 0, 0, 0, -1), 'lado': (0, 0, -1, 0, 1, 0, -1, 0, 0), 'costas': (-1, 0, 0, 0, 1, 0, 0, 0, 1)}[eixo]); f = C.c_float; lib().desenha(G, P, len(s.p), T, len(s.t), cam, W, H, f(x0), f(y0), f(esc), o.ctypes.data_as(C.c_void_p)); return o
@@ -63,12 +72,36 @@ def lapis(o, esc):
     risco = r1 * np.clip((som + q - .3) * 2.2, 0, .62) + r2 * np.clip((som + q - .62) * 2, 0, .5); base = np.where(cheio, (1 - tom) * (1 + nuvem(H, W, 10, .07)) + np.clip(som - .1, 0, 1) * .16, 0)
     return np.clip(np.maximum(t * .93, base + risco), 0, 1) * (.93 + .1 * R.random((H, W))), cheio
 def letra(t, b=0): return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf' % ('-Bold' if b else ''), t)
+def quadrinho(o, esc, cores):
+    """Traço de quadrinho limpo: contorno preto que engrossa na sombra, cor chapada, sombra e brilho recortados. Devolve cor (0 a 1) e cobertura"""
+    z, i, n, tom, ao = o[..., 0], o[..., 1], o[..., 2:5], o[..., 5], o[..., 6]; H, W = z.shape; u = H / 1000; cheio = i > 0; f = lambda a, dy, dx: np.roll(a, (dy, dx), (0, 1)); fora = np.zeros((H, W), bool); troca = fora.copy(); vinco = np.zeros((H, W), np.float32); im = lambda k: max(3, int(k * u) // 2 * 2 + 1)
+    for dy, dx in ((0, 1), (1, 0)): zz, ii = f(z, dy, dx), f(i, dy, dx); fora |= (cheio != (ii > 0)) | (np.abs(z - zz) > max(.16, 14 * esc)); troca |= ii != i; vinco = np.maximum(vinco, 1 - (n * f(n, 3 * dy, 3 * dx)).sum(-1))
+    pal = np.array([[int(c[j:j + 2], 16) / 255 for j in (1, 3, 5)] for c in cores], np.float32); C = pal[np.clip(tom, 0, len(cores) - 1).astype(int)]; l = n @ uni((-.42, .72, .55)).astype(np.float32); l = np.where(cheio, l, 1); ao = np.clip(ao - .1, 0, 1); lum = l - ao * .9
+    passo = lambda v, c, w: np.clip((v - c) / w + .5, 0, 1)[..., None]; s1 = 1 - passo(lum, .12, .07); s2 = 1 - passo(lum, -.42, .08); b1 = passo(lum, .80, .05); b2 = passo(l, .965, .02)
+    C = C * (1 - s1 * np.array([.36, .37, .24])) ; C = C * (1 - s2 * np.array([.3, .32, .2])); C = C + (1 - C) * b1 * .2 + (1 - C) * b2 * .35; C = C * (1 + .10 * (l[..., None] - .4))
+    t1 = borra(engrossa(fora * 1.0, im(5)), .8 * u); esc_ = (lum < .15) & cheio; t2 = np.clip(borra(engrossa(fora * 1.0, im(9)), .9 * u) * np.clip(borra(engrossa(esc_ * 1.0, im(25)), 14 * u) * 1.6 - .35, 0, 1), 0, 1); t3 = borra(engrossa(troca * 1.0, im(3.4)), .7 * u); v = np.where(cheio & (engrossa(fora * 1.0, im(9)) < .5), np.clip((vinco - .16) * 5, 0, 1), 0); v = borra(engrossa(v, 3), .7 * u) * .85
+    t = np.clip(np.maximum.reduce([t1 * 1.25, t2 * 1.2, t3 * 1.15, v]), 0, 1); a = np.maximum(np.where(cheio, 1, 0), t); return C * (1 - t[..., None]) + np.array([.07, .06, .10]) * t[..., None], a
+def pagina_cor(bichos, sai, A=1000, larg=2700, k=1.5):
+    """Folha limpa e colorida; k = quantas vezes maior desenha antes de reduzir"""
+    a, w = int(A * k), int(larg * k); P = np.ones((a * len(bichos), w, 3), np.float32) * np.array([.93, .945, .96]); txt = []
+    for r, b in enumerate(bichos):
+        Y = r * a; F, chao, topo = faixa(b, a, w, lambda o, e: quadrinho(o, e, b.cores), (Y, P)); txt += [(x // 1, y, s) for x, y, s in F]
+        if r: P[Y - 1:Y + 2, int(40 * k):-int(40 * k)] *= .8
+    I = Image.fromarray((np.clip(P, 0, 1) * 255).astype(np.uint8)).resize((larg, A * len(bichos)), Image.LANCZOS); d = ImageDraw.Draw(I)
+    for r, b in enumerate(bichos): d.text((.05 * A, r * A + .02 * A), b.nome, fill=(28, 30, 44), font=letra(A // 20, 1)); d.text((.05 * A, r * A + .08 * A), b.tipo, fill=(95, 100, 118), font=letra(A // 34))
+    for x, y, s in txt: d.text((x / k, y / k), s, fill=(95, 100, 118), font=letra(A // 38), anchor='mt')
+    I.save(sai)
 VISTAS = ('frente', 'lado', 'costas')
-def faixa(b, A, larg):
+def faixa(b, A, larg, jeito=None, folha=None):
     """Mede o bicho, escolhe o tamanho que cabe e desenha as três vistas na mesma altura. Devolve [(x, y, grafite)] e a altura do chão e do topo"""
     e = .08; m = {}
     for v in VISTAS: c = b.vista(v, 225, 190, -9, 14, e)[..., 1] > 0; x = np.where(c.any(0))[0]; y = np.where(c.any(1))[0]; m[v] = (-9 + x[0] * e - e, -9 + x[-1] * e + e, 14 - y[-1] * e - e, 14 - y[0] * e + e)
-    y0, y1 = min(q[2] for q in m.values()), max(q[3] for q in m.values()); larguras = [q[1] - q[0] for q in m.values()]; esc = max((y1 - y0) / (A - 215), sum(larguras) / (larg - 420)); M = 24; H = int((y1 - y0) / esc) + 2 * M; W = [int(l / esc) + 2 * M for l in larguras]; vao = (larg - sum(W)) / 4; x = vao; r = []; topo = A - 62 - H + M
+    y0, y1 = min(q[2] for q in m.values()), max(q[3] for q in m.values()); larguras = [q[1] - q[0] for q in m.values()]; esc = max((y1 - y0) / (A * .785), sum(larguras) / (larg * .845)); M = 24; H = int((y1 - y0) / esc) + 2 * M; W = [int(l / esc) + 2 * M for l in larguras]; vao = (larg - sum(W)) / 4; x = vao; r = []; topo = int(A * .938) - H + M
+    if jeito:
+        Y, P = folha; chao = topo + int((y1 - y0) / esc); yy, xx = np.mgrid[0:P.shape[0] // max(1, P.shape[0] // A), 0:larg]
+        for v, w, n in zip(VISTAS, W, ('Frente', 'Lado', 'Costas')):
+            c, a = jeito(b.vista(v, w, H, m[v][0] - M * esc, y1 + M * esc, esc), esc); x0 = int(x); s = np.clip(1.15 - np.hypot((xx - x0 - w / 2) / (w * .46), (yy - chao + 8) / (A * .03)), 0, .28)[..., None]; q = P[Y:Y + A]; q[:] = q * (1 - s) + np.array([.35, .38, .5]) * s; q = P[Y + topo - M:Y + topo - M + H, x0:x0 + w]; a = a[:q.shape[0], :, None]; q[:] = q * (1 - a) + c[:q.shape[0]] * a; r.append((x0 + w // 2, Y + chao + int(A * .022), n)); x += w + vao
+        return r, chao, topo
     for v, w in zip(VISTAS, W): r.append((int(x), topo - M, lapis(b.vista(v, w, H, m[v][0] - M * esc, y1 + M * esc, esc), esc)[0], int(x + (M * esc - m[v][0]) / esc))); x += w + vao
     return r, topo + int((y1 - y0) / esc), topo
 def pagina(bichos, sai, A=1000, larg=2700):
@@ -84,4 +117,5 @@ def pagina(bichos, sai, A=1000, larg=2700):
     for x, y, s in txt: d.text((x, y), s, fill=(110, 105, 115), font=letra(26), anchor='mt')
     I.save(sai)
 if __name__ == '__main__':
-    import curios; pagina([curios.TODOS[n]() for n in sys.argv[2].split(',')], sys.argv[1])
+    import curios, zits2; L = [{**curios.TODOS, **zits2.TODOS}[n]() for n in sys.argv[2].split(',')]; A = int(sys.argv[3]) if len(sys.argv) > 3 else 1000
+    (pagina_cor if L[0].cores else pagina)(L, sys.argv[1], A, int(A * 2.7))
