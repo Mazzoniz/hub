@@ -38,3 +38,11 @@ def bloco(a, b, w, d, cor, osso, bev=.06, w2=None, d2=None, pinta=None, frente=(
     q = 2 ** .5 / 2; return tora([(*a, w * q, d * q), (*b, (w2 or w) * q, (d2 or d) * q)], cor, osso, lados=4, bev=bev, tremor=0, gira=math.pi / 4, frente=frente, pinta=pinta, topo=topo, base=base, tipo=tipo)
 def aro(c, R, r, cor, osso, eixo=(0, 0, 1), n=12):
     e = Vector(eixo).normalized(); X, Z, _ = kit._base(e); c = Vector(c); tubo([tuple(c + X * math.sin(i * math.tau / n) * R + Z * math.cos(i * math.tau / n) * R) for i in range(n + 1)], r, cor, osso)
+def gomo(a, b, r, cor, osso, cor2=None, r2=None, lados=6, frente=(0, 0, 1), cheio=1.1):
+    """Pedaço de braço ou perna de máquina: entra nas juntas mais fino e engrossa no meio"""
+    r2 = r2 or r * .85; return tora([(*lerp(a, b, .03), r * .82, r * .82), (*lerp(a, b, .25), r * cheio, r * cheio * .95), (*lerp(a, b, .72), r2 * cheio, r2 * cheio * .95), (*lerp(a, b, .98), r2 * .8, r2 * .8)], cor, osso, lados=lados, bev=.12 * r, tremor=0, frente=frente, gira=math.pi / lados, pinta=lambda k, i: (cor2 or cor) if i % lados in (2, 3) else cor)
+def vira(d): L = Vector(d).length; return (-math.asin(max(-1, min(1, d[2] / L))), 0, math.atan2(d[0], -d[1]))  # giro da placa desenhada para baixo (-y) para ela apontar em d
+def petala(o, a, ab, w, L, esp, cor, osso, cor2=None, ponta=1.0):
+    """Placa pontuda pendurada em o, virada para fora no ângulo a, aberta ab"""
+    return placa([(-w * .5, .06 * L), (w * .5, .06 * L), (w * .62, -L * .45), (0, -L * ponta), (-w * .62, -L * .45)], esp, cor, osso, o, (-ab, a, 0), bev=.15 * esp, cor_lado=cor2)
+def cristal(a, b, r, cores, osso, seed=1, lados=6, f=(0, 0, 1)): return tora([(*a, r * .62, r * .62), (*lerp(a, b, .3), r, r), (*lerp(a, b, .7), r * .84, r * .84), (*b, r * .04, r * .04)], cores[0], osso, lados=lados, bev=.05 * r, seed=seed, tremor=.05, frente=f, pinta=lambda k, i: cores[(i + (k == 2)) % len(cores)])
