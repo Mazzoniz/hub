@@ -1,0 +1,542 @@
+## 1 | Hiragana | Escreva os 46 hiragana de memória e leia em voz alta dez palavras que nunca viu.
+# Como o japonês funciona
+> O japonês usa três escritas juntas. O hiragana marca sons e a gramática. O katakana marca sons de palavras estrangeiras. O kanji marca ideias: são os sinais que vieram da China.
+> A ordem que funciona: primeiro hiragana, depois katakana e frases curtas, e então kanji, sempre dentro de palavras. Decorar kanji soltos, sem palavras, rende pouco.
+> A pronúncia ajuda quem fala português: são cinco vogais, parecidas com as nossas.
+> Em cada letra nova você vai ver os traços na ordem certa e escrever com o dedo ou com o mouse. Escrever ajuda a lembrar a forma; para ler, o que conta é encontrar a palavra muitas vezes.
+? O hiragana representa... | sons | ideias | só números || Cada sinal é uma sílaba, como ka ou mi.
+? Palavras estrangeiras, como "café", costumam ir em... | katakana | hiragana | kanji || Também nomes de outros países e pessoas.
+? O melhor jeito de aprender kanji é... | dentro de palavras, aos poucos | decorar uma lista inteira | esperar ficar fluente || A palavra dá sentido e leitura ao mesmo tempo.
+! Procure uma embalagem ou placa em japonês e tente separar as três escritas.
+@ Curso Marugoto A1, gratuito e com explicações em português | https://www.marugoto-online.jp/info/por/
+# As vogais: あいうえお
+> A, i, u, e, o. O "u" sai com os lábios quase parados. Um sinal comprido no som muda a palavra: vamos treinar isso mais adiante.
+k あ a | い i | う u | え e | お o
+= あお | azul
+= いえ | casa
+= うえ | em cima
+= あう | encontrar
+# O grupo do K: かきくけこ
+> O som é sempre de K: き é ki, け é ke.
+> Em letra impressa, き, さ, ふ e り podem aparecer com traços ligados. Escrevendo à mão, eles ficam separados.
+k か ka | き ki | く ku | け ke | こ ko
+= かお | rosto
+= えき | estação de trem
+= いけ | lago
+= こえ | voz
+# O grupo do S: さしすせそ
+> Atenção: し se lê "shi", como o xi de abacaxi. O す no fim das palavras quase some: "des".
+k さ sa | し shi | す su | せ se | そ so
+= すし | sushi
+= あさ | manhã
+= いす | cadeira
+= しお | sal
+# O grupo do T: たちつてと
+> Dois sons fogem da regra: ち é "tchi" e つ é "tsu".
+k た ta | ち chi | つ tsu | て te | と to
+= て | mão
+= くち | boca
+= つくえ | mesa de trabalho
+= ちかてつ | metrô
+# O grupo do N: なにぬねの
+k な na | に ni | ぬ nu | ね ne | の no
+= ねこ | gato
+= いぬ | cachorro
+= なつ | verão
+= にく | carne
+> ぬ, ね e め (que vem logo) se parecem. Repare no laço no final.
+# O grupo do H: はひふへほ
+> ふ fica entre "fu" e "hu", soprado, sem encostar os dentes no lábio. O H é sempre soprado, como em "house".
+k は ha | ひ hi | ふ fu | へ he | ほ ho
+= はな | flor
+= ひと | pessoa
+= ふね | barco
+= ほし | estrela
+# O grupo do M: まみむめも
+k ま ma | み mi | む mu | め me | も mo
+= みみ | orelha
+= うみ | mar
+= あめ | chuva
+= もも | pêssego
+# Y e R: やゆよ らりるれろ
+> O R japonês é o R de "caro", nunca o de "rato".
+k や ya | ゆ yu | よ yo | ら ra | り ri | る ru | れ re | ろ ro
+= やま | montanha
+= ゆき | neve
+= よる | noite
+= とり | pássaro
+# Os últimos: わをん
+> を se lê "o" e só aparece como partícula, marcando o que sofre a ação. ん é o N do fim de sílaba.
+k わ wa | を o | ん n
+= わたし | eu
+= ほん | livro
+= みかん | tangerina
+= にほん | Japão
+! Leia a tabela inteira em voz alta, das vogais até o ん.
+# Dois risquinhos: が ざ だ ば ぱ
+> Dois risquinhos deixam o som mais grave: か ka vira が ga, さ sa vira ざ za, た ta vira だ da, は ha vira ば ba. A bolinha faz ぱ pa. A regra vale para o grupo inteiro.
+k が ga | ざ za | だ da | ば ba | ぱ pa | じ ji
+= みず | água
+= ともだち | amigo
+= かばん | bolsa
+= たまご | ovo
+? Se く é ku, então ぐ é... | gu | zu | bu || Dois risquinhos: K vira G.
+? Se ひ é hi, então ぴ é... | pi | bi | gi || A bolinha só existe no grupo do H.
+# Sons juntos, longos e cortados
+> や, ゆ, よ pequenos se juntam ao som anterior: き + ゃ = きゃ kya.
+> つ pequeno (っ) é uma pausa curta antes da próxima sílaba: きって, selo. E vogal longa conta dobrado: おばさん é tia, おばあさん é avó.
+k きゃ kya | しゅ shu | ちょ cho | にゃ nya | りょ ryo | じゃ ja
+= きって | selo
+= がっこう | escola
+= きょう | hoje
+= おばあさん | avó
+? O っ pequeno indica... | uma pausa curta | um som de "tsu" | uma pergunta || Segure um tempo antes da próxima sílaba.
+? A diferença entre おばさん e おばあさん é... | o tamanho da vogal | a letra inicial | nenhuma || Tia e avó. Melhor não confundir.
+@ Curso de japonês da NHK em português, gratuito, com áudio | https://www3.nhk.or.jp/nhkworld/lesson/pt/
+## 2 | Primeiras frases | Apresente-se em japonês por 1 minuto e peça algo em uma loja imaginária, sem ler.
+# Cumprimentos
+> は se lê "wa" quando marca o assunto da frase. Por isso こんにちは termina em "wa".
+= おはようございます | bom dia
+= こんにちは | boa tarde, olá
+= こんばんは | boa noite, ao chegar
+= おやすみなさい | boa noite, ao dormir
+= ありがとうございます | muito obrigado
+= すみません | com licença, desculpe
+= はじめまして | prazer em conhecer
+= さようなら | adeus
+? Para chamar o garçom ou pedir passagem: | すみません | さようなら | おやすみなさい || Serve para desculpa e para licença.
+! Cumprimente em japonês cada vez que entrar em um cômodo hoje.
+# Eu sou...
+> A forma básica: A は B です, "A é B". は marca o assunto e です fecha a frase com educação.
+> Em japonês, o que já se sabe costuma ser omitido. わたしは quase sempre some.
+= わたしは がくせい です。 | Eu sou estudante.
+= わたしは せんせい です。 | Eu sou professor.
+= がくせい ですか。 | Você é estudante?
+= はい、そうです。 | Sim, sou.
+= いいえ、ちがいます。 | Não, não é isso.
+= がくせいじゃ ないです。 | Não sou estudante.
+= たなかさん です。 | É o senhor Tanaka.
+= よろしく おねがいします。 | Conto com você.
+? O que transforma a frase em pergunta? | か no fim | は no começo | trocar a ordem || Nem precisa de ponto de interrogação.
+? さん depois do seu próprio nome... | não se usa | é obrigatório | é mais educado || さん é respeito pelos outros.
+! Fale: はじめまして, seu nome です, よろしく おねがいします.
+# Isto, isso, aquilo
+> これ é perto de mim, それ é perto de você, あれ é longe dos dois.
+= これは なんですか。 | O que é isto?
+= これは ほん です。 | Isto é um livro.
+= それは みず です。 | Isso é água.
+= あれは えき です。 | Aquilo é a estação.
+= この ねこ | este gato
+= その かばん | essa bolsa
+= だれ ですか。 | Quem é?
+= どれ ですか。 | Qual é?
+? Algo que está perto de quem escuta: | それ | これ | あれ || これ perto de mim, それ de você, あれ longe.
+! Aponte para dez coisas e pergunte: これは なんですか.
+# De quem é
+> の liga duas coisas, e o dono vem primeiro: わたしの ほん é "meu livro".
+= わたしの ほん | meu livro
+= ともだちの いえ | a casa do meu amigo
+= にほんの くるま | carro do Japão
+= せんせいの なまえ | o nome do professor
+= だれの かさ ですか。 | De quem é o guarda-chuva?
+= わたしの です。 | É meu.
+= ははの こえ | a voz da minha mãe
+= ねこの みみ | a orelha do gato
+? "O gato do professor": | せんせいの ねこ | ねこの せんせい | せんせいは ねこ || O dono vem antes do の.
+! Diga de quem são cinco objetos da casa.
+# Tem e está
+> あります é para coisas, います é para gente e bicho. が marca o que existe. に marca onde.
+= みずが あります。 | Tem água.
+= ねこが います。 | Tem um gato.
+= えきは どこ ですか。 | Onde fica a estação?
+= いえに います。 | Estou em casa.
+= つくえの うえに あります。 | Está em cima da mesa.
+= いぬが いません。 | Não tem cachorro.
+= ここに あります。 | Está aqui.
+= おかねが ありません。 | Não tenho dinheiro.
+? "Tem um cachorro": | いぬが います | いぬが あります | いぬを います || Ser vivo que se mexe usa います.
+! Descreva o quarto com cinco frases de あります e います.
+# Pedir e comprar
+> ～を ください é "me dê, por favor". を marca aquilo que você quer.
+= みずを ください。 | Água, por favor.
+= これを ください。 | Quero este, por favor.
+= いくら ですか。 | Quanto custa?
+= すしを ふたつ ください。 | Dois sushis, por favor.
+= もう いちど おねがいします。 | Mais uma vez, por favor.
+= ゆっくり はなして ください。 | Fale devagar, por favor.
+= わかりません。 | Não entendo.
+= だいじょうぶ です。 | Está tudo bem.
+? A partícula を marca... | o que recebe a ação | quem faz a ação | o lugar || みずを のみます: bebo água.
+! Encene uma compra, do すみません ao ありがとうございます.
+# O verbo vem no fim
+> A ordem é: quem, o quê, verbo. "Eu água bebo". Com ～ます a frase fica educada e serve para hábito e futuro.
+= みずを のみます。 | Bebo água.
+= すしを たべます。 | Como sushi.
+= ほんを よみます。 | Leio livro.
+= にほんごを べんきょうします。 | Estudo japonês.
+= あさ おきます。 | Acordo de manhã.
+= よる ねます。 | Durmo à noite.
+= にくを たべません。 | Não como carne.
+= なにを しますか。 | O que você vai fazer?
+? Onde fica o verbo? | no fim da frase | no começo | logo depois do sujeito || É a maior diferença para o português.
+? たべます no negativo: | たべません | たべないか | たべました || ます vira ません.
+! Conte sua manhã em quatro frases.
+# Ir, vir e onde
+> に ou へ marcam o destino (へ se lê "e"). で marca onde a ação acontece e também o meio: ばすで, de ônibus.
+= がっこうに いきます。 | Vou à escola.
+= いえに かえります。 | Volto para casa.
+= ともだちが きます。 | Meu amigo vem.
+= いえで たべます。 | Como em casa.
+= くるまで いきます。 | Vou de carro.
+= ともだちと いきます。 | Vou com um amigo.
+= どこに いきますか。 | Aonde você vai?
+= いっしょに いきましょう。 | Vamos juntos!
+? "Como na escola": | がっこうで たべます | がっこうに たべます | がっこうを たべます || Onde a ação acontece pede で.
+! Diga aonde vai esta semana, com quem e como.
+# Ontem
+> ～ました é passado, ～ませんでした é passado negativo.
+= きのう すしを たべました。 | Ontem comi sushi.
+= うみに いきました。 | Fui ao mar.
+= ほんを よみました。 | Li um livro.
+= きのう べんきょうしませんでした。 | Ontem não estudei.
+= なにを しましたか。 | O que você fez?
+= とても たのしかった です。 | Foi muito divertido.
+= もう たべましたか。 | Você já comeu?
+= まだ です。 | Ainda não.
+? "Não fui": | いきませんでした | いきません | いきました || Passado negativo.
+! Conte ontem em cinco frases.
+# Gosto e consigo
+> すき usa が, e não を: ねこが すきです. じょうず é bom em algo; não use para si mesmo, soa convencido.
+= ねこが すき です。 | Gosto de gatos.
+= おんがくが だいすき です。 | Adoro música.
+= にくは すきじゃ ないです。 | Não gosto de carne.
+= なにが すき ですか。 | Do que você gosta?
+= にほんごが すこし わかります。 | Entendo um pouco de japonês.
+= うたが じょうず ですね。 | Você canta bem, hein!
+= いちばん すき です。 | É o que mais gosto.
+= どうして ですか。 | Por quê?
+? A partícula com すき é... | が | を | に || O gostado é o assunto do gostar.
+! Diga três gostos e pergunte なにが すき ですか a alguém.
+@ Curso Irodori, da Fundação Japão (em inglês) | https://www.irodori-online.jpf.go.jp/
+## 3 | Katakana | Leia dez marcas ou pratos em katakana sem ajuda e escreva seu nome.
+# Katakana 1: アイウエオ カキクケコ
+> São os mesmos sons do hiragana, com traços retos. O traço ー alonga a vogal: ケーキ, bolo.
+k ア a | イ i | ウ u | エ e | オ o | カ ka | キ ki | ク ku | ケ ke | コ ko
+= ケーキ | bolo
+= ココア | chocolate quente
+# Katakana 2: サシスセソ タチツテト
+> As armadilhas: シ (shi) tem os risquinhos deitados e o traço sobe; ツ (tsu) tem os risquinhos em pé e o traço desce.
+k サ sa | シ shi | ス su | セ se | ソ so | タ ta | チ chi | ツ tsu | テ te | ト to
+= テスト | prova
+= スキー | esqui
+? Risquinhos em pé, traço que desce: | ツ | シ | ン || Tsu desce, shi sobe.
+# Katakana 3: ナニヌネノ ハヒフヘホ
+k ナ na | ニ ni | ヌ nu | ネ ne | ノ no | ハ ha | ヒ hi | フ fu | ヘ he | ホ ho
+= ノート | caderno
+= コーヒー | café
+# Katakana 4: マミムメモ ヤユヨ
+k マ ma | ミ mi | ム mu | メ me | モ mo | ヤ ya | ユ yu | ヨ yo
+= メモ | anotação
+= タイヤ | pneu
+# Katakana 5: ラリルレロ ワヲン
+> ソ (so) e ン (n) também se confundem: em ン o traço sobe, como em シ.
+k ラ ra | リ ri | ル ru | レ re | ロ ro | ワ wa | ヲ o | ン n
+= ホテル | hotel
+= レストラン | restaurante
+= カメラ | câmera
+= トイレ | banheiro
+# Palavras que você já conhece
+> Muita palavra em katakana veio do inglês, e algumas do português: パン (pão) chegou com os portugueses no século 16.
+k ガ ga | ジ ji | バ ba | パ pa | ファ fa | ティ ti
+= パン | pão
+= ブラジル | Brasil
+= ビール | cerveja
+= テレビ | televisão
+= バス | ônibus
+= ギター | violão, guitarra
+= ピアノ | piano
+= バイオリン | violino
+? パン veio de qual língua? | português | inglês | francês || Assim como タバコ, do tabaco.
+! Escreva seu nome em katakana, sílaba por sílaba, e confira com alguém ou em um dicionário.
+# Frases com katakana
+= コーヒーを ください。 | Um café, por favor.
+= ブラジルから きました。 | Vim do Brasil.
+= わたしは ブラジルじん です。 | Sou do Brasil.
+= トイレは どこ ですか。 | Onde fica o banheiro?
+= ギターが すき です。 | Gosto de violão.
+= ホテルに いきます。 | Vou ao hotel.
+= テレビを みます。 | Vejo televisão.
+= パンを たべました。 | Comi pão.
+! Apresente-se de novo, agora com o país.
+## 4 | Primeiros kanji | Leia em voz alta 20 palavras com estes kanji e escreva 15 deles de memória.
+# O que é um kanji
+> Cada kanji tem significado e, quase sempre, mais de uma leitura. A leitura japonesa (kun) aparece muito quando ele está sozinho; a que veio da China (on), quando se junta a outro.
+> Você não precisa decorar todas as leituras. Aprenda palavras, e elas vêm junto.
+> A ordem dos traços tem lógica: de cima para baixo, da esquerda para a direita, e o traço que fecha a caixa vem por último.
+? Quantos kanji estão na lista oficial de uso comum no Japão? | 2.136 | 214 | 50.000 || Este curso ensina 105, a base. O resto vem com leitura, ao longo de anos.
+? A leitura on costuma aparecer... | em palavras de dois ou mais kanji | só em nomes | nunca || Regra com exceções, mas ajuda muito.
+? A ordem geral dos traços é... | de cima para baixo e da esquerda para a direita | de baixo para cima | livre || Isso deixa a letra legível e ajuda a lembrar.
+! Escolha um caderno quadriculado só para kanji.
+# Números 1: 一二三四五
+> Os três primeiros são desenhos da própria quantidade.
+K 一 | um | いち, ひと | 一=いち=um; 一人=ひとり=uma pessoa | um traço
+K 二 | dois | に, ふた | 二=に=dois; 二人=ふたり=duas pessoas | dois traços
+K 三 | três | さん, み | 三=さん=três; 三月=さんがつ=março | três traços
+K 四 | quatro | よん, し | 四=よん=quatro; 四月=しがつ=abril | uma janela com duas cortinas
+K 五 | cinco | ご, いつ | 五=ご=cinco; 五月=ごがつ=maio | quatro traços: a dobra é um traço só
+# Números 2: 六七八九十
+K 六 | seis | ろく, む | 六=ろく=seis; 六月=ろくがつ=junho | uma tampa sobre duas pernas
+K 七 | sete | なな, しち | 七=なな=sete; 七月=しちがつ=julho | um 7 de cabeça para baixo
+K 八 | oito | はち, や | 八=はち=oito; 八月=はちがつ=agosto | dois lados que se abrem
+K 九 | nove | きゅう, く | 九=きゅう=nove; 九月=くがつ=setembro | um braço dobrado
+K 十 | dez | じゅう, とお | 十=じゅう=dez; 十月=じゅうがつ=outubro | uma cruz
+# Dinheiro e ano: 百千万円年
+K 百 | cem | ひゃく | 百=ひゃく=cem; 三百=さんびゃく=trezentos | o um em cima do branco
+K 千 | mil | せん, ち | 千=せん=mil; 千円=せんえん=mil ienes | um dez com um risco em cima
+K 万 | dez mil | まん | 一万=いちまん=dez mil; 一万円=いちまんえん=dez mil ienes | no Japão se conta de dez em dez mil
+K 円 | iene, círculo | えん, まる | 百円=ひゃくえん=cem ienes; 円=えん=iene | o guichê onde se paga
+K 年 | ano | ねん, とし | 一年=いちねん=um ano; 今年=ことし=este ano | aparece em toda data
+# Dias da semana 1: 日月火水木
+> Os dias da semana usam astros e elementos: lua, fogo, água, árvore, ouro, terra e sol.
+K 日 | sol, dia | にち, ひ | 日曜日=にちようび=domingo; 日本=にほん=Japão | desenho do sol, com o tempo virou quadrado
+K 月 | lua, mês | げつ, がつ, つき | 月曜日=げつようび=segunda-feira; 月=つき=lua | desenho da lua crescente
+K 火 | fogo | か, ひ | 火曜日=かようび=terça-feira; 火=ひ=fogo | desenho das chamas
+K 水 | água | すい, みず | 水曜日=すいようび=quarta-feira; 水=みず=água | desenho da correnteza
+K 木 | árvore, madeira | もく, き | 木曜日=もくようび=quinta-feira; 木=き=árvore | desenho de uma árvore com raízes
+# Dias da semana 2: 金土曜時分
+K 金 | ouro, dinheiro | きん, かね | 金曜日=きんようび=sexta-feira; お金=おかね=dinheiro | brilho embaixo do telhado
+K 土 | terra | ど, つち | 土曜日=どようび=sábado; 土=つち=terra | um broto saindo do chão
+K 曜 | dia da semana | よう | 日曜日=にちようび=domingo; 何曜日=なんようび=que dia da semana | o maior até aqui: vá por partes, 日 primeiro
+K 時 | hora, tempo | じ, とき | 一時=いちじ=uma hora; 時=とき=momento | o sol 日 e um templo
+K 分 | minuto, dividir, entender | ふん, ぶん, わ | 五分=ごふん=cinco minutos; 分かる=わかる=entender | uma faca 刀 cortando em dois
+# O corpo: 人口目耳手
+K 人 | pessoa | じん, にん, ひと | 人=ひと=pessoa; 日本人=にほんじん=pessoa do Japão | duas pernas andando
+K 口 | boca | こう, くち | 口=くち=boca; 入口=いりぐち=entrada | uma boca aberta
+K 目 | olho | もく, め | 目=め=olho; 目上=めうえ=superior | um olho em pé
+K 耳 | orelha | じ, みみ | 耳=みみ=orelha; 右耳=みぎみみ=orelha direita | desenho de uma orelha
+K 手 | mão | しゅ, て | 手=て=mão; 上手=じょうず=habilidoso | desenho dos dedos
+# Gente: 足力男女子
+K 足 | pé, perna | そく, あし | 足=あし=pé; 足りる=たりる=ser suficiente | uma boca em cima de um pé que anda
+K 力 | força | りょく, ちから | 力=ちから=força; 学力=がくりょく=nível escolar | um braço forte
+K 男 | homem | だん, おとこ | 男の人=おとこのひと=homem; 男子=だんし=rapaz | campo 田 e força 力
+K 女 | mulher | じょ, おんな | 女の人=おんなのひと=mulher; 女子=じょし=moça | uma pessoa ajoelhada
+K 子 | criança | し, こ | 子ども=こども=criança; 女の子=おんなのこ=menina | um bebê com os braços abertos
+# Família e nome: 父母友名好
+K 父 | pai | ふ, ちち | 父=ちち=meu pai; お父さん=おとうさん=pai | para o seu, ちち; para o dos outros, おとうさん
+K 母 | mãe | ぼ, はは | 母=はは=minha mãe; お母さん=おかあさん=mãe | mesma regra do pai
+K 友 | amigo | ゆう, とも | 友だち=ともだち=amigo; 友人=ゆうじん=amigo, formal | duas mãos que se ajudam
+K 名 | nome | めい, な | 名前=なまえ=nome; 有名=ゆうめい=famoso | à noite 夕 a boca 口 diz o nome
+K 好 | gostar | こう, す | 好き=すき=gostar; 大好き=だいすき=adorar | mulher 女 com criança 子
+# Natureza: 山川田雨天
+K 山 | montanha | さん, やま | 山=やま=montanha; 火山=かざん=vulcão | três picos
+K 川 | rio | せん, かわ | 川=かわ=rio; 小川=おがわ=riacho | a água correndo
+K 田 | arrozal | でん, た | 田んぼ=たんぼ=arrozal; 山田=やまだ=Yamada, sobrenome | um campo visto de cima
+K 雨 | chuva | う, あめ | 雨=あめ=chuva; 大雨=おおあめ=chuva forte | gotas caindo da nuvem
+K 天 | céu | てん, あま | 天気=てんき=tempo, clima; 天ぷら=てんぷら=tempura | o que está acima do grande 大
+# Tamanho e lugar: 上下中大小
+K 上 | em cima | じょう, うえ, あ | 上=うえ=em cima; 上手=じょうず=habilidoso | acima da linha
+K 下 | embaixo | か, げ, した | 下=した=embaixo; 地下=ちか=subsolo | abaixo da linha
+K 中 | dentro, meio | ちゅう, なか | 中=なか=dentro; 中国=ちゅうごく=China | um risco no meio da caixa
+K 大 | grande | だい, おお | 大きい=おおきい=grande; 大学=だいがく=universidade | uma pessoa de braços abertos
+K 小 | pequeno | しょう, ちい | 小さい=ちいさい=pequeno; 小学校=しょうがっこう=escola primária | algo partido em pedaços pequenos
+! Leia: 大きい 山, 小さい 川, 上, 下, 中.
+## 5 | Falar do dia a dia | Converse 5 minutos em japonês com alguém, sobre rotina, gostos e planos.
+# Descrever coisas
+> Adjetivos em い mudam sozinhos: [大|おお]きい, [大|おお]きくない, [大|おお]きかった. Os outros usam な antes da palavra: しずかな [人|ひと].
+= [大|おお]きい [山|やま]です。 | É uma montanha grande.
+= [小|ちい]さい ねこが います。 | Tem um gato pequeno.
+= きょうは さむい です。 | Hoje está frio.
+= さむくない です。 | Não está frio.
+= きのうは あつかった です。 | Ontem estava quente.
+= しずかな ところ です。 | É um lugar calmo.
+= とても おいしい です。 | Está muito gostoso.
+= すこし むずかしい です。 | É um pouco difícil.
+? さむい no negativo: | さむくない | さむいない | さむじゃない || O い final vira くない.
+? "Uma pessoa calma": | しずかな [人|ひと] | しずかい [人|ひと] | しずかの [人|ひと] || しずか é do grupo do な.
+! Descreva o dia de hoje: clima, comida e lugar.
+# Que horas são
+> A hora é número + [時|じ], os minutos são número + [分|ふん], que às vezes vira ぷん. に marca a hora em que algo acontece.
+= いま [何時|なんじ] ですか。 | Que horas são?
+= [九時|くじ]です。 | São nove horas.
+= [三時半|さんじはん]です。 | São três e meia.
+= [七時|しちじ]に おきます。 | Acordo às sete.
+= [九時|くじ]から [五時|ごじ]まで はたらきます。 | Trabalho das nove às cinco.
+= [何曜日|なんようび] ですか。 | Que dia da semana é?
+= [土曜日|どようび]に いきます。 | Vou no sábado.
+= [毎日|まいにち] べんきょうします。 | Estudo todo dia.
+? "Das nove às cinco": | [九時|くじ]から [五時|ごじ]まで | [九時|くじ]まで [五時|ごじ]から | [九時|くじ]に [五時|ごじ]に || から é desde, まで é até.
+! Diga em japonês a hora de cinco coisas do seu dia.
+# Pedidos: a forma て
+> A forma て junta frases e faz pedidos: みます vira みて, たべます vira たべて, のみます vira のんで, かきます vira かいて, いきます vira いって.
+= みて ください。 | Olhe, por favor.
+= ちょっと まって ください。 | Espere um pouco, por favor.
+= なまえを かいて ください。 | Escreva o nome, por favor.
+= もう いちど いって ください。 | Diga mais uma vez, por favor.
+= たべて いいですか。 | Posso comer?
+= ここで たべては いけません。 | Não pode comer aqui.
+= おきて、みずを のみます。 | Acordo e bebo água.
+= てつだって ください。 | Me ajude, por favor.
+? のみます na forma て: | のんで | のみて | のって || Verbos em み, び e に fazem んで.
+? かきます na forma て: | かいて | かって | かきて || き vira いて. A exceção é いきます, que vira いって.
+! Faça cinco pedidos educados em voz alta.
+# Estou fazendo
+> て + います: o que está acontecendo agora, ou um estado que continua, como morar e ser casado.
+= いま たべて います。 | Estou comendo agora.
+= ほんを よんで います。 | Estou lendo um livro.
+= なにを して いますか。 | O que você está fazendo?
+= ブラジルに すんで います。 | Moro no Brasil.
+= にほんごを べんきょうして います。 | Estou estudando japonês.
+= [雨|あめ]が ふって います。 | Está chovendo.
+= けっこんして います。 | Tenho marido ou esposa.
+= まだ しりません。 | Ainda não sei.
+? すんで います quer dizer... | moro | estou me mudando agora | vou morar || É um estado que continua.
+! Narre o que você e outras pessoas estão fazendo.
+# Quero fazer
+> Tire o ます e ponha たい: いきます, いきたい. Para uma coisa, use ほしい: くるまが ほしい.
+= [日本|にほん]に いきたい です。 | Quero ir ao Japão.
+= なにが たべたい ですか。 | O que você quer comer?
+= [水|みず]が のみたい です。 | Quero beber água.
+= いきたくない です。 | Não quero ir.
+= あたらしい ギターが ほしい です。 | Quero um violão novo.
+= バイオリンを ならいたい です。 | Quero aprender violino.
+= [漢字|かんじ]を おぼえたい です。 | Quero memorizar kanji.
+= いっしょに たべませんか。 | Quer comer comigo?
+? "Quero ler": | よみたい です | よみほしい です | よむたい です || Verbo sem ます, mais たい.
+! Diga cinco coisas que quer fazer em 2027.
+# A fala entre amigos
+> Entre amigos, a frase usa a forma do dicionário: たべます vira たべる, いきます vira いく. O negativo é たべない, いかない. です costuma sumir.
+= たべる？ | Vai comer?
+= うん、たべる。 | Vou, sim.
+= ううん、たべない。 | Não, não vou.
+= どこ いく？ | Aonde você vai?
+= きのう いった。 | Fui ontem.
+= なに してる？ | O que você está fazendo?
+= いいね！ | Que legal!
+= またね。 | Até mais.
+? たべない é... | não comer, informal | quero comer | comi || É a forma simples do negativo.
+? Com um desconhecido mais velho, use... | です e ます | a forma do dicionário | só gestos || Comece sempre pelo educado.
+! Refaça uma conversa antiga em forma informal.
+# Porque, mas, então
+> から vem depois do motivo: さむいから, porque está frio. でも começa frase: mas.
+= さむいから、いきません。 | Não vou porque está frio.
+= おいしい ですが、たかい です。 | É gostoso, mas é caro.
+= でも、たのしい です。 | Mas é divertido.
+= だから、べんきょうします。 | Por isso, eu estudo.
+= どうして いきませんか。 | Por que você não vai?
+= いそがしいから です。 | Porque não tenho tempo.
+= それから、ねます。 | Depois disso, durmo.
+= たとえば、すし です。 | Por exemplo, sushi.
+? Onde fica o motivo com から? | antes do から | depois do から | no fim, sempre || Motivo + から, consequência.
+! Dê três opiniões com motivo.
+# Já fiz, consigo, preciso
+> たことが あります: já fiz na vida. できます: consigo. なければ なりません: preciso.
+= すしを たべたことが あります。 | Já comi sushi.
+= [日本|にほん]に いったことが ありません。 | Nunca fui ao Japão.
+= ピアノが できます。 | Sei tocar piano.
+= [漢字|かんじ]を よむことが できます。 | Consigo ler kanji.
+= いかなければ なりません。 | Preciso ir.
+= いかなくても いいです。 | Não precisa ir.
+= やすんだほうが いいです。 | É melhor descansar.
+= やって みます。 | Vou tentar.
+? "Nunca comi": | たべたことが ありません | たべません | たべたくない || Experiência: forma た + ことが ある.
+! Conte três coisas que já fez e uma que nunca fez.
+# Acho que, disse que
+> とおもいます: acho que. といいました: disse que. Antes deles vem a forma simples.
+= おいしいと おもいます。 | Acho que é gostoso.
+= くると おもいます。 | Acho que ele vem.
+= いかないと いいました。 | Ele disse que não vai.
+= なんと いいますか。 | Como se diz?
+= そう おもいます。 | Também acho.
+= むずかしくないと おもいます。 | Acho que não é difícil.
+= [田中|たなか]さんは くると いいました。 | Tanaka disse que vem.
+= どう おもいますか。 | O que você acha?
+? Antes de とおもいます vem... | a forma simples | a forma ます | a forma て || くると, e não きますと.
+! Dê sua opinião sobre um filme em quatro frases.
+# Se e quando
+> とき é quando. たら serve para "se" e "quando": [雨|あめ]が ふったら, se chover.
+= [雨|あめ]が ふったら、いきません。 | Se chover, não vou.
+= [日本|にほん]に いったら、すしを たべます。 | Quando for ao Japão, vou comer sushi.
+= こどもの とき、ギターを ならいました。 | Quando criança, aprendi violão.
+= おかねが あったら、かいます。 | Se tiver dinheiro, compro.
+= ひまな とき、ほんを よみます。 | Quando tenho tempo, leio.
+= もし わからなかったら、きいて ください。 | Se não entender, pergunte.
+= いえに ついたら、でんわします。 | Quando chegar em casa, ligo.
+= ねる まえに、よみます。 | Leio antes de dormir.
+? ふったら vem de... | ふった + ら | ふる + らり | ふります + ら || Forma do passado mais ら.
+! Faça três planos com たら.
+## 6 | Mais kanji | Leia um texto curto do seu nível e escreva 25 kanji de memória.
+# Direções: 右左前後外
+K 右 | direita | う, みぎ | 右=みぎ=direita; 右手=みぎて=mão direita | a mão que leva à boca 口
+K 左 | esquerda | さ, ひだり | 左=ひだり=esquerda; 左手=ひだりて=mão esquerda | a mão que segura a ferramenta 工
+K 前 | antes, frente | ぜん, まえ | 前=まえ=frente; 午前=ごぜん=de manhã | aparece em 名前, nome
+K 後 | depois, atrás | ご, うし, あと | 後ろ=うしろ=atrás; 午後=ごご=à tarde | quem anda devagar fica para trás
+K 外 | fora | がい, そと | 外=そと=fora; 外国=がいこく=país estrangeiro | dois pedaços: 夕 e 卜
+# Pontos cardeais: 東西南北国
+K 東 | leste | とう, ひがし | 東=ひがし=leste; 東京=とうきょう=Tóquio | o sol 日 atrás da árvore 木
+K 西 | oeste | せい, さい, にし | 西=にし=oeste; 関西=かんさい=região de Osaka | parecido com 四: compare os dois
+K 南 | sul | なん, みなみ | 南=みなみ=sul; 南口=みなみぐち=saída sul | comum em placas de estação
+K 北 | norte | ほく, きた | 北=きた=norte; 北口=きたぐち=saída norte | duas pessoas de costas
+K 国 | país | こく, くに | 国=くに=país; 中国=ちゅうごく=China | um tesouro 玉 dentro da fronteira
+# Gente e coisas: 本休体何半
+K 本 | livro, origem | ほん, もと | 本=ほん=livro; 日本=にほん=Japão | a árvore 木 com a raiz marcada
+K 休 | descansar | きゅう, やす | 休む=やすむ=descansar; 休み=やすみ=folga | pessoa encostada na árvore 木
+K 体 | corpo | たい, からだ | 体=からだ=corpo; 体力=たいりょく=resistência física | pessoa e base 本
+K 何 | o quê | なに, なん | 何=なに=o quê; 何人=なんにん=quantas pessoas | começa com a pessoa à esquerda
+K 半 | metade | はん, なか | 半分=はんぶん=metade; 三時半=さんじはん=três e meia | um risco que corta ao meio
+# Escola: 学校生先語
+K 学 | estudar | がく, まな | 学生=がくせい=estudante; 大学=だいがく=universidade | criança 子 embaixo do telhado
+K 校 | escola | こう | 学校=がっこう=escola; 高校=こうこう=ensino médio | começa com a árvore 木
+K 生 | vida, nascer | せい, い, う | 先生=せんせい=professor; 生まれる=うまれる=nascer | uma planta brotando
+K 先 | antes, à frente | せん, さき | 先生=せんせい=professor; 先月=せんげつ=mês passado | quem nasceu antes ensina
+K 語 | língua | ご, かた | 日本語=にほんご=japonês; 英語=えいご=inglês | dizer 言, cinco 五 e boca 口
+# Tempo: 今毎週午間
+K 今 | agora | こん, いま | 今=いま=agora; 今週=こんしゅう=esta semana | também em 今日, きょう, hoje
+K 毎 | todo, cada | まい | 毎日=まいにち=todo dia; 毎週=まいしゅう=toda semana | tem a mãe 母 embaixo: todo dia ela está lá
+K 週 | semana | しゅう | 先週=せんしゅう=semana passada; 来週=らいしゅう=semana que vem | a parte de baixo é o caminho
+K 午 | meio-dia | ご | 午前=ごぜん=antes do meio-dia; 午後=ごご=depois do meio-dia | não confunda com 牛, boi
+K 間 | intervalo | かん, あいだ, ま | 時間=じかん=tempo, hora; 間=あいだ=entre | o sol 日 passando pelo portão 門
+# Movimento: 行来出入立
+K 行 | ir | こう, い | 行く=いく=ir; 銀行=ぎんこう=banco | era o desenho de um cruzamento
+K 来 | vir | らい, く | 来る=くる=vir; 来年=らいねん=ano que vem | verbo irregular: くる, きます, こない
+K 出 | sair | しゅつ, で, だ | 出る=でる=sair; 出口=でぐち=saída | algo saindo da caixa
+K 入 | entrar | にゅう, はい, い | 入る=はいる=entrar; 入口=いりぐち=entrada | parece 人, mas inclinado para o outro lado
+K 立 | ficar em pé | りつ, た | 立つ=たつ=ficar em pé; 国立=こくりつ=nacional | uma pessoa de pé no chão
+# Sentidos: 見聞読書話
+K 見 | ver | けん, み | 見る=みる=ver; 見せる=みせる=mostrar | um olho 目 com pernas
+K 聞 | ouvir, perguntar | ぶん, き | 聞く=きく=ouvir; 新聞=しんぶん=jornal | a orelha 耳 no portão 門
+K 読 | ler | どく, よ | 読む=よむ=ler; 読書=どくしょ=leitura | dizer 言 e vender 売
+K 書 | escrever | しょ, か | 書く=かく=escrever; 図書館=としょかん=biblioteca | uma mão com o pincel
+K 話 | falar | わ, はな | 話す=はなす=falar; 電話=でんわ=telefone | dizer 言 com a língua 舌
+# Dia a dia: 食飲買会言
+K 食 | comer | しょく, た | 食べる=たべる=comer; 食事=しょくじ=refeição | um prato com tampa
+K 飲 | beber | いん, の | 飲む=のむ=beber; 飲み物=のみもの=bebida | o de comer 食 à esquerda
+K 買 | comprar | ばい, か | 買う=かう=comprar; 買い物=かいもの=compras | concha 貝, o dinheiro antigo
+K 会 | encontrar | かい, あ | 会う=あう=encontrar; 会社=かいしゃ=empresa | gente sob o mesmo telhado
+K 言 | dizer | げん, い | 言う=いう=dizer; 言葉=ことば=palavra | sons saindo da boca 口
+# Rua: 車電駅道店
+K 車 | carro | しゃ, くるま | 車=くるま=carro; 電車=でんしゃ=trem | uma carroça vista de cima
+K 電 | eletricidade | でん | 電気=でんき=luz, energia; 電話=でんわ=telefone | chuva 雨 com raio
+K 駅 | estação | えき | 駅=えき=estação; 駅前=えきまえ=em frente à estação | cavalo 馬: onde se trocavam os cavalos
+K 道 | caminho | どう, みち | 道=みち=caminho; 書道=しょどう=arte da escrita | também em judô, 柔道
+K 店 | loja | てん, みせ | 店=みせ=loja; 店員=てんいん=vendedor | uma construção aberta na frente
+# Qualidades: 高安新古長
+K 高 | alto, caro | こう, たか | 高い=たかい=alto, caro; 高校=こうこう=ensino médio | uma torre
+K 安 | barato, tranquilo | あん, やす | 安い=やすい=barato; 安心=あんしん=alívio | mulher 女 sob o teto
+K 新 | novo | しん, あたら | 新しい=あたらしい=novo; 新聞=しんぶん=jornal | em pé 立, árvore 木 e machado 斤
+K 古 | velho | こ, ふる | 古い=ふるい=velho; 中古=ちゅうこ=usado | dez 十 bocas 口 contando a história
+K 長 | comprido, chefe | ちょう, なが | 長い=ながい=comprido; 社長=しゃちょう=presidente da empresa | uma pessoa de cabelo comprido
+# Cores e a última: 白赤青黒犬
+K 白 | branco | はく, しろ | 白い=しろい=branco; 白=しろ=cor branca | o sol 日 com um raio
+K 赤 | vermelho | せき, あか | 赤い=あかい=vermelho; 赤ちゃん=あかちゃん=bebê | terra 土 em cima, fogo embaixo
+K 青 | azul, verde | せい, あお | 青い=あおい=azul; 青年=せいねん=jovem | o semáforo verde, no Japão, é 青
+K 黒 | preto | こく, くろ | 黒い=くろい=preto; 黒板=こくばん=quadro-negro | os quatro pontos são fogo: fuligem
+K 犬 | cachorro | けん, いぬ | 犬=いぬ=cachorro; 子犬=こいぬ=filhote | o grande 大 com um pontinho
+! Leia um texto infantil em japonês e marque cada kanji que reconhecer.
+# Daqui para a frente
+> Você tem a base: as duas escritas de som, 105 kanji e a gramática para conversas simples. É um bom ponto para mirar o N5, o primeiro nível da prova oficial, o JLPT.
+> O próximo passo é volume: textos fáceis todo dia, 5 kanji novos por dia dentro de palavras, e conversa toda semana. Até uma fluência profissional, a conta do governo americano é de 2.200 horas de aula.
+? Para sair do básico, o que mais rende? | ler e ouvir muito material fácil, e conversar | decorar os 2.136 kanji antes de ler | trocar de aplicativo || A base ficou pronta. Agora é uso.
+? Se você aprender 5 kanji por dia, com revisão, a lista oficial leva... | mais de um ano | um mês | uma semana || 2.136 dividido por 5 dá uns 430 dias, sem falhar nenhum.
+! Escolha um professor ou parceiro de conversa e marque a primeira conversa.
+@ Curso Marugoto A1, gratuito e com explicações em português | https://www.marugoto-online.jp/info/por/
+@ Plataforma Minato, da Fundação Japão | https://minato-jf.jp/

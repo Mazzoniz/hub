@@ -166,6 +166,8 @@ form{display:grid;gap:16px}label{display:grid;gap:6px;font-weight:600}
 #aula>header{display:flex;gap:10px;align-items:center;padding:10px 20px 6px 8px;max-width:760px;width:100%;margin:auto;margin-block:0}#aula>header .b{flex:1;height:14px;margin:0;border-radius:7px}#aula>header small{color:var(--mut);font-size:14px;max-width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pal{flex:1;overflow:hidden auto;display:grid;align-items:center}.mi{max-width:640px;width:100%;margin:auto;padding:18px 20px;display:grid;gap:16px}.nv .mi{animation:lado2 .28s var(--sai)}@keyframes lado2{from{opacity:0;transform:translateX(30px)}}.mi h2{font-size:clamp(23px,5vw,30px);line-height:1.25;letter-spacing:-.02em;text-wrap:balance;display:flex;gap:8px;align-items:center}.mi p{color:var(--mut)}.mi .ex{color:var(--ink);font-size:18px;line-height:1.55;max-width:60ch}.mi .gde{font-size:clamp(36px,10vw,56px);overflow-wrap:anywhere}
 .mi h3{margin:0}.frs li{padding:8px 0}.frs .t>span{font-size:18px}.frs a{padding-left:0}.vz1{color:var(--mk)!important;background:var(--n0)!important;border-radius:50%!important}
+.kas{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}.kas button{flex-direction:column;gap:2px;min-height:104px;background:var(--sup);border:2px solid var(--linha)}.kas b{font-size:44px;line-height:1.2;font-weight:500}.kas small{font-size:16px;color:var(--mut)}[lang=ja]{font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",Meiryo,Onest,sans-serif}.mi h2.kg{font-size:clamp(56px,16vw,88px);font-weight:500;line-height:1.2;letter-spacing:0}.mi h2.tx{display:block}ruby rt{font-size:.55em;font-weight:500}.frs .t>span[lang=ja]{font-size:22px}.frs small{font-size:15px}
+.ka{fill:none;stroke:currentColor;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}.ka .qu{stroke:var(--linha);stroke-width:.7;stroke-dasharray:2 2}.kj{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:center}.kj>div{flex:1 1 200px;display:grid;gap:8px}.ka.gr{width:150px;flex:none}.tr{width:min(100%,300px,44vh);min-width:200px;justify-self:center;touch-action:none;cursor:crosshair;background:var(--sup);border-radius:18px;user-select:none}.tr .gu{stroke:var(--mut);opacity:.28}.tr .pr{stroke:var(--mk);opacity:.45}.tr .in{fill:var(--mk);stroke:none}#dedo{stroke:var(--mk)}.trm{text-align:center;min-height:1.5em}.an path:not(.qu,.pr,#dedo){stroke-dasharray:1 1.2;animation:tracoA .5s calc(var(--i)*.55s) both ease-out}.tr.an .gu{opacity:.8}@keyframes tracoA{from{stroke-dashoffset:1.1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0}}.no-{animation:treme .3s}@keyframes treme{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .ops{display:grid;gap:10px}.ops button{justify-content:flex-start;text-align:start;gap:14px;background:var(--sup);min-height:58px;font-size:17px;font-weight:500;border:2px solid var(--linha);opacity:1}.ops i{font-style:normal;font-size:14px;color:var(--mut);width:26px;height:26px;border-radius:8px;border:2px solid var(--linha);display:grid;place-items:center;flex:none}.ops .ce{border-color:var(--acc);background:color-mix(in oklab,var(--sup),var(--acc) 16%)}.ops .er{border-color:#c43d2f;background:color-mix(in oklab,var(--sup),#c43d2f 14%)}.ops .ce{animation:pula2 .3s var(--mola)}@keyframes pula2{40%{transform:scale(1.03)}}.ops .er{animation:treme .3s}@keyframes treme{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 #aula button:disabled{cursor:default}#aula footer .f:disabled{color:var(--acct)}.lin{min-height:64px;border-bottom:2px solid var(--linha);display:flex;flex-wrap:wrap;gap:8px;padding-bottom:8px;align-items:end}.lin button,.pcs button{background:var(--sup);border:2px solid var(--linha);font-weight:500;font-size:17px}.pcs button:disabled{opacity:.25}.gde2{min-height:64px;padding-inline:28px}#esc{font-size:20px;min-height:60px;background:var(--sup)}
 #aula footer{border-top:1px solid var(--linha);background:var(--sup)}#aula footer>div{max-width:760px;margin:auto;padding:14px 20px calc(14px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px;align-items:center}#aula footer .gr{flex:1 1 150px;min-height:54px;font-size:17px}#aula footer:has(.gr:only-child) .gr{max-width:none}#aula footer button:disabled{opacity:.45}#aula footer.ce{background:color-mix(in oklab,var(--sup),var(--acc) 18%)}#aula footer.er{background:color-mix(in oklab,var(--sup),#c43d2f 16%)}.fb{flex:1 1 300px;animation:chega .25s var(--sai)}.fb b{display:flex;gap:8px;align-items:center;font-size:18px}.ops button.ce,.ops button.er{color:var(--ink)}
@@ -1065,6 +1067,550 @@ dialog::backdrop{backdrop-filter:blur(4px)}dialog[open]{animation:nasce .3s var(
 ? Se você procurar muito, encontra "coincidências" em qualquer número. Isso é... | viés de confirmação | prova | sorte || Lembra da unidade 2?
 ! Descubra o que o 7 e o 13 significam em duas culturas diferentes.
 </script>
+<script type="text/plain" id="au-japones">
+## 1 | Hiragana | Escreva os 46 hiragana de memória e leia em voz alta dez palavras que nunca viu.
+# Como o japonês funciona
+> O japonês usa três escritas juntas. O hiragana marca sons e a gramática. O katakana marca sons de palavras estrangeiras. O kanji marca ideias: são os sinais que vieram da China.
+> A ordem que funciona: primeiro hiragana, depois katakana e frases curtas, e então kanji, sempre dentro de palavras. Decorar kanji soltos, sem palavras, rende pouco.
+> A pronúncia ajuda quem fala português: são cinco vogais, parecidas com as nossas.
+> Em cada letra nova você vai ver os traços na ordem certa e escrever com o dedo ou com o mouse. Escrever ajuda a lembrar a forma; para ler, o que conta é encontrar a palavra muitas vezes.
+? O hiragana representa... | sons | ideias | só números || Cada sinal é uma sílaba, como ka ou mi.
+? Palavras estrangeiras, como "café", costumam ir em... | katakana | hiragana | kanji || Também nomes de outros países e pessoas.
+? O melhor jeito de aprender kanji é... | dentro de palavras, aos poucos | decorar uma lista inteira | esperar ficar fluente || A palavra dá sentido e leitura ao mesmo tempo.
+! Procure uma embalagem ou placa em japonês e tente separar as três escritas.
+@ Curso Marugoto A1, gratuito e com explicações em português | https://www.marugoto-online.jp/info/por/
+# As vogais: あいうえお
+> A, i, u, e, o. O "u" sai com os lábios quase parados. Um sinal comprido no som muda a palavra: vamos treinar isso mais adiante.
+k あ a | い i | う u | え e | お o
+= あお | azul
+= いえ | casa
+= うえ | em cima
+= あう | encontrar
+# O grupo do K: かきくけこ
+> O som é sempre de K: き é ki, け é ke.
+> Em letra impressa, き, さ, ふ e り podem aparecer com traços ligados. Escrevendo à mão, eles ficam separados.
+k か ka | き ki | く ku | け ke | こ ko
+= かお | rosto
+= えき | estação de trem
+= いけ | lago
+= こえ | voz
+# O grupo do S: さしすせそ
+> Atenção: し se lê "shi", como o xi de abacaxi. O す no fim das palavras quase some: "des".
+k さ sa | し shi | す su | せ se | そ so
+= すし | sushi
+= あさ | manhã
+= いす | cadeira
+= しお | sal
+# O grupo do T: たちつてと
+> Dois sons fogem da regra: ち é "tchi" e つ é "tsu".
+k た ta | ち chi | つ tsu | て te | と to
+= て | mão
+= くち | boca
+= つくえ | mesa de trabalho
+= ちかてつ | metrô
+# O grupo do N: なにぬねの
+k な na | に ni | ぬ nu | ね ne | の no
+= ねこ | gato
+= いぬ | cachorro
+= なつ | verão
+= にく | carne
+> ぬ, ね e め (que vem logo) se parecem. Repare no laço no final.
+# O grupo do H: はひふへほ
+> ふ fica entre "fu" e "hu", soprado, sem encostar os dentes no lábio. O H é sempre soprado, como em "house".
+k は ha | ひ hi | ふ fu | へ he | ほ ho
+= はな | flor
+= ひと | pessoa
+= ふね | barco
+= ほし | estrela
+# O grupo do M: まみむめも
+k ま ma | み mi | む mu | め me | も mo
+= みみ | orelha
+= うみ | mar
+= あめ | chuva
+= もも | pêssego
+# Y e R: やゆよ らりるれろ
+> O R japonês é o R de "caro", nunca o de "rato".
+k や ya | ゆ yu | よ yo | ら ra | り ri | る ru | れ re | ろ ro
+= やま | montanha
+= ゆき | neve
+= よる | noite
+= とり | pássaro
+# Os últimos: わをん
+> を se lê "o" e só aparece como partícula, marcando o que sofre a ação. ん é o N do fim de sílaba.
+k わ wa | を o | ん n
+= わたし | eu
+= ほん | livro
+= みかん | tangerina
+= にほん | Japão
+! Leia a tabela inteira em voz alta, das vogais até o ん.
+# Dois risquinhos: が ざ だ ば ぱ
+> Dois risquinhos deixam o som mais grave: か ka vira が ga, さ sa vira ざ za, た ta vira だ da, は ha vira ば ba. A bolinha faz ぱ pa. A regra vale para o grupo inteiro.
+k が ga | ざ za | だ da | ば ba | ぱ pa | じ ji
+= みず | água
+= ともだち | amigo
+= かばん | bolsa
+= たまご | ovo
+? Se く é ku, então ぐ é... | gu | zu | bu || Dois risquinhos: K vira G.
+? Se ひ é hi, então ぴ é... | pi | bi | gi || A bolinha só existe no grupo do H.
+# Sons juntos, longos e cortados
+> や, ゆ, よ pequenos se juntam ao som anterior: き + ゃ = きゃ kya.
+> つ pequeno (っ) é uma pausa curta antes da próxima sílaba: きって, selo. E vogal longa conta dobrado: おばさん é tia, おばあさん é avó.
+k きゃ kya | しゅ shu | ちょ cho | にゃ nya | りょ ryo | じゃ ja
+= きって | selo
+= がっこう | escola
+= きょう | hoje
+= おばあさん | avó
+? O っ pequeno indica... | uma pausa curta | um som de "tsu" | uma pergunta || Segure um tempo antes da próxima sílaba.
+? A diferença entre おばさん e おばあさん é... | o tamanho da vogal | a letra inicial | nenhuma || Tia e avó. Melhor não confundir.
+@ Curso de japonês da NHK em português, gratuito, com áudio | https://www3.nhk.or.jp/nhkworld/lesson/pt/
+## 2 | Primeiras frases | Apresente-se em japonês por 1 minuto e peça algo em uma loja imaginária, sem ler.
+# Cumprimentos
+> は se lê "wa" quando marca o assunto da frase. Por isso こんにちは termina em "wa".
+= おはようございます | bom dia
+= こんにちは | boa tarde, olá
+= こんばんは | boa noite, ao chegar
+= おやすみなさい | boa noite, ao dormir
+= ありがとうございます | muito obrigado
+= すみません | com licença, desculpe
+= はじめまして | prazer em conhecer
+= さようなら | adeus
+? Para chamar o garçom ou pedir passagem: | すみません | さようなら | おやすみなさい || Serve para desculpa e para licença.
+! Cumprimente em japonês cada vez que entrar em um cômodo hoje.
+# Eu sou...
+> A forma básica: A は B です, "A é B". は marca o assunto e です fecha a frase com educação.
+> Em japonês, o que já se sabe costuma ser omitido. わたしは quase sempre some.
+= わたしは がくせい です。 | Eu sou estudante.
+= わたしは せんせい です。 | Eu sou professor.
+= がくせい ですか。 | Você é estudante?
+= はい、そうです。 | Sim, sou.
+= いいえ、ちがいます。 | Não, não é isso.
+= がくせいじゃ ないです。 | Não sou estudante.
+= たなかさん です。 | É o senhor Tanaka.
+= よろしく おねがいします。 | Conto com você.
+? O que transforma a frase em pergunta? | か no fim | は no começo | trocar a ordem || Nem precisa de ponto de interrogação.
+? さん depois do seu próprio nome... | não se usa | é obrigatório | é mais educado || さん é respeito pelos outros.
+! Fale: はじめまして, seu nome です, よろしく おねがいします.
+# Isto, isso, aquilo
+> これ é perto de mim, それ é perto de você, あれ é longe dos dois.
+= これは なんですか。 | O que é isto?
+= これは ほん です。 | Isto é um livro.
+= それは みず です。 | Isso é água.
+= あれは えき です。 | Aquilo é a estação.
+= この ねこ | este gato
+= その かばん | essa bolsa
+= だれ ですか。 | Quem é?
+= どれ ですか。 | Qual é?
+? Algo que está perto de quem escuta: | それ | これ | あれ || これ perto de mim, それ de você, あれ longe.
+! Aponte para dez coisas e pergunte: これは なんですか.
+# De quem é
+> の liga duas coisas, e o dono vem primeiro: わたしの ほん é "meu livro".
+= わたしの ほん | meu livro
+= ともだちの いえ | a casa do meu amigo
+= にほんの くるま | carro do Japão
+= せんせいの なまえ | o nome do professor
+= だれの かさ ですか。 | De quem é o guarda-chuva?
+= わたしの です。 | É meu.
+= ははの こえ | a voz da minha mãe
+= ねこの みみ | a orelha do gato
+? "O gato do professor": | せんせいの ねこ | ねこの せんせい | せんせいは ねこ || O dono vem antes do の.
+! Diga de quem são cinco objetos da casa.
+# Tem e está
+> あります é para coisas, います é para gente e bicho. が marca o que existe. に marca onde.
+= みずが あります。 | Tem água.
+= ねこが います。 | Tem um gato.
+= えきは どこ ですか。 | Onde fica a estação?
+= いえに います。 | Estou em casa.
+= つくえの うえに あります。 | Está em cima da mesa.
+= いぬが いません。 | Não tem cachorro.
+= ここに あります。 | Está aqui.
+= おかねが ありません。 | Não tenho dinheiro.
+? "Tem um cachorro": | いぬが います | いぬが あります | いぬを います || Ser vivo que se mexe usa います.
+! Descreva o quarto com cinco frases de あります e います.
+# Pedir e comprar
+> ～を ください é "me dê, por favor". を marca aquilo que você quer.
+= みずを ください。 | Água, por favor.
+= これを ください。 | Quero este, por favor.
+= いくら ですか。 | Quanto custa?
+= すしを ふたつ ください。 | Dois sushis, por favor.
+= もう いちど おねがいします。 | Mais uma vez, por favor.
+= ゆっくり はなして ください。 | Fale devagar, por favor.
+= わかりません。 | Não entendo.
+= だいじょうぶ です。 | Está tudo bem.
+? A partícula を marca... | o que recebe a ação | quem faz a ação | o lugar || みずを のみます: bebo água.
+! Encene uma compra, do すみません ao ありがとうございます.
+# O verbo vem no fim
+> A ordem é: quem, o quê, verbo. "Eu água bebo". Com ～ます a frase fica educada e serve para hábito e futuro.
+= みずを のみます。 | Bebo água.
+= すしを たべます。 | Como sushi.
+= ほんを よみます。 | Leio livro.
+= にほんごを べんきょうします。 | Estudo japonês.
+= あさ おきます。 | Acordo de manhã.
+= よる ねます。 | Durmo à noite.
+= にくを たべません。 | Não como carne.
+= なにを しますか。 | O que você vai fazer?
+? Onde fica o verbo? | no fim da frase | no começo | logo depois do sujeito || É a maior diferença para o português.
+? たべます no negativo: | たべません | たべないか | たべました || ます vira ません.
+! Conte sua manhã em quatro frases.
+# Ir, vir e onde
+> に ou へ marcam o destino (へ se lê "e"). で marca onde a ação acontece e também o meio: ばすで, de ônibus.
+= がっこうに いきます。 | Vou à escola.
+= いえに かえります。 | Volto para casa.
+= ともだちが きます。 | Meu amigo vem.
+= いえで たべます。 | Como em casa.
+= くるまで いきます。 | Vou de carro.
+= ともだちと いきます。 | Vou com um amigo.
+= どこに いきますか。 | Aonde você vai?
+= いっしょに いきましょう。 | Vamos juntos!
+? "Como na escola": | がっこうで たべます | がっこうに たべます | がっこうを たべます || Onde a ação acontece pede で.
+! Diga aonde vai esta semana, com quem e como.
+# Ontem
+> ～ました é passado, ～ませんでした é passado negativo.
+= きのう すしを たべました。 | Ontem comi sushi.
+= うみに いきました。 | Fui ao mar.
+= ほんを よみました。 | Li um livro.
+= きのう べんきょうしませんでした。 | Ontem não estudei.
+= なにを しましたか。 | O que você fez?
+= とても たのしかった です。 | Foi muito divertido.
+= もう たべましたか。 | Você já comeu?
+= まだ です。 | Ainda não.
+? "Não fui": | いきませんでした | いきません | いきました || Passado negativo.
+! Conte ontem em cinco frases.
+# Gosto e consigo
+> すき usa が, e não を: ねこが すきです. じょうず é bom em algo; não use para si mesmo, soa convencido.
+= ねこが すき です。 | Gosto de gatos.
+= おんがくが だいすき です。 | Adoro música.
+= にくは すきじゃ ないです。 | Não gosto de carne.
+= なにが すき ですか。 | Do que você gosta?
+= にほんごが すこし わかります。 | Entendo um pouco de japonês.
+= うたが じょうず ですね。 | Você canta bem, hein!
+= いちばん すき です。 | É o que mais gosto.
+= どうして ですか。 | Por quê?
+? A partícula com すき é... | が | を | に || O gostado é o assunto do gostar.
+! Diga três gostos e pergunte なにが すき ですか a alguém.
+@ Curso Irodori, da Fundação Japão (em inglês) | https://www.irodori-online.jpf.go.jp/
+## 3 | Katakana | Leia dez marcas ou pratos em katakana sem ajuda e escreva seu nome.
+# Katakana 1: アイウエオ カキクケコ
+> São os mesmos sons do hiragana, com traços retos. O traço ー alonga a vogal: ケーキ, bolo.
+k ア a | イ i | ウ u | エ e | オ o | カ ka | キ ki | ク ku | ケ ke | コ ko
+= ケーキ | bolo
+= ココア | chocolate quente
+# Katakana 2: サシスセソ タチツテト
+> As armadilhas: シ (shi) tem os risquinhos deitados e o traço sobe; ツ (tsu) tem os risquinhos em pé e o traço desce.
+k サ sa | シ shi | ス su | セ se | ソ so | タ ta | チ chi | ツ tsu | テ te | ト to
+= テスト | prova
+= スキー | esqui
+? Risquinhos em pé, traço que desce: | ツ | シ | ン || Tsu desce, shi sobe.
+# Katakana 3: ナニヌネノ ハヒフヘホ
+k ナ na | ニ ni | ヌ nu | ネ ne | ノ no | ハ ha | ヒ hi | フ fu | ヘ he | ホ ho
+= ノート | caderno
+= コーヒー | café
+# Katakana 4: マミムメモ ヤユヨ
+k マ ma | ミ mi | ム mu | メ me | モ mo | ヤ ya | ユ yu | ヨ yo
+= メモ | anotação
+= タイヤ | pneu
+# Katakana 5: ラリルレロ ワヲン
+> ソ (so) e ン (n) também se confundem: em ン o traço sobe, como em シ.
+k ラ ra | リ ri | ル ru | レ re | ロ ro | ワ wa | ヲ o | ン n
+= ホテル | hotel
+= レストラン | restaurante
+= カメラ | câmera
+= トイレ | banheiro
+# Palavras que você já conhece
+> Muita palavra em katakana veio do inglês, e algumas do português: パン (pão) chegou com os portugueses no século 16.
+k ガ ga | ジ ji | バ ba | パ pa | ファ fa | ティ ti
+= パン | pão
+= ブラジル | Brasil
+= ビール | cerveja
+= テレビ | televisão
+= バス | ônibus
+= ギター | violão, guitarra
+= ピアノ | piano
+= バイオリン | violino
+? パン veio de qual língua? | português | inglês | francês || Assim como タバコ, do tabaco.
+! Escreva seu nome em katakana, sílaba por sílaba, e confira com alguém ou em um dicionário.
+# Frases com katakana
+= コーヒーを ください。 | Um café, por favor.
+= ブラジルから きました。 | Vim do Brasil.
+= わたしは ブラジルじん です。 | Sou do Brasil.
+= トイレは どこ ですか。 | Onde fica o banheiro?
+= ギターが すき です。 | Gosto de violão.
+= ホテルに いきます。 | Vou ao hotel.
+= テレビを みます。 | Vejo televisão.
+= パンを たべました。 | Comi pão.
+! Apresente-se de novo, agora com o país.
+## 4 | Primeiros kanji | Leia em voz alta 20 palavras com estes kanji e escreva 15 deles de memória.
+# O que é um kanji
+> Cada kanji tem significado e, quase sempre, mais de uma leitura. A leitura japonesa (kun) aparece muito quando ele está sozinho; a que veio da China (on), quando se junta a outro.
+> Você não precisa decorar todas as leituras. Aprenda palavras, e elas vêm junto.
+> A ordem dos traços tem lógica: de cima para baixo, da esquerda para a direita, e o traço que fecha a caixa vem por último.
+? Quantos kanji estão na lista oficial de uso comum no Japão? | 2.136 | 214 | 50.000 || Este curso ensina 105, a base. O resto vem com leitura, ao longo de anos.
+? A leitura on costuma aparecer... | em palavras de dois ou mais kanji | só em nomes | nunca || Regra com exceções, mas ajuda muito.
+? A ordem geral dos traços é... | de cima para baixo e da esquerda para a direita | de baixo para cima | livre || Isso deixa a letra legível e ajuda a lembrar.
+! Escolha um caderno quadriculado só para kanji.
+# Números 1: 一二三四五
+> Os três primeiros são desenhos da própria quantidade.
+K 一 | um | いち, ひと | 一=いち=um; 一人=ひとり=uma pessoa | um traço
+K 二 | dois | に, ふた | 二=に=dois; 二人=ふたり=duas pessoas | dois traços
+K 三 | três | さん, み | 三=さん=três; 三月=さんがつ=março | três traços
+K 四 | quatro | よん, し | 四=よん=quatro; 四月=しがつ=abril | uma janela com duas cortinas
+K 五 | cinco | ご, いつ | 五=ご=cinco; 五月=ごがつ=maio | quatro traços: a dobra é um traço só
+# Números 2: 六七八九十
+K 六 | seis | ろく, む | 六=ろく=seis; 六月=ろくがつ=junho | uma tampa sobre duas pernas
+K 七 | sete | なな, しち | 七=なな=sete; 七月=しちがつ=julho | um 7 de cabeça para baixo
+K 八 | oito | はち, や | 八=はち=oito; 八月=はちがつ=agosto | dois lados que se abrem
+K 九 | nove | きゅう, く | 九=きゅう=nove; 九月=くがつ=setembro | um braço dobrado
+K 十 | dez | じゅう, とお | 十=じゅう=dez; 十月=じゅうがつ=outubro | uma cruz
+# Dinheiro e ano: 百千万円年
+K 百 | cem | ひゃく | 百=ひゃく=cem; 三百=さんびゃく=trezentos | o um em cima do branco
+K 千 | mil | せん, ち | 千=せん=mil; 千円=せんえん=mil ienes | um dez com um risco em cima
+K 万 | dez mil | まん | 一万=いちまん=dez mil; 一万円=いちまんえん=dez mil ienes | no Japão se conta de dez em dez mil
+K 円 | iene, círculo | えん, まる | 百円=ひゃくえん=cem ienes; 円=えん=iene | o guichê onde se paga
+K 年 | ano | ねん, とし | 一年=いちねん=um ano; 今年=ことし=este ano | aparece em toda data
+# Dias da semana 1: 日月火水木
+> Os dias da semana usam astros e elementos: lua, fogo, água, árvore, ouro, terra e sol.
+K 日 | sol, dia | にち, ひ | 日曜日=にちようび=domingo; 日本=にほん=Japão | desenho do sol, com o tempo virou quadrado
+K 月 | lua, mês | げつ, がつ, つき | 月曜日=げつようび=segunda-feira; 月=つき=lua | desenho da lua crescente
+K 火 | fogo | か, ひ | 火曜日=かようび=terça-feira; 火=ひ=fogo | desenho das chamas
+K 水 | água | すい, みず | 水曜日=すいようび=quarta-feira; 水=みず=água | desenho da correnteza
+K 木 | árvore, madeira | もく, き | 木曜日=もくようび=quinta-feira; 木=き=árvore | desenho de uma árvore com raízes
+# Dias da semana 2: 金土曜時分
+K 金 | ouro, dinheiro | きん, かね | 金曜日=きんようび=sexta-feira; お金=おかね=dinheiro | brilho embaixo do telhado
+K 土 | terra | ど, つち | 土曜日=どようび=sábado; 土=つち=terra | um broto saindo do chão
+K 曜 | dia da semana | よう | 日曜日=にちようび=domingo; 何曜日=なんようび=que dia da semana | o maior até aqui: vá por partes, 日 primeiro
+K 時 | hora, tempo | じ, とき | 一時=いちじ=uma hora; 時=とき=momento | o sol 日 e um templo
+K 分 | minuto, dividir, entender | ふん, ぶん, わ | 五分=ごふん=cinco minutos; 分かる=わかる=entender | uma faca 刀 cortando em dois
+# O corpo: 人口目耳手
+K 人 | pessoa | じん, にん, ひと | 人=ひと=pessoa; 日本人=にほんじん=pessoa do Japão | duas pernas andando
+K 口 | boca | こう, くち | 口=くち=boca; 入口=いりぐち=entrada | uma boca aberta
+K 目 | olho | もく, め | 目=め=olho; 目上=めうえ=superior | um olho em pé
+K 耳 | orelha | じ, みみ | 耳=みみ=orelha; 右耳=みぎみみ=orelha direita | desenho de uma orelha
+K 手 | mão | しゅ, て | 手=て=mão; 上手=じょうず=habilidoso | desenho dos dedos
+# Gente: 足力男女子
+K 足 | pé, perna | そく, あし | 足=あし=pé; 足りる=たりる=ser suficiente | uma boca em cima de um pé que anda
+K 力 | força | りょく, ちから | 力=ちから=força; 学力=がくりょく=nível escolar | um braço forte
+K 男 | homem | だん, おとこ | 男の人=おとこのひと=homem; 男子=だんし=rapaz | campo 田 e força 力
+K 女 | mulher | じょ, おんな | 女の人=おんなのひと=mulher; 女子=じょし=moça | uma pessoa ajoelhada
+K 子 | criança | し, こ | 子ども=こども=criança; 女の子=おんなのこ=menina | um bebê com os braços abertos
+# Família e nome: 父母友名好
+K 父 | pai | ふ, ちち | 父=ちち=meu pai; お父さん=おとうさん=pai | para o seu, ちち; para o dos outros, おとうさん
+K 母 | mãe | ぼ, はは | 母=はは=minha mãe; お母さん=おかあさん=mãe | mesma regra do pai
+K 友 | amigo | ゆう, とも | 友だち=ともだち=amigo; 友人=ゆうじん=amigo, formal | duas mãos que se ajudam
+K 名 | nome | めい, な | 名前=なまえ=nome; 有名=ゆうめい=famoso | à noite 夕 a boca 口 diz o nome
+K 好 | gostar | こう, す | 好き=すき=gostar; 大好き=だいすき=adorar | mulher 女 com criança 子
+# Natureza: 山川田雨天
+K 山 | montanha | さん, やま | 山=やま=montanha; 火山=かざん=vulcão | três picos
+K 川 | rio | せん, かわ | 川=かわ=rio; 小川=おがわ=riacho | a água correndo
+K 田 | arrozal | でん, た | 田んぼ=たんぼ=arrozal; 山田=やまだ=Yamada, sobrenome | um campo visto de cima
+K 雨 | chuva | う, あめ | 雨=あめ=chuva; 大雨=おおあめ=chuva forte | gotas caindo da nuvem
+K 天 | céu | てん, あま | 天気=てんき=tempo, clima; 天ぷら=てんぷら=tempura | o que está acima do grande 大
+# Tamanho e lugar: 上下中大小
+K 上 | em cima | じょう, うえ, あ | 上=うえ=em cima; 上手=じょうず=habilidoso | acima da linha
+K 下 | embaixo | か, げ, した | 下=した=embaixo; 地下=ちか=subsolo | abaixo da linha
+K 中 | dentro, meio | ちゅう, なか | 中=なか=dentro; 中国=ちゅうごく=China | um risco no meio da caixa
+K 大 | grande | だい, おお | 大きい=おおきい=grande; 大学=だいがく=universidade | uma pessoa de braços abertos
+K 小 | pequeno | しょう, ちい | 小さい=ちいさい=pequeno; 小学校=しょうがっこう=escola primária | algo partido em pedaços pequenos
+! Leia: 大きい 山, 小さい 川, 上, 下, 中.
+## 5 | Falar do dia a dia | Converse 5 minutos em japonês com alguém, sobre rotina, gostos e planos.
+# Descrever coisas
+> Adjetivos em い mudam sozinhos: [大|おお]きい, [大|おお]きくない, [大|おお]きかった. Os outros usam な antes da palavra: しずかな [人|ひと].
+= [大|おお]きい [山|やま]です。 | É uma montanha grande.
+= [小|ちい]さい ねこが います。 | Tem um gato pequeno.
+= きょうは さむい です。 | Hoje está frio.
+= さむくない です。 | Não está frio.
+= きのうは あつかった です。 | Ontem estava quente.
+= しずかな ところ です。 | É um lugar calmo.
+= とても おいしい です。 | Está muito gostoso.
+= すこし むずかしい です。 | É um pouco difícil.
+? さむい no negativo: | さむくない | さむいない | さむじゃない || O い final vira くない.
+? "Uma pessoa calma": | しずかな [人|ひと] | しずかい [人|ひと] | しずかの [人|ひと] || しずか é do grupo do な.
+! Descreva o dia de hoje: clima, comida e lugar.
+# Que horas são
+> A hora é número + [時|じ], os minutos são número + [分|ふん], que às vezes vira ぷん. に marca a hora em que algo acontece.
+= いま [何時|なんじ] ですか。 | Que horas são?
+= [九時|くじ]です。 | São nove horas.
+= [三時半|さんじはん]です。 | São três e meia.
+= [七時|しちじ]に おきます。 | Acordo às sete.
+= [九時|くじ]から [五時|ごじ]まで はたらきます。 | Trabalho das nove às cinco.
+= [何曜日|なんようび] ですか。 | Que dia da semana é?
+= [土曜日|どようび]に いきます。 | Vou no sábado.
+= [毎日|まいにち] べんきょうします。 | Estudo todo dia.
+? "Das nove às cinco": | [九時|くじ]から [五時|ごじ]まで | [九時|くじ]まで [五時|ごじ]から | [九時|くじ]に [五時|ごじ]に || から é desde, まで é até.
+! Diga em japonês a hora de cinco coisas do seu dia.
+# Pedidos: a forma て
+> A forma て junta frases e faz pedidos: みます vira みて, たべます vira たべて, のみます vira のんで, かきます vira かいて, いきます vira いって.
+= みて ください。 | Olhe, por favor.
+= ちょっと まって ください。 | Espere um pouco, por favor.
+= なまえを かいて ください。 | Escreva o nome, por favor.
+= もう いちど いって ください。 | Diga mais uma vez, por favor.
+= たべて いいですか。 | Posso comer?
+= ここで たべては いけません。 | Não pode comer aqui.
+= おきて、みずを のみます。 | Acordo e bebo água.
+= てつだって ください。 | Me ajude, por favor.
+? のみます na forma て: | のんで | のみて | のって || Verbos em み, び e に fazem んで.
+? かきます na forma て: | かいて | かって | かきて || き vira いて. A exceção é いきます, que vira いって.
+! Faça cinco pedidos educados em voz alta.
+# Estou fazendo
+> て + います: o que está acontecendo agora, ou um estado que continua, como morar e ser casado.
+= いま たべて います。 | Estou comendo agora.
+= ほんを よんで います。 | Estou lendo um livro.
+= なにを して いますか。 | O que você está fazendo?
+= ブラジルに すんで います。 | Moro no Brasil.
+= にほんごを べんきょうして います。 | Estou estudando japonês.
+= [雨|あめ]が ふって います。 | Está chovendo.
+= けっこんして います。 | Tenho marido ou esposa.
+= まだ しりません。 | Ainda não sei.
+? すんで います quer dizer... | moro | estou me mudando agora | vou morar || É um estado que continua.
+! Narre o que você e outras pessoas estão fazendo.
+# Quero fazer
+> Tire o ます e ponha たい: いきます, いきたい. Para uma coisa, use ほしい: くるまが ほしい.
+= [日本|にほん]に いきたい です。 | Quero ir ao Japão.
+= なにが たべたい ですか。 | O que você quer comer?
+= [水|みず]が のみたい です。 | Quero beber água.
+= いきたくない です。 | Não quero ir.
+= あたらしい ギターが ほしい です。 | Quero um violão novo.
+= バイオリンを ならいたい です。 | Quero aprender violino.
+= [漢字|かんじ]を おぼえたい です。 | Quero memorizar kanji.
+= いっしょに たべませんか。 | Quer comer comigo?
+? "Quero ler": | よみたい です | よみほしい です | よむたい です || Verbo sem ます, mais たい.
+! Diga cinco coisas que quer fazer em 2027.
+# A fala entre amigos
+> Entre amigos, a frase usa a forma do dicionário: たべます vira たべる, いきます vira いく. O negativo é たべない, いかない. です costuma sumir.
+= たべる？ | Vai comer?
+= うん、たべる。 | Vou, sim.
+= ううん、たべない。 | Não, não vou.
+= どこ いく？ | Aonde você vai?
+= きのう いった。 | Fui ontem.
+= なに してる？ | O que você está fazendo?
+= いいね！ | Que legal!
+= またね。 | Até mais.
+? たべない é... | não comer, informal | quero comer | comi || É a forma simples do negativo.
+? Com um desconhecido mais velho, use... | です e ます | a forma do dicionário | só gestos || Comece sempre pelo educado.
+! Refaça uma conversa antiga em forma informal.
+# Porque, mas, então
+> から vem depois do motivo: さむいから, porque está frio. でも começa frase: mas.
+= さむいから、いきません。 | Não vou porque está frio.
+= おいしい ですが、たかい です。 | É gostoso, mas é caro.
+= でも、たのしい です。 | Mas é divertido.
+= だから、べんきょうします。 | Por isso, eu estudo.
+= どうして いきませんか。 | Por que você não vai?
+= いそがしいから です。 | Porque não tenho tempo.
+= それから、ねます。 | Depois disso, durmo.
+= たとえば、すし です。 | Por exemplo, sushi.
+? Onde fica o motivo com から? | antes do から | depois do から | no fim, sempre || Motivo + から, consequência.
+! Dê três opiniões com motivo.
+# Já fiz, consigo, preciso
+> たことが あります: já fiz na vida. できます: consigo. なければ なりません: preciso.
+= すしを たべたことが あります。 | Já comi sushi.
+= [日本|にほん]に いったことが ありません。 | Nunca fui ao Japão.
+= ピアノが できます。 | Sei tocar piano.
+= [漢字|かんじ]を よむことが できます。 | Consigo ler kanji.
+= いかなければ なりません。 | Preciso ir.
+= いかなくても いいです。 | Não precisa ir.
+= やすんだほうが いいです。 | É melhor descansar.
+= やって みます。 | Vou tentar.
+? "Nunca comi": | たべたことが ありません | たべません | たべたくない || Experiência: forma た + ことが ある.
+! Conte três coisas que já fez e uma que nunca fez.
+# Acho que, disse que
+> とおもいます: acho que. といいました: disse que. Antes deles vem a forma simples.
+= おいしいと おもいます。 | Acho que é gostoso.
+= くると おもいます。 | Acho que ele vem.
+= いかないと いいました。 | Ele disse que não vai.
+= なんと いいますか。 | Como se diz?
+= そう おもいます。 | Também acho.
+= むずかしくないと おもいます。 | Acho que não é difícil.
+= [田中|たなか]さんは くると いいました。 | Tanaka disse que vem.
+= どう おもいますか。 | O que você acha?
+? Antes de とおもいます vem... | a forma simples | a forma ます | a forma て || くると, e não きますと.
+! Dê sua opinião sobre um filme em quatro frases.
+# Se e quando
+> とき é quando. たら serve para "se" e "quando": [雨|あめ]が ふったら, se chover.
+= [雨|あめ]が ふったら、いきません。 | Se chover, não vou.
+= [日本|にほん]に いったら、すしを たべます。 | Quando for ao Japão, vou comer sushi.
+= こどもの とき、ギターを ならいました。 | Quando criança, aprendi violão.
+= おかねが あったら、かいます。 | Se tiver dinheiro, compro.
+= ひまな とき、ほんを よみます。 | Quando tenho tempo, leio.
+= もし わからなかったら、きいて ください。 | Se não entender, pergunte.
+= いえに ついたら、でんわします。 | Quando chegar em casa, ligo.
+= ねる まえに、よみます。 | Leio antes de dormir.
+? ふったら vem de... | ふった + ら | ふる + らり | ふります + ら || Forma do passado mais ら.
+! Faça três planos com たら.
+## 6 | Mais kanji | Leia um texto curto do seu nível e escreva 25 kanji de memória.
+# Direções: 右左前後外
+K 右 | direita | う, みぎ | 右=みぎ=direita; 右手=みぎて=mão direita | a mão que leva à boca 口
+K 左 | esquerda | さ, ひだり | 左=ひだり=esquerda; 左手=ひだりて=mão esquerda | a mão que segura a ferramenta 工
+K 前 | antes, frente | ぜん, まえ | 前=まえ=frente; 午前=ごぜん=de manhã | aparece em 名前, nome
+K 後 | depois, atrás | ご, うし, あと | 後ろ=うしろ=atrás; 午後=ごご=à tarde | quem anda devagar fica para trás
+K 外 | fora | がい, そと | 外=そと=fora; 外国=がいこく=país estrangeiro | dois pedaços: 夕 e 卜
+# Pontos cardeais: 東西南北国
+K 東 | leste | とう, ひがし | 東=ひがし=leste; 東京=とうきょう=Tóquio | o sol 日 atrás da árvore 木
+K 西 | oeste | せい, さい, にし | 西=にし=oeste; 関西=かんさい=região de Osaka | parecido com 四: compare os dois
+K 南 | sul | なん, みなみ | 南=みなみ=sul; 南口=みなみぐち=saída sul | comum em placas de estação
+K 北 | norte | ほく, きた | 北=きた=norte; 北口=きたぐち=saída norte | duas pessoas de costas
+K 国 | país | こく, くに | 国=くに=país; 中国=ちゅうごく=China | um tesouro 玉 dentro da fronteira
+# Gente e coisas: 本休体何半
+K 本 | livro, origem | ほん, もと | 本=ほん=livro; 日本=にほん=Japão | a árvore 木 com a raiz marcada
+K 休 | descansar | きゅう, やす | 休む=やすむ=descansar; 休み=やすみ=folga | pessoa encostada na árvore 木
+K 体 | corpo | たい, からだ | 体=からだ=corpo; 体力=たいりょく=resistência física | pessoa e base 本
+K 何 | o quê | なに, なん | 何=なに=o quê; 何人=なんにん=quantas pessoas | começa com a pessoa à esquerda
+K 半 | metade | はん, なか | 半分=はんぶん=metade; 三時半=さんじはん=três e meia | um risco que corta ao meio
+# Escola: 学校生先語
+K 学 | estudar | がく, まな | 学生=がくせい=estudante; 大学=だいがく=universidade | criança 子 embaixo do telhado
+K 校 | escola | こう | 学校=がっこう=escola; 高校=こうこう=ensino médio | começa com a árvore 木
+K 生 | vida, nascer | せい, い, う | 先生=せんせい=professor; 生まれる=うまれる=nascer | uma planta brotando
+K 先 | antes, à frente | せん, さき | 先生=せんせい=professor; 先月=せんげつ=mês passado | quem nasceu antes ensina
+K 語 | língua | ご, かた | 日本語=にほんご=japonês; 英語=えいご=inglês | dizer 言, cinco 五 e boca 口
+# Tempo: 今毎週午間
+K 今 | agora | こん, いま | 今=いま=agora; 今週=こんしゅう=esta semana | também em 今日, きょう, hoje
+K 毎 | todo, cada | まい | 毎日=まいにち=todo dia; 毎週=まいしゅう=toda semana | tem a mãe 母 embaixo: todo dia ela está lá
+K 週 | semana | しゅう | 先週=せんしゅう=semana passada; 来週=らいしゅう=semana que vem | a parte de baixo é o caminho
+K 午 | meio-dia | ご | 午前=ごぜん=antes do meio-dia; 午後=ごご=depois do meio-dia | não confunda com 牛, boi
+K 間 | intervalo | かん, あいだ, ま | 時間=じかん=tempo, hora; 間=あいだ=entre | o sol 日 passando pelo portão 門
+# Movimento: 行来出入立
+K 行 | ir | こう, い | 行く=いく=ir; 銀行=ぎんこう=banco | era o desenho de um cruzamento
+K 来 | vir | らい, く | 来る=くる=vir; 来年=らいねん=ano que vem | verbo irregular: くる, きます, こない
+K 出 | sair | しゅつ, で, だ | 出る=でる=sair; 出口=でぐち=saída | algo saindo da caixa
+K 入 | entrar | にゅう, はい, い | 入る=はいる=entrar; 入口=いりぐち=entrada | parece 人, mas inclinado para o outro lado
+K 立 | ficar em pé | りつ, た | 立つ=たつ=ficar em pé; 国立=こくりつ=nacional | uma pessoa de pé no chão
+# Sentidos: 見聞読書話
+K 見 | ver | けん, み | 見る=みる=ver; 見せる=みせる=mostrar | um olho 目 com pernas
+K 聞 | ouvir, perguntar | ぶん, き | 聞く=きく=ouvir; 新聞=しんぶん=jornal | a orelha 耳 no portão 門
+K 読 | ler | どく, よ | 読む=よむ=ler; 読書=どくしょ=leitura | dizer 言 e vender 売
+K 書 | escrever | しょ, か | 書く=かく=escrever; 図書館=としょかん=biblioteca | uma mão com o pincel
+K 話 | falar | わ, はな | 話す=はなす=falar; 電話=でんわ=telefone | dizer 言 com a língua 舌
+# Dia a dia: 食飲買会言
+K 食 | comer | しょく, た | 食べる=たべる=comer; 食事=しょくじ=refeição | um prato com tampa
+K 飲 | beber | いん, の | 飲む=のむ=beber; 飲み物=のみもの=bebida | o de comer 食 à esquerda
+K 買 | comprar | ばい, か | 買う=かう=comprar; 買い物=かいもの=compras | concha 貝, o dinheiro antigo
+K 会 | encontrar | かい, あ | 会う=あう=encontrar; 会社=かいしゃ=empresa | gente sob o mesmo telhado
+K 言 | dizer | げん, い | 言う=いう=dizer; 言葉=ことば=palavra | sons saindo da boca 口
+# Rua: 車電駅道店
+K 車 | carro | しゃ, くるま | 車=くるま=carro; 電車=でんしゃ=trem | uma carroça vista de cima
+K 電 | eletricidade | でん | 電気=でんき=luz, energia; 電話=でんわ=telefone | chuva 雨 com raio
+K 駅 | estação | えき | 駅=えき=estação; 駅前=えきまえ=em frente à estação | cavalo 馬: onde se trocavam os cavalos
+K 道 | caminho | どう, みち | 道=みち=caminho; 書道=しょどう=arte da escrita | também em judô, 柔道
+K 店 | loja | てん, みせ | 店=みせ=loja; 店員=てんいん=vendedor | uma construção aberta na frente
+# Qualidades: 高安新古長
+K 高 | alto, caro | こう, たか | 高い=たかい=alto, caro; 高校=こうこう=ensino médio | uma torre
+K 安 | barato, tranquilo | あん, やす | 安い=やすい=barato; 安心=あんしん=alívio | mulher 女 sob o teto
+K 新 | novo | しん, あたら | 新しい=あたらしい=novo; 新聞=しんぶん=jornal | em pé 立, árvore 木 e machado 斤
+K 古 | velho | こ, ふる | 古い=ふるい=velho; 中古=ちゅうこ=usado | dez 十 bocas 口 contando a história
+K 長 | comprido, chefe | ちょう, なが | 長い=ながい=comprido; 社長=しゃちょう=presidente da empresa | uma pessoa de cabelo comprido
+# Cores e a última: 白赤青黒犬
+K 白 | branco | はく, しろ | 白い=しろい=branco; 白=しろ=cor branca | o sol 日 com um raio
+K 赤 | vermelho | せき, あか | 赤い=あかい=vermelho; 赤ちゃん=あかちゃん=bebê | terra 土 em cima, fogo embaixo
+K 青 | azul, verde | せい, あお | 青い=あおい=azul; 青年=せいねん=jovem | o semáforo verde, no Japão, é 青
+K 黒 | preto | こく, くろ | 黒い=くろい=preto; 黒板=こくばん=quadro-negro | os quatro pontos são fogo: fuligem
+K 犬 | cachorro | けん, いぬ | 犬=いぬ=cachorro; 子犬=こいぬ=filhote | o grande 大 com um pontinho
+! Leia um texto infantil em japonês e marque cada kanji que reconhecer.
+# Daqui para a frente
+> Você tem a base: as duas escritas de som, 105 kanji e a gramática para conversas simples. É um bom ponto para mirar o N5, o primeiro nível da prova oficial, o JLPT.
+> O próximo passo é volume: textos fáceis todo dia, 5 kanji novos por dia dentro de palavras, e conversa toda semana. Até uma fluência profissional, a conta do governo americano é de 2.200 horas de aula.
+? Para sair do básico, o que mais rende? | ler e ouvir muito material fácil, e conversar | decorar os 2.136 kanji antes de ler | trocar de aplicativo || A base ficou pronta. Agora é uso.
+? Se você aprender 5 kanji por dia, com revisão, a lista oficial leva... | mais de um ano | um mês | uma semana || 2.136 dividido por 5 dá uns 430 dias, sem falhar nenhum.
+! Escolha um professor ou parceiro de conversa e marque a primeira conversa.
+@ Curso Marugoto A1, gratuito e com explicações em português | https://www.marugoto-online.jp/info/por/
+@ Plataforma Minato, da Fundação Japão | https://minato-jf.jp/
+</script>
 <script type="text/plain" id="au-libras">
 ## 0 | Antes de sinalizar | Explique para alguém, com suas palavras, por que Libras não é português com as mãos.
 # O que é Libras
@@ -1584,13 +2130,14 @@ n Mi E4 | Fá F4 | Fá♯ F#4 | Sol G4
 ! Toque a mesma música forte, suave e com notas curtas.
 * Dá para ouvir as três versões na gravação.
 </script>
+<script type="application/json" id="tracos">{"あ":["M31,33c0.9,0.9,2.8,1.8,5.3,1.8c8.6-0.3,20-2.1,29.5-4.3c1.5-0.3,4.6-0.9,6.6-0.5","M49.8,17.6c0.9,1,1.8,3.3,1.4,5.3c-3.8,16.8-6.3,38.1-5.1,53.6c0.4,5.7,1.9,10.9,3.4,13.6","M65.6,44.1c0.8,1.1,1.2,4.4,0.5,6.1c-4.6,12.3-11.2,23.8-25.4,35.8c-6.9,5.8-15.9,3.8-16.3-8.4c-0.3-10.9,13.4-23.1,32.4-26.7c12.4-2.4,27,1.4,30.5,12.8c4,13.2-3.8,26.4-20.9,30.5"],"い":["M21.5,29.7c2,2.2,2.6,4.7,2.2,7.4c-3.1,19.2-1,32,7.9,41.5c6.1,6.5,6.3,3.1,7-5.2","M73,36.5c9.4,8.1,17.8,18.8,18.4,33.8"],"う":["M42,15.5c5.6,2.1,9.6,3,12.9,3c8.3,0,8,1.1-0.4,5.5","M33,42.4c2.1,1.1,4.1,2.9,8.5,1.4c4.4-1.5,12.8-7.1,18.5-7c5.8,0.1,10.3,5,10.3,18c0,15.5-8.3,30.2-24.4,41.2"],"え":["M40.5,13.3c5.6,2.1,10,3,14.1,3c8.3,0,8,1.1-0.4,5.5","M32.5,45.1c1.9,1.3,4.5,1.8,7.4,0.6c3.3-1.3,17-7.9,21.3-9.9c4.3-2,8.3,0,4.4,4.6c-12.3,14.3-27.3,31.5-39.5,44.4c-3.3,3.4-0.6,3.5,1.5,1.4c13.5-14.1,18.1-20.1,23.6-20.1c7.1,0,3.5,16.8,6.8,22.4c3.3,5.6,19.1,3.8,26.1,2.1"],"お":["M22.9,35.1c1.4,1,3.6,2.4,6,2.1c2.4-0.3,19.6-5.1,21.1-5.7c1.5-0.6,4-1.3,5.9-2","M41.5,16.1c2.3,1,3.6,4.4,3.1,7.4c-2.5,16.1-3.4,45.5-2.3,58.4c0.8,8.6-0.6,10.4-7.1,7.1c-5.1-2.6-13.8-8-13.8-12.4c0-7.5,24.4-23.6,44.8-23.6c17.3,0,25,8.3,25,17.3c0,8.3-9.4,18.9-26.8,21","M73,22.1c5.4,2.6,8.9,5.9,10.6,8.3c2.3,3.1,0.4,4.5-1.1,5"],"か":["M24.6,38.6c1.9,1.6,4.7,2.3,8.6,1c25.5-8.5,29.5-4.1,29.5,7.6c0,9.4-1.2,17.5-4.3,25.3c-7.6,19.8-10.9,17.4-16.1,10.9","M48.5,17.5c1,1.4,1.3,4.7,0.5,7.1c-5,15.3-18,40.9-19.6,43.9c-3.1,5.8-6.4,11.9-9.4,16.3","M77.4,31.6c7.5,6.9,13.3,15.8,15,24.9"],"き":["M30.5,30.3c1.9,0.8,4.6,1.1,5.9,0.9c6.8-1,22.3-4.5,26.5-6c2.2-0.8,3.5-1.3,4.9-2.1","M36.3,48.7c2,0.8,5,1.2,6.3,1c7.2-1.1,23.8-5.1,28.4-6.8c2.3-0.9,3.8-1.4,5.2-2.4","M42,14.1c1.5,0.9,3.1,2.9,4,5.1c5.5,13.8,16,29.3,26.4,40.8c7.6,8.5,9.1,9.4-6,3.9","M33.8,83.3c10.6,9.8,27.3,8.6,38.1,5"],"く":["M60.7,15c0.5,1.6,0.3,5.4-1,7.4c-6.8,9.6-14.3,19.1-18.6,24.5c-4,5-3.8,7-0.9,11c5.5,7.5,12.8,18.8,17.6,27.3c1.5,2.6,2.8,4.8,4.5,8.6"],"け":["M24.7,19.8c1.3,1.5,2.6,3.8,2.1,6.4c-3,15.9-6.5,29.5-4.9,44.6c2,18.8,2.3,4.8,6.8-3.5","M53.7,38.6c2.1,1.4,4.3,1.9,6.9,1.5c8.3-1.3,15.4-2.6,20.6-4c2.8-0.7,5.3-1.1,6.9-1.1","M71.7,14.4c2.1,1.4,2.9,3.4,2.9,5.1c0,11.6,0.1,20.4,0.1,30.1c0,20.8-0.6,30.9-12.5,42.3"],"こ":["M34.8,26.8c1.1,0.9,2.9,2,6,1.5c7.6-1.3,14.1-2.6,22.4-2.6c15.5-0.1,5.9,5-5.8,9","M30,68.1c2.3,14.5,15.3,18,31,16.8c6.5-0.5,11.9-1.3,17.6-2.9"],"さ":["M27,38.9c2.4,1.3,5.4,1.5,8.3,1.1c8.8-1.2,28.7-7.8,34.1-10.4c2.8-1.4,3.8-1.9,6.3-3.5","M41.5,13.9c1.5,0.9,3.6,2.9,4.5,5.1c5.5,13.8,15.3,27.6,26.9,39.5c8,8.2,6.4,10-6,3.1","M35.3,80.5c4.5,11.8,20.9,12.5,38.4,7.5"],"し":["M39.1,17.5c1.3,3.1,0.9,6.7,0.4,10.3c-2.1,13.5-3,26.5-3,39.1c0,27.4,19.9,30.1,45.5,17.3"],"す":["M15.5,37.1c2.9,2.1,6.9,1.5,12.8,0.3c16.1-3.5,36.1-5.4,46.6-6.5c7-0.8,11.9-0.6,17.8,0.1","M57.6,13.4c2,1.5,2.8,3.3,2.8,5.9c0,10.4,0,35.1,0,40.8c0,14.6-15.6,16.4-15.6,1.8c0-14.3,18-14.1,18,6.4c0,13.3-7.8,21.5-16,28.4"],"せ":["M16.5,49.9c2.9,2.4,6.9,1.6,12.8,0.5c19-3.3,33-5.7,47.1-7.6c7-0.9,11.9-1.2,17.8-0.4","M69.7,17.8c2,1.5,2.8,3.3,2.8,5.9c0,10.4,0,17.9,0,23.5c0,25.6-5.8,23.3-11.9,19","M35.6,26.3c2,1.5,2.8,3.3,2.8,5.9c0,10.4,0,28.4,0,34c0,14.5,6.4,19.6,20.1,19.6c10.2,0,13.7,0.1,22.6-1.7"],"そ":["M38.4,22c1.9,1.3,5,1.1,7.5,0.4c6.5-1.8,13.3-3.8,19.4-5.4c4.6-1.2,7.2,2.1,3.6,5.3c-12.1,10.9-31.1,24.4-40,30.3c-6.3,4.1-5.9,5.8,1.4,3.9c17.1-4.4,36-8.7,50.1-10.4c9.4-1.1,9.6,0.1,0.5,1.4c-15.8,2.2-34.4,14.3-34.4,26.5c0,12.9,11.6,20.4,31.5,16.6"],"た":["M24.4,35.4c1.4,0.6,3.9,1.5,6.4,1.1c6.5-1,16.3-2.9,24.9-4.8c2.6-0.6,5.4-1.5,7.6-2.4","M45,16.9c0.8,1.3,0.9,3.6,0.4,5.3c-6.3,20.9-12.8,36.4-18.9,52.4c-1.4,3.6-4.8,11.8-6,14.6","M56.4,53.3c12.4-2.8,18.3-3.7,23.6-3.1c15.1,1.6-1.1,2.3-4.3,4.9","M54.1,82.3c4.4,7,14.3,8.1,34.5,5.6"],"ち":["M24.5,32.6c1.4,0.6,3.9,1.5,6.4,1.1c6.5-1,18.3-4.1,26.9-6c2.6-0.6,5.4-1.5,7.6-2.4","M45.6,15.6c0.8,1.3,0.7,3.6,0.4,5.3c-3,15-4.3,22.6-8.4,38.6c-3.3,12.6-5.4,11.1,3.6,4.4c8.3-6.2,19.8-9.5,28.5-9.5c8.6,0,14.6,5.9,14.5,14.5c-0.1,13.5-16.5,20.6-29.9,23.3"],"つ":["M14,44.8c1.9,1.6,4.7,2.1,8.1,0.6c17.9-7.6,30-11.1,44.9-10.9c12.6,0.2,23,7.2,22.9,19.2c-0.2,18.8-24.8,28.7-45,32.1"],"て":["M20.5,26.4c1.9,1.6,4.4,2,8.1,1.4c21.8-3.5,33-5.1,50.1-8.4c12.3-2.3,13-0.9,0.4,1.4c-17.9,3.2-33.8,19.1-33.8,37.6c0,20.5,17.9,30.3,35.2,30.3"],"と":["M35.5,18.4c1.7,0.7,3.6,2.6,4.1,5.4c0.5,2.8,4.8,25,5.4,28.1","M78.1,25.5c0.3,1.9,0,4.1-2.3,5.8c-6.4,4.6-13.2,8.5-22.8,15.3c-12.9,9.1-21.6,18.4-21.6,27.5c0,10.1,8.5,13.9,26.9,13.9c6.3,0,14.8-0.1,21.6-1.3"],"な":["M22.9,29c1.2,0.6,3.3,1.1,5.5,1.1c5.5-0.1,10.9-1,16.5-2.4c4.8-1.2,9.1-3.1,11.4-4.2","M43,14c0.6,0.9,0.6,2.5,0.3,3.7c-3,14.2-8,26.6-14.3,37.9c-2,3.7-4.3,7.2-6.5,10.7","M72.3,23.3c6.9,2.5,12.6,5.6,14.8,9.5c4.1,7.4-0.3,3.4-3.5,3.9","M68.9,44.6c-1,1.9-2.1,5.2-1.9,8.3c0.6,7,1.5,13.1,1.5,20.6c0,20-27.9,19.8-27.9,9.4c0-5.6,8.3-8.3,13.9-8.3c8.8,0,21.5,3.3,29.8,11.5"],"に":["M24.5,22.8c1.3,1.5,1.6,3.8,1.1,6.4c-3,15.9-9,32.5-7.4,47.6c2,18.8,4.5,5.8,8.5-3.5","M53.2,30.6c1,0.8,2.4,1.6,5.1,1.4c7-0.6,15-3.3,22-3.4c13.2-0.1,1.5,3.8-8.4,7.3","M52.5,68c1.8,12.9,11.9,16,24.2,14.9c5.1-0.5,8.9-0.8,14.3-2.1"],"ぬ":["M25.4,28.5c2,1.4,3,3.2,3.4,5.9c1.9,12.2,4.1,23.9,8.5,34.7c1.8,4.4,4,8.3,6.8,12.5","M57.1,19.3c0.9,2.1,1.1,3.8,0.6,5.9c-3.1,15-13.1,39.8-18.1,48.6c-11.9,21-20.6,1.3-20.6-4.5c0-22.6,43.8-44.3,62.4-29.6c7.7,6,9.8,14.6,9.1,23.3c-2,26.8-32.9,28.4-32.9,16.9c0-9.4,17.4-7.1,27.1-1.1c3.1,1.9,7.3,5.3,9.5,7.5"],"ね":["M33.3,14.5c1.6,1.6,2.1,3.2,1.9,5.9c-1,11.9-2.1,31.7-2.5,53.1c-0.1,4.6-0.2,9.3-0.2,14","M17.2,37.9c1.6,0.9,3.3,1.4,5.6,0.8c2.1-0.6,7.8-2.3,12.4-4c6.3-2.4,6.9-1.5,3.1,3.6c-5.6,7.5-13,17.4-18.5,26.8c-5.6,9.6-3.5,8.3,2,3c19.1-18.6,38.5-39.1,54.1-39.1c11.4,0,12.9,11.3,12.9,32.5c0,28.6-30.2,24.9-30.2,16.3c0-9.6,18.7-7.8,28.1-1.9c2.8,1.8,5.9,4.9,7.5,6.8"],"の":["M53.8,28.6c1,1.5,1.3,4.1,0.9,6.6c-1.8,9.5-6.9,25-10.8,33.1c-9.6,20.3-16.6,14.7-24.4-2c-9.1-19.5,23.5-48.9,50.6-40.4c32.4,10.2,28,54.6-4.8,60.9"],"は":["M24.5,18c1.3,1.5,2.1,4,1.6,6.6c-3.5,17.6-7,36.4-4,54.9c2.5,15.5,1.1,2,5.6-6.3","M49.6,37.9c2.4,1.6,4.8,2.2,7.8,1.7c9.4-1.4,17.5-2.9,23.4-4.6c3.1-0.9,6-1.3,7.8-1.3","M69.8,16.5c2.3,2.1,2.9,4.1,2.9,6.5c0,2.4,1.5,38.6,1.5,48c0,22.5-30.6,19.6-30.6,10.5c0-9.8,23.9-5.6,29.5-2.9c5.6,2.7,12,8.3,13.4,9.4"],"ひ":["M20,25.1c1.3,0.9,3.8,2.3,6.5,1.4c2.8-0.9,7.3-2.4,11.4-4.5c6-3.1,8.4-1,4.3,4c-27.1,32.6-23.8,58.5-1.5,62.9c18.1,3.6,37.6-16.4,35.6-56.5c-0.7-14.5-0.2-14.8,4.1-1.8c3.8,11.4,10.3,20.8,16.1,26.5"],"ふ":["M42.6,15.6c3.6,3.4,7.5,5.4,12.7,6.1c9.6,1.4,3.5,3.4-1.9,6.1","M43.6,46.9c1.9,4.6,7.5,9.4,14.3,17.5c10.6,12.7,0.5,30-19.1,21.6","M16.5,73.4c0.8,4,1.9,8.1,5,10.1c1.2,0.7,0.1-3.4,13.3-9.1","M80.1,61.9c5.1,3.4,10.3,7.5,11.4,8.9c6.8,8.5-0.3,4.6-4.6,7.1"],"へ":["M15,48.8c2.3,1.6,4.7,2,7-0.4c3.6-3.6,7.5-6.5,11.3-10.5c5.5-5.8,8.5-4.8,13.1-0.9c12.1,10.1,30.4,25.1,33.4,27.4c3,2.3,12.4,10.4,13.9,11.6"],"ほ":["M24.5,18.8c1.3,1.5,2.1,4,1.6,6.6c-3.5,17.6-7,37.4-4,55.9c2.5,15.5,1.1,2,5.6-6.3","M53.1,21.1c1.9,1.3,3.8,1.8,6.1,1.4c7.4-1.2,13.7-2.4,18.4-3.7c2.5-0.7,4.7-1.1,6.1-1.1","M53.8,44.3c2.2,1.4,4.5,2,7.2,1.6c8.6-1.3,15.8-2.4,21.2-3.9c2.9-0.8,5.7-1.2,7.4-1.2","M72.5,23c1.4,1.6,1.6,4.1,1.6,6.5c0,2.4,2,35.1,2,44.5c0,17.5-29.9,17.1-29.9,8c0-9.8,21.4-7.9,29.5-2.9c5.3,3.3,12,8.3,13.4,9.4"],"ま":["M29.8,32.3c2.2,1.1,4.4,1.5,7.1,1.3c11.5-1,25.9-3.1,34.7-4.8c2.9-0.6,5.5-0.4,7.1-0.4","M33.8,51.8c2.5,1.6,4.9,1.7,7.9,1.3c9.5-1.5,17.9-3.1,27-5.2c3.2-0.7,6.3-1.3,8.2-1.3","M55.8,14c1.5,1.8,1.8,4.6,1.8,7.2c0,2.6,0.5,43.9,0.5,54.3c0,21.3-30.1,20-30.1,9.9c0-10.8,25.9-9.9,38.6-3.2c6.1,3.3,11.6,6.4,14.8,9.1"],"み":["M32.5,26c1.9,1.8,4.1,1.7,6.9,1.3c3.9-0.6,7.6-1.8,11.9-3.1c4.3-1.4,6.3-0.1,4.5,5.1c-1.8,5.2-6.7,17.4-12,30.1c-13.6,32.5-29.3,29.3-29.3,18.6c0-14.3,20.5-15.4,33-13.5c18.5,2.8,30,6.6,44.4,14.3","M79.4,54.8c0.8,2.4,0.5,4.4,0,6.3c-2.1,8.1-7.5,25-22.1,33.8"],"む":["M19.6,31.6c2.1,1.6,4.2,1.7,6.8,1.2c8.2-1.4,15.3-3,23.2-5c2.8-0.7,5.4-1.3,7-1.3","M37,15.5c1.6,1.3,2.3,2.9,2.1,5.3c-0.9,11.1-1.5,20.8-4,34.9c-3.6,20.4-19.3,17-18.6,7.4c0.5-7.7,6.3-12.9,12.6-13.5c5-0.5,14.3,1.9,5.9,15c-12.6,19.6-11.4,24.5,5.1,25.5c11,0.7,19.3,0.7,28.5-0.9c14.2-2.5,7.4-2.6,7.4-11.1","M78.5,36.3c6.9,3.1,11.7,6,14.9,10.1c6.3,8.3-1.4,3.6-4.5,4.5"],"め":["M27.5,31.8c1.8,1,2.4,3.1,2.5,5.3c0.5,11.6,2.8,23.5,7.3,31.4c1.4,2.4,5.4,8.5,7.3,10.4","M59.6,19.4c1,1.5,1.4,4.1,0.9,6.6c-2.8,14.6-13.6,37.8-20.1,47.2c-12.3,17.1-16.8,13.1-22.3,0.6c-5.4-15.4,26.4-42.2,53.4-35.3c29.1,8.3,24,46-8,50.1"],"も":["M49.2,14.8c1.9,1.9,1.9,4.5,1.1,8c-3,14.3-5,26.6-7,42.1c-2.5,19.7-0.8,29.9,17,29.9c20.3-0,28.6-13.1,20-35.7","M26.5,34.6c1.1,0.9,2.9,2.2,6,2c11.1-0.8,20-2.1,27.7-3.5c3.9-0.7,5.9-1.2,8.9-1","M26.4,53.4c-1.5,4,1,6.8,7.8,6.8c8.8,0,17.6-1,22.9-1.9c2-0.3,5.4-1,7.5-1.8"],"や":["M18,49.4c1.9,1.6,5.3,2.5,8.6,0.9c18.5-8.9,35.8-19.4,50.8-19.3c9,0.1,16,4.1,15.9,12.3c0,8.3-10.9,16.6-24.5,17.8","M47.1,15.9c5.1,0.9,10.4,4,11.5,6.6c2.1,5-1,2.4-2.9,2.6","M30,24.4c2.4,1.9,3.3,2.9,3.9,5.3c2.6,10.5,11.1,41.1,14.8,52.5c0.7,2,1.9,6.3,2.9,9.4"],"ゆ":["M21.1,25.4c1.4,1.5,2,4.1,1.5,6.3c-2.9,11.8-4,22.3-2.1,35c2.8,18.9,1.1,3.9,3.3-1.5c9-22.8,27.2-34.5,44.4-34.5c16.9,0,21.9,11.4,21.9,20.3c0,27.4-30.9,29.6-43,16.8","M58.4,16.8c2.6,1.8,3.2,3.1,3.5,7.1c0.9,10.5,1.4,18.7,1.6,29.4c0.5,24-6.3,32-12.4,39.3"],"よ":["M58.2,35.4c7.5-1.3,13.7-2.6,18.5-4.1c2.5-0.8,4.8-1.1,6.3-1.1","M54.6,13.9c2.3,2.1,3,4.1,2.9,6.5c-0.8,17-0.1,34.9,1.4,53.5c1.9,23.1-34.9,20.9-34.9,11.5c0-12,26.3-8,36-4.1c8.1,3.2,11.5,4.9,18.5,10.4"],"ら":["M35.3,15c3.8,3,9.2,4.4,16.5,4.3c11.1-0.3-0.3,2.4-1.3,3.5","M35.8,35.8c-2.1,4.3-2.8,8.7-3.1,13.2c-0.4,5.8-0.3,12.1-2.1,19.1c-3.2,12.3,1.5,4.8,3,3.5c11.9-10,21.7-12.7,32.6-12.5c9.2,0.1,16.9,5.2,16.8,13.9c-0.1,13.6-14.2,21.5-32.5,22.5"],"り":["M38.8,25.3c1.3,1.5,2.2,4,1.6,6.6c-2.9,12.1-6.3,29.6-4.3,42.4c2,12.5,1.8-0.8,5.6-6.3","M69.4,18.8c2.3,2.1,2.9,4.1,2.9,6.5c0,2.4,0,26.4,0,35.8c0,16.5-5,25.8-12.6,33.1"],"る":["M34.3,20.4c1.8,1.3,4.6,2.6,8.5,1.5c3.9-1.1,9.6-2.5,15.6-4.6c6-2.1,7.5-0.1,4.4,4.3c-3.1,4.4-18.9,24.6-27.8,34c-8.5,9-13.1,11.9,0.8,3.3c15.6-9.8,43-10.9,43,13.4c0,22.5-40.9,24.5-40.9,12.6c0-11.3,18.1-8.8,24.4-0.4"],"れ":["M34.5,13c1.5,1.4,2.8,3.7,2.5,6.4c-0.5,4-2.8,44.5-2.8,52.9c0,8.4,0.1,16.6,0.1,19.5","M17,40.8c2.1,1.4,3.7,1.5,7.5,0c4.5-1.8,6.5-2.7,13-5.5c4.3-1.9,4.4,0.2,2.5,3.5c-5.3,9-10.5,16.8-18.9,27.6c-7.5,9.8-6.9,12.8,3.3,3.1c14-13.4,20.3-19.8,33.9-32.5c6.4-6,19.4-12.1,18.1,0.9c-1,10.6-1.9,22.1-2.3,30.8c-1,21.7,11.5,18,20.1,8.6"],"ろ":["M37,21.9c1.5,2,4.6,3.6,8.5,2.5c3.9-1.1,8.1-2.3,14.1-4.4c6-2.1,6.5-0.1,3.4,4.3c-7.9,10.9-18,22.8-27.5,35.3c-7.5,9.9-10.7,11.3,2.9,2.3c17.4-11.6,46.6-14,46.6,8.1c0,15.6-16,22.5-32.1,25.1"],"わ":["M38.5,14.8c1.5,1.4,2.2,3.7,2,6.4c-1,11.9-2.8,44.5-2.8,52.9c0,8.4-0.6,16.6-0.6,19.5","M17.5,40.8c2.1,1.4,3.7,1.3,7.5,0c5.9-2,9.8-3.2,16.3-6c4.3-1.9,6.1,0,2.8,4c-6.7,8-13,16.5-22.1,27.9c-7.8,9.7-7.5,12.2,3,2.9c21.9-19.4,49.8-35.6,63.5-21c14.4,15.3,1.6,36.6-23.4,42.6"],"を":["M28.6,27.9c1.6,1.1,3.2,1.6,6,1.1c10.9-2,16.7-3.4,24.7-4.7c3.6-0.6,5.7-0.9,8.4-0.8","M49.9,14.4c0.8,1,1.5,3.2,0.4,5.6c-4.6,10.1-10,20.8-17.1,30.3c-9.3,12.3-9.3,11.2,2.1,2.5c9-6.9,23.8-12.1,22.9,19.9","M83.1,39.9c0.6,1.8,0,4-3,5.8c-3,1.8-49.6,24.2-44.8,38.3c3.3,9.5,17.9,9.1,30,7.8c4.5-0.5,9.2-1.1,12.4-1.8"],"ん":["M56.4,16.5c0.8,1.8,1.1,5.8-0.4,8.3c-7,11.3-27.2,43.5-33.9,54.4c-9,14.8-7.6,16.3,1.5,1.3c17.9-29.4,32-23.8,32-6.8c0,25,19,26.5,34.3-5"],"が":["M24.6,38.6c1.9,1.6,4.7,2.3,8.6,1c25.5-8.5,29.5-4.1,29.5,7.6c0,9.4-1.2,17.5-4.3,25.3c-7.6,19.8-10.9,17.4-16.1,10.9","M48.5,17.5c1,1.4,1.3,4.7,0.5,7.1c-5,15.3-18,40.9-19.6,43.9c-3.1,5.8-6.4,11.9-9.4,16.3","M77.4,31.6c7.5,6.9,13.3,15.8,15,24.9","M80.5,18.3c2.8,1.8,6,5.4,7.8,8.5","M86.9,13.4c3.1,1.6,6.7,4.8,8.6,7.6"],"ざ":["M27,39.1c2.4,1.3,5.4,1.5,8.3,1.1c8.8-1.2,28.7-8,34.1-10.7c2.8-1.4,3.8-1.9,6.3-3.5","M41.5,14.1c1.5,0.9,3.6,3,4.5,5.1c5.5,13.8,15.3,27.6,26.9,39.5c8,8.2,6.4,10-6,3.1","M35.3,80.8c4.5,11.8,20.9,12.5,38.4,7.5","M79.9,14.3c2.8,1.8,6,5.4,7.8,8.5","M86.3,9.4c3.1,1.6,6.7,4.8,8.6,7.6"],"だ":["M24.4,35.4c1.4,0.6,3.9,1.5,6.4,1.1c6.5-1,16.3-2.9,24.9-4.8c2.6-0.6,5.4-1.5,7.6-2.4","M45,16.9c0.8,1.3,0.9,3.6,0.4,5.3c-6.3,20.9-12.8,36.4-18.9,52.4c-1.4,3.6-4.8,11.8-6,14.6","M56.4,53.3c12.4-2.8,18.3-3.7,23.6-3.1c15.1,1.6-1.1,2.3-4.3,4.9","M54.1,82.3c4.4,7,14.3,8.1,34.5,5.6","M76,22.5c2.8,1.8,6,5.4,7.8,8.5","M82.4,17.6c3.1,1.6,6.7,4.8,8.6,7.6"],"ば":["M24.8,17.8c1.3,1.5,1.9,4.3,1.4,6.9c-3.5,17.6-7,36.4-4,54.9c2.5,15.5,1.1,2,5.6-6.3","M49.9,37.9c2.4,1.6,4.8,2.4,7.8,2c9.4-1.4,17.2-3.2,23.1-4.8c3.1-0.9,6-1.3,7.8-1.3","M69.8,16.5c2.3,2.1,2.9,4.1,2.9,6.5c0,2.4,1.5,38.6,1.5,48c0,22.5-30.6,19.6-30.6,10.5c0-9.8,23.9-5.6,29.5-2.9c5.6,2.7,12,8.3,13.4,9.4","M84.8,15.3c2.8,1.8,6,5.4,7.8,8.5","M91.1,10.4c3.1,1.6,6.7,4.8,8.6,7.6"],"ぱ":["M24.5,18c1.3,1.5,2.1,4,1.6,6.6c-3.5,17.6-7,36.4-4,54.9c2.5,15.5,1.1,2,5.6-6.3","M49.6,37.9c2.4,1.6,4.8,2.2,7.8,1.7c9.4-1.4,17.5-2.9,23.4-4.6c3.1-0.9,6-1.3,7.8-1.3","M69.8,16.5c2.3,2.1,2.9,4.1,2.9,6.5c0,2.4,1.5,38.6,1.5,48c0,22.5-30.6,19.6-30.6,10.5c0-9.8,23.9-5.6,29.5-2.9c5.6,2.7,12,8.3,13.4,9.4","M91,24.4c-9.6,0-9.3-14.3,0-14.3c9.8-0,9.5,14.3,0,14.3"],"じ":["M39.1,17.3c1.3,3.1,0.9,6.7,0.4,10.3c-2.1,13.5-3,26.5-3,39.1c0,27.4,19.9,30.1,45.5,17.3","M64.2,27c2.8,1.8,6,5.4,7.8,8.5","M70.6,22.1c3.1,1.6,6.7,4.8,8.6,7.6"],"ア":["M23.5,26.3c2.4,1.6,4,1.4,8.5,0.8c11.4-1.8,37.8-5.5,48.3-6.8c5.2-0.6,8,2.1,2.6,6c-6.8,5-13.1,9.5-23.3,16","M53.1,41.1c0.8,1.5,1,3.2,0.6,5.3c-4,18.5-9.9,31.9-19.9,45.5"],"イ":["M69.8,16.8c0.1,1.8-0.3,3.9-1.6,5.5c-10.1,12.9-23.8,29.6-45.6,42.9","M56.4,43.9c1,1.1,1.3,3,1.3,4.6c0,1.6,0,32.8,0,34.6c0,1.9-0.1,9.1-0.1,11.8"],"ウ":["M53.3,14.6c1,1.1,1.3,3,1.3,4.6c0,1.6,0,10.8,0,12.6","M26.5,31.3c1,1.1,1.2,3,1.3,4.6c0.1,4.5,0.3,10.9,0.5,16.4c0.1,2.5,0.1,4.8,0.2,6.5","M29.1,35.9c19.4-2.3,40.3-4.3,49-5.5c8.8-1.3,8.3,0.8,6.3,6.9c-5,14.9-20.1,43.5-41,56.6"],"エ":["M31.9,35.7c2.3,0.7,5.1,0.7,7.5,0.3c8.6-1.4,22.4-2.9,33.7-3.9c2.3-0.2,4.5-0.2,6.8,0.2","M53.3,38.1c1,1.1,1.3,3,1.3,4.6c-0.2,4.7-0.5,12.9-0.8,22.3c-0.1,2.3-0.2,4.7-0.2,7.1","M19,75.5c3.4,0.9,7.6,0.9,11,0.4c17.8-2.5,34.5-3.9,50.5-3.9c3.3-0,7.2,0.4,10.5,1.8"],"オ":["M19.5,37.9c3.9,1.8,7.5,1.6,11,1c18-2.8,34.4-4.5,50.5-5.4c3.3-0.2,6.3,0.2,10.5,1.4","M60.4,16.4c1.3,1.5,1.6,4,1.6,6.1c0,8-0.3,46.2-0.3,58.6c0,20.4-5.9,7.5-9.3,5.5","M60.3,36.4c0,1.6-1.6,3.6-3.6,6c-7.9,9.5-21.1,22.8-34.6,33"],"カ":["M25.5,40.6c1.9,1.3,4.5,1.9,7.1,1.5c17.9-2.5,32.8-4.5,42.5-5.9c7.1-1,10.6,0.2,8.6,7.9c-2.1,8.3-4.5,17.8-9.3,29.1c-10.5,24.9-14.1,14.5-19.2,11.9","M55.9,17.1c0.9,1.6,1.3,3.8,0.8,6.8c-4.3,22.9-15.9,45.3-30.3,58.9"],"キ":["M27,40.5c1.8,0.6,4.8,1.1,7.3,0.4c11.8-3.4,30.6-8.1,37.5-9.9c2.6-0.7,6.8-1.1,9-1","M19.5,65.8c2.3,0.8,6.2,1.2,9.5,0.2c17.8-5.6,32.7-9.1,49.2-13c3.4-0.8,8.8-1.5,11.7-1.4","M48.9,16.8c2.5,1.8,3.4,3.2,3.9,6.1c2.1,13.6,6.4,45.4,8.3,59.3c0.4,3,1,8.4,1.4,11.1"],"ク":["M50,19.6c0.4,1.5,0.3,3.5-0.5,5.1c-4.1,8.1-7.9,15.5-16.1,24.1","M51.3,28.6c2.6,0.3,5.7-0.4,7.6-0.9c6-1.5,9.8-2.4,15.1-3.9c5.8-1.6,7.5-0.4,5.1,4.9c-10.4,22.9-26.2,44.1-48.6,60.5"],"ケ":["M41,17.9c0.4,1.9,0.4,4.4-0.6,6.5c-4.8,10.3-9.2,19.7-18.9,30.6","M37.9,37.6c2.1,0.9,4.2,1,6.6,0.5c12.6-2.8,25.5-4.9,35.8-6.5c3.6-0.6,6.3-0.8,9.3-0.5","M64.5,38.9c0.4,1.9,0.5,4.3-0.1,6.5c-3.6,13.8-9.3,31.3-24.6,43.9"],"コ":["M30.1,35c1.8,1,3,2.2,6.5,1.6c14.3-2.3,29.6-4.3,37.4-5.5c9.4-1.5,9.9,0.3,8,7.5c-2.8,10.7-5.3,22.1-7,34.9","M27.5,77.4c2.6,1.1,4.4,1.5,8.3,1c11.4-1.5,22.6-3,33.8-3.4c4-0.1,5.9,0,9.6,0.5"],"サ":["M16.5,44.3c2.8,1.3,4.8,1.9,8.9,1.1c17.2-3.2,40.5-5.3,58.5-5.3c4.3,0,6.9,0.4,10.4,0.8","M36.6,23.4c1.1,1.4,1.2,2.5,1.3,4.8c0.3,9,0.4,20.3,0.8,28.9c0.1,3.3,0.4,7.1,0.4,9.3","M69.6,16.6c1.5,2,1.6,2.9,1.6,6.3c0,8.3-0.2,9-0.2,15.9c0,23.3-9.3,42.5-23.2,53"],"シ":["M39.9,19.8c5.1,1.6,9.8,6,11.5,8.6","M26,42.6c3.3,0.9,10.3,5.5,12.3,8.1","M33,85c3.8,0.9,7.1,0.5,10.4-1.4c17.9-10.2,32.4-23.9,46.1-42.9"],"ス":["M30.1,29.4c1.8,1.5,4.2,2,6.6,1.4c13.3-3.3,24.3-5.6,31.3-7.4c7-1.8,8.6,1.2,6.5,5.8c-11.2,24.1-28.4,45.9-53.5,57.3","M61,57.3c11,7.4,21,17,28,28.6"],"セ":["M17,49.4c3.1,1.5,5,2.2,8.6,1.4c23.5-5.3,31.2-7.4,50.6-11.6c23.1-5,6.5,7.8-3.3,18.1","M42.4,19.5c2,2.3,2.1,3.5,2.1,6.6c-0.1,17.5-0.9,31.8-0.9,41.1c0,14,3.1,17,12.4,17.1c8.4,0.1,14.1,0.1,18,0.1c3.9,0,7.5-0.5,10.5-1.1"],"ソ":["M23.5,25.5c3.9,4.1,7.7,9.9,10.8,17.9","M83.5,21c1.3,2.5,1.3,4.4,0.1,8.5c-5.9,20.4-26.2,49.5-45.6,61.3"],"タ":["M48.8,19.8c0.4,1.7,0.4,4-0.6,5.9c-4.8,9.3-9.1,17.8-18.6,27.7","M49.8,30.4c2.8,0.5,5,0,7.6-0.6c6-1.4,10.5-2.6,15.9-4.1c5.8-1.6,8.2,0.3,5.9,5.6c-10.9,24.6-22.1,44-50.1,60","M43.4,45.6c6.8,3.5,10.6,7.9,14.8,15.3"],"チ":["M69.8,15.3c-0.4,2.6-2,4.4-3.9,5.4c-7.9,4.3-18.6,9.8-35.5,13.3","M18.5,51.5c2.9,0.9,4.4,1.6,7.9,1.3c22-2.5,36.4-4.3,56.1-4.9c4.9-0.1,7.9,0.5,10.9,1.5","M54.9,30.8c0.9,0.8,1.8,2.5,1.8,4.8c0,6,0,11.3,0,18.3c0,15-5,29.5-16.5,39.2"],"ツ":["M21.5,31.4c2.4,3,4.5,9.4,4.9,13.9","M45.6,23.8c3.4,3.5,6.6,9.5,7,14.9","M84.6,27.9c0.8,2.3,0.4,5.3-0.8,8c-7.6,18.4-21.3,41.1-46,52.5"],"テ":["M36.5,21.5c2.1,1.3,4.4,1.6,7.3,1.3c10.6-1.3,16.9-2.3,24.6-3.3c3.7-0.5,5.6-0.5,8.1-0.3","M20,44.1c2.9,1,5.3,1.1,7.5,0.8c22.4-3,37-5.6,54.1-6.1c5.6-0.2,7.8,0,10.4,0.6","M58,43.3c0.9,1,1.3,2.6,1.1,4.4c-1.7,15.4-11.6,35-24.6,41.9"],"ト":["M44,16.4c1.3,1.1,2.1,3.3,2.1,5.5c0,26.1,0,53.5,0,57.6c0,4.1,0,10.5,0,13.4","M49.2,43.1c11.8,4.1,18.3,10.6,24.5,18.8"],"ナ":["M18.5,44.1c2.6,1,4.8,1.2,9.1,0.5c19.4-3,37.8-4.8,52.4-5.6c3.8-0.2,8.9-0.3,11.9,0.1","M53.3,14.5c1.8,1.3,2.8,3,2.8,6c0,3,0.1,21.5,0.1,24.3c0,20-6,37.6-18.4,49.1"],"ニ":["M32.6,34.7c2.5,1.2,4.3,1.6,7.5,1.4c11.6-0.9,18.3-2.4,27-3.2c2.6-0.2,6.3-0.2,8.4,0.1","M20,74.9c2.6,1,4.8,1.4,9.1,0.8c20.3-3.3,36.5-3.9,52.4-3.9c3.8,0,8,1,11.1,2.4"],"ヌ":["M33.4,27.6c2.8,1.3,5.4,1.2,8.5,0.6c10.1-1.8,19-3.1,28.6-5c6.7-1.3,7.8-0.1,5.4,5.6c-6.7,16.2-20.6,40.5-48.9,57.9","M44.9,46.4c12,6.8,22.4,15.4,30.6,28.1"],"ネ":["M51.4,12.4c3.4,2.1,8,5.9,11,10.9","M26.9,36.2c2.6,1.5,5.5,1.9,8.5,1.2c10.8-2.6,20.8-5,30.9-7.5c6.5-1.6,7.8,1.3,4.6,4.7c-11.6,12.5-22.8,23.4-48.9,38","M54.4,54.1c1.4,1.8,1.6,3.5,1.6,6c0,2.5,0,27.5,0,29.4c0,1.9,0,4,0,6.9","M65.4,53.6c12.5,6,19.9,11.8,24.9,18.9"],"ノ":["M72.4,25.3c0.8,2,0.9,4.9,0.3,7.3c-7.1,25-25.4,44.8-43.6,56.9"],"ハ":["M39.3,36.9c0.4,1.1,0.5,2.9-0.1,4.1c-6.3,13.7-13.3,23.9-22.2,32.2","M65.5,36.4c13,9.1,23.1,22.6,28,33.4"],"ヒ":["M35.4,44.5c1.8,1.4,4.5,2.2,6.9,1.9c10.2-1.4,17.2-2.9,24.2-4.3c3-0.6,7.1-1,9.4-0.9","M31,17.6c1.4,1.3,1.9,3.4,1.9,6.1c0,2.8-0.9,44-0.9,47.3c0,9.8,4,14.6,13.8,14.6c6,0,16.4,0.1,21.4,0c5-0.1,9.5-0.6,13.5-1.5"],"フ":["M24.5,30c1.9,1.9,3.5,2,6.5,1.6c14.5-2,29-4.4,43.8-6.9c6.8-1.2,10.6,2.3,6.9,9.1c-10.4,19.1-21.3,39.5-50,53.6"],"ヘ":["M15.5,49c2.8,1.6,5.4,0.6,7-0.9c4-4,9.5-8.3,12-10.9c3.2-3.2,7.3-5.3,12-1.2c11.3,9.8,25,21.4,35.8,30.4c4.3,3.5,7.7,6.8,11.3,9.6"],"ホ":["M22.6,40.4c2.6,1,4.8,1.7,9.1,1.3c17.8-1.9,29.3-2.8,45.4-3.9c3.7-0.3,7.4-0.1,11.1,0.6","M53.8,17.1c1.4,1.9,1.4,4.5,1.4,7.4c0,2.9-0.1,46.6-0.1,51.9c0,23.1-6.3,11.3-9.8,9.6","M27.4,59.4c0.5,9.3-1.4,16.6-6.4,21.9","M73.3,52.8c10.9,9.6,15.5,17.6,16.6,24.9"],"マ":["M21.5,33.8c1.9,1.9,3.5,2,6.5,1.6c19.6-2.4,33.5-4,51.3-6.4c6.8-0.9,9.4,1.7,4.4,7.6c-7.1,8.5-17.9,20-28.8,31.6","M43.4,58.9c8.4,6.5,16.6,15.9,20.3,26.3"],"ミ":["M41.9,20c10.4,2.6,20.5,6.3,25,10.4","M42,46.9c10.7,2.7,21.1,6.6,25.8,10.9","M36.5,75c15.7,4.5,30.9,11,37.8,18.1"],"ム":["M53.8,22.5c0.9,1.8,0.8,4.6-0.4,6.9c-9.3,18.4-16.2,31-25.3,45.8c-3.8,6.1-3,8.4,4.4,7.1c7.4-1.3,46.6-8.1,49.6-8.9","M72.2,60.1c6.9,6.4,13.6,14.9,16,25.4"],"メ":["M73.4,19.1c0.9,1.8,0.5,4.4-0.4,6.9c-7.8,22.1-21.8,47.6-45,62.9","M39.5,39.5c16.5,7.8,32.1,18,38.5,30.9"],"モ":["M27.9,26.2c2.5,1.2,4.3,1.6,7.5,1.4c11.6-0.9,21.9-2.2,32.8-3.9c2.6-0.4,6.3-0.4,8.4-0.2","M17.5,54.4c2.6,1,4.8,1.4,9.1,0.8c20.3-3.3,33.9-5.4,51.6-6.1c3.8-0.2,7.4,0.3,11.1,0.9","M48.8,29.9c1.1,1.6,1.4,3.6,1.4,6.1c0,6.5-0.7,33.6-0.7,35.9c0,7.7,3.1,11.1,10.5,11.8c5.3,0.5,12.3,0.2,16.4,0c4.5-0.3,6.5-0.7,9.6-1.4"],"ヤ":["M18,45.8c2.1,1.6,6.2,2.4,10.1,1.4c18.9-4.6,33.4-7.8,48.9-11.9c22-5.8,1.5,14.3-2.8,20","M38.5,19.4c1.6,1.4,2.5,2.7,3.2,5.2c0.6,2.5,11.9,52.9,12.6,55.6c0.6,2.7,2.2,9.2,3,12.5"],"ユ":["M29.5,35.4c2.4,1.5,5.1,2.1,9.3,1.5c13.3-1.9,18-2.4,27.6-4c6.8-1.1,7.8,0.2,6.5,6.4c-2.4,11.5-4.9,24.5-6.5,34.5","M17,76.9c2.8,1.5,4.8,2,9.1,1.5c22.6-2.9,36-3.9,54.1-3.9c3.8,0,7.4,0.5,11.1,1.1"],"ヨ":["M29.1,30.1c2.4,1.5,5.1,2,9.3,1.5c14-1.6,26.7-3,36.4-4.3c6-0.8,6.9,0.5,6.5,6.4c-1,15.5-1.9,30.6-3,42.3","M29.3,52.9c2.4,1.5,5.1,2,9.3,1.5c10.5-1.2,22.8-2.3,31.1-3c2.8-0.3,5.3,0,7.8,0.5","M23.5,78.8c2.8,1.3,4.7,1.7,9.1,1.3c12.5-1.1,29.4-2.9,41.4-2.9c3.4,0,5.6,0,9.4,0.5"],"ラ":["M38.6,21.1c2.1,1.9,4.4,2.5,8.1,2.1c9.2-1,14.3-2,21.6-3c2.4-0.3,4.1-0.5,6.5-0.2","M26,41.9c2.4,1.7,5.1,2.2,9.3,1.7c14-1.8,31.2-5,40.9-6.3c6-0.8,8.1,0.6,6.3,5.7c-6.9,18.6-22,38.3-45.3,48.6"],"リ":["M35,18.4c1.1,1.5,1.6,3,1.6,4.9c0,1.9,0,25,0,27c0,2,0,6.1,0,7.8","M71,15.4c1.5,1.3,2.4,3.1,2.4,5.4c0,2.3-0.1,28.9-0.1,32.9c0,19.6-9.5,32.3-21.8,40.4"],"ル":["M34.4,31.9c1.1,1.5,1.7,3,1.6,4.9c-1.1,22.9-8.9,40.6-17.5,49.5","M56.5,19.6c1.5,1.3,2.4,3.1,2.4,5.4c0,2.3-0.1,47.6-0.1,51.6c0,10.5,0.5,10.2,9.4,2.8c9.5-8,16.5-14.6,26.4-25.6"],"レ":["M34.5,19.8c1.5,1.3,2.4,3.1,2.4,5.4c0,2.3-0.1,50.1-0.1,54.1c-0,8.8-0.1,8.6,9.4,3.8c13.2-6.8,33.4-22.5,43.3-33.5"],"ロ":["M25,33.3c1.5,1.3,2.2,3.1,2.4,5.4c1,10.1,2.1,23.7,3.1,34.9c0.3,3.4,0.6,6.6,0.9,9.4","M28.1,36.1c9.3-1,37.6-3.1,45.6-4.3c8-1.1,9.6,0.5,8.4,6.6c-2.1,10.9-4.1,21.9-6.8,34.9","M32,78.1c5.4-0.5,33.6-3,36.5-3c2.9,0,7.9-0.3,11.5,0.3"],"ワ":["M25,23.6c1.5,1.3,2.2,3.1,2.4,5.4c1,10.1,0.9,8.2,1.9,19.4c0.3,3.4,0.6,6.6,0.9,9.4","M27.8,26.4c3.1,0.4,5.2,0.2,8.2-0.1c13.8-1.3,27.1-2.3,41.6-3.7c8-0.8,9.4,0.5,8.4,6.6c-4.8,27.3-20.6,47.6-43.9,61.5"],"ヲ":["M30.2,25.1c2.4,1.7,5.1,2.1,9.3,1.7c12.3-1.3,21.9-2.6,30.5-3.6c2.8-0.3,5.5-0.7,8.1-0.9","M29,46.7c2.3,1.4,4.4,1.9,8.1,1.4c8.2-1.1,19.9-2.6,28.6-3.8c2.4-0.3,4.7-0.6,6.8-0.9","M78,22.9c0.9,2,0.6,4.6,0.1,7c-4.9,22.5-23.5,47.1-44.1,60.7"],"ン":["M26.5,24.9c5.8,2.1,12.7,8.5,15.8,14.3","M28.6,83.8c2.5,1.6,5.1,1,7.8-0.6c20.1-12.1,35-24.6,49.6-41.1"],"ガ":["M25.5,40.6c1.9,1.3,4.5,1.9,7.1,1.5c17.9-2.5,32.8-4.5,42.5-5.9c7.1-1,10.6,0.2,8.6,7.9c-2.1,8.3-4.5,17.8-9.3,29.1c-10.5,24.9-14.1,14.5-19.2,11.9","M55.9,17.1c0.9,1.6,1.3,3.8,0.8,6.8c-4.3,22.9-15.9,45.3-30.3,58.9","M83,19.8c2.8,1.8,6,5.4,7.8,8.5","M89.4,14.9c3.1,1.6,6.7,4.8,8.6,7.6"],"ジ":["M39.9,19.8c5.1,1.6,9.8,6,11.5,8.6","M26,42.6c3.3,0.9,10.3,5.5,12.3,8.1","M33,85c3.6,1.6,6.5,0.9,10.4-1.4c17.8-10.3,32.4-23.9,46.1-42.9","M78.5,19c2.9,1.8,6.2,5.5,8,8.7","M85.3,14.4c2.9,1.6,6.4,4.8,8.3,7.6"],"バ":["M39.1,36.6c0.4,1.1,0.4,2.8-0.1,4.1c-5.5,14-13.1,24.1-22,32.5","M65.5,36.4c13,9.1,23.1,22.6,28,33.4","M81.1,21c2.8,1.8,6,5.4,7.8,8.5","M87.5,16.1c3.1,1.6,6.7,4.8,8.6,7.6"],"パ":["M39.1,36.6c0.4,1.1,0.4,2.8-0.1,4.1c-5.5,14-13.1,24.1-22,32.5","M65.5,36.4c13,9.1,23.1,22.6,28,33.4","M86,30.1c-9.6,0-9.3-14.3,0-14.3c9.8,0,9.5,14.3,0,14.3"],"一":["M11,54.3c3.2,0.6,6.3,0.8,9.7,0.5c20.6-1.5,50.4-5.1,68.6-5.2c3.6-0,5.8,0.2,7.6,0.5"],"二":["M25.3,32.4c1.8,0.4,4.8,0.6,6.5,0.4c10.8-1.1,28.8-3.4,41.2-3.8c3-0.1,4.7,0.2,6.2,0.4","M12,80.8c2.4,0.5,6.7,0.7,9.1,0.5c23.8-1.8,45-4.1,67.5-4.7c4-0.1,6.3,0.2,8.3,0.5"],"三":["M27.5,23.6c3.1,0.7,6.3,0.4,9.4,0.1c10.2-1,27-2.9,39-3.6c3.1-0.2,6.1-0.2,9.1,0.2","M28.8,55.1c3.1,0.8,6.5,0.4,9.6,0.2c10-0.7,24-2.6,34.7-3.1c2.7-0.1,5.5-0.2,8.1,0.3","M13,87.8c3.9,1,7.7,1,11.8,0.7c18.4-1.1,41.3-3.4,61.1-4.1c3.6-0.1,7.2-0.1,10.8,0.8"],"四":["M14.5,31.5c1.5,1.5,2.3,3.3,2.5,5.2c1.1,7.9,2.6,25.2,4.4,40.8c0.3,2.5,0.3,3.8,0.6,6.2","M17.9,34c21.6-1.9,51.5-3.9,67.8-4.3c4.8-0.1,6.3,2.6,6,5.4c-0.9,9-4.2,28.3-6.4,39.6c-0.5,2.5-0.9,4.6-1.3,6.1","M40.5,36c0.1,0.6,0.1,1.6-0.2,2.6c-2.2,7.3-5.1,14.6-13.3,22.7","M59.8,34.3c0.8,1.1,1.4,2.3,1.5,3.9c0.1,3.6,0.1,7,0.1,9.9c0,6.9,0.7,7.5,9.5,7.5c5,0,8.9-0.7,10.3-1.7","M22.7,79.3c13.8-0.6,43.6-1.8,61.2-2.1"],"五":["M31.8,23.1c2.8,0.7,5.5,0.4,8.4,0.1c9.3-1,22.2-2.4,34.1-3.2c2.5-0.2,5-0.3,7.5,0.2","M55.8,25.3c0.6,1.3,1,3,0.5,5c-3.1,11.9-14,44.1-19.8,59","M25.5,55.3c2.1,1.2,4.7,1,7,0.8c15.5-1.4,29.9-3,42.3-4.1c3-0.3,4.3,1.8,3.5,3.8c-2.2,6-6,20.8-7.8,31.5","M11.3,90.5c3,0.8,6.5,0.6,9.6,0.4c15.7-1.1,43.9-2.8,67.8-3.8c3.4-0.1,6.9-0.4,10.3,0.4"],"六":["M51.9,17.5c1.8,1.8,2.7,3.5,2.7,6.5c0,6.5,0.1,9.2,0.1,14.3","M13.5,42.1c3.3,0.7,7.1,0.9,9.9,0.6c21.6-1.9,41.8-5,61.4-5.5c4.8-0.1,7.5,0.3,11.1,1.1","M38.1,58.6c0.5,1.4,0.4,3.7-0.5,5.3C33.4,71.4,24,82.4,15.4,88.8","M70.2,59.9c10,8.6,18.2,18.5,23.2,29"],"七":["M15.5,51.8c1.8,0.5,4.4,0.9,7,0.5c16.9-2.5,50.9-8.1,64.4-8.7c3-0.1,4.8,0.2,6.3,0.5","M43,20c1.4,1.4,2.1,3.3,2.1,5.3C45.1,29.5,45,71.8,45,76c0,10.5,2.3,12.3,20.3,12.3c18.8,0,20-3.8,20-2.8"],"八":["M37.2,45c0.3,1.5,0.2,3.2-0.9,5.5c-4.2,9-11.5,20.4-24.1,32","M48,27.3c9.4,0.3,21.1,30,37.3,45.7c3.8,3.7,6.7,5.7,10,7"],"九":["M41.9,14.4c1,1.4,1.5,3.3,1.5,5.1c0,40.1-9.1,57.5-28.5,68.8","M13.5,45.8c2.9,0.8,5.8,0.1,8.6-0.7c8.5-2.1,39.9-9.8,40.9-9.8c2.5-0.1,4.8,0.5,4.3,4.8c-0.5,4.3-5.5,20.8-7,32.5c-2.2,17.5,2,19.4,18.2,19.4c13.8,0,19-1.1,19.3-10.1"],"十":["M11.9,51c3.2,0.9,6.6,0.6,9.9,0.3c19.9-1.6,45.2-4.8,63.4-5.8c3.9-0.2,7.2-0.1,11,0.6","M52.2,11.6c1.4,1.4,2.2,4,2.2,6.3c0,1.1-0,51.2-0.2,73.4c-0,4-0.1,6.8-0.1,8.1"],"百":["M16.1,20.2c2.2,0.5,6.3,0.8,8.5,0.5c21.5-2,41.9-4.4,59.2-5c3.7-0.1,5.9,0.3,7.8,0.5","M52.3,21.8c0.2,1.4,0.2,2.5-0.4,3.9c-1.6,4.2-4.8,9.2-8.7,14.7","M30.8,42.8c1,1,1.6,2.5,1.7,4.2c0.4,8.7,1,32.9,1.2,43.7c0.1,2.5,0.1,4.1,0.1,4.5","M33.5,44.8c10.3-1.4,35.7-4.4,38.8-4.6c3.1-0.2,4.9,1.2,4.9,4.2c0,4.5-0.7,32-0.9,44.1c-0.1,3-0.1,5-0.1,5.5","M34.1,67c10.2-1.1,32.1-3.2,41.4-3.6","M35,92.9c8.8-0.9,30.5-2.1,40.1-2.4"],"千":["M70.4,10.2c-0.1,1.6-0.8,2.6-2.2,3.7c-5.7,4.4-21.5,11.9-41.6,16.8","M12.1,50.8c3.4,0.9,7.2,0.8,10.6,0.5c17.8-1.3,37.6-4.2,66.2-4.9c3.1-0.1,6.1-0.1,9.1,0.4","M54.6,25.3c1,1,2,3,2,5.2c0,0.9-0.1,46.4-0.2,63.6c-0,2.9-0,5-0.1,6"],"万":["M14.4,24.7c2.3,0.5,6.5,0.8,8.8,0.5c21.6-2.3,44.4-5.6,64.9-6c3.8-0.1,6.1,0.3,8,0.5","M51,41.5c1.4,0.7,3.2,1.4,5.2,1.7c7.3,1.1,17.1,1.9,22.6,1.5c4.6-0.4,6.4,1.1,5.2,4.7C77.9,68,72.8,78.8,63.9,90.4c-7.6,10-10.1,3.2-12.6,0.2","M51.8,25.5c0.5,2,0.2,3.8-0.2,5.9C49,43.8,34.8,73.4,13.6,88"],"円":["M21.8,19.8c0.9,0.9,1.5,3.2,1.5,5.5c0.2,13.9,0,47.7,0,62.5c0,2-0,5-0,6","M24.1,21.6c15.1-1.7,49.5-5.6,57.9-6.3c2.9-0.3,4.8,1.9,4.8,4.3c0,13.5,0,53.2,0,67.5c0,9.8-4.3,6.5-8.5,1.5","M52.3,20.8c0.9,0.9,1.5,2,1.5,3.7c0,6.8,0,27.5,0,31","M24.8,59.8c14.6-1.8,43-4.3,60.5-5.3"],"年":["M40,11.9c0.2,1.6-0,2.9-0.8,4.5c-2.5,4.8-6.9,11.4-15.9,19.6","M39.1,23.6c2.3,0.4,4.4,0.2,5.8,0c11.7-1.3,21.3-2.9,33.2-4.1c2.3-0.2,4.2,0,5.3,0.3","M30.1,43.6c1.4,0.3,3.9,0.5,5.2,0.3c10.9-1.1,28.5-3.4,40.8-4.3c2.3-0.1,3.6,0.2,4.8,0.3","M33.8,44.5c1,1.3,1,2,1,3.5C34.8,52.3,35,65.3,35,66.3","M13.9,67.7c2,0.5,5.6,0.7,7.6,0.5c20.2-2,36.4-4.6,66.7-5.3c3.3-0.1,5.3,0.2,6.9,0.5","M56.6,25.5c1.1,1.1,1.8,3.5,1.8,4.9c0,0.9-0.1,44.3-0.1,61.6c-0,3.1-0,5.4-0.1,6.4"],"日":["M31.5,24.5c1.1,1.1,1.7,2.8,1.7,4.8c0,1.6-0.2,38.1-0.1,53.5c0,3.8,0.1,6.3,0.1,6.8","M33.5,26c0.8-0.1,37.7-3,40.8-3.3c3.2-0.3,5,1.8,5,4.3c0,4-0.2,40.8-0.2,56c0,3.5,0,5.7,0,6","M34.2,55.3c7.8-0.5,35.9-2.5,44.1-2.8","M34.2,86.5c10.5-0.8,34.1-2.1,43.8-2.3"],"月":["M34.3,16.3c1,1,1.5,2.4,1.5,4c0.4,33.6,2.4,59.4-11,73.3","M36.3,19c4.1-0.6,31.5-4.8,33.3-5c4-0.5,5.5,1.1,5.5,4.8c0,2.8-0.5,49.3-0.5,69.5c0,13-6.3,4-8.8,1.8","M37.3,38c10.3-1.5,27.3-3.8,36.3-4.5","M37,58.3c8.8-1.1,27-3.5,36.3-4"],"火":["M24.3,34c3.3,3.3,8.5,13,9.5,17.8","M83,27.3c0.5,1.4,0.2,2.7-0.5,4.3c-2.4,5-7.5,12.1-12.8,17.3","M52.5,14.3c1,1.3,1.5,3.1,1.5,5C54,69,39.6,80,21,91.5","M52.8,50c12.5,14.1,25,28.4,33.6,36.1c2.7,2.4,4.9,4,8.4,4.9"],"水":["M52.8,15.1c1.1,1.1,1.7,2.5,1.8,5.5c0.4,14.6-0.3,62.2-0.3,67.1c0,9.8-7.5,0-9-1.2","M17.5,45.8c1.8,0.6,3.7,0.4,5.3,0C25.9,44.9,36.1,41,38.6,40s4.5,1.2,3.8,3.5C39,54,28.3,69,19,74.8","M81.2,27.5c-0.2,1.3-0.7,2.3-1.5,3c-5.6,5.1-12.4,9.8-22.4,13.8","M57,46c8.8,10.7,19.2,21.5,28.4,27.4c2.2,1.4,4.5,3,7.1,3.6"],"木":["M19.5,39.9c2.5,0.6,5.2,0.8,8,0.6C40.8,39.4,63,36.5,79.8,36.1c2.8-0.1,4.5,0.1,7.3,0.5","M51.8,10.5c1.2,1.2,2,3,2,5c0,8.7,0,55.1-0.1,74.8c-0,4.2-0.1,7.2-0.1,8.3","M50.8,39.5c0,1.1-0.6,2.4-1.4,4C41.8,57.5,26.7,73.9,15.8,80.3","M54.5,39c4.6,6,23,25.8,31.8,34.6c2.3,2.3,4.6,4.4,7.5,5.6"],"金":["M51.8,11.9c0.3,1.5-0.2,3.6-0.8,4.8C47.7,23.8,33.1,47.1,14.5,58","M52.3,18.3c9.5,7.5,34.1,30.9,37.2,32.7c3.1,1.8,4.1,2.7,5.5,2.8","M34,47.1c1.7,0.7,3.9,0.4,5.6,0.2c6.9-0.6,14.3-1.7,24-2.6c2.1-0.2,4.1-0.4,6.2,0.1","M30.2,65c1.9,0.7,4.5,0.3,6.5,0.1c9.2-0.9,17.4-1.6,31.4-2.5c2.3-0.2,4.7-0.4,7,0.1","M51.5,48.8c0.9,0.8,0.9,3.8,0.9,4.4c0,3.6,0.3,38.7,0.2,39.8","M31,74.8c3.3,3,7.5,9.3,8.5,12","M73,72.1c0.2,1.1,0.1,2.5-0.5,3.5C70.4,79,66.4,83.2,63,86","M18.5,94.9c2.9,1,6.4,0.4,9.4,0.1c16.6-1.4,33-2.1,51.5-3c3.1-0.1,6.3-0.3,9.4,0.6"],"土":["M26.6,50.9c1.6,0.4,4.6,0.6,6.3,0.4C43.5,50,62.1,48,75.7,46.9c2.7-0.2,4.4,0.2,5.7,0.4","M52.2,17.4c1.2,1.2,2,3.1,2,4.6c0,10.3,0.1,61.1,0.1,63.4","M15.4,87.7c2.1,0.5,6,0.7,8.1,0.5C46,86.3,69,84.6,90.3,83.8c3.5-0.1,5.7,0.3,7.4,0.5"],"曜":["M15.5,29.8c1,0.7,1.6,2.1,1.6,3.5c0,1.4-0.2,40.3-0.2,41c0,0.7-0.1,1.8-0.1,2.9","M18.1,31.1c4.4-0.7,14.2-2.6,15.4-2.6c1.8,0,2.5,1.8,2.5,3c0,2.1-0.3,25.3-0.3,40.9c0,1.6-0.1,2.3-0.1,3.4","M18.4,51.6c3.7-0.5,11.7-1.6,16-2","M18.1,74.3c4.4-0.4,10.6-1.7,16.1-2.2","M41.5,16.5c1.5,0.8,2.5,0.8,4.8,0.5S56.5,15.5,58,15.3s3.5,1.5,3.5,3c0,1.2-0.2,14.1-0.2,20c-0,1.4-0,2.3-0,2.8","M43.8,28.3c1.3,0.4,3,0.2,4,0c2.4-0.4,9.8-2,12-2.3","M45,38.8c1.3,0.4,2.5,0.3,3.5,0s9.3-2,11.5-2.3","M70.8,14.8c1.5,0.8,2.8,1,5,0.8s12.5-1.8,14-2s3.5,1.5,3.5,3c0,1.2-0.2,13.4-0.2,19.5C93,37.6,93,38.8,93,39.3","M74.3,24.5c1.3,0.5,3,0.5,4,0.3c2.5-0.5,11.3-2,13.5-2.3","M74,35.8c1.5,0.4,3,0.3,4,0s11.5-2,13.8-2.3","M54.3,45c0.1,1.3-0,2.9-0.5,4c-3.1,6.9-7,12.8-14,21.2","M50.5,57.8c0.5,1,0.7,1.7,0.7,3c0.2,7.1-0.2,22.8-0.3,31.3c-0,2.5-0,4.5,0.1,5.5","M74.3,42.8c0.1,0.5-0,1.3-0.2,1.7c-1,3-2.3,5.3-4.6,8.9","M51,56.5c5.9-0.7,25.5-2.4,34-3.3c1.9-0.2,3.3-0.3,4.9,0.1","M69.8,55.9c0.7,1.1,1.1,2.3,1.1,2.8c0,5.7,0.3,22.6,0.1,31.6","M52.5,68.4c5.3-0.5,21.1-2.1,29.5-2.8c2-0.2,3.3-0,4.9,0","M52.2,79.7c5.7-0.5,22.4-1.9,31.1-2.7c2.3-0.2,3.2-0.1,4.6,0.1","M52.1,93c5.6-0.7,26.3-2.1,36.6-2.9c2.9-0.2,4.3-0.2,5.7,0"],"時":["M16,29.8c0.8,0.7,1.2,1.6,1.2,3.1c0,1.2-0.2,30.1-0.2,40.9c-0,2.4-0,4-0,4.1","M17.8,30.7c4.7-0.6,16.1-2.1,17.6-2.3c1.5-0.2,3,1.5,2.9,2.6c-0.2,2.2-0.4,24.9-0.3,40.8c0,1.6-0.1,3.4-0.1,4.4","M18.8,52c4.5-0.8,13.5-2.1,18.2-2.4","M17.8,74.5c6.2-0.9,11.4-1.9,18.9-2.7","M51.4,29c1.4,0.4,3.6,0.3,5,0.2c9.8-1.1,16.3-2.3,25.6-3.1c2.3-0.2,3.9-0,5,0.2","M67.6,11.4c0.9,0.9,1.6,2.2,1.6,3.8c0,8.4,0,27,0,27.6","M45.4,45.4c1.5,0.4,4.2,0.6,5.7,0.4c11.3-1.2,25.7-3.3,39.2-4c2.5-0.1,4,0.2,5.2,0.4","M46,61c1.4,0.5,4,0.6,5.5,0.5c12-1.1,26.9-3.1,39.1-3.9c2.4-0.2,4.4,0.2,5.6,0.4","M78.1,46.1c1.1,1.1,1.7,2.6,1.7,5.1c0.2,12-0.1,34.4-0.1,38.5c0,9.8-5.4,2.2-7.7-0","M56.8,70.4c2.9,1.8,6.5,6.4,7.3,9.1"],"分":["M41.1,19.4c0.3,1.2-0.4,3-1.1,4.1C34.3,32.7,27.1,40.6,13,51.3","M54.7,13.8c7.6-0.1,20.7,19.2,29.4,25.9c3.1,2.4,6,4,10.4,5.3","M29.4,55.4c2.4,0.8,5,0.8,7.4,0.4c11.1-1.7,28.9-5.3,34.1-5.8c3.7-0.3,5.1,1.5,4.9,3.8c-0.5,6-5.9,29-10.5,36.3c-5,8-5.7,4.2-9.8-0.5","M49.1,57.3c0.1,1.5,0.1,2.7-0.6,4.1C43.5,72.5,35.8,82,22.5,90.8"],"人":["M54.5,20c0.4,2.1,0.2,4-0.2,6.3C51.7,39.5,38.3,72.3,16.5,87.3","M46,54.3c6.1,6,25.5,22.2,35.5,29.7c3.7,2.7,6.9,4.6,11.5,5.5"],"口":["M22.3,33.3c1.3,1.3,2,2.9,2.3,4.4c1.2,7,3.1,23.6,4.7,37.9C29.5,78.1,29.7,80.6,30,83","M25.3,35.7c17.5-2.2,41.6-5,55.5-5.9c3.9-0.3,6.3,2.7,5.7,5.1c-2.3,8.9-6.6,26.5-9,38.9","M30.3,77.8c10.5-0.5,30.5-2.3,45-3c2-0.1,4-0.2,5.8-0.2"],"目":["M29.8,19.1c1.4,1.4,1.9,3.2,1.9,5.5c0,1.8,0.2,42.4,0.1,60.2c-0,4.9-0.1,8.1-0.1,8.4","M32.5,21.4c10.9-1.2,38.3-4.1,41.4-4.4c3.3-0.3,5.5,1.3,5.5,4.2c0,8.9-0.3,39.9-0.3,64.8c0,3,0,3.8,0,6","M33,43.6c12.4-1.5,34.8-3.5,45.2-4.1","M32.9,66C44.3,65,66,62.9,77.7,62.6","M33,90.5c9.8-0.5,33.3-2.5,44.8-2.5"],"耳":["M20.3,20c3,0.8,6.2,0.6,9.2,0.2c14.6-1.8,31.4-4,48.1-5.1c3.3-0.2,6.6-0.2,9.9,0.3","M36.7,22.5c1.1,1.1,1.6,2.7,1.6,4.7c0,1.6-0.3,40-0.3,41.5","M39.5,35.5c6.8-0.9,24-2.8,32.3-3.3","M39.3,51.3c7-0.5,24.6-2.8,32.3-3","M17.3,71c0.8,1.1,2,1.8,3.8,1.5c7-1.3,48-8.8,58.8-10.8","M71,18.5c1,1,1.8,2.5,1.8,4.3c0,1.1,0.2,44.7,0.2,64.8c0,3.7,0,6.6,0,8.3"],"手":["M61.5,11.5c0,1-0.6,1.9-1.7,2.9c-3.3,3.1-13.7,8.2-28.6,11.8","M26.4,42.9c1.8,0.5,3.6,0.7,5.7,0.4C46,41.4,58.4,39,71.4,37.8c1.9-0.2,4.6-0.4,7.3,0","M13.3,62.9c2.7,0.6,4.9,0.6,7.2,0.4c22.6-2.1,46.1-5.6,67.7-7c2-0.1,4.8,0,7.5,0.4","M48.9,23.6C60.4,31,62.7,63.7,57.8,89.9c-2.1,11.1-8.6,2.3-9.9,1.2"],"足":["M29.8,19c0.8,0.8,1.4,1.7,1.7,2.3c1.1,3.4,3.4,13.5,4.6,18.7c0.3,1.5,0.6,2.6,0.7,3","M31.6,19.6c12.1-1.9,34.1-5,40.3-5.1c2.9-0.1,4,2.4,3.7,3.9c-0.7,3.8-3.9,15.2-4.5,17.3","M37.3,40.7c7.1-0.4,20.8-2.5,31.5-3.7c1.7-0.2,3.3-0.1,4.9-0.3","M52.8,41c0.8,0.8,1.4,1.8,1.4,3.6c0,5.1,0.4,32.5,0.3,33.9","M55.8,59.3C56.9,59.3,66.3,57.8,73.5,56.5C75.1,56.3,76.5,56.3,77.8,56.3","M36.5,55c0.1,1.5,0.1,3-0.2,4.3c-2,7.8-10.2,24.1-17.8,30.9","M33.3,70.8C41.8,72.1,67,87.4,82,92.5c2.9,1,6.8,1.7,9.8,2"],"力":["M21.5,38.3c2.7,1.2,5.5,1.1,8.3,0.7c14.4-2.1,39.4-6.2,53.2-8.2c4.5-0.7,6.3,1.4,5.5,5.8c-2.8,16.4-9,38.8-20,53.3c-6.1,8.1-9.5,3-12.5-0.8","M56.9,13.7c0.6,2.6,0.6,4.6,0,7.2c-4.1,19-16.5,49.3-43.5,68.8"],"男":["M26.5,14.3c0.9,0.9,1.6,2,1.7,3c0.8,4.8,2.5,16.8,3.3,26c0.2,1.9,0.4,2.4,0.6,4.2","M29,15.9c11.4-1.4,41.2-4.6,49.6-4.7c3.9-0.1,5.4,1.5,4.9,5.3c-0.5,3.2-3.1,15.2-4.9,22.2c-0.4,1.6-0.8,3-1.4,4.2","M54,16c0.8,0.8,1,1.9,1,2.8c0,6.3,0.2,22,0.2,22.8","M31,30.8C45,29.1,57.1,28,80.5,26.3","M32.9,44.7c11.4-1.2,28.4-3,44.1-3.7","M20,61c2.1,0.7,4.6,0.8,6.8,0.5c13.5-1.5,42.2-5.7,51.9-6.9c5.3-0.7,6.9,1,5.7,6.3c-1.9,8.8-9,27.4-15.7,33.2c-5.1,4.5-7.4,2.1-9.7-0.9","M53.2,46.4c0.3,1.3,0.3,3-0.2,4.6C49.1,63.1,38,81.3,17.1,92.1"],"女":["M53.2,18.4c0.5,2.1,0.3,3.4-0.3,5.3C50.4,33,42.6,52.8,35.8,64c-1.4,2.3-1,3.5,1,3.5c11.6,0,28.5,7.5,38.8,16.4c2.6,2.2,4.7,4.5,6.2,6.8","M69.6,42.2c0.5,1.7,0.6,3.6-0,5.9C65.9,61.8,54.6,81.6,27,91.8","M13.9,50.4c3.5,1.4,7.3,0.8,10.9,0.5c19.5-1.7,42-4.1,60.6-4.6c3.7-0.1,7.2-0.1,10.6,1.4"],"子":["M33.3,19c1.8,0.7,3.7,0.9,5.4,0.6c5-0.7,27.9-4.6,29.9-4.9c3.5-0.6,4.1,1.4,2.1,3.6c-1.9,2.2-11.4,13.2-16.4,17.2","M52.5,37.7c6.4,3,11.8,30.7,5.2,52.6c-2.8,9.4-8.1,3-10.5,1","M12.3,51.5c3.8,1.1,8.8,1,12.5,0.5c16.8-2.5,42.9-5.8,58.5-6.8c4.3-0.3,9.1-0.3,13.1,0.6"],"父":["M38.5,18.3c0.4,1.4,0.1,2.9-0.6,4.2C32,33.9,26.3,39.1,18.8,45.6","M69.4,19.5c7.3,4,14.3,9.7,18.9,15.5","M67.7,39.7c0.6,1.6,0.3,3.8-0.4,5.9C60.6,64.9,48,80.3,23,90.3","M34.3,47c4.8,0,29,25.4,46,37c3.5,2.4,7.4,4.5,11.5,5.8"],"母":["M34.8,19.4c1.1,1,1.7,3.4,1.4,6.1c-1.5,12.6-8.2,32.3-13,44.1c-1.5,3.6-0.4,5.3,3.6,5.2c11.4-0.2,27.5,2.1,40.7,7.2c5,1.9,9.5,4.3,13.3,7","M37.3,22.1c4.8,0.6,13.8-1.3,39.2-6.1c4-0.8,5.9,0.8,5.5,4.3c-2.3,18.6-7,49-16.1,69.2c-3.4,7.5-9.9,1.7-11.4,0","M49,28.5c3.9,2,10,8.2,11,11.3","M45.3,57.6c3.8,2,9.8,8.1,10.8,11.1","M9.9,51.5c2.2,0.6,6.3,0.9,8.5,0.6C46.8,49,67.1,47,90.7,46.1c3.7-0.1,5.9,0.3,7.7,0.6"],"友":["M17.9,37.2c2.1,0.5,5.8,0.6,7.9,0.3c17.5-2.4,36-4.4,54.6-5.5c3.5-0.2,5.7,0,7.5,0.3","M48.2,14.1c0.5,2.1,0.5,4.3,0.3,6.7C47,38,33,72.5,15.5,85.3","M42.7,54.9c1.1,0.3,2.5,0.3,3.6,0.1c6.9-0.9,16.6-3.3,22.4-4.9c3.5-1,4.6,1.4,3.1,4.5C66.5,65.6,48.1,87.8,24,96.5","M41.3,63.5c5.2,0.5,27.5,18.6,40.9,26.4c3.2,1.8,6.7,3.8,10.3,4.4"],"名":["M54.2,12.6c0.3,1.6-0.1,3-0.7,4.2c-3.5,7.1-13.3,19.3-26,27.5","M53.3,24.2c0.9,0.5,1.9,0.5,3.3,0.4c4.4-0.4,12-2.5,17.8-4.1c4.2-1.2,5.5,1,4.4,3.5C72.3,39.4,43.9,69.6,16,77.5","M43.6,40.9c3.6,2,8,6,9.7,9.6","M42,67.8c0.9,0.9,1.6,2.2,1.8,3.3c0.5,2.8,2.1,14.4,3,20.9c0.3,2.1,0.5,3.7,0.6,4.3","M44.5,69.5c10.8-1.4,32.4-4.4,38-4.5c2.8-0.1,4.1,1.6,3.3,4.6c-1.1,4.1-3.5,14-4.6,20.4","M48,94c7.3-0.6,19.6-1.6,29.5-2.4c2.2-0.2,4.2-0.3,6-0.3"],"好":["M29.3,14.1c0.8,1.4,1,3.4,0.8,5.1c-0.9,8.4-4.8,32.8-9,42.6c-0.8,2,0.4,2.8,0.8,3c5.7,2.3,11,5.4,15.2,9.4c2.5,2.5,4.6,5.3,6,8.4","M41.1,35.9c0.5,1.4,0.7,2.8,0.3,4.8c-3.2,17.1-10.1,38.5-24.7,50.1","M9.8,47.5c0.8,1,1.9,1.2,3,1c2.1-0.3,22.8-5.2,33.9-7.6","M52.7,20.3c1.7,0.5,3.7,0.5,5.2,0.3c4.5-0.5,17.5-3.3,23.3-4.9c1.6-0.5,3.4,1,1.8,3.1C80.5,22.4,76.3,28.3,70,35","M67.6,36.7c9.1,8.9,10.3,31.4,6.4,49.1c-1.7,7.6-6.1,7.8-10.1,2.5","M46,52.7c1.5,0.6,5,0.8,7.7,0.4c12.3-2,26.1-4.4,37.4-4.3c2.6,0,5,0.2,6.7,0.8"],"山":["M52.5,15.5c1.4,1.4,2.3,3.5,2.3,5.8c0,0.8-0.2,58.3-0.3,59.3","M21.5,54.5c0.9,0.9,1.4,2.3,1.3,3.8c-0.6,7-1,16-2.5,23c-0.7,3.3,0.1,4,2,3.8c17-2.3,47.1-5.1,65.5-6","M89.2,49c0.9,0.9,1.6,2.4,1.5,4.3c-0.3,3.7-1.8,20.3-2.5,28.8c-0.2,2.6-0.4,4.5-0.5,5"],"川":["M27.2,25.7c0.9,1.6,1.2,3.5,1.2,5.4C28.5,43.5,28.5,69,17.4,84.2","M53.8,23.6c0.9,0.9,1.4,2.4,1.4,3.9c0,0.6-0,28.5-0.1,41.7c-0,3.3-0,5.7-0.1,6.6","M85.6,15.6c1.1,1.1,1.8,2.6,1.8,4.3c0,0.7,0.2,46.9,0.1,66.1c-0,4.3-0.1,7.6-0.1,8.6"],"田":["M18.3,27.5c1.2,1.2,2.1,2.7,2.3,4C22,42.3,23.5,62.1,24.8,80c0.2,2.4,0.3,3.8,0.5,6","M20.9,29.3c8.5-0.5,50-3.2,61.6-4c4.8-0.4,7.3,2,7,5.6c-0.7,8.8-2.8,30.7-4,46.6c-0.2,2.4-0.3,4.8-0.5,6.9","M53.3,29c0.9,0.9,1.2,2.1,1.2,3.5c0,9.5,0.3,46.4,0.3,47.3","M24,55.5c5.8-0.5,55.1-3.3,62.5-3.5","M26,83.1c14.8-0.8,39.4-2.1,58.2-2.8"],"雨":["M25.8,22.4c1.9,0.4,4.5,0.6,6.3,0.4c11.7-1.4,28.3-3.8,41.3-4.6c2.5-0.2,4.4-0.1,7.2,0.3","M15.5,41.3c1.3,1.5,1.7,3.3,1.9,5.2c1.2,10.7,2.2,26.6,2.7,36.3c0.1,2.7,0.2,5,0.2,6","M18.3,44.3c1.4-0.1,62.8-5.3,69.5-6c2.5-0.3,4.6,1,4.5,3.8c-0.5,12.8-1.8,28.1-6,44.8c-1.9,7.4-5.4,1.9-8.5-1.3","M52.3,23.5C53.3,24.6,54,26.3,54,28c0,0.8-0.3,37.8-0.4,53c-0,3.4-0.1,5.7-0.1,6.3","M31,53.5c4.2,1.2,8.9,3.9,11.3,6","M30.5,68.8c3.8,1.3,9.7,5.9,11.8,8","M66.9,48.9c5,2,10.6,6,12.6,7.6","M67.3,66.5c2.8,1,9,5.5,11,7.8"],"天":["M21.6,24.8c1.8,0.5,5.1,0.4,6.9,0.2c14.6-1.5,35.2-4.2,50.1-5.3c3-0.2,4.8,0.2,6.3,0.5","M25.3,51.6c2.1,0.3,3.5,0.4,5.9,0.1c10.6-1.3,35.9-4.4,46-4.9c1.7-0.1,3.6,0,6,0.5","M50.3,26c0.7,1,1.3,3.4,1.3,5.4c-0.2,30.5-14.9,50.9-33.9,60.3","M50.1,51.4C58.7,60,75.1,78.5,86.6,87c2.3,1.7,4.4,3.1,7.9,4.2"],"上":["M52.3,15.9c1.1,1.1,2,3.1,2,5.1c0,0.8-0.2,63.6-0.3,64.6","M58,44.8c7-0.6,14.3-2.5,17.8-3c1.4-0.2,3.5-0.4,4.8,0","M13.4,88.3c3.6,1.1,7.5,0.6,11.1,0.3c16.2-1.2,41.2-2.7,60.2-2.9c3.6-0.1,7.5-0.3,11,0.8"],"下":["M13.3,22.5c0.9,0.2,5.2,1,7.7,0.8c17.9-1.5,46.5-4.8,66.4-4.8c2.9,0,6.4,0.8,7.9,1.3","M53,23.3c0.9,1.1,1.6,2.8,1.6,5.3c0,8.7-0.2,39.4-0.3,57.2c-0,3.9-0,5.9-0,8.3","M67.8,37.2C72.8,39.5,79.9,47.6,82,52.1"],"中":["M19.9,36.9c1,1,1.7,2.3,2,3.6c1.1,5.7,2.6,13.1,4.2,23c0.3,1.7,0.6,4.4,0.8,6.3","M23.3,39.5C37.1,37.6,70.9,34,84,33.2c4.4-0.3,6,1.1,5.1,4.4c-1.5,5.7-5.6,20.2-6.1,22.1","M27.7,64.8C40.1,63.6,61.9,62.2,79,60.8c2.4-0.2,5.8-0.3,7.3-0.3","M52.5,11.5c1.4,1.4,2.3,3.5,2.3,5.1c0,0.9,0.1,56.6-0.1,76.7c-0,3.3-0.1,5.6-0.1,6.5"],"大":["M19.4,48.3c1.5,0.5,5,0.9,7.6,0.5C41.1,46.5,63,43,77.2,42.4c2.7-0.1,4.9-0.1,7.3,0.3","M49.5,18c0.9,2.1,1,4.2,1,6.3C50,57,37.8,81.1,18,91.8","M49.5,46c9,10.5,28.5,36.3,37.5,43.3c3.1,2.4,5.6,3.8,7,4"],"小":["M54.7,18.4c1.4,1.4,2.3,3.1,2.3,5.8c0,14.6-0.3,54.9-0.3,59.9c0,11.3-7.2,1.5-8.7,0.3","M31.9,47.7c0.2,0.8,0.1,1.7-0.3,2.9C29.5,56.4,24.4,66.3,16.8,73","M81,47.1C86.6,52,95.3,64.6,97,72"],"右":["M53.5,21.5c0.6,1.1,0.7,2.2,0.3,4C49.6,42,39.5,61,25.3,74.3","M13,42.1c1.9,0.6,5.9,0.5,7.8,0.3c23.4-2.2,49.8-5.7,67.7-6.3c3.2-0.1,6.5,0.3,9.2,0.8","M41.8,66.5c0.8,0.8,1.4,1.9,1.5,3c0.9,5,2.4,16.7,3.1,22.8c0.2,2.1,0.4,2.8,0.4,3.5","M43.3,68c5.3-0.5,29.8-3.3,37-3.8c1.8-0.1,3.2,1.5,3,2.8c-1,5.1-3.4,18-4.5,23.3","M47,93.3c5.8-0.2,19.5-1.6,28.3-2.2c2.2-0.2,4.2-0.3,5.8-0.3"],"左":["M20.8,40.2c3,0.5,5.7,0.3,8.6-0.1c14.5-1.7,29.8-4.5,47.2-6c2.8-0.2,5.9-0.6,8.6,0.3","M55.5,12.5c0.3,1.6,0.2,4.2-0.3,5.9C46.6,48.6,32.1,74.1,11.3,91","M43.3,64.6c1.3,0.3,2.4,0.3,3.9,0.2c4.9-0.4,17.9-2.2,26.9-3.8c1.9-0.3,4-0.5,6-0.1","M58.5,66.8c1,1,1.9,2.6,1.9,4c0,6.8,0,13.2,0,18.7","M28.5,92.3c2.8,0.8,5.9,0.5,8.8,0.3c14.5-0.9,32.1-2.6,48.1-3.3c3.3-0.1,6.4-0.2,9.5,0.9"],"前":["M33.5,14.5c3.3,2.1,8.6,8.5,9.5,11.7","M72.7,12c0.3,1.1,0.1,2.2-0.5,3.2c-2.1,3.4-6,8.7-8.6,11.3","M13.4,33.2c2.6,0.7,7.5,0.9,10.1,0.7c21.7-1.8,39.8-3.6,62.7-4.6c4.4-0.2,7,0.3,9.2,0.7","M24.6,45.5c1.1,1.3,1.6,2.9,1.6,4.2c0,3,0.1,28.6,0.1,40.6c0,3.2-0,5.5-0.1,6","M27,46.8c2.3-0.4,13.4-2.3,17.2-2.9c2.2-0.3,3.5,1.1,3.5,3.2c0,1-0.2,30.8-0.2,44.6c0,5.5-3.8,3-5.9,0.5","M27.6,60c5.7-0.8,13.6-1.8,18.6-2.3","M27.6,73.5c4.4-0.5,13.3-1.5,18.4-1.9","M62.3,47.6c1.2,1.2,1.8,2.7,1.8,4.6c0,8.9-0,15.1-0.1,18.6c-0,1.5-0.1,2.8-0.2,4","M78.8,39.3c1.3,1.3,2,2.9,2,5c0,14.6-0,42.9-0,47.9c0,8.6-6,1-7.5-0.3"],"後":["M34.3,18.4c0,1.3-0.2,2.3-0.9,3c-3.6,4.1-8.9,8.7-15.9,13.4","M38.8,36.6c0.1,1.3-0.4,2.7-1.1,3.8c-3.5,5.4-11.4,14.2-22.4,22.7","M28.4,54.4c0.8,0.8,1.4,2,1.4,3.3c0,0.7,0,25.6-0.1,35.9c-0,1.7-0,3-0.1,3.8","M61.2,12.6c0.3,1.1,0.2,2.4-0.4,3.5c-2.5,4.6-6.1,9-9.9,12.9c-1,1.1-1.3,2.2,0,2.7c3,1.2,6.3,3.1,8.9,5.1","M76.3,20.1c0.3,1.3-0.3,2.6-1,3.3c-7.6,8.2-16.6,16.6-26.6,25.3c-1.3,1.1-0.7,1.8,0.7,1.4C55.7,48.7,74.5,44.4,82.5,43","M77.9,36.3c3.7,2.2,9.5,9.1,10.4,12.5","M57.8,53c0.1,1.1,0,2.3-0.4,3.3c-2.2,5.5-7.1,13.2-15.6,20.9","M59.3,59.8c1.2,0.1,2.3,0,3.3-0.1c2.6-0.3,9.8-1.4,13.6-2.3c2.6-0.6,3.2,0.7,2.7,2.4C75.3,70.8,59.3,88.9,43,96.5","M54.8,67.5c2.5,0,19.5,15.8,31.2,24.2c2.3,1.7,4.7,3.4,7.6,4"],"外":["M35.4,15.8c0.5,1.8,0.6,3.6,0.1,5.3C33.3,29.5,26.8,44.8,16.5,55","M36.7,28.8c1.5,0.3,3.1,0.2,4.6-0.1c3.5-0.7,5.8-1,9.4-2.2c3.6-1.2,4.4,1.7,3.8,3.5c-5.5,16.1-22.2,50.3-39.8,58.5","M27.5,47c3.7,1.7,9.6,6.9,10.5,9.5","M65.6,12.1c1.1,1.1,1.8,2.9,1.8,5.3c0,0.8-0.1,54.6-0.2,73.6c-0,3.2-0,5.3-0.1,6.1","M71.5,42.5c7.8,3.8,20.3,15.4,22.3,21.3"],"東":["M30.6,25.2c2.4,0.6,4.9,0.5,7.3,0.2c8.2-0.9,22.7-2.7,32.4-3.6c2.4-0.2,4.5-0.1,6.8,0.2","M26.8,37.9c1,1,1.8,2,2.1,3.4c0.9,4.1,3.6,16,5,21.9c0.4,1.9,0.7,3.1,0.8,3.4","M29.6,39.3c14.7-2.1,34.5-4.4,48.2-5.5c2.9-0.2,4,2,3.5,4.2c-1.3,5.5-2.8,12.2-5.3,19.9c-0.5,1.6-1.1,3.3-1.7,4.9","M32.3,51.1c8.1-0.9,37.8-4.1,45.6-4.4","M35.8,64c9-1.1,28.4-2.7,38.3-3.2","M51.3,12.3c1.5,1.5,2.3,3.5,2.3,5.3c0,4.5,0.1,55.2-0.1,75.8c-0,3.7-0.1,5.3-0.1,6.3","M51.6,63.9c-0.2,1.9-0.8,2.8-1.3,3.5c-6.6,9.8-20.2,21.1-31.6,26.4","M55,64.4c7.5,7.2,21.8,17.5,29.8,22.2c2.8,1.6,6.1,3.5,9.3,4.1"],"西":["M20.6,24.2c2.3,0.3,6,0.3,8.3,0.1c15.2-1.4,36.2-3.4,49.8-4c3.8-0.2,6.7-0.1,8.6,0.1","M18.3,48.6c1.3,1.3,2.1,3.4,2.3,4.5c1.3,6.8,3.2,20.2,5.1,33.4c0.3,1.9,0.5,3.7,0.8,5.5","M20.8,50.3c17.8-1.6,53.7-5,63.7-5.3c4.5-0.1,7.3,2.8,6.5,6.5c-1.6,8.3-4.1,22-6.5,33c-0.4,1.7-0.6,2.5-1.1,4.6","M42.8,26.8c0.5,1.3,0.8,4,0.8,5.7C44,48.8,42,64.5,30.6,73.8","M60.6,24.5c0.9,1.1,1.7,2.9,1.7,4.7c0,13.3-0.5,21.6-0.5,27.4c0,10.3,0.6,11.1,11.4,11.1c6.4,0,8.9-0.5,10.6-1.5","M27.3,88.5C40.8,88,66.7,86.2,83,86"],"南":["M27.4,28.3c1.8,0.4,4.2,0.5,7.2,0.2c11.5-0.9,28.4-3.2,40.6-3.7c3-0.1,4.9-0.2,6.8,0","M52.4,10.8c0.9,0.9,1.6,2.9,1.6,4c0,7.3,0,19.5,0,28.5","M20.3,45.8c1.3,1.3,1.9,2.7,2,5c0.2,4.1,0.8,27,1.1,38c0.1,3.2,0.1,5.5,0.1,6","M22.8,47.6c16.3-1.8,59.3-6.3,61-6.3c5,0,6.3,1.6,6.3,6.8c0,5.3-0.3,37.3-0.3,43c0,7.7-3.5,6.5-9.5,0.9","M38.5,49.4c2.6,1.7,6.7,7.1,7.3,9.8","M66.3,45.5c0.1,0.9-0.1,1.8-0.4,2.6c-0.8,2.7-2.8,6.9-5.3,9.7","M34.8,61.7c1.8,0.4,4.5,0.6,6.4,0.4c9.1-0.8,18.6-1.5,27.6-2.4c3-0.3,4.8-0.3,6.3-0.1","M33.1,74.2c1.8,0.5,4.5,0.8,6.4,0.7c10.7-0.6,22.7-1.9,31-2.7c3-0.3,4.8-0,6.3,0.2","M53.5,62.5c0.8,0.8,1,2.1,1,3.5c-0,6.2-0.1,18.5-0.2,25.3c-0,2.2-0,3.8-0,4.5"],"北":["M13.3,48.8c2.6,0.5,3.5,0.5,6.1,0.3c3.8-0.4,14.1-3.4,17.6-3.8","M37.3,21.5c1.2,1.2,2,3.3,2,4.8c0,1,0.3,48,0.3,50.8","M12.8,88.8c1.9,1.1,4.3,0.9,6.5-0.3C32.5,81.8,36.5,80,43.5,76.3","M90.3,33c-0.3,1.8-1.1,3.3-2.2,4.1C82.1,41.6,73.8,46.5,65,49.8","M60.4,19.5c1.4,1.5,1.9,3.3,1.9,5.3c0,1.1-0.3,33.7-0.3,47.7c0,14,2,15.8,17.3,15.8c15.5,0,16.5-1.5,16.5-12.5"],"国":["M19,16.8c1.1,1.1,1.6,2.5,1.6,4.4c0,14.7-0.2,44.9-0.2,71.5c0,1.9-0.1,3.9-0.1,5.8","M21.5,18.7C41.4,16.8,74,13.5,85,13.5c3.4,0,5,1.9,5,5.3c0,15.4-0,47.9-0.1,70.6c0,1.7,0,3.3,0,4.9","M35.1,33.9c1.3,0.3,4.2,0.4,5.5,0.3c10.5-1.3,20.6-2.5,28.6-3.1c2-0.1,3.9-0.2,5.6,0","M52.8,34.9c1,1,1.5,2.5,1.5,3.8c0,4-0.1,24.7-0.1,33.5","M37.6,52.2c1.8,0.2,3.4,0.1,5.4-0.1c7.6-0.8,17.6-2,25.4-2.8c1.3-0.1,4-0.1,5.9,0.2","M31.1,75.1c1.5,0.4,3.9,0.3,5.2,0.2c10-0.9,25.9-2.7,37-3.5c2.1-0.2,5-0.2,6.1,0.1","M67.8,56.6c3,1.8,6.1,5.1,8,8.4","M21.5,93c14.3-0.5,48.4-1.9,67-2.5"],"本":["M20.5,33.5c1.9,0.6,4.9,1.1,8.1,0.8C42.4,32.9,66,30.8,79.6,30c3.2-0.2,7.2,0.3,9.2,0.5","M52.1,11.1c1.3,1.3,2,3.2,2,5c0,0.8,0,57.2-0,76.8c-0,4-0,6.4-0,6.6","M51.8,33.5c0,1-0.4,2.2-1.3,3.9C43.6,50.3,30.1,65.5,13.3,75.5","M54.8,35.5c4.9,5.7,23.5,23.3,32.9,31.3c2.6,2.2,5.2,4.4,8.5,5.2","M33.9,73.9c1.5,0.5,2.7,0.8,5.3,0.6c9.9-0.6,21.2-2.1,28-3c1.9-0.2,3.6-0.3,6-0"],"休":["M35,16.5c0.3,1.8,0.3,4.3-0.9,6.8C28.9,35,22.4,46,10.5,60.3","M26.3,42.5c0.7,1.3,1.3,3.5,1.3,4.8c0,12.8-0.1,29.9-0.3,42.3c-0,1.5-0,3-0,4.3","M37.6,38.8c2.5,1,5.2,0.8,7.7,0.5c11.8-1,24.9-3.4,37.5-4c2.6-0.1,5.4-0.2,8,0.4","M61.4,14c0.8,0.8,1.9,2.1,1.9,3.7c0,8.8,0.1,53.7-0.1,72c-0,2.9-0.1,4.9-0.1,5.8","M62.4,38.3c0,2.2-1.1,4.3-1.9,6C54.6,57.4,45,71.8,35,78.8","M64.1,38.1c4.5,8.4,16.2,25.3,25,33.2c2,1.8,4.3,4.2,6.9,5"],"体":["M31.8,16.3c0.2,2.1-0.1,4-0.8,5.8C26.9,32,21,45.9,9.1,60","M23.8,42.8c1.1,1.1,1.2,2.9,1.3,4.5c0.5,10.1-0.2,30.1-0.5,41c-0.1,2.4-0.1,4.4-0.1,5.8","M37.3,36.9c0.9,0.2,3.2,0.6,5.7,0.4c12-1.1,30.3-4,42.8-4.7c2.5-0.1,4.4,0,6,0.3","M61.9,12c1.1,1.1,1.6,2.8,1.6,4.4c0,0.8,0.1,55.5-0.1,74.1c-0,2.9-0.1,4.9-0.1,5.7","M61.9,36.4c0,1.4-0.5,2.6-0.9,3.5C55.1,51.4,42.6,66.3,32.5,72.5","M64.4,36.8c3.8,7.3,17.1,24.4,23.8,30.8c1.7,1.6,3.9,3.8,6.1,4.5","M46.5,74.7c1.2,0.3,3.5,0.4,4.7,0.3c10.8-0.9,17.3-2.2,24.7-2.5c2-0.1,3.3,0.1,4.3,0.3"],"何":["M32.5,13.8c0.2,2.1-0.2,3.8-0.8,5.7c-4,11.8-9.7,23.4-20.4,37.3","M26.8,36.5c1.2,1.5,1.5,3,1.5,5.5c0,9.5-0.1,30.8-0.2,44.6c-0,2.6-0,4.9-0,6.9","M38.9,26.6c1.7,0.5,4.7,0.7,6.4,0.5c13.2-1.3,33.8-4.8,46.3-5.9c2.9-0.3,4.6,0.2,6.1,0.5","M40.9,44c0.8,0.8,1.3,1.6,1.4,2.2c0.7,4.1,1.4,10.2,2.3,16.3c0.3,2,0.3,2,0.5,3.8","M43.3,45.6c6.3-1.2,15.1-3,19.7-3.7c3.1-0.5,4.4,0.3,3.7,3.5c-0.9,3.9-2.5,10.3-3.3,14.1","M45.6,63.2c3.7-0.4,9.4-1.2,14.4-1.9c1.9-0.2,3.8-0.5,5.8-0.7","M83.3,24.8c1,1,1.7,2.2,1.8,5c0.3,13.5-0.2,56.4-0.2,61c0,10.7-6.3,2.7-9.2-0.8"],"半":["M26,22.6c3.9,2.4,10.1,9.9,11,13.6","M82.8,18.8c0.2,1.2-0.4,2.3-1,3.2c-2.6,4-7.2,8.8-12.6,12.9","M28.3,48.6c1.8,0.4,5.1,0.2,6.8,0c10.6-1.1,29.1-3,38.5-3.7c3-0.2,4.8-0.2,6.2,0","M13.5,67.2c2.3,0.9,6.8,1,9.2,0.8c18.3-1.9,40.4-3.6,62.6-4.4c4-0.1,6.4,0.3,8.4,0.5","M52.7,11.5c1.2,1.2,1.9,3.2,1.9,4.4c0,7.6,0.1,54.4,0.1,75.1c0,3.2-0.1,5.5-0.1,6.5"],"学":["M29.5,17.3c3.5,3,6.5,7.3,7.8,9.8","M49,12c1.3,2,4.8,8.3,5.3,11.5","M75,11c0.3,1.8-0.1,2.8-0.8,4.3c-1.3,3.1-4.3,7.4-6.5,9.8","M21.3,33.8c-0.1,4.8-2,12.5-3.8,16.3","M23.5,36.5c17-1.6,42.4-5.5,60-5.8c9.5-0.1,4.1,5.1,0,9","M37.3,46.5c1,0.3,3.8,0.3,5.5-0.3s18.3-4,20-4s2.8,0.8,1,2.3S54.5,53.5,53,54.8","M50.8,55.8c4,8.8,7.2,24.7,1.8,38c-2.8,6.8-7.8,1.3-9.8-2","M15.8,67.8c1.8,1,4.6,1.4,7.5,1c15.9-2,44.4-6.3,61.4-5.5c2.5,0.1,4.7,0.3,6.4,1"],"校":["M11.5,40.7c1.1,0.3,2.6,0.5,4.5,0.3c5.4-0.3,16.6-3,23.1-4c1.3-0.2,2.3-0.2,3.1,0","M29,17.3c1.1,1.1,1.8,3.3,1.8,5.3c0,0.8-0,48.1-0.2,65.3c-0,3-0.1,5.2-0.1,6","M30.3,40.8c0,1.3-0.5,2.7-1,3.8C25.3,53.9,20.9,62.3,15,70","M33.8,51.3c2.8,1.5,6,5.3,7.3,7.8","M66.4,15.5c1,1,1.4,1.9,1.4,3.6c0,4.3-0,7.6-0.1,10.4","M48.1,31.7c2.3,0.3,3.9,0.4,6.1,0.2c10.3-1.2,20.3-2.7,32.5-3.5c2.4-0.2,4-0,5.3,0.3","M59.2,38.9c0.2,0.5,0.1,2.3-0.4,3.1C57,45.5,53.8,49.5,50,52.5","M79.3,38.5c4.3,3.1,8.7,8.7,10.9,12.4","M79.2,49.2c0.3,1.3,0.2,2.6-0.5,4.2C72.3,67.3,58.8,83.3,44,91.3","M56,55.9c6.3,3.4,21.6,22.1,31.4,30.3c2.6,2.2,5.1,4.2,8.6,4.4"],"生":["M31.3,25.9c0.4,1.4,0.3,2.6-0.1,3.8c-2.3,6.7-7.2,17.2-15,24.2","M31.1,40.7c2.4,0.3,4,0.1,5.6-0.1c9.5-1.1,25.1-4.1,35.4-5.8c2.5-0.4,4.9-0.7,7.4-0.3","M52.3,12.6c1.3,1.3,2,3.1,2,5.2c0,4,0,65.1,0,69.8","M29.4,64c2.6,0.7,5.4,0.3,8-0C49.5,62.5,62.2,61,72.5,59.9c2.4-0.3,5-0.8,7.4-0.2","M15.8,90.3c3,0.8,6.2,0.9,8.4,0.8C40.6,90,68.1,86.5,83.3,85.8c3.6-0.2,7.7,0,10.1,0.7"],"先":["M37.5,21c0.1,0.6,0.1,1.6-0.1,2.5C35.3,29.9,31.6,37.4,24.5,45","M38.1,32c1.5,0.1,4-0.2,4.6-0.2c6.5-0.6,20.4-1.8,27.8-2.9c1.6-0.3,3.7-0.1,5.2,0.3","M52.8,12.4c1.3,1.3,2,3.1,2,4.8c0,0.8-0.1,31.9-0.1,32.9","M15.9,53.3c3.4,1,7.2,0.5,10.6,0.2c16-1.3,39-3.5,59-4.4c2.9-0.1,5.8-0,8.8,0.5","M45.2,55.7c0.3,1.4,0.1,2.5-0.1,3.9C43.2,67.7,35,86.6,20,96.4","M60.5,53.6c1.1,1.1,1.4,2.7,1.4,5c0,7.8-0.2,14.9-0.2,21.9c0,15.1,1.1,16,15.8,16c14.6,0,15.6-1.8,15.6-11.3"],"語":["M26,15.3c2.8,1.4,7.3,5.8,8,8","M12.4,33c1.3,0.3,2.9,0.7,4.4,0.5c7-0.6,17.8-1.8,25.9-3c1.5-0.2,3.6-0.4,5.2,0","M18.7,45.8c0.4,0.2,2.7,0.2,3.1,0.2c4-0.2,9.8-1.2,14.5-2.3c1.7-0.4,2.7-0.4,3.9-0.1","M18.7,58.9c0.9,0.2,1.9,0.4,3.4,0.1c3.9-0.5,10.7-1.5,14.8-2.3c0.7-0.1,1.8-0.3,2.6-0.1","M17.1,71.9c0.6,0.6,1.1,1.6,1.2,2.6c0.6,5,1.5,10.3,2.2,15.6c0.1,1,0.3,2,0.4,2.9","M19.4,73.6c5.7-0.9,15.5-2.7,20.4-3.5c1.5-0.2,2.4,1.1,2.2,2.1c-0.7,3.4-2.3,9.8-3.2,13.9","M21.5,89c4-0.5,10.7-1.2,16.3-1.6c1.2-0.1,2.4-0.2,3.4-0.2","M51.8,17.5c1.4,0.3,3.9,0.3,5.3,0.1C63.9,17,72.6,15.6,80,15.3c2.3-0.1,3.7,0,4.8,0.1","M67.8,20.3c0.4,1.3,0.5,2.4,0.2,3.8c-0.8,3.8-6,23.8-8,31.6","M52.2,37c1.8,0.7,4.2,0.9,5.8,0.7c8.5-1.5,16.1-3.1,22.7-4.1c2.5-0.4,4,1.3,3.7,2.9c-0.6,2.9-2.5,11.4-3.7,17.9","M46.3,58.5c1.1,0.2,3.9,0.2,5.1,0.1c12.3-1.3,19.1-2.4,40.9-4c1.9-0.1,3.8-0,4.7,0.1","M52.5,69.9c0.9,0.9,1.4,2.3,1.5,3.3c0.7,6.1,1.4,12.7,2.1,19.3c0.1,1.5,0.3,2.4,0.4,3.8","M55,71.7c9.5-1.4,23.8-3.4,28.9-3.9c2.1-0.2,3.3,1,2.9,2.9c-0.8,3.9-3.1,12.6-4.4,17.6","M57.2,91.5c5.9-0.6,14.7-1.2,23.5-1.8c1.3-0.1,2.6-0.1,4-0.2"],"今":["M49.4,14.3c0.1,1.1-0.1,2.9-0.7,4.5C44.5,29.5,32,47.3,11.5,61.8","M50.7,19c6.1,7.3,32.4,31,39.1,36.4c2.3,1.8,5.2,2.6,7.5,3.1","M39.2,50.3c1.3,0.2,2.6,0.4,4.1,0.2c5.4-0.7,11-1.7,15.9-2.3c1.8-0.2,3.7-0.4,4.8-0.1","M33.3,67.8c2.1,0.4,3.6,0.6,6,0.3c6.3-0.9,18.5-3.3,25.2-4.4C68.5,62.9,70,65,68,68.8C63.3,77.5,58.8,85,53,94.5"],"毎":["M44.1,10.6c0.1,1.4-0,2.5-0.5,3.8c-2.2,5.8-9.4,16.7-16.8,22.3","M43.8,23c1.7,0.1,3.7,0,4.7-0c6.9-0.5,19.9-3,27.7-4.4c2.1-0.4,3.7-0.4,5.8-0.1","M41.5,34.9c1.1,0.9,2,4,1.4,6.3C40.3,51.5,33.3,67,29.4,72.7c-2,3-0.5,4.6,1.6,4.6c12,0.3,25.1,1.9,38,5.7c5.9,1.8,11.3,4.6,15.8,7.9","M44.3,37.3c9.2-1.1,22.1-2.6,28.6-3.3c3.9-0.5,6.4,2,6.1,5.1c-1.4,17.5-4.8,42.5-11.3,56.1c-3,6.2-6.5-1.1-7.5-2.3","M58.7,39.5c0.5,1,0.8,2.7,0.5,4c-1.5,8.5-7.1,27-9.9,35","M10.9,59c2.5,0.6,7,0.5,9.4,0.3c21.1-1.5,44.8-3.4,69.3-3.9c4.1-0.1,6.6,0.3,8.6,0.5"],"週":["M45.9,17.7c1,1,1.7,2.5,1.7,4.3c0,21,2.5,45.5-8.1,58.8","M48.5,18.9c9.8-1.3,32.3-4.4,33.4-4.5c4.3-0.2,5.4,1.3,5.4,5.6c0,1.9,0.2,52.2,0.2,56.6c0,9.5-5.3,4.9-8.4,1.7","M55.4,31.4c0.8,0.3,2.9,0.5,3.7,0.5c4.5-0.2,13.5-1.9,16.8-2.2c1.4-0.1,2.2-0.1,2.9,0","M65.8,22.3c1,1,1.5,2.3,1.5,3.4c0,3.2-0.1,10.4-0.1,16.8","M53.6,44.5c1,0.3,2.6,0.4,4.3,0.2C65,44,70.4,43.4,77,42.4c1.8-0.3,3.3-0.4,4.8-0.3","M56.2,53.8c1.1,0.8,1.6,2,1.7,3c0.5,4.5,1.1,6.6,1.5,10.3c0.2,1.5,0.3,2.6,0.3,2.9","M58.6,55.4c5.9-1.4,13.7-2.8,16.3-3c1.7-0.1,2.5,1,2.3,2.6c-0.4,2.9-1.3,5.9-2.1,9.6","M60.6,67.6c2.3-0.4,8.3-1.1,13.1-1.6c1.4-0.2,2.7-0.3,3.6-0.3","M20.7,19c3.1,1.4,8,5.8,8.8,8","M13.3,55c2.3,0.9,4.3,0.8,5.3,0.5c2.5-0.9,8.3-4.1,9.8-4.7c2.9-1.2,4.1,0.9,1.5,3.8c-6.4,7-6,8.2-0.8,14.1c1.8,2,2,3.4-1.5,6.1c-5.3,4-7.5,5.8-10.8,8.5","M13.8,85.8c4.1-0.9,10.4-1,15-0.5c7.3,0.8,30,5.1,34.5,6c13,2.5,21.3,4.5,30.3,2.8"],"午":["M37.5,9.1c0.1,0.7,0.2,1.9-0.1,2.8C35.3,18.3,27,29.6,17.5,39","M32.1,27.3c2.8,0.1,4.3-0.1,5.8-0.2c12.9-1.2,20.8-2.8,33.1-4.7c2.5-0.4,4.7-0.2,6,0","M13.9,54.5c3,0.7,7.2,0.7,9.7,0.5c19.6-2,42.6-5,63-6.2c4.2-0.2,6.8,0.2,8.9,0.5","M53.1,28.1c1,1,1.8,2.4,1.8,4.3c0,0.9-0,44.2-0.1,61c-0,2.9-0,5-0.1,5.9"],"間":["M18.6,15.3c0.7,0.7,1.2,1.8,1.2,3.4c0,3.9-0.1,56.6-0.2,72.8c-0,1.9-0,4-0.1,4.7","M21,16.8c5.8-0.6,18.7-2.7,20.5-2.8c1.9-0.1,2.9,0.3,2.9,2c0.1,2.8-0.5,16.1-0.8,20.8c-0.1,1.6-0.2,2.6-0.2,2.7","M20.9,27.3c6-0.6,14.9-2,21.9-2.6","M21,39c8.1-1.2,14.1-2.1,21.3-2.6","M63.2,13.1c1,1,1.3,2.1,1.3,3c0,5.8-0.1,12.7-0.1,18.9c0,2,0,3.4,0.1,3.6","M65.3,14.8c6-0.7,20.7-3.2,22.4-3.3c1.8-0.1,2.8,0.9,2.8,2.8c0,17-0.2,66.1-0.2,78.4c0,10.5-6.3,1.4-7.7,0.2","M65.6,24.8c4.5-0.4,19.7-2,23.4-2","M65.2,36.1c6.4-0.3,16.5-1.3,23.5-1.8","M40.6,51c0.7,0.7,1,1.9,1,3c0,0.8-0.1,20.8-0.1,29.1c0,2.3,0,2.8,0.1,3","M42.3,52.1c5.6-0.5,19.7-2,21.3-2.1c1.7-0.1,2.8,1.5,2.6,2.2c-0.2,1.2-0.4,20.7-0.5,29c-0,2.3-0,3.8-0,4","M42.6,66.6c5.1-0.5,17.4-1.7,21.9-2.1","M42.3,82.8c5.1-0.3,17-1.6,22.3-2"],"行":["M32.5,12c-0.1,1-0.5,1.9-1.1,2.6C28.3,18.1,22.2,22.6,12.5,28","M36.5,31.8c0.1,0.7,0.1,2.3-0.4,3.2C32.1,42.5,23.8,52.5,11,62.8","M25.6,51.8c0.9,0.9,1.2,2.3,1.2,3.3c0,0.7,0,24.5-0.1,35.5c-0,2.2-0,3.9-0.1,4.8","M50.5,18.4c1.4,0.3,3.8,0.5,5.2,0.3c7.1-0.8,16-2.4,24.5-3.1c2.4-0.2,3.8-0.1,5,0.1","M43.1,41.4c1.5,0.4,4.3,0.6,5.8,0.4c12.9-1.7,28.9-4,41.9-5.4c2.5-0.3,4,0.2,5.3,0.4","M71.5,41.3c1.3,1.3,1.8,2.8,1.8,5.3c0,14.6-0.3,38.7-0.3,43.6c0,8-7.2-0.5-8.7-1.8"],"来":["M25.5,28.3c1.6,0.4,4.6,0.5,6.2,0.4c16.3-1.5,27-3.5,43.7-3.7c2.7-0,4.3,0.2,5.7,0.4","M30.1,37.6c2.9,2.1,7.2,7.9,7.9,11.1","M74.5,33c0.1,1-0.1,1.9-0.6,2.8c-1.3,3-4.7,7.8-9.1,10.9","M16.6,57c2.3,0.5,4.9,0.7,8.4,0.5c14.8-1,39.1-3.5,58-4.3c3.5-0.1,6.3,0.3,8.6,0.5","M51.7,10.8c1.3,1,2.2,2.8,2.2,4.5c0,0.9,0.1,59-0.2,78c-0,2.8-0.1,4.7-0.1,5.5","M49.8,56.5c0,1.5-0.4,2.5-0.8,3.1C42.4,70.5,29,83.8,15.8,90.5","M55,56.3c4.4,3.9,19.8,19,29.7,26.3c2.8,2.1,6.5,4.5,10,5.2"],"出":["M52.8,13.4c1.4,1.4,1.9,2.9,1.9,5.3c0,3.2,0.2,61.8,0.2,68.3","M29,36.1c1,1.1,1.2,2.9,1.1,4c-0.4,2.8-1,7.7-2.8,13.4c-0.4,1.4,0.1,2.8,1.6,2.4c10.6-3.2,33.9-5.3,56-6.3","M86.3,30.6c0.9,1.4,1.2,3,0.9,4.9c-0.6,5.1-0.9,7.1-1.7,13.5c-0.1,1.2-0.3,1.9-0.5,3.4","M25.3,71.1c1.1,1.1,1.6,2.7,1.3,4.3c-0.5,2.8-1.3,8.9-3,14.7c-0.4,1.4,0.6,3.1,2,2.6c12.9-4.1,41.9-6.2,59.5-7","M85.1,66.9c1.1,1.5,1.6,3.1,1.4,5.4c-0.3,4.8-0.2,9.1-0.5,13.5c-0.1,1.5-0.2,3.2-0.3,5"],"入":["M54.8,48.8c-0.5,2-1.1,3.2-2.1,4.6C44.2,65.8,28,81.4,14.5,88","M36.5,20c8.3,1.4,15.1,34,48.8,62.1c2.7,2.3,5.6,4.8,9.4,6.4"],"立":["M51.5,15c1.4,1.4,2.2,3.3,2.2,5.8c0,4.1,0,9.6,0,13.7","M22,37.9c2.6,0.5,4.8,0.3,7,0.2c11.4-0.9,36.1-3.4,50.6-4.3c2.4-0.1,4.9-0,6.9,0.4","M32,49c4.8,9.8,8.3,22.5,9.5,31.5","M74,39c0.8,1.4,0.8,3.3,0.5,4.5c-2.9,11.1-8.5,30.4-12.8,42","M15.3,88.8c2.3,0.5,5.9,0.5,7.8,0.4c18.3-1.3,40.3-1.9,64.8-2.8c3.2-0.1,6.1,0.1,8.5,0.9"],"見":["M32.5,15.5c1,1,1.2,2.1,1.2,3.5c0,1.1,0.1,27.4-0,39.3c-0,3.1-0,5.2,0,5.5","M34.6,17.1c9.2-1.3,22.2-2.6,31.1-3.6c3-0.3,4.3,1,4.3,3.5c0,2.5-0.1,28.1-0.1,39c-0,2.9-0,4.8-0,4.8","M34.8,31.1c7.3-0.6,25-3,33.9-3.4","M34.9,44.6C43.4,44,59,42.1,68.6,41.5","M34.7,59.7C44.5,59,58.4,57.5,68.5,57","M42,66.8c0.3,1.5,0,3-0.4,4c-2.7,6.8-13.8,20.8-28.4,27.9","M54.5,61.4c1.1,1.1,1.3,2.6,1.4,4.4c0.2,8.2,0,6.2,0,18.2c0,10.1,1.2,11.5,18.5,11.5c18.8,0,19.8-1.5,19.8-10.1"],"聞":["M16.1,18c0.9,0.9,1.5,2.2,1.5,3.3c0,0.8-0,48.5-0.2,66.3c-0,3.2-0.1,5.4-0.1,6.2","M19,19.6c6.9-1.2,18.5-3.1,21.1-3.4c1.9-0.2,3,0.8,3,2.5c-0,1.8-0.6,10.5-1.4,20c-0.1,1-0.1,2-0.1,2.7","M18.8,30.4c6.9-1.1,15.8-2.5,22.4-2.9","M17.9,42.6C26.3,41.3,33,40,40.4,39.4","M66.2,14.2c0.7,0.7,1.2,1.8,1.2,2.9c0,0.6,0.1,13.2,0.2,19.1c0,1.7,0,2.8,0,2.9","M68.5,16.1c6.9-1.1,19.3-3.3,21.2-3.4c2-0.1,3.6,1.4,3.6,3c0,18.8-0.3,60.3-0.3,73.9c0,11.1-6.4,2.1-8.2,0.3","M68.6,25.9c5.2-0.7,18.2-2.4,23-2.7","M69.1,36.8c6.4-0.8,15.1-2,22.1-2.5","M33.5,51.2c1.7,0.3,4,0.3,5.7,0.1c9.6-1.1,20.2-3,30.7-4c2.8-0.3,4.6-0.1,6,0.1","M42.7,53c0.9,0.9,1.3,2.3,1.3,3.5S44,79.3,44,83.8","M45.1,61.4c4.5-0.4,13.7-2,19.8-2.4","M44.8,71.7c5.7-0.7,12.3-1.9,20.1-3","M32.5,85.1c1,0.9,2.2,1.2,3.3,0.9c4.9-1.4,28.2-7.8,34.8-9.4","M64.8,49.7c0.6,0.6,1.1,1.7,1.1,3c0,0.7,0.1,27.6,0.1,39.1c0,1.9,0,3.4,0,4.3"],"読":["M22.4,14.8c2.3,1.6,5.8,6.7,6.4,9.3","M10.4,33.1c1.6,0.5,3.6,0.3,5.3,0.1c6-0.8,13.5-1.4,20.1-2.4c1.5-0.2,3.1-0.4,4.6-0.2","M16.2,46.3c1.2,0.4,2.7,0.2,3.9-0c4-0.6,8.3-1.2,11.6-2c1.4-0.3,3.3-0.6,4.7-0.6","M16.7,58.6c1,0.3,2.5,0.1,3.5,0c3.8-0.4,9.6-1.2,12.6-1.8c1.4-0.3,2.9-0.5,4.2-0.1","M15.6,70.4c0.7,0.6,1.1,1.4,1.1,2.3c0.8,3.8,1.7,9.8,2.5,15.1c0.2,1.1,0.3,2.1,0.5,3","M17.8,72c6.1-0.9,11.6-1.7,17.4-2.7c1.7-0.3,2.7,1.3,2.5,2.6c-0.8,4.5-1.6,6.9-2.9,12.8","M20.5,88.3c4.1-0.5,7.8-1.2,12.8-1.9c0.9-0.1,1.9-0.3,2.9-0.4","M46.4,26.7c2.3,0.6,4.7,0.4,7,0.1c10-1.1,21.8-2.2,29.8-3.1c2.4-0.3,4.4-0.2,6.7,0.1","M65.8,13.3c1.1,1.1,1.6,2.1,1.6,3.3c0,8.5-0.1,17-0.2,20.5","M52.5,38.6c2.2,0.4,4.2,0.3,6,0.1C64,38,71.2,37.1,78,36.5c1.6-0.1,3.6-0.3,5.2,0","M46.1,48.1c-0.1,3.9-1.7,12-2.6,14.3","M47,50c11.4-1.3,28-3.7,41.4-4.3c9.2-0.4,0.4,7.1-0.7,8.3","M59.5,59.3c0.5,1.5,0.7,3.1,0.3,4.8c-2.8,11.6-6.5,22.9-15.3,30.6","M71.6,56.3c1.1,1.2,1.6,2.7,1.7,4.4c0.1,4.6-0.1,17-0.1,24.6c0,9.5,0.8,10.5,11.3,10.5c11,0,11.4-1,11.4-7.3"],"書":["M30.7,20.6c2,0.5,3.8,0.6,5.9,0.4c9.4-0.9,28.5-3,37.5-3.6c2.9-0.2,4.2,1.2,3.7,3.5c-0.4,1.8-2.6,9.6-3.9,16.6","M11.9,32.3c3.2,0.7,5.9,0.5,9.6,0.2c20.2-1.5,48.4-3.9,67.9-4.6c4.1-0.2,7.1,0.3,8.9,0.6","M29.9,41.4c1.6,0.5,3.4,0.5,4.8,0.4c9.7-0.6,27.6-2.1,37.4-2.9c1.9-0.1,3.1-0.1,4.6,0.1","M30,52.1c1.5,0.3,3.6,0.5,5.1,0.4c12.3-1,25.6-2.2,36.8-3.3c2.4-0.2,4.4-0.2,5.6-0.1","M17,63.4c2,0.6,5.7,0.6,7.7,0.4c20.8-1.7,42.9-3.9,61.1-4.5c3.3-0.1,5.3,0.1,7,0.4","M52.7,9.5c1.3,1.3,1.9,3,1.9,4.7c0,5.7,0.2,33.7,0.3,45.8","M31.3,71.8c0.4,0.5,1.2,1.4,1.4,2.7c1.1,7.4,2.2,14.3,3.2,20.7c0.2,1.2,0.3,2.4,0.5,3.6","M33.8,73.8c15-2,36.1-3.7,44.4-4.3c3.3-0.2,5.1,1.8,4.6,4.3c-1,5.2-2,11.6-3.8,19.4c-0.3,1.3-0.7,2.5-1.1,3.7","M35.5,83.8C46.8,83,65.8,81.5,80.3,81","M37.3,95.3c10.7-0.7,26.5-1.4,40.5-2"],"話":["M25,14c2.4,1.5,6.1,6.2,6.7,8.5","M11.4,32.8c1.4,0.4,3.1,0.3,4.5,0.2c8.3-0.7,16.9-1.9,23.6-2.8c1.3-0.2,3.2,0.1,3.9,0.2","M17.8,47.1c1.1,0.3,2.1,0.3,3.2,0.3c4.1-0.2,10.7-1.6,14.4-2c1.3-0.1,2.7-0.1,4-0.1","M18.6,59.3c1.2,0.4,2.8,0.1,4,0.1c3.7-0.2,8.4-0.8,12.9-1.4c1.4-0.2,2.9-0.3,4.3-0.1","M17.4,71.9c0.8,0.7,1.3,1.8,1.5,2.9c0.7,4.6,1.4,8.3,2.2,13.2c0.2,1.3,0.4,2.6,0.6,3.8","M19.6,73.5c6.7-1.1,13.3-2.8,19.5-3.7c1.9-0.3,3,1.3,2.7,2.5c-0.9,4.2-2.5,8.2-4,14.1","M22.5,89.5c4.8-0.6,8.9-1.2,14-1.7c0.9-0.1,1.9,0,3-0.1","M81.8,13.8c-0.1,1.3-0.8,2.4-1.7,3.1c-4.8,3.7-15.3,9.9-29.3,14.9","M45.4,45.8c1.6,0.3,4.4,0.6,6.7,0.3C62.8,44.9,76.4,43.1,91,42.2c2.3-0.1,4.5-0,6.8,0.3","M68.9,27.2c1.4,1.4,1.9,3.1,1.9,4.9c0,1.4-0.2,28.2-0.2,35.2","M52.1,67.8c0.9,1.2,1.2,1.8,1.4,2.3c1.4,6.2,2.1,12.3,3.1,20.3c0.1,1.1,0.3,2.3,0.4,3.5","M54.6,69.3c12.9-1.4,25.4-2.7,32.7-3.3c2.9-0.2,3.8,2.4,3.4,3.8c-1.5,4.9-3,11.6-5,18.4","M56.6,91.7c7.5-0.6,17-1.1,27.1-1.9c1.4-0.1,2.8-0.2,4.1-0.3"],"食":["M52.8,10.5c0.1,1-0.2,2.7-1,3.9C45,25.3,31.8,41.2,14,51.5","M52.8,16.3c5.1,4.8,25.7,19.6,33.7,24.9c2.7,1.8,5.4,2.8,8.6,3.4","M52.3,29.3c1,1,1.5,2.3,1.5,3.5c0,2,0,3,0,5.5","M38,40c0.8,0.5,2.2,1,3.9,0.8c9.4-1,21.9-2.8,23.3-2.8c1.7-0.1,3.1,0.9,3.1,2.5C68.2,41.8,67,53.3,66.3,62.4c-0.1,0.9-0.1,1.4-0.1,2","M40.8,51.7C47.3,51.3,59.5,50,66,49.8","M40.7,63.9c7-0.5,16.6-1.6,24.6-2","M38.3,40.3c1.1,1.1,1.5,2.6,1.5,4c0,9.1,0,43.6,0,47.3c0,4,1,4.9,4.1,2.9c2.9-1.9,6.8-5.3,10.9-8.4","M74,64c0.3,1.3,0.1,2.6-0.8,3.5c-3.5,3.9-4.5,4.9-7.3,7.5","M51.5,71C55.8,71,77,90,81,92.8c2.5,1.7,4.6,2.6,7.5,3.5"],"飲":["M31.5,14.5c0.1,0.7,0.2,1.9-0.1,2.9c-3,8.1-11.8,21-21,27.9","M33.5,19.5c5.5,2.1,11.9,6.2,15,10.8","M32.8,32.3c0.8,0.8,1.3,2.4,1.3,3.3c0,3.5-0.1,5.9-0.1,8.2","M20,46.3c1.6,0.8,2.9,0.4,4.9,0c5.9-1.2,15.2-2.9,16.1-3c2.3-0.3,3,1.2,2.8,2.6c-0.7,4.9-2.1,13.8-2.8,18.5c-0.3,1.9-0.5,3.1-0.5,3.3","M22.7,57.5c4.2-0.9,13.4-2.4,18.5-3.2","M22.4,68.8c5.5-1,11.6-1.7,17.2-2.5","M20.4,47c0.7,0.7,1,1.8,1,2.7c0,5.8-0.3,36.7-0.3,39C21,92.8,21.5,93.8,26,90.5c2.1-1.5,7-5,12.5-8.3","M37.3,74.3c1.6,2,4.1,7.5,5,11.8","M61.5,14.3c0.3,1.1,0.4,2.1,0.2,3.3C60,25.8,55.8,40.1,49,49.5","M58.2,37.7c1.9,0.4,3.1,0.2,4.5-0.1c1.7-0.4,21.2-5.3,22.8-5.6c6.8-1.5,3.5,4.5-3,11.3","M64.8,47.5c0.8,1.5,0.9,2.9,0.6,4.5C63,68.6,57.3,84.5,42.3,95.8","M65.4,60.5c3.6,6.8,15.3,21.6,22.6,29.5c1.9,2,4,4.7,6.7,5.5"],"買":["M20.5,14.6c0.5,0.5,1.4,1.6,1.7,2.4c1.1,4.2,1.5,6.9,2.4,11.9c0.2,1.1,0.4,2.3,0.6,3.3","M23.3,16.2c15.2-1.4,58.1-3.7,64-4.2c2.7-0.2,4.1,1.4,3.3,4c-1.1,3.4-1.8,5.6-3.6,10.4c-0.4,1-0.9,2-1.3,2.9","M43.3,16.5c0.8,0.8,0.7,1.3,0.8,2.3c0.6,3.6,1.2,7.5,1.4,9.2","M66.3,14.5c0.5,0.8,0.4,2,0.3,3c-0.5,4.4-0.8,6.6-1.3,9.2","M26.3,30.6c8.8-0.7,51.2-3.5,59.2-3.6","M34.7,38.9c1.1,1.1,1.6,2.8,1.6,4c0,1.2,0.1,32.7,0.1,33.3s-0.1,2.5-0.1,3.8","M37,40.8c8.2-0.6,32-3,34.8-3c2.9,0,4.2,1.3,4.2,3.7c0,2.4-0.1,19.9-0.1,33.1c0,1.4,0,2.9,0,4.3","M37.5,52.4c6-0.3,31.4-2.4,37.3-2.4","M37.5,64.8C46.3,64,65,62.5,74.6,62.1","M37.8,76.9c8.2-0.5,27.5-1.7,36.9-2","M43.8,83c0.2,1.5-0.4,2.8-1.5,3.8C38.8,90,30.5,95.5,21.5,99","M69.8,84C75,87.9,80.4,94.4,82.5,98.5"],"会":["M52.3,14c0.3,2.3-0.5,3.6-1.8,5.6c-5.8,9.1-17.9,27-39.2,39.9","M54.5,19.3c6.7,7.3,24.1,24.8,33,31.9c2.7,2.2,5.6,3.8,9.1,4.6","M37.4,50.2c1.6,0.3,4,0.4,5,0.3c6.8-0.8,14.3-1.9,19.7-2.4c1.6-0.1,3.3-0.4,4.7,0","M23,66c2.1,0.5,4.3,0.6,7,0.3c13.8-1.7,31-3.7,46.4-3.7c3-0,4.9,0.1,6.4,0.3","M47.2,66.4c0.6,1.6-0,2.9-0.9,4.3c-5.2,7.8-8,11.4-15,18.8c-2.1,2.3-1.5,4.2,2,3.8c7.3-0.9,28.2-5.8,40.2-8","M66.6,77.4c4.5,3.2,11,12.7,13.1,18.8"],"言":["M48.4,11.3c4.4,2.5,8.9,7.8,10.4,11.5","M14.9,34c2.5,0.5,6.9,0.8,9.4,0.5c22.9-2,40.8-4,60-4.7c4.2-0.2,6.7,0.3,8.8,0.5","M38.6,46.6C40,47,41,47,42.5,46.9c7.1-0.6,18.6-2.3,22.8-2.6c1.9-0.1,3.4-0.1,4.7,0.2","M37.9,61.4c1.5,0.2,2.8,0.3,4.2,0.2c7.7-0.7,20.2-2.3,24.8-2.9c2.2-0.3,3.7-0.1,5.2,0.2","M37,74.8c0.8,0.8,1.4,1.8,1.5,2.8c0.8,6.7,1.9,11.4,2.9,18.4c0.2,1.2,0.3,2.4,0.5,3.5","M39.5,76.7c9.2-1.7,22.6-3.4,30.3-4.3c2.2-0.3,3.5,1.2,3.2,2.3c-0.7,2.5-3.7,12.7-4.9,17","M42.2,95.2c6.2-0.5,16.6-1.4,25.3-2.2c1.3-0.1,2.7-0.1,4-0.1"],"車":["M26,26c2.9,0.7,6.1,0.1,9-0.1c11.1-0.9,25.8-2.6,38.9-3.5c2.7-0.2,5.2-0.2,7.9,0.2","M27.5,37.9c0.8,0.5,1.8,2.4,2,3c0.8,3.7,1.8,11.3,3,18.5c0.3,2.1,0.4,3.2,0.8,5.2","M30.4,39.5c14.5-1.6,36.1-4.1,47.6-4.5c3.5-0.1,4.2,1.6,4,3.1c-0.4,4.3-2,13.8-3.5,20.2c-0.2,0.9-0.5,1.9-0.8,3","M32.5,51.3c13.8-1.5,34.3-3.8,47-4.3","M34.3,63.3C46,61.6,65,59.8,77,59.3","M16,77.9c3.6,0.9,7.4,0.8,10.6,0.4c18.5-2.1,39.9-4.5,57.1-5.5c3-0.2,6.5-0.1,9.5,0.6","M52.5,11.5c1.4,1.4,2.1,2.8,2.1,6c0,1.1-0.1,48.8-0.2,70.7c-0,4.3-0.1,7.4-0.1,8.7"],"電":["M34.7,16.2c2.3,0.7,4.8,0.3,7.1-0c6-0.8,16.1-2,23.5-2.8c2.2-0.2,4-0.1,6,0.1","M19.5,29.1c-0.2,5.5-1.9,11.7-3.2,17.3","M20.9,32.2C37.6,30.4,70,25.6,86.4,25.2c9.1-0.2,2.4,6-0.8,9.5","M50.9,17.3c1.1,1.1,1.8,2.5,1.8,3.8c0,4-0.2,17.1-0.2,23.7c-0,2.1-0,3.6-0,3.9","M32.8,36.5c3.4,0.5,8.1,2.1,10,3","M31.3,45c3.2,0.6,8.1,2.7,9.8,3.6","M65.5,33.5c3.7,0.8,7.8,2.4,9.3,3","M65.5,41.9c2.8,0.8,6.7,3.1,8.2,4.3","M25.9,55.9c0.9,1,1.1,1.5,1.2,2.9c0.5,4.6,2.5,21.8,2.5,22.2c0,0.4,0.2,1.9,0.4,2.8","M28,57.1c10.8-1,41.5-4.2,43.9-4.4c4.1-0.2,5.4,1.8,4.7,4.8c-0.3,1.3-2.4,9.9-4,17.7c-0.2,0.9-0.7,2.4-0.7,3","M29.5,68.3c7.4-1,36.2-3.5,44.1-3.8","M31,80.3C42.3,79,59.5,77.8,71.3,76.8","M48.4,57.6c1.1,1.1,1.4,2.8,1.4,4.8c0,4.8-0.1,12.8-0.1,18.9c0,12.8,1.5,14.5,20.5,14.5c19.2,0,20.2-2.8,20.2-10.8"],"駅":["M16.2,17.1c0.8,0.6,1.5,1.7,1.5,2.9c-0,7.8-0.6,24.3-0.7,34.5c-0,2.4,0.1,3.3-0.3,5.8","M18.2,18.1c4.4-0.7,17.4-2.2,22.4-2.9c1.6-0.2,3.3-0.5,4.9-0.2","M30.3,17.8c0.5,0.5,0.9,1.5,0.9,2.5c0,6.2-0.3,26.4-0.3,35.7","M18.4,32.1c5.5-0.5,16.4-2.1,21.1-2.8c1.2-0.2,3.3-0.6,4.6-0.3","M18.5,44.9c5.6-0.5,16.7-1.9,21-2.6c1.1-0.2,3-0.7,4.2-0.2","M17.7,59.6c6.2-1.4,20.3-4,23.7-4.6c4.3-0.8,4.2,2.8,4,6.5C44.7,71.8,42.6,83.1,39.8,90c-3,7.3-5.6,1.6-7.2-0.9","M9.8,73.5c0.3,6.4-0.6,12-0.9,13.3","M17.5,71.5c1.1,2.1,2,4.8,2.3,8.5","M25.4,68.2C26,69.3,28,72.6,28.3,76","M32.8,65.3c1.3,2,3.3,4.1,3.8,6.8","M55.2,20.3c1.2,0.8,2.9,0.9,4.1,0.8c7.4-0.6,19.2-2.6,21.9-3c3.3-0.4,4.8,1.7,4.4,3.9C85,26.2,83.6,34.3,82,40.3","M58.6,44.3c3.5-0.4,13.5-1.5,20.4-2.4c2.4-0.3,3.6-0.3,5.1-0.1","M56.8,21.1c0.9,0.9,1,2.4,1.1,3.4c0.7,41.3-3.5,54.8-10.1,66.5","M64.3,44.8c5.1,9.4,16.1,30.2,25.2,40.5c2.1,2.4,5,5.3,8.1,6.5"],"道":["M49.4,14.9c2.6,1.8,6.7,7.3,7.4,10.1","M77.3,12.5c0.1,0.8-0,1.7-0.4,2.4c-1.4,3.1-3.4,6.7-6.6,10.2","M42.1,32.6c1.8,0.5,5,0.4,6.7,0.2c10-1.1,25.9-2.9,36.8-3.2c2.9-0.1,4.8,0.1,6.1,0.4","M64.3,33.6c0.3,0.1-0.2,1.8-0.4,2c-1,1.9-2.1,4.5-4.5,7.1","M51.1,43.5c0.8,0.8,1.1,1.7,1.1,2.8c0,0.9-0.1,23-0.1,31.9c0,2.1,0,3.5,0.1,3.7","M53,45.1c6.2-0.7,22.7-2.8,24.6-2.9c2-0.1,3.4,0.6,3.4,2.8c0,1.1-0.6,23.4-0.8,32.2c-0.1,2-0.1,3.3-0.1,3.4","M52.9,55.9c6.1-0.4,20.9-2.1,26.6-2.3","M53.1,67.7c6.8-0.5,19.5-1.8,26.1-1.8","M53.4,79.3c5.1,0,18.7-1.1,25.3-1.1","M19.8,20c3.4,1.8,8,6.1,9.5,8.8","M13,51.5c2.3,0.9,3.8,0.4,4.8,0.2s9-3.5,10.5-3.9c3-0.8,4.2,0.2,2.4,3c-6.6,10.4-6.8,8.5-0.1,14.4c2.4,2.1,2.1,3.5-0.6,5.5C25.5,74,21.8,76.3,17.5,79","M12.5,81.7c3.1-0.5,9.2-0.9,14-0.7c7.2,0.3,31.1,8.3,35.7,9.5C74.6,93.8,81.6,95.5,91,96"],"店":["M56.8,11.1c1.3,1.3,2,2.7,2,4.2c0,0.8,0.1,4.7-0.1,9.5","M25.6,27.2c2.6,0.8,4.7,0.7,6.4,0.5C48,26.5,63.1,24.8,84.3,23c2.8-0.2,4.4,0.3,5.8,0.5","M29,28.5c0.9,0.9,1.2,2,1.2,3.4C29.9,54.9,27.3,78.8,14.5,91","M57.9,32.9c0.9,0.9,1.6,2.6,1.6,4.1c0,3-0.2,27.9-0.2,32.8","M60.3,50.8c8.2-1,16.2-2,22.1-2.8c1-0.1,3,0,3.8,0.2","M39.5,71.7c1,1,1.4,1.6,1.6,3c1.2,6.5,2.2,13.2,3.2,20.2c0.2,1.2,0.3,2.4,0.5,3.5","M41.8,73.2c12.3-1.7,33-3.7,39.9-4.3c3.3-0.3,4.5,2.4,4.2,3.8c-1,4.7-3,13.3-4.4,18.9","M45.8,95.6C51.7,95,67.7,93.7,78,92.8c2-0.2,3.7-0.3,5.1-0.4"],"高":["M52.5,11.8c1.1,1.1,1.5,2.3,1.5,4.2c0,1.5-0.1,4.3-0.1,5.5","M22.9,25.7c2.7,0.3,5,0.3,7.5-0c14.8-1.8,35.8-4.2,49.3-5.2c2.9-0.2,5-0.1,6.8,0.3","M36.3,34.8c1,0.6,1.5,1.5,1.8,2.9c0.7,3.6,1.4,7.4,2,11.8c0.2,1.3,0.2,1.8,0.4,3","M39,36.3c9.9-1.7,24-3.6,29.6-4.1c3-0.2,3.8,1,3.1,3.3c-0.9,2.9-2.2,7-3.3,10.2","M41.3,49.9c6.6-0.4,16.4-1.9,25.7-2.7c1.3-0.1,2.6-0.2,3.9-0.3","M21,60.3c1.3,1.3,1.9,2.8,2.2,5c0.8,5.6,2.2,18.2,3.2,27c0.1,1.4,0.3,2.7,0.4,3.8","M24.1,64c16.1-1.5,58.6-6.5,60.2-6.8c3.8-0.5,6,1.5,5.3,6.3c-1.5,9.4-2.6,19.6-5.3,28.3c-2,6.8-5.4,2.5-7.8,0","M41.5,71.7c0.7,0.7,1.2,1.6,1.3,2.5c0.9,2.8,1.6,7.2,2.4,11.8c0.2,1.2,0.4,1.8,0.6,2.8","M44,73.1c6.8-1.4,17.1-2.9,20.9-3.4c1.8-0.2,3.3,1,3.1,2.5c-0.3,2.9-2,8.3-3.1,11.8","M46.4,87c4.6-0.4,11-1.3,17.3-1.9c0.9-0.1,1.8-0.2,2.6-0.3"],"安":["M53.1,13.7c0.9,0.9,1.6,2.6,1.6,3.8c-0.1,3.6-0.1,7-0.1,10.3","M26.7,28.9c0,3.6-3.3,13.5-4.8,15.9","M27.5,31c12.7-1.6,41-4.2,54.1-4.9c9.8-0.5,1.4,6.7-2.2,9.9","M49.9,36.9c0.5,1.4,0.5,3.5,0,5.3c-2.7,9.2-7,20.1-13.8,30.4c-1.4,2.2-0.8,3,1.3,3.1c8.2,0.8,21.6,4.5,33.7,11.8c4.4,2.6,8.2,6,10.2,9.5","M70,50c0.4,1.5,0.2,3.5-0.3,5.1c-3.9,13.5-17.4,34.6-43.2,42.5","M15.1,60.2c2.9,0.7,6.2,0.4,9.1,0.2c11.3-0.8,40.7-4.5,64.7-4.6c2.3-0,6.2,0.3,8,1"],"新":["M33.7,12.8c0.9,0.9,1.5,2.5,1.5,4.3c0,2.6,0,1.9,0,9","M18.3,28.7c1.2,0.1,2.6,0.2,3.8,0c7.4-0.8,18-2.6,25.6-3.2c2-0.2,3.2-0,4.2,0","M23.6,34.4c3.4,4.8,4,8.1,4.3,11.4","M45.6,29.5c0.6,1.1,0.4,2.6-0.1,3.8c-1.6,4.1-4.7,10.6-5.9,12.6","M14.2,51c1.8,0.3,3.6,0.3,5.3,0.1c8-1,21.1-2.7,29.1-3.4c2-0.1,3.9-0,5.9,0.1","M16.8,63.4c0.8,0.2,3,0.4,5.2,0.2c8.9-1.1,17-2.3,26.1-3c2.2-0.2,2.8-0.2,4.1,0","M34.4,51c1.1,1.1,1.5,2.8,1.5,4.2c0,1.3-0.1,24.3-0.3,34.8c-0,2.8-0.1,4.7-0.1,5","M34.3,62.8c0,1.4-0.3,2.5-0.9,3.4c-4.3,7.5-12.9,17.1-19.6,21","M39.3,68.5c4.7,3,7.9,6,9.5,8.4","M82.7,17.4c-0.1,0.9-0.5,2.3-1.3,3.2C76.3,26.5,70.5,30.6,61.7,35.7","M59.2,35.1c0.8,0.8,1.5,2.3,1.5,4c0,29.1-2.4,38.5-9,48.4","M62.9,47.4c2-0.1,3.4-0.3,4.5-0.5c7.8-1.1,18.8-2.4,26.3-3.3c1.2-0.1,3.3-0.2,4,0","M80.3,48.5c0.9,0.9,1.6,2.2,1.6,3.8c0,0.9,0.2,27.7,0.2,40.2c-0,2.3-0,4.2-0.1,5.3"],"古":["M11.3,43.3c2.8,0.6,5.5,0.8,9.5,0.5c23.9-2,49.5-4.1,67.3-4.8c4-0.1,6.9,0,9.1,0.5","M52.4,12.5c1.4,1.4,2.1,3.3,2.1,5.1c0,17.1-0.1,39.3-0.1,48.9","M31,67.8c1.1,1.1,2,2.7,2.2,4.5c0.6,4.4,1.9,12.1,3.2,20.9c0.2,1.3,0.4,2.6,0.6,3.8","M33.8,69.3c12-1.2,36.4-3.4,43-3.8c3.7-0.2,5.1,1.4,4.3,4.7c-1.2,4.6-3.8,13.6-5.2,20.1","M37.9,94.4c7.8-0.4,24-1.9,35.1-2.6c1.9-0.1,3.6-0.2,5.2-0.3"],"長":["M34,14.8C35.3,16,36,18,36,19.5s0,33.5,0,35.8","M37.8,16c9.6-0.1,21.7-3.3,26.6-4.2c2-0.4,3.9-0.4,5.9,0.1","M37.3,29.5C48.1,28.3,57,27,64,25.7c2-0.4,3.8-0.3,5.3,0.1","M37.5,42.5c8.9-0.9,21.6-2.6,26.8-3.5c2-0.3,3.9-0.3,5.8,0","M10.9,58.2c3.1,0.9,6.4,0.7,9.6,0.3c19.7-2.4,44.9-6.1,65-7.6c3-0.2,5.7-0.1,8.6,0.4","M31.3,60.3c0.9,0.9,1.4,2.4,1.4,4c0,11.8-0.7,28.2-0.7,30.2s1.6,3.1,3.7,1.6c2.1-1.5,17.3-11.1,20-12.6","M76.5,55.3c0.2,1.3-0.3,2.5-1.1,3.4C73.5,61.3,69.6,65,64.6,68.8","M46.5,62.3c8.2,0,34.5,25.9,44.3,29.5C93.1,92.6,94.5,93,97,93.5"],"白":["M55,13c0.4,1.5,0,3.3-0.6,4.3C51.3,22.9,46,31.1,36.8,40.2","M25.5,40.5c1.1,1.1,1.6,2.8,1.6,4.6c0,1.6,0.9,32.5,1.3,47.1c0.1,2.6,0.1,4.7,0.2,6","M28.3,44c14-1.7,39.1-4.5,49.7-5.5c5.2-0.5,7.4,0.8,7.1,5.4c-0.6,9.1-2.1,30.3-3.3,46.9c-0.2,2.4-0.3,4.7-0.5,6.6","M29.1,67.4C42.3,66,72.4,63.6,82.6,63.4","M29.7,94.5C43,93.8,66.6,92,80.2,91.4"],"赤":["M30.1,29.4c2.5,0.6,5.2,0.5,7.8,0.1c9.5-1.2,23.1-3.9,31.6-4.5c2.5-0.2,4.9-0.1,7.4,0.3","M52.2,12.4c1.5,1.5,2,3.5,2,5c0,3.3,0,25.2,0,26.3","M14.4,49.2c2.6,0.6,5,0.9,10.1,0.1c18.5-2.8,40.3-6,58.2-7.5c3.3-0.3,6.8-0.7,10.1-0.3","M42.8,49.9c1,1.2,1.2,3.1,1.2,4.5c-0.2,15.8,0.1,26.1-8.7,37.8","M61,46.8c1.4,1.4,2,2.9,2,5c0,13.5-0.1,30.4-0.1,35.4c0,12.3-3.7,5.8-6.7,2.8","M28.5,63.9c0.3,1.2,0.3,2.3-0,3.2c-1.6,5.4-4.4,9.9-9.3,15.9","M78.8,63.8c3.9,3.9,9.1,12.9,11,19.2"],"青":["M32.1,21.4c1.6,0.4,4.6,0.5,6.2,0.4c9.2-0.9,21.6-2.3,34.2-3.1c2.7-0.2,3.8-0.1,5.2-0","M52.8,8.6c1.1,1.1,1.8,2.6,1.8,4.4c0,0.4-0.1,28.6-0.1,30.2","M34,33.4c2.4,0.6,4.7,0.4,7.1,0.1c9.1-1.3,22.4-3,28.7-3.5c2.2-0.2,3.9-0.1,5-0","M13.5,47c2.5,0.8,5.8,0.9,8.9,0.6c19.4-1.9,51.5-5,65.7-5.8c3.1-0.2,7.1,0,9.3,0.7","M36.3,54.2c1.1,1.1,1.6,2.9,1.6,3.5c0,4.9,0,20.4,0,34.6c0,2.2-0.1,4.1-0.1,6.2","M38.2,55.8c0.6-0,29-2.7,30.6-2.8c2.5-0.1,3.7,0.9,3.7,3c0,3.7,0.1,26.2,0.1,38.1c0,10.6-7,1.3-7.9,0.6","M39.2,67.6c5.9-0.2,24.7-2.4,32.3-2.4","M39.1,79.2c5.9-0.3,24.3-2,32.1-2.3"],"黒":["M29.1,18.4c0.8,0.8,1.1,1.8,1.4,3.3c1.1,6.1,2.4,15.1,3.5,22c0.2,1.3,0.4,2.6,0.5,3.7","M31.3,20.1c14.9-1.9,32.5-3.4,46.5-4.7c3.6-0.3,4.9,2.1,4.8,3.8c-0.3,3.5-2.6,13.1-4.7,20.6c-0.5,1.7-0.8,2.6-1.3,4.1","M33.8,32.2c6.8-0.7,37.7-3.7,45.6-3.9","M35.5,43.9c11.5-1.2,28.1-3.1,41.1-3.9","M53.3,19.6c1,0.9,1.4,2,1.5,3.1C55.1,32.9,55,57.6,55,67.8","M33.9,57.1c1.5,0.3,4.2,0.4,5.7,0.3c9.7-0.7,21-2.5,32.2-3.2c2.5-0.1,4,0.1,5.2,0.3","M20.6,70.5c2.2,0.4,6.1,0.6,8.3,0.4c18.3-1.4,34.6-3,52.1-3.3c3.6-0.1,5.8,0.2,7.6,0.4","M24.8,81.9c-1.3,6-7.4,13.1-9,14.6","M42,79.5c1.7,2.9,4.3,10.5,3.8,15.3","M62.8,78.5c2.6,2.7,6.5,10.5,6.5,15.3","M83.7,79.1c4.3,2.6,11,10.8,12.1,14.9"],"犬":["M18.4,46.4c2.4,0.6,5.4,0.7,7.7,0.5c14.4-1.6,36.5-4.5,51.3-5.8c2.5-0.2,6-0.3,7.9,0.4","M50.3,15.8c1,1.1,1.6,2.2,1.7,4.3C53.8,48.3,46.5,79.8,17,92.3","M51.5,45c8.3,12,23.8,31.6,35.2,41.9c2.4,2.1,4.6,4.2,8.1,5.4","M67.3,20.3c6.9,3.9,8.8,6.8,10.9,10.5"]}</script>
 <!-- fim das aulas -->
 <script>
 {
 const $=i=>document.getElementById(i);
 const E=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const CORES=['#b8286f','#1f63b5','#b85000','#007a5a','#4f3bb5','#9a1c2e','#7d6a00','#0072a3'];
-const NC=['Rosa','Azul','Laranja','Verde','Roxo','Vinho','Oliva','Turquesa'];
+const CORES=['#b8286f','#1f63b5','#b85000','#007a5a','#4f3bb5','#9a1c2e','#7d6a00','#0072a3','#4a6078'];
+const NC=['Rosa','Azul','Laranja','Verde','Roxo','Vinho','Oliva','Turquesa','Índigo'];
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const NMES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const SEM=['dom','seg','ter','qua','qui','sex','sáb'];
@@ -1600,10 +2147,11 @@ const REV=[1,7,30,90];
 const I={"hoje":"<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M8 13h.01\"/><path d=\"M12 13h.01\"/><path d=\"M16 13h.01\"/><path d=\"M8 17h.01\"/><path d=\"M12 17h.01\"/><path d=\"M16 17h.01\"/>","assuntos":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","biblia":"<path d=\"M10 2v7.751a.25.25 0 0 0 .407.195l2.28-1.834a.5.5 0 0 1 .627 0l2.28 1.834A.25.25 0 0 0 16 9.751V2\"/><path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\"/>","metas":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","lembretes":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>","mais":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/>","para":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/>","ok":"<path d=\"M20 6 9 17l-5-5\"/>","lapis":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","relogio":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\"/><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>","chama":"<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\"/>","volta":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","grafico":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>","historico":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>","passos":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","brilho":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","fora":"<path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/>","arquivo":"<path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1\"/><path d=\"M4 15h8\"/><path d=\"m9 18 3-3-3-3\"/>","menor":"<path d=\"m14 10 7-7\"/><path d=\"M20 10h-6V4\"/><path d=\"m3 21 7-7\"/><path d=\"M4 14h6v6\"/>","agenda":"<path d=\"M16 18h6\"/><path d=\"M16 2v3\"/><path d=\"M19 15v6\"/><path d=\"M21 11.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3\"/><path d=\"M3 9h18\"/><path d=\"M8 2v3\"/>","rolo":"<path d=\"M15 12h-5\"/><path d=\"M15 8h-5\"/><path d=\"M19 17V5a2 2 0 0 0-2-2H4\"/><path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\"/>","templo":"<path d=\"M10 18v-7\"/><path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\"/><path d=\"M14 18v-7\"/><path d=\"M18 18v-7\"/><path d=\"M3 22h18\"/><path d=\"M6 18v-7\"/>","pena":"<path d=\"M14.086 18.412A2 2 0 0 1 12.67 19H5v-7.672a2 2 0 0 1 .586-1.414L11.75 3.75a6 6 0 1 1 8.49 8.49z\"/><path d=\"M16 8 2 22\"/><path d=\"M17.488 15H9\"/>","voz":"<path d=\"M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z\"/><path d=\"M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14\"/><path d=\"M8 6v8\"/>","sol":"<path d=\"M12 3v6\"/><path d=\"M16 17a4 4 0 0 0-8 0\"/><path d=\"m19.07 9.93-1.41 1.41\"/><path d=\"M2 17h2\"/><path d=\"M20 17h2\"/><path d=\"M22 21H2\"/><path d=\"m4.93 9.93 1.41 1.41\"/><path d=\"m9 6 3-3 3 3\"/>","carta":"<path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\"/><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/>","coroa":"<path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\"/><path d=\"M5 21h14\"/>","livro":"<path d=\"M12 5v16\"/><path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\"/>","cerebro":"<path d=\"M12 18V5\"/><path d=\"M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4\"/><path d=\"M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294\"/><path d=\"M17.996 5.125a4 4 0 0 1 2.526 5.77\"/><path d=\"M18 18a4 4 0 0 0 2-7.465\"/><path d=\"M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517\"/><path d=\"M6 18a4 4 0 0 1-2-7.465\"/><path d=\"M6.004 5.125a4 4 0 0 0-2.526 5.77\"/>","violao":"<path d=\"m11.9 12.1 4.514-4.514\"/><path d=\"M20.1 2.3a1 1 0 0 0-1.4 0l-1.114 1.114A2 2 0 0 0 17 4.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 17.828 7h1.344a2 2 0 0 0 1.414-.586L21.7 5.3a1 1 0 0 0 0-1.4z\"/><path d=\"m6 16 2 2\"/><path d=\"M8.23 9.85A3 3 0 0 1 11 8a5 5 0 0 1 5 5 3 3 0 0 1-1.85 2.77l-.92.38A2 2 0 0 0 12 18a4 4 0 0 1-4 4 6 6 0 0 1-6-6 4 4 0 0 1 4-4 2 2 0 0 0 1.85-1.23z\"/>","teclado":"<path d=\"M10 13v4\"/><path d=\"M14 13v4\"/><path d=\"M18 13v4\"/><path d=\"M2 13h20\"/><path d=\"M22 11.5A3.5 3.5 0 0 0 18.5 8a3.52 3.52 0 0 1-3.173-2A7 7 0 0 0 2 9v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2z\"/><path d=\"M6 13v4\"/>","subir":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","musica":"<path d=\"M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/><circle cx=\"6\" cy=\"19\" r=\"3\"/>","idiomas":"<path d=\"m5 8 6 6\"/><path d=\"m4 14 6-6 2-3\"/><path d=\"M2 5h12\"/><path d=\"M7 2h1\"/><path d=\"m22 22-5-10-5 10\"/><path d=\"M14 18h6\"/>","treino":"<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\"/><path d=\"m2.5 21.5 1.4-1.4\"/><path d=\"m20.1 3.9 1.4-1.4\"/><path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\"/><path d=\"m9.6 14.4 4.8-4.8\"/>","codigo":"<path d=\"m16 18 6-6-6-6\"/><path d=\"m8 6-6 6 6 6\"/>","arte":"<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\"/><circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","conta":"<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"/><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\"/><path d=\"M16 10h.01\"/><path d=\"M12 10h.01\"/><path d=\"M8 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M8 14h.01\"/><path d=\"M12 18h.01\"/><path d=\"M8 18h.01\"/>","ciencia":"<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\"/><path d=\"M6.453 15h11.094\"/><path d=\"M8.5 2h7\"/>","globo":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>","coracao":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/>","camera":"<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>","violino":"<path d=\"M12 8c-2.6 0-4 1.3-4 3 0 1.300.900 1.800.900 2.700S6.500 15.200 6.500 17.800C6.500 20.400 9 22 12 22s5.500-1.600 5.500-4.200c0-2.600-2.400-3.200-2.400-4.100s.900-1.400.900-2.700c0-1.700-1.400-3-4-3z\"/><path d=\"M12 2v14M10 3.500h4M10.500 17.500h3M20.500 3l-1 17\"/>"};
 const ico=n=>`<svg class="i i-${n}" viewBox="0 0 24 24" aria-hidden="true">${I[n]||I.livro}</svg>`;
 Object.assign(I,{mao:'<path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',som:'<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>',trofeu:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',escudo:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',raio:'<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',estrela:'<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>'});
+I.kanji='<path d="M12 3v4"/><path d="M4 7h16"/><path d="M17 7c-1.5 6-5.5 10.5-13 14"/><path d="M7 7c1.5 6 5.5 10.5 13 14"/>';I.lapis='<path d="M21.2 6.8a2.8 2.8 0 0 0-4-4L3.8 16.2 2 22l5.8-1.8z"/><path d="m15 5 4 4"/>';
 I.voltar='<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>';
-const ICA=['livro','cerebro','violao','teclado','violino','musica','subir','idiomas','treino','codigo','arte','conta','ciencia','globo','coracao','camera','mao'];
-const NIC=['Livro','Cérebro','Violão','Teclado','Violino','Música','Evolução','Idiomas','Treino','Código','Arte','Contas','Ciência','Mundo','Coração','Câmera','Mão'];
-const icoA=a=>{if(ICA.includes(a?.icone))return a.icone;const n=String(a?.nome||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return n.includes('violao')?'violao':n.includes('violino')?'violino':/teclado|piano/.test(n)?'teclado':/matem/.test(n)?'conta':/libras|sinais/.test(n)?'mao':/ingles/.test(n)?'idiomas':/intelig/.test(n)?'cerebro':/melhor/.test(n)?'subir':'livro'};
+const ICA=['livro','cerebro','violao','teclado','violino','musica','subir','idiomas','treino','codigo','arte','conta','ciencia','globo','coracao','camera','mao','kanji'];
+const NIC=['Livro','Cérebro','Violão','Teclado','Violino','Música','Evolução','Idiomas','Treino','Código','Arte','Contas','Ciência','Mundo','Coração','Câmera','Mão','Japonês'];
+const icoA=a=>{if(ICA.includes(a?.icone))return a.icone;const n=String(a?.nome||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return n.includes('violao')?'violao':n.includes('violino')?'violino':/teclado|piano/.test(n)?'teclado':/matem/.test(n)?'conta':/libras|sinais/.test(n)?'mao':/japon/.test(n)?'kanji':/ingles/.test(n)?'idiomas':/intelig/.test(n)?'cerebro':/melhor/.test(n)?'subir':'livro'};
 const telha=(a,g)=>`<span class="tl${g?' g':''}" style="background:${cor(a)}">${ico(icoA(a))}</span>`;
 const svgA=(k,v)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="r0" cx="50" cy="50" r="44"/><circle class="r1" data-v="${E(k)}" style="--v:${Math.round(v*10)/10};" cx="50" cy="50" r="44" pathLength="100"/></svg>`;
 const anel=(k,v,s,d)=>`<span class="ring" style="--s:${s}px">${svgA(k,v)}${d}</span>`;
@@ -1630,7 +2178,7 @@ const difer=(a,b)=>Math.round((dia(a)-dia(b))/864e5);
 const quando=s=>{const n=difer(s,hoje());return n===0?'hoje':n===1?'amanhã':n===-1?'ontem':br(s)};
 const tempo=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h?h+'h'+(r?String(r).padStart(2,'0'):''):r+' min'};
 const pl=(n,a,b)=>n+' '+(n===1?a:b);
-const cor=a=>CORES[(Number(a?.cor)||0)%8];
+const cor=a=>CORES[(Number(a?.cor)||0)%CORES.length];
 const ass=id=>D.assuntos.find(a=>a.id===id);
 const soma=l=>l.reduce((t,s)=>t+(Number(s.min)||0),0);
 const de=(c,id)=>id?D[c].filter(x=>x.assunto===id):D[c];
@@ -1869,21 +2417,22 @@ function cartaoB(){const p=plano(),h=hoje(),d=h<p.ini?p.ini:h,l=p.dias[d];if(!l?
 
 // ---------- aulas ----------
 // Os textos ficam em aulas/*.txt; o formato está em ferramentas/montar-aulas.cjs
-const CUR={ingles:'ingles',libras:'libras',instrumentos:'violao',teclado:'teclado',violino:'violino',inteligencia:'inteligencia'};
+const CUR={ingles:'ingles',libras:'libras',instrumentos:'violao',teclado:'teclado',violino:'violino',inteligencia:'inteligencia',japones:'japones'};
 const REVA=[1,3,7,16,35,90],PALVO=[[10,'Leve','uma aula por dia'],[20,'Normal','duas aulas'],[30,'Forte','três aulas'],[50,'Intenso','cinco aulas']];
 const HONESTO={ingles:'Conversar com desenvoltura costuma pedir de 500 a 600 horas de estudo. Estas aulas dão a base; ouvir, ler e falar com gente completam.',
  libras:'Não existe número oficial de horas para Libras. Pela língua de sinais americana, conte em anos, não em meses. O modelo é sempre vídeo de gente, e a fluência vem da convivência com pessoas surdas.',
  violao:'Pouco tempo em muitos dias rende mais que um treino longo por semana. Uma aula com professor no começo evita vícios de postura.',
  teclado:'Você já toca. Se uma parte for fácil, faça a prova dela e pule.',violino:'Aqui o professor faz diferença desde o primeiro dia: o sistema não enxerga sua postura.',
- inteligencia:'Nenhum curso promete QI maior. O que cresce é o que você sabe, lembra e consegue explicar.'};
+ inteligencia:'Nenhum curso promete QI maior. O que cresce é o que você sabe, lembra e consegue explicar.',
+ japones:'O governo dos Estados Unidos conta 2.200 horas de aula até o uso profissional do japonês. Estas aulas são a base: as duas escritas de som, 105 kanji e frases do dia a dia. Depois vêm leitura e conversa, por anos. <small>Desenho dos traços: <a href="https://kanjivg.tagaini.net/" target="_blank" rel="noopener">KanjiVG</a>, de Ulrich Apel, licença CC BY-SA 3.0, com números arredondados.</small>'};
 const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const curL={};
 function curso(k){if(curL[k])return curL[k];const u=[];let a;
   for(const l of $('au-'+k).textContent.trim().split('\n')){const[m]=l.split(' ',1),r=l.slice(m.length+1),p=r.split(' | ');
     if(m==='##')u.push({nv:p[0],t:p[1],prova:p[2],id:'p_'+slug(p[0]+' '+p[1]),aulas:[]});
-    else if(m==='#')u.at(-1).aulas.push(a={id:'a_'+slug(r),t:r,x:[],fr:[],q:[],f:[],cr:[],l:[],s:[],c:[],n:[],p:[],m:0,tab:''});
+    else if(m==='#')u.at(-1).aulas.push(a={id:'a_'+slug(r),t:r,x:[],fr:[],q:[],f:[],cr:[],l:[],s:[],c:[],n:[],p:[],m:0,tab:'',k:[],K:[]});
     else if(m==='>')a.x.push(r);else if(m==='=')a.fr.push(p);else if(m==='!')a.f.push(r);else if(m==='*')a.cr.push(r);else if(m==='@')a.l.push(p);
-    else if(m==='~')a.s.push(...p);else if(m==='c')a.c.push(...p.map(x=>x.split(' ')));else if(m==='n')a.n.push(...p.map(x=>x.split(' ')));else if(m==='m')a.m=+r;else if(m==='t')a.tab=r;
+    else if(m==='~')a.s.push(...p);else if(m==='k')a.k.push(...p.map(x=>{const[c,r]=x.split(' ');return{c,r}}));else if(m==='K')a.K.push({c:p[0],s:p[1],l:p[2],ex:p[3].split('; ').map(x=>x.split('=')),d:p[4]});else if(m==='c')a.c.push(...p.map(x=>x.split(' ')));else if(m==='n')a.n.push(...p.map(x=>x.split(' ')));else if(m==='m')a.m=+r;else if(m==='t')a.tab=r;
     else if(m==='p')a.p.push(...p.map(x=>{const i=x.search(/ [A-G][#b]?\d/);return[x.slice(0,i),x.slice(i+1).split(' ')]}));
     else if(m==='?'){const[q,e]=r.split(' || '),o=q.split(' | ');a.q.push({p:o[0],o:o.slice(1),e})}}
   return curL[k]={k,u,l:u.flatMap(x=>x.aulas)}}
@@ -1915,7 +2464,7 @@ const passoTr=[0,1,1.5,1,0,-1,-1.5,-1];
 function trilha(a){const C=curA(a),f=feitas(C.k),px1=proxA(C),h=hoje(),rv=revA(C);let i=0;
   return`${rv.length?`<section class="p rv" style="--i:1"><div><h2>${ico('volta')}${pl(rv.length,'aula para revisar','aulas para revisar')}</h2><p>Lembrar no dia certo é o que faz ficar na memória.</p></div><button class="f" data-a="aula" data-k="${C.k}" data-id="${rv[0].id}" data-m="rev">Revisar agora</button></section>`:''}<p class="hon">${HONESTO[C.k]}</p>${C.u.map((u,n)=>{const ok=u.aulas.filter(x=>f[x.id]).length,p=f[u.id];
    return`<section class="un" style="--i:${n+1}"><header><div><small>Nível ${E(u.nv)}, ${ok} de ${u.aulas.length} aulas</small><h2>${E(u.t)}</h2></div>${ok<u.aulas.length&&!p?`<button data-a="prova" data-k="${C.k}" data-id="${u.id}">Já sei esta parte</button>`:''}</header><ol>${u.aulas.map(x=>{const d=f[x.id],re=d?.prox&&d.prox<=h,at=x===px1;
-     return`<li style="--d:${passoTr[i++%8]}"><button class="no ${re?'re':d?'ok':at?'at':''}" ${at?'id="agora"':''} data-a="aula" data-k="${C.k}" data-id="${x.id}" ${d?'data-m="rev"':''} aria-label="${E(x.t)}: ${re?'revisar':d?'feita':at?'próxima aula':'ainda não feita'}">${ico(re?'volta':d?'ok':at?'play':icoA(a))}</button><span>${at?'<em>Começar</em>':''}${E(x.t)}</span></li>`}).join('')}<li style="--d:0"><button class="no pv ${p?'ok':''}" data-a="prova" data-k="${C.k}" data-id="${u.id}" aria-label="Prova do nível ${E(u.nv)}${p?', passou':''}">${ico('trofeu')}</button><span>${p?'Prova vencida':'Prova do nível'}</span></li></ol></section>`}).join('')}`}
+     return`<li style="--d:${passoTr[i++%8]}"><button class="no ${re?'re':d?'ok':at?'at':''}" ${at?'id="agora"':''} data-a="aula" data-k="${C.k}" data-id="${x.id}" ${d?'data-m="rev"':''} aria-label="${E(x.t)}: ${re?'revisar':d?'feita':at?'próxima aula':'ainda não feita'}">${ico(re?'volta':d?'ok':at?'play':icoA(a))}</button><span>${at?'<em>Começar</em>':''}${J(x.t)}</span></li>`}).join('')}<li style="--d:0"><button class="no pv ${p?'ok':''}" data-a="prova" data-k="${C.k}" data-id="${u.id}" aria-label="Prova do nível ${E(u.nv)}${p?', passou':''}">${ico('trofeu')}</button><span>${p?'Prova vencida':'Prova do nível'}</span></li></ol></section>`}).join('')}`}
 const liAula=({a,C})=>{const r=revA(C),x=r[0]||proxA(C);if(!x)return'';const n=feitaN(C);
   return`<li style="--c:${cor(a)}">${telha(a)}<div class="t"><span>${E(x.t)}</span><small>${E(a.nome)}, ${r.length?'revisão':n+' de '+C.l.length}</small></div><button data-a="aula" data-k="${C.k}" data-id="${x.id}" ${r.length?'data-m="rev"':''} aria-label="${r.length?'Revisar':'Começar'}: ${E(x.t)}">${ico(r.length?'volta':'play')}<span class="so">${r.length?'Revisar':'Começar'}</span></button></li>`};
 // o destaque da tela Hoje: revisão vencida primeiro, depois o tema estudado por último
@@ -1940,22 +2489,28 @@ function teclas([n,ns]){const ms=ns.map(midi),a=Math.floor(Math.min(...ms)/12)*1
   return`<figure class="tec"><svg viewBox="0 0 ${w*18+1} 67" role="img" aria-label="${E(n)}: ${ns.map(nomeN).join(', ')}">${s}${t}</svg><figcaption><span><b>${E(n)}</b>${ns.map(nomeN).join(' ')}</span><button data-a="toca" data-id="${ns.join(' ')}" data-j="${ns.length>2&&ns.length<5?1:''}">${ico('som')}Ouvir</button></figcaption></figure>`}
 const ferr=a=>(a.c.length?`<div class="acos">${a.c.map(acorde).join('')}</div>`:'')+a.p.map(teclas).join('')+(a.tab?`<pre class="tabl" aria-label="Tablatura">${E(a.tab.replace(/\| (?=[BGDAE]\|)/g,'|\n'))}</pre>`:'')+(a.n.length?`<div class="op">${a.n.map(([n,o])=>`<button data-a="toca" data-id="${o}">${ico('som')}${E(n)}</button>`).join('')}</div>`:'')+(a.m?`<div class="metr"><button data-a="metro" aria-pressed="${!!mtr}">${ico(mtr?'para':'play')}Metrônomo</button><input type="range" id="bpm" min="40" max="160" value="${A?.bpm||a.m}" aria-label="Batidas por minuto"><b id="bpmv">${A?.bpm||a.m}</b></div>`:'');
 
-// voz em inglês: a do Claude no site; no arquivo, a do aparelho
+// voz: inglês, a do Claude no site e a do aparelho no arquivo; japonês, a do aparelho quando existe, porque é nativa
 let vozC=null,vozX=false;
-const vozA=()=>{try{return speechSynthesis.getVoices().find(v=>/^en[-_]/i.test(v.lang))}catch{}};
+const ehJa=()=>A?.C.k==='japones',nomeL=()=>ehJa()?'japonês':'inglês';
+const semF=s=>String(s).replace(/\[([^|\]]+)\|[^\]]+\]/g,'$1');
+// japonês na tela: leitura em cima do kanji e letra certa do Japão
+const J=s=>E(s).replace(/\[([^|\]]+)\|([^\]]+)\]|[\u3001-\u30ff\u4e00-\u9fff\uff01-\uff5e]+/g,(m,a,b)=>a?`<ruby lang="ja">${a}<rt>${b}</rt></ruby>`:`<span lang="ja">${m}</span>`);
+const vozA=()=>{try{const r=ehJa()?/^ja([-_]|$)/i:/^en[-_]/i;return speechSynthesis.getVoices().find(v=>r.test(v.lang))}catch{}};
 const temVoz=()=>!vozX&&!!(vozC||vozA());
-async function fala(t,lento){if(vozC)try{return await vozC.speak(t,{language:'en',rate:lento?.75:1})}catch(e){if(/not_granted|rate_limited|unavailable/.test(e?.code||''))vozC=null;else return}
-  const v=vozA();if(!v)return aviso('A voz não está disponível agora.');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=lento?.6:.92;speechSynthesis.speak(u)}
-const btVoz=t=>temVoz()?`<button class="ic vz1" data-a="fala" data-id="${E(t)}" aria-label="Ouvir: ${E(t)}">${ico('som')}</button>`:'';
+async function fala(t,lento){const ja=ehJa(),v=vozA();if(ja)t=semF(t).replace(/ /g,'');
+  if(vozC&&!(ja&&v))try{return await vozC.speak(t,{language:ja?'ja':'en',rate:lento?.75:1})}catch(e){if(/not_granted|rate_limited|unavailable/.test(e?.code||''))vozC=null;else return}
+  if(!v)return aviso('A voz não está disponível agora.');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=lento?.6:.92;speechSynthesis.speak(u)}
+const btVoz=t=>temVoz()?`<button class="ic vz1" data-a="fala" data-id="${E(t)}" aria-label="Ouvir: ${E(semF(t))}">${ico('som')}</button>`:'';
 
 // passos da aula
 let A=null;
 const mist=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l};
 const pega=(l,n,fora)=>mist([...new Set(l)].filter(x=>x!==fora)).slice(0,n);
-const pals=s=>s.replace(/[.,!?]/g,'').split(' ');
-const limpo=s=>s.toLowerCase().replace(/[’`´]/g,"'").replace(/\bi'm\b/g,'i am').replace(/\b(you|we|they)'re\b/g,'$1 are').replace(/\b(he|she|it|that|there|what|where|who)'s\b/g,'$1 is').replace(/\b(i|you|he|she|it|we|they)'ll\b/g,'$1 will').replace(/\b(i|you|we|they)'ve\b/g,'$1 have').replace(/\bcan't\b/g,'cannot').replace(/\bwon't\b/g,'will not').replace(/(\w)n't\b/g,'$1 not').replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
-function exFr(C,a,f,tipo){const[en,pt]=f,viz=a.fr;
-  if(tipo==='monta'&&(pals(en).length<3||pals(en).length>9))tipo='pten';if(tipo==='ouve'&&!temVoz())tipo='pten';
+const temJ=s=>/[\u3041-\u30ff\u4e00-\u9fff]/.test(s);
+const pals=s=>{if(!temJ(s))return s.replace(/[.,!?]/g,'').split(' ');const l=s.replace(/[。、？！]/g,' ').trim().split(/ +/);return l.length>1||s.includes('[')?l:l[0].match(/.[ゃゅょャュョァィェォ]?/gu)};
+const limpo=s=>temJ(s)?semF(s).replace(/[\s。、？！]/g,''):s.toLowerCase().replace(/[’`´]/g,"'").replace(/\bi'm\b/g,'i am').replace(/\b(you|we|they)'re\b/g,'$1 are').replace(/\b(he|she|it|that|there|what|where|who)'s\b/g,'$1 is').replace(/\b(i|you|he|she|it|we|they)'ll\b/g,'$1 will').replace(/\b(i|you|we|they)'ve\b/g,'$1 have').replace(/\bcan't\b/g,'cannot').replace(/\bwon't\b/g,'will not').replace(/(\w)n't\b/g,'$1 not').replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+function exFr(C,a,f,tipo){const[en,pt]=f,ja=temJ(en),viz=a.fr.length>3?a.fr:[...a.fr,...C.l.slice(0,C.l.indexOf(a)).flatMap(x=>x.fr).slice(-6)];if(ja&&tipo==='escreve')tipo='monta';
+  if(tipo==='monta'&&(pals(en).length<(ja?2:3)||pals(en).length>9))tipo='pten';if(tipo==='ouve'&&!temVoz())tipo='pten';
   const mc=(p,o,ls,x)=>({k:'mc',p,o,ls,...x});
   if(tipo==='monta')return{k:'monta',en,pt,ex:mist([...pals(en),...pega(viz.filter(x=>x!==f).flatMap(x=>pals(x[0])).filter(w=>!pals(en).some(y=>limpo(y)===limpo(w))),2)])};
   if(tipo==='escreve')return{k:'escreve',en,pt};
@@ -1967,39 +2522,74 @@ const SINAIS=new Set('abacate abacaxi abril abrir acalmar acessibilidade acident
 const SINAIS2={'por-favor':'por-favorcom-licenca',desculpa:'desculpar',cansado:'cansarcansado','nao-entendi':'nao-entender'};
 const sinalOk=w=>SINAIS.has(slug(w))?slug(w):SINAIS2[slug(w)]||'';
 const btSinal=w=>{const s=sinalOk(w);return`<a class="lk" href="https://sistemas.cead.ufv.br/capes/dicionario/${s?'?cadastros='+s:''}" target="_blank" rel="noopener" aria-label="${s?'Ver o vídeo do sinal':'Procurar no dicionário'}: ${E(w)}">${s?'Ver vídeo':'Procurar'}${ico('fora')}</a>`};
+// japonês: letra nova, reconhecer, escrever; kanji sempre dentro de palavras
+const JK=(C,a)=>C.l.slice(0,C.l.indexOf(a)+1),opJ=(l,certo)=>[certo,...pega(l,2,certo)];
+function exK(C,a,x,ouve){const viz=(a.k.length>3?a.k:JK(C,a).flatMap(y=>y.k).slice(-12)).filter(y=>y.r!==x.r);
+  if(ouve&&temVoz())return{k:'mc',p:'Que letra você ouviu?',o:opJ(viz.map(y=>y.c),x.c),e:x.r,ouv:x.c,sv:'Qual letra tem o som "'+x.r+'"?'};
+  return ouve?{k:'mc',p:'Qual letra tem o som "'+x.r+'"?',o:opJ(viz.map(y=>y.c),x.c),e:x.c+' = '+x.r}:{k:'mc',g:x.c,p:'Que som é este?',o:opJ(viz.map(y=>y.r),x.r),diz:x.c}}
+function exKj(C,a,x,tipo){const viz=a.K.filter(y=>y!==x);if(tipo==='sentido')return{k:'mc',g:x.c,p:'O que significa?',o:opJ(viz.map(y=>y.s),x.s),diz:x.ex[0][1]};
+  if(tipo==='kanji')return{k:'mc',p:'Qual kanji é "'+x.s+'"?',o:opJ(viz.map(y=>y.c),x.c),e:x.c+' = '+x.s};
+  const[w,l,s]=x.ex[tipo];return{k:'mc',g:w,p:'Como se lê?',o:opJ(viz.map(y=>y.ex[tipo][1]),l),e:w+' ('+l+') = '+s,diz:l}}
+const traca=(c,som,s,mem)=>({k:'traca',c,som,s,mem,t:0,er:0});
+function passosJ(C,a,m){const r=[];
+  if(m==='rev'){mist(a.k).slice(0,8).forEach((x,i)=>{r.push(exK(C,a,x,i%2));if(TRA[x.c]&&i<5)r.push(traca(x.c,x.c,x.r,1))});mist(a.K).forEach((x,i)=>r.push(exKj(C,a,x,i%2),traca(x.c,x.ex[0][1],x.s,1),exKj(C,a,x,'kanji')));return r}
+  for(let i=0;i<a.k.length;i+=5){const g=a.k.slice(i,i+5);r.push({k:'ka',l:g});g.forEach(x=>TRA[x.c]&&r.push(traca(x.c,x.c,x.r)));mist(g).forEach((x,j)=>r.push(exK(C,a,x,j%2)))}
+  a.K.forEach(x=>r.push({k:'kj',x},traca(x.c,x.ex[0][1],x.s)));mist(a.K).forEach(x=>r.push(exKj(C,a,x,'sentido')));mist(a.K).forEach((x,i)=>r.push(exKj(C,a,x,i%2)));mist(a.K).slice(0,3).forEach(x=>r.push(traca(x.c,x.ex[0][1],x.s,1)));return r}
 function passosA(C,a,m){const q=a.q.map(q=>({k:'mc',...q})),r=[];
-  if(m==='rev'){const T=['escreve','monta','ouve','pten'];mist(a.fr).slice(0,8).forEach((f,i)=>r.push(exFr(C,a,f,T[i%4])));mist(a.s).slice(0,8).forEach(w=>r.push({k:'sinal',w}));r.push(...mist(q));if(a.cr.length)r.push({k:'faz',t:a.f.at(-1),a});a.cr.forEach(t=>r.push({k:'cr',t,a}));if(!a.fr.length&&!a.s.length&&!a.cr.length&&a.f.length)r.push({k:'faz',t:a.f[0],a});return r}
-  r.push({k:'le',a});const T=['enpt','monta','ouve','pten'];
+  if(m==='rev'){r.push(...passosJ(C,a,m));const T=['escreve','monta','ouve','pten'];mist(a.fr).slice(0,8).forEach((f,i)=>r.push(exFr(C,a,f,T[i%4])));mist(a.s).slice(0,8).forEach(w=>r.push({k:'sinal',w}));r.push(...mist(q));if(a.cr.length)r.push({k:'faz',t:a.f.at(-1),a});a.cr.forEach(t=>r.push({k:'cr',t,a}));if(!a.fr.length&&!a.s.length&&!a.cr.length&&!a.k.length&&!a.K.length&&a.f.length)r.push({k:'faz',t:a.f[0],a});return r}
+  r.push({k:'le',a},...passosJ(C,a));const T=['enpt','monta','ouve','pten'];
   for(let i=0;i<a.fr.length;i+=4){const g=a.fr.slice(i,i+4);r.push({k:'fr',l:g});mist(g).forEach((f,j)=>r.push(exFr(C,a,f,T[(j+i/4)%4])))}
   for(let i=0;i<a.s.length;i+=4){const g=a.s.slice(i,i+4);r.push({k:'si',l:g});mist(g).forEach(w=>r.push({k:'sinal',w}))}
   r.push(...q);a.f.forEach(t=>r.push({k:'faz',t,a}));a.cr.forEach(t=>r.push({k:'cr',t,a}));return r}
-function passosP(C,u){const r=[];mist(u.aulas.flatMap(a=>a.fr.map(f=>[a,f]))).slice(0,10).forEach(([a,f],i)=>r.push(exFr(C,a,f,['escreve','monta','ouve','pten'][i%4])));
+function passosP(C,u){const r=[],ks=mist(u.aulas.flatMap(a=>a.k.map(x=>[a,x]))),Ks=mist(u.aulas.flatMap(a=>a.K.map(x=>[a,x])));
+  ks.slice(0,8).forEach(([a,x],i)=>r.push(exK(C,a,x,i%2)));ks.filter(([,x])=>TRA[x.c]).slice(8,12).forEach(([,x])=>r.push(traca(x.c,x.c,x.r,1)));Ks.slice(0,12).forEach(([a,x],i)=>r.push(exKj(C,a,x,[0,1,'sentido','kanji'][i%4])));Ks.slice(12,17).forEach(([,x])=>r.push(traca(x.c,x.ex[0][1],x.s,1)));
+  mist(u.aulas.flatMap(a=>a.fr.map(f=>[a,f]))).slice(0,ks.length?5:10).forEach(([a,f],i)=>r.push(exFr(C,a,f,['escreve','monta','ouve','pten'][i%4])));
   mist(u.aulas.flatMap(a=>a.s)).slice(0,8).forEach(w=>r.push({k:'sinal',w}));mist(u.aulas.flatMap(a=>a.q)).slice(0,r.length?6:12).forEach(q=>r.push({k:'mc',...q}));r.push({k:'cr',t:u.prova,pv:1});return r}
 function abreAula(k,id,m,ja){if(!pronto)return aviso('Espere seus dados abrirem.');const C=curso(k),as=ass(Object.keys(CUR).find(x=>CUR[x]===k)),u=m==='prova'?C.u.find(x=>x.id===id):C.u.find(x=>x.aulas.some(a=>a.id===id)),a=m==='prova'?null:C.l.find(x=>x.id===id);if(!u||!as)return;
   const fila=m==='prova'?passosP(C,u):passosA(C,a,m);A={C,as,u,a,m:m||'aula',fila,i:0,tot:fila.length,ok:0,erro:0,vis:Date.now(),seg:0,res:null};
   const e=$('aula');e.style.setProperty('--c',cor(as));e.classList.toggle('ab1',mov);e.style.setProperty('--x',(px??innerWidth/2)+'px');e.style.setProperty('--y',(py??innerHeight/2)+'px');desA();document.body.classList.add('pre');if(!ja)empurra()}
 const empurra=()=>{try{history.pushState({aula:1},'')}catch{}};
 const conta=()=>{const n=Date.now();A.seg+=Math.min(600,(n-A.vis)/1000);A.vis=n};
+// escrita com o dedo: confere começo, fim, sentido e forma de cada traço, na ordem
+const TRA=JSON.parse($('tracos')?.textContent||'{}'),QUA='<path class="qu" d="M2 2h105v105H2zM54.5 2v105M2 54.5h105"/>';
+const svgT=(c,cl='',anima)=>TRA[c]?`<svg class="ka ${cl} ${anima?'an':''}" viewBox="0 0 109 109" aria-hidden="true">${QUA}${TRA[c].map((d,i)=>`<path d="${d}" pathLength="1" style="--i:${i}"/>`).join('')}</svg>`:'';
+const comeco=d=>d.match(/^M\s*(-?[\d.]+)[ ,]*(-?[\d.]+)/).slice(1).map(Number);
+const quadro=s=>{const l=TRA[s.c],n=s.t,g=n<l.length&&(!s.mem||s.dica),[x,y]=g?comeco(l[n]):[0,0];return`<svg id="tr" class="ka tr ${s.ani?'an':''}" viewBox="0 0 109 109" role="img" aria-label="Quadro para escrever, traço ${Math.min(n+1,l.length)} de ${l.length}">${QUA}${s.mem&&!s.ani?'':l.map((d,i)=>`<path class="gu" d="${d}" pathLength="1" style="--i:${i}"/>`).join('')}${l.slice(0,n).map(d=>`<path d="${d}"/>`).join('')}${g?`<path class="pr" d="${l[n]}" pathLength="1"/><circle class="in" cx="${x}" cy="${y}" r="4.5"/>`:''}<path id="dedo" d=""/></svg>`};
+function amostra(p,n=14){const L=p.getTotalLength();return[...Array(n)].map((_,i)=>{const q=p.getPointAtLength(L*i/(n-1));return[q.x,q.y]})}
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function tracoOk(pts,d){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);const c=amostra(p),L=p.getTotalLength();p.setAttribute('d','M'+pts.map(q=>q.join(' ')).join('L'));const l=p.getTotalLength();if(l<Math.min(4,L/3))return false;const u=amostra(p),m=c.reduce((s,q,i)=>s+dist(q,u[i]),0)/c.length;
+  return m<17&&dist(c[0],u[0])<26&&dist(c.at(-1),u.at(-1))<28&&l<L*2.2+12&&dist(c[0],u[0])<dist(c.at(-1),u[0])+(L<14||dist(c[0],c.at(-1))<12?99:0)}
+let dedo=null;const noSvg=e=>{const r=$('tr').getBoundingClientRect();return[+((e.clientX-r.left)/r.width*109).toFixed(1),+((e.clientY-r.top)/r.height*109).toFixed(1)]};
+document.addEventListener('pointerdown',e=>{const s=A?.fila[A.i];if(s?.k!=='traca'||A.res||A.sair||A.fim||!e.target.closest?.('#tr')||!e.isPrimary)return;e.preventDefault();dedo=[noSvg(e)];$('tr').classList.remove('an');$('tr').setPointerCapture?.(e.pointerId)});
+document.addEventListener('pointermove',e=>{if(!dedo||!$('tr'))return;for(const x of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e])dedo.push(noSvg(x));$('dedo').setAttribute('d','M'+dedo.map(q=>q.join(' ')).join('L'))});
+const solta=()=>{const p=dedo,s=A?.fila[A.i];dedo=null;if(!p||s?.k!=='traca'||!$('tr'))return;const l=TRA[s.c];s.ani=0;
+  if(p.length>1&&tracoOk(p,l[s.t])){s.t++;s.f=0;s.dica=0;if(s.t===l.length){if(s.som&&temVoz())fala(s.som);const ok=!s.mem||s.er<2;return responde(ok,{certo:ok?'':s.c+', na ordem dos traços',e:s.mem&&s.er===1?'Só um traço precisou de ajuda.':''})}}
+  else{s.f=(s.f||0)+1;if(s.f===2&&s.mem&&!s.dica){s.dica=1;s.er++}}
+  A.novo=false;desA();if(s.f){$('tr').classList.add('no-');$('trm').textContent=s.dica||!s.mem?'Comece na bolinha e siga a linha.':'Ainda não. Tente este traço de novo.'}};
+document.addEventListener('pointerup',solta);document.addEventListener('pointercancel',()=>{dedo=null;$('dedo')?.setAttribute('d','')});
 const TX={certo:['Isso!','Certo!','Muito bem!','Perfeito!']};
 function desA(){const e=$('aula');if(!A){e.hidden=true;e.innerHTML='';return}
-  const s=A.fila[A.i],pc=A.i/A.fila.length*100;let c='',pe='';const cont=(t='Continuar',d='')=>`<button class="f gr" data-a="segue" ${d}>${t}</button>`;
+  const s=A.fila[A.i],pc=A.i/A.fila.length*100;let c='',pe='';const lg=ehJa()?'lang="ja"':'lang="en"',cont=(t='Continuar',d='')=>`<button class="f gr" data-a="segue" ${d}>${t}</button>`;
   if(A.fim)[c,pe]=telaFim();
   else if(A.sair){c=`<h2>Sair agora?</h2><p>O que você fez nesta aula ainda não foi guardado. Ela leva poucos minutos.</p>`;pe=`<button class="gr" data-a="saiaula" data-ja="1">Sair</button><button class="f gr" data-a="ficaaula">Continuar a aula</button>`}
-  else if(s.k==='le'){const a=s.a;c=`<h2>${E(a.t)}</h2>${a.x.map(x=>`<p class="ex">${E(x)}</p>`).join('')}${ferr(a)}`;pe=cont('Começar')}
-  else if(s.k==='fr'){c=`<h2>Frases novas</h2><p>${temVoz()?'Ouça e repita em voz alta.':'Leia em voz alta.'}</p><ul class="frs">${s.l.map(([en,pt])=>`<li>${btVoz(en)}<div class="t"><span lang="en">${E(en)}</span><small>${E(pt)}</small></div></li>`).join('')}</ul>`;pe=cont()}
+  else if(s.k==='le'){const a=s.a;c=`<h2 class="tx">${J(a.t)}</h2>${a.x.map(x=>`<p class="ex">${J(x)}</p>`).join('')}${ferr(a)}`;pe=cont('Começar')}
+  else if(s.k==='ka'){c=`<h2>Letras novas</h2><p>${temVoz()?'Toque em cada uma, ouça e repita.':'Leia cada uma em voz alta.'}</p><div class="kas">${s.l.map(x=>`<button ${temVoz()?`data-a="fala" data-id="${x.c}"`:'data-a="nada"'}><b lang="ja">${x.c}</b><small>${E(x.r)}</small></button>`).join('')}</div>`;pe=cont()}
+  else if(s.k==='kj'){const x=s.x;c=`<div class="kj">${svgT(x.c,'gr',1)}<div><h2>${btVoz(x.ex[0][1])}${E(x.s)}</h2><p>Leituras: ${J(x.l)}</p><p class="ex">${J(x.d[0].toUpperCase()+x.d.slice(1))}.</p></div></div><ul class="frs">${x.ex.map(([w,l,p])=>`<li>${btVoz(l)}<div class="t"><span lang="ja">${E(w)}</span><small>${J(l)}, ${E(p)}</small></div></li>`).join('')}</ul>`;pe=cont('Escrever')}
+  else if(s.k==='traca'){const n=TRA[s.c].length;c=`<p>${s.mem?'Escreva de memória':'Escreva, na ordem dos traços'}</p><h2>${s.som?btVoz(s.som):''}${E(s.s)}${s.mem&&!A.res?'':` <span lang="ja">${s.c}</span>`}</h2>${quadro(s)}<p id="trm" class="trm" aria-live="polite">${A.res?pl(n,'traço','traços'):`Traço ${s.t+1} de ${n}`}</p>`;if(!A.res)pe=`<button class="gr" data-a="vetraco">${ico('play')}Ver os traços</button><button class="gr" data-a="pulatraco">Não posso escrever agora</button>`}
+  else if(s.k==='fr'){c=`<h2>Frases novas</h2><p>${temVoz()?'Ouça e repita em voz alta.':'Leia em voz alta.'}</p><ul class="frs">${s.l.map(([en,pt])=>`<li>${btVoz(en)}<div class="t"><span ${lg}>${J(en)}</span><small>${E(pt)}</small></div></li>`).join('')}</ul>`;pe=cont()}
   else if(s.k==='si'){c=`<h2>Sinais novos</h2><p>Abra cada vídeo, repare na forma da mão, no lugar, no movimento e no rosto, e imite três vezes.</p><ul class="frs">${s.l.map(w=>`<li><div class="t"><span>${E(w)}</span></div>${btSinal(w)}</li>`).join('')}</ul>${s.l.some(w=>!sinalOk(w))?'<p class="vz">Onde está escrito “Procurar”, o dicionário não mostrou um vídeo com esse nome. Procure por partes ou pergunte a uma pessoa surda.</p>':''}`;pe=cont('Já vi e imitei')}
   else if(s.k==='sinal'){c=`<p>Faça este sinal agora, de memória</p><h2 class="gde">${E(s.w)}</h2>${A.res?`<p>Agora confira no vídeo e responda com sinceridade.</p><p>${btSinal(s.w)}</p>`:''}`;pe=A.res?`<button class="gr" data-a="julga" data-v="0">Errei ou não lembrei</button><button class="f gr" data-a="julga" data-v="1">Fiz igual</button>`:`<button class="f gr" data-a="mostra">Fiz, quero conferir</button>`}
-  else if(s.k==='mc'){s.ord??=mist(s.o.map((_,i)=>i));c=`${s.ouv?`<h2>${E(s.p)}</h2><div class="op">${`<button class="f gde2" data-a="fala" data-id="${E(s.ouv)}">${ico('som')}Ouvir</button><button data-a="fala" data-id="${E(s.ouv)}" data-l="1">Devagar</button>`}</div>`:`<h2 ${s.en?'lang="en"':''}>${s.en?btVoz(s.en):''}${E(s.p)}</h2>`}<div class="ops">${s.ord.map((o,i)=>`<button data-a="opc" data-v="${o}" class="${A.res?(o===0?'ce':A.res.v===o?'er':''):''}" ${A.res?'disabled':''}><i>${i+1}</i><span>${E(s.o[o])}</span></button>`).join('')}</div>${s.ouv&&!A.res?'<button class="x" data-a="semvoz">Não posso ouvir agora</button>':''}`}
-  else if(s.k==='monta'){s.esc??=[];c=`<p>Monte em inglês</p><h2>${E(s.pt)}</h2><div class="lin" aria-live="polite">${s.esc.map((x,j)=>`<button data-a="tira" data-v="${j}" ${A.res?'disabled':''} lang="en">${E(s.ex[x])}</button>`).join('')}</div><div class="op pcs">${s.ex.map((w,i)=>`<button data-a="poe" data-v="${i}" lang="en" ${s.esc.includes(i)||A.res?'disabled':''}>${E(w)}</button>`).join('')}</div>`;if(!A.res)pe=`<button class="f gr" data-a="ver" ${s.esc.length?'':'disabled'}>Verificar</button>`}
+  else if(s.k==='mc'){s.ord??=mist(s.o.map((_,i)=>i));c=`${s.ouv?`<h2>${E(s.p)}</h2><div class="op">${`<button class="f gde2" data-a="fala" data-id="${E(s.ouv)}">${ico('som')}Ouvir</button><button data-a="fala" data-id="${E(s.ouv)}" data-l="1">Devagar</button>`}</div>`:s.g?`<p>${E(s.p)}</p><h2 class="kg" lang="ja">${s.g}</h2>`:`<h2 ${s.en?lg:''}>${s.en?btVoz(s.en):''}${J(s.p)}</h2>`}<div class="ops">${s.ord.map((o,i)=>`<button data-a="opc" data-v="${o}" class="${A.res?(o===0?'ce':A.res.v===o?'er':''):''}" ${A.res?'disabled':''}><i>${i+1}</i><span>${J(s.o[o])}</span></button>`).join('')}</div>${s.ouv&&!A.res?'<button class="x" data-a="semvoz">Não posso ouvir agora</button>':''}`}
+  else if(s.k==='monta'){s.esc??=[];c=`<p>Monte em ${nomeL()}</p><h2>${E(s.pt)}</h2><div class="lin" aria-live="polite">${s.esc.map((x,j)=>`<button data-a="tira" data-v="${j}" ${A.res?'disabled':''} ${lg}><span>${J(s.ex[x])}</span></button>`).join('')}</div><div class="op pcs">${s.ex.map((w,i)=>`<button data-a="poe" data-v="${i}" ${lg} ${s.esc.includes(i)||A.res?'disabled':''}><span>${J(w)}</span></button>`).join('')}</div>`;if(!A.res)pe=`<button class="f gr" data-a="ver" ${s.esc.length?'':'disabled'}>Verificar</button>`}
   else if(s.k==='escreve'){c=`<p>Escreva em inglês</p><h2>${E(s.pt)}</h2><input id="esc" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Sua resposta em inglês" value="${E(s.v||'')}" ${A.res?'disabled':''}>`;if(!A.res)pe=`<button data-a="naosei">Não sei</button><button class="f gr" data-a="ver">Verificar</button>`}
-  else if(s.k==='faz'){c=`<p>${A.C.k==='ingles'||A.C.k==='libras'||A.C.k==='inteligencia'?'Agora fora da tela':'Agora no instrumento'}</p><h2>${E(s.t)}</h2>${s.a?ferr(s.a):''}`;pe=`<button data-a="segue">Depois</button><button class="f gr" data-a="julga" data-v="1">Fiz</button>`}
+  else if(s.k==='faz'){c=`<p>${!/^(violao|teclado|violino)$/.test(A.C.k)?'Agora fora da tela':'Agora no instrumento'}</p><h2 class="tx">${J(s.t)}</h2>${s.a?ferr(s.a):''}`;pe=`<button data-a="segue">Depois</button><button class="f gr" data-a="julga" data-v="1">Fiz</button>`}
   else if(s.k==='cr'){c=`<p>${s.pv?'Para fechar o nível, faça isto de verdade':'Seja sincero, só você vê'}</p><h2>${E(s.t)}</h2>${s.a?ferr(s.a):''}`;pe=`<button class="gr" data-a="julga" data-v="0">Ainda não</button><button class="f gr" data-a="julga" data-v="1">${s.pv?'Fiz':'Consigo'}</button>`}
-  if(A.res&&'ok'in A.res){const r=A.res;pe=`<div class="fb" role="status"><b>${ico(r.ok?'ok':'x')}${r.ok?E(r.t):'Quase. O certo é:'}</b>${r.ok?'':`<p ${s.en!==undefined&&s.k!=='mc'?'lang="en"':''}>${E(r.certo)}</p>`}${r.e?`<p>${E(r.e)}</p>`:''}${!r.ok&&s.k==='escreve'&&s.v?'<button class="x" data-a="aceita">A minha também está certa</button>':''}</div>${cont()}`}
+  if(A.res&&'ok'in A.res){const r=A.res;pe=`<div class="fb" role="status"><b>${ico(r.ok?'ok':'x')}${r.ok?E(r.t):'Quase. O certo é:'}</b>${r.ok?'':`<p ${s.en!==undefined&&s.k!=='mc'?lg:''}>${J(r.certo)}</p>`}${r.e?`<p>${J(r.e)}</p>`:''}${!r.ok&&s.k==='escreve'&&s.v?'<button class="x" data-a="aceita">A minha também está certa</button>':''}</div>${cont()}`}
   e.innerHTML=`<header><button class="ic" data-a="saiaula" aria-label="Sair da aula">${ico('x')}</button><span class="b" role="progressbar" aria-label="Progresso da aula" aria-valuenow="${Math.round(A.fim?100:pc)}"><i style="--v:${A.ant??0}"></i></span><small>${E(A.as.nome)}</small></header><div class="pal ${A.novo===false?'':'nv'}"><div class="mi">${c}</div></div><footer class="${A.res&&'ok'in A.res?(A.res.ok?'ce':'er'):''}"><div>${pe}</div></footer>`;
   e.hidden=false;const b=e.querySelector('header i');b.getBoundingClientRect();A.ant=A.fim?100:pc;b.style.setProperty('--v',A.ant);A.novo=true;
   const fo=e.querySelector('#esc:not(:disabled)')||e.querySelector('footer .f:not(:disabled)')||e.querySelector('.ops button');fo?.focus({preventScroll:true});
   if(s?.ouv&&!A.res&&!A.fim&&!A.sair&&!s.foi){s.foi=1;fala(s.ouv)}}
-function responde(ok,o={}){const s=A.fila[A.i];conta();if(!s.volta)ok?A.ok++:A.erro++;if(!ok&&(s.n||0)<2)A.fila.push({...s,ord:null,esc:null,v:'',foi:0,volta:1,n:(s.n||0)+1});
+function responde(ok,o={}){const s=A.fila[A.i];conta();if(!s.volta)ok?A.ok++:A.erro++;if(!ok&&(s.n||0)<2)A.fila.push({...s,ord:null,esc:null,v:'',foi:0,t:s.k==='traca'?0:s.t,er:0,f:0,dica:0,volta:1,n:(s.n||0)+1});
   if(ok&&o.festa)festa();if(o.pula)return segue();A.res={ok,t:TX.certo[A.i%4],...o};A.novo=false;try{ok&&navigator.vibrate?.(10)}catch{}desA()}
 function segue(){conta();paraM();A.i++;A.res=null;if(A.i>=A.fila.length)return termina();desA();$('aula').querySelector('.pal').scrollTop=0}
 async function termina(){if(A.salvo)return;A.salvo=1;const{C,a,u,m,as}=A,t=A.ok+A.erro,nota=t?Math.round(A.ok/t*100):100,h=hoje(),f=feitas(C.k),ant=a&&f[a.id],passou=m!=='prova'||nota>=80&&A.fila.find(s=>s.pv).sim,pts=passou?10+(nota===100?5:0):5,d={};
@@ -2029,10 +2619,11 @@ const ACA={
  opc(b){const s=A.fila[A.i],v=+b.dataset.v;if(A.res)return;if(v===0&&(s.en||s.diz)&&!s.ouv&&temVoz())fala(s.en||s.diz);responde(v===0,{v,certo:s.o[0],e:s.e&&s.e!==s.o[0]?s.e:''})},
  poe(b){A.fila[A.i].esc.push(+b.dataset.v);A.novo=false;desA()},tira(b){A.fila[A.i].esc.splice(+b.dataset.v,1);A.novo=false;desA()},
  ver(){const s=A.fila[A.i];if(A.res)return segue();const v=s.k==='monta'?s.esc.map(i=>s.ex[i]).join(' '):$('esc').value;if(!v.trim())return;s.v=v;const ok=limpo(v)===limpo(s.en);if(temVoz())fala(s.en);responde(ok,{certo:s.en,e:ok&&s.k==='escreve'&&v.trim()!==s.en?s.en:''})},
+ vetraco(){const s=A.fila[A.i];s.ani=1;if(s.mem&&!s.viu){s.viu=1;s.er++}A.novo=false;desA()},pulatraco(){const p=A.fila[A.i];if(p)segue()},nada(){},
  naosei(){const s=A.fila[A.i];s.v='';responde(false,{certo:s.en})},
  aceita(){const s=A.fila[A.i];if(!s.volta){A.erro--;A.ok++}A.fila.pop();segue()},
  mostra(){A.res={};A.novo=false;desA()},julga(b){const s=A.fila[A.i],v=b.dataset.v==='1';if(s.pv){s.sim=v;return segue()}if(s.k==='faz')return segue();if(s.k==='cr'){s.n=2}responde(v,{pula:1})},
- semvoz(){vozX=true;for(let i=A.i;i<A.fila.length;i++){const s=A.fila[i];if(s.ouv)A.fila[i]={...s,p:'Como se diz: '+s.e,ouv:'',ord:null}}desA()},
+ semvoz(){vozX=true;for(let i=A.i;i<A.fila.length;i++){const s=A.fila[i];if(s.ouv)A.fila[i]={...s,p:s.sv||'Como se diz: '+s.e,ouv:'',ord:null}}desA()},
  fala:b=>fala(b.dataset.id,b.dataset.l),toca:b=>toca(b.dataset.id.split(' '),b.dataset.j),
  metro(b){if(mtr)paraM();else ligaM(+$('bpm').value);b.innerHTML=ico(mtr?'para':'play')+'Metrônomo';b.setAttribute('aria-pressed',!!mtr)},
  alvo:b=>grava(()=>db.doc('config/diaria').set({alvo:+b.dataset.id}),'Meta do dia trocada')
@@ -2083,7 +2674,7 @@ const poeMov=()=>document.documentElement.dataset.mov=mov?'sim':'nao';poeMov();
 let marcado='',px=null,py=null,vista='',tEntra=0,focoAberto=false,focoNovo=false;
 document.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY},true);
 function festa(){if(!mov||px===null)return;try{navigator.vibrate?.(14)}catch{}
-  for(let i=0;i<16;i++){const e=document.createElement('i');e.className='fg';e.style.cssText=`left:${px}px;top:${py}px;background:${[...CORES,'#46c799'][i%9]}`;document.body.append(e);const a=i/16*6.28,r=46+i%4*22;
+  for(let i=0;i<16;i++){const e=document.createElement('i');e.className='fg';e.style.cssText=`left:${px}px;top:${py}px;background:${[...CORES,'#46c799'][i%10]}`;document.body.append(e);const a=i/16*6.28,r=46+i%4*22;
     e.animate([{transform:'translate(-50%,-50%) scale(1)'},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r-26}px) rotate(${i*50}deg) scale(1)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(a)*r*1.1}px,${Math.sin(a)*r+34}px) rotate(${i*90}deg) scale(.3)`,opacity:0}],{duration:850,easing:'cubic-bezier(.15,.8,.4,1)'}).onfinish=()=>e.remove()}}
 function desenha(){
   if(pronto&&!VIS[aba]&&!ass(idA()))aba='hoje';
