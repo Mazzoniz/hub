@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Estudos 2027</title>
-<meta name="claude:search" content="Sistema de estudos do ano de 2027, com menu lateral, painéis, ícones animados e modo foco com cronômetro. Mostra o próximo passo de cada assunto, faz revisões, guarda metas e lembretes, abre um treino de ouvido musical e um curso de matemática, traz um plano para ler a Bíblia em um ano e preenche um calendário do ano dia a dia. Também conhecido como planner de estudos ou painel de progresso.">
+<meta name="claude:search" content="Sistema de estudos do ano de 2027, com menu lateral, painéis, ícones animados e modo foco com cronômetro. Mostra o próximo passo de cada assunto, faz revisões, guarda metas e lembretes, reúne publicações salvas com capa, explicação e busca, abre um treino de ouvido musical e um curso de matemática, traz um plano para ler a Bíblia em um ano e preenche um calendário do ano dia a dia. Também conhecido como planner de estudos ou painel de progresso.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--tb:0px;
@@ -203,6 +203,17 @@ dialog::backdrop{backdrop-filter:blur(4px)}dialog[open]{animation:nasce .3s var(
 .vai .i-metas{animation:alvo .5s var(--mola)}@keyframes alvo{40%{transform:scale(1.3)}}
 .vai .i-lembretes{animation:sino .7s ease-in-out;transform-origin:50% 10%}@keyframes sino{20%{transform:rotate(18deg)}45%{transform:rotate(-14deg)}70%{transform:rotate(8deg)}}
 @media(hover:hover){button:hover .i-play{transform:translateX(2px)}button:hover .i-mais{transform:rotate(90deg)}button:hover .i-lapis{transform:rotate(-12deg)}button .i{transition:transform .25s var(--mola)}.ab button:hover .tl svg{transform:scale(1.15) rotate(-5deg)}.tl svg{transition:transform .3s var(--mola)}}
+/* salvos */
+.bs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-bottom:14px}.bs select{width:auto;max-width:210px}
+.chs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.chs button{background:var(--sup);min-height:44px;font-weight:500;padding:6px 14px}.chs button[aria-pressed=true]{background:var(--acc);color:var(--acct)}.chs small{font-size:14px;opacity:.75}
+.sv{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.sv button{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:start;text-align:start;background:var(--sup);border-radius:18px;padding:12px;font-weight:400;width:100%}
+.sv b{display:block;line-height:1.3;overflow-wrap:anywhere}.sv small{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;color:var(--mut);font-size:15px;line-height:1.4;margin-top:4px}
+.sv em{display:flex;flex-wrap:wrap;gap:4px 12px;font-style:normal;font-size:14px;color:var(--mut);margin-top:6px}.sv em svg{width:16px;height:16px}.sv em span{display:flex;gap:4px;align-items:center}
+.cp{display:block;aspect-ratio:126/192;border-radius:10px;background-size:800% 400%;background-color:var(--n0)}
+.dsv{display:grid;grid-template-columns:126px minmax(0,1fr);gap:18px;align-items:start}.dsv p{margin-top:8px}.dsv+ul{margin-top:16px}.dsv+ul li{overflow-wrap:anywhere}.nv{background:var(--n0);border-radius:12px;padding:12px;margin-top:16px;font-size:15px}
+@media(max-width:600px){.bs{grid-template-columns:minmax(0,1fr)}.bs select{width:100%;max-width:none}.chs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.chs button{flex:none}.dsv{grid-template-columns:96px minmax(0,1fr)}}
+@media(max-width:900px){#abas.seis{grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding-inline:4px}#abas.seis button{font-size:12px}}
 ::view-transition{pointer-events:none}::view-transition-group(*){animation-duration:.3s;animation-timing-function:var(--sai)}
 ::view-transition-old(root),::view-transition-new(root){animation:none}::view-transition-old(root){display:none}
 ::view-transition-old(tela){animation:vsai .16s ease-in both}::view-transition-new(tela){animation:ventra .3s var(--sai) both}
@@ -2393,6 +2404,37 @@ function telaAssunto(a){
   if(sub==='notas')c=painel('','lapis','<label for="notas">Anotações</label>',`<textarea id="notas">${E(a.notas)}</textarea>`,'<button data-a="notas">Salvar</button>');
   return`<div class="w" style="--c:${cor(a)}"><section class="capa cor">${telha(a,1)}<div class="t"><h1>${E(a.nome)}</h1>${a.objetivo?`<p>${E(a.objetivo)}</p>`:''}<p>${C?feitaN(C)+' de '+C.l.length+' aulas, ':ts.length?ok+' de '+pl(ts.length,'tópico aprendido','tópicos aprendidos')+', ':''}${tempo(soma(ss))} de estudo</p></div>${C||ts.length||a.id==='matematica'?anel('a-'+a.id,pctA(a),84,`<b>${Math.round(pctA(a))}%</b>`):''}<div class="ac">${acoes(a.id)}<button data-a="ed" data-k="assuntos" data-id="${E(a.id)}">${ico('lapis')}Editar assunto</button></div></section>${subs(Object.entries(abas),sub)}${c}</div>`}
 
+// ---------- Salvos: publicações guardadas, em salvos/*.json ao lado da página. Sem esses arquivos, a aba não aparece
+I.salvos='<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>';I.estrela='<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.2 1.2-6.5L2.5 9.4l6.6-.9z"/>';
+const CAT={fe:'Fé e Bíblia',te:'Teclado',ba:'Bateria',mu:'Música',es:'Estudo e vida',pr:'Programação e IA',si:'Sites e apps',de:'Design',li:'Livros',fi:'Filmes e séries',an:'Animes',jo:'Jogos',cu:'Cubo e truques',tr:'Treino e esporte',re:'Relacionamento',mo:'Estilo e fotos',co:'Compras e presentes',rc:'Receitas e casa',hu:'Humor'};
+let SV=[],AU=[],svC='',svQ='',svK='',svN=30;
+const semAc=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const mSv=()=>D.config.find(c=>c.id==='salvos')||{};
+const capa=n=>`<span class="cp" style="background-image:url(salvos/capas-${String(Math.floor(n/32)).padStart(2,'0')}.jpg);background-position:${n%8/7*100}% ${Math.floor(n%32/8)/3*100}%"></span>`;
+function filtraSv(){const m=mSv(),q=semAc(svQ).split(/\s+/).filter(Boolean);return SV.filter(s=>(svC==='fav'?m['f_'+s.id]:svC==='novo'?!m['v_'+s.id]:!svC||s.c===svC)&&(!svK||s.k===svK)&&q.every(w=>s.b.includes(w)))}
+function listaSv(){
+  if(svC==='audio'){const q=semAc(svQ),l=AU.filter(a=>semAc(a.t+' '+a.a).includes(q));return`<section class="p"><ul>${l.map(a=>`<li><div class="t"><span>${E(a.t)}</span><small>${E(a.a)}, ${E(a.m)}</small></div><a class="lk" href="https://www.youtube.com/results?search_query=${encodeURIComponent(a.t+' '+a.a)}" target="_blank" rel="noopener" aria-label="Procurar ${E(a.t)} no YouTube">YouTube${ico('fora')}</a></li>`).join('')}</ul></section>`}
+  const m=mSv(),l=filtraSv();if(!l.length)return vz(svC==='fav'?'Nenhum favorito ainda. Abra um salvo e toque em Favoritar.':'Nada encontrado. Tente outra palavra ou outro assunto.');
+  return`<p class="vz" role="status">${pl(l.length,'salvo','salvos')}</p><div class="sv">${l.slice(0,svN).map(s=>`<button data-a="svabre" data-id="${E(s.id)}">${capa(s.n)}<span><b>${E(s.t)}</b><small>${E(s.d)}</small><em>${svC!==s.c?`<span>${CAT[s.c]}</span>`:''}${m['f_'+s.id]?`<span>${ico('estrela')}Favorito</span>`:''}${m['v_'+s.id]?`<span>${ico('ok')}Visto</span>`:''}${s.l?'<span>Tem passo a passo ou lista</span>':''}</em></span></button>`).join('')}</div>${l.length>svN?`<div class="ac" style="justify-content:center;margin-top:18px"><button data-a="svmais">Mostrar mais ${Math.min(30,l.length-svN)}</button></div>`:''}`}
+function telaSalvos(){const m=mSv(),n=k=>SV.filter(s=>s.c===k).length,f=SV.filter(s=>m['f_'+s.id]).length,v=SV.filter(s=>m['v_'+s.id]).length,ch=(k,t,q)=>`<button data-a="svcat" data-id="${k}" aria-pressed="${svC===k}">${t} <small>${q}</small></button>`;
+  return`<div class="w">${topo('Salvos','Tudo o que você guardou no Instagram, explicado e separado por assunto.')}
+  <div class="bs"><input id="svq" type="search" placeholder="Buscar nos salvos" aria-label="Buscar nos salvos" value="${E(svQ)}" autocomplete="off"><select id="svk" aria-label="Coleção do Instagram"><option value="">Todas as coleções</option>${[...new Set(SV.map(s=>s.k).filter(Boolean))].sort().map(k=>`<option${svK===k?' selected':''}>${E(k)}</option>`).join('')}</select></div>
+  <div class="chs">${ch('','Todos',SV.length)}${ch('fav','Favoritos',f)}${ch('novo','Não vistos',SV.length-v)}${Object.entries(CAT).map(([k,t])=>ch(k,t,n(k))).join('')}${AU.length?ch('audio','Áudios',AU.length):''}</div><div id="svl">${listaSv()}</div></div>`}
+function abreSv(id){const s=SV.find(x=>x.id===id),m=mSv();if(!s)return;form=null;
+  $('dlg').innerHTML=`<div class="dsv">${capa(s.n)}<div><h2 id="dt" tabindex="-1" autofocus style="outline:0">${E(s.t)}</h2><p>${E(s.d)}</p><p><small style="color:var(--mut)">${CAT[s.c]}${s.u?', por @'+E(s.u):''}${s.k?'. Coleção: '+E(s.k):''}</small></p></div></div>${s.l?`<ul>${s.l.map(x=>`<li><div class="t">${E(x)}</div></li>`).join('')}</ul>`:''}${s.v?'<p class="nv">O conteúdo completo só aparece no vídeo. Este resumo veio da legenda e da capa.</p>':''}
+  <div class="ac" style="margin-top:18px"><button data-a="svm" data-id="${E(id)}" data-k="f_" aria-pressed="${!!m['f_'+id]}">${ico('estrela')}${m['f_'+id]?'Tirar dos favoritos':'Favoritar'}</button><button data-a="svm" data-id="${E(id)}" data-k="v_" aria-pressed="${!!m['v_'+id]}">${ico('ok')}${m['v_'+id]?'Marcar como não visto':'Já vi'}</button></div>
+  <div class="ac" style="margin-top:10px;justify-content:space-between"><a class="lk" href="https://www.instagram.com/p/${E(id)}/" target="_blank" rel="noopener">Abrir o original${ico('fora')}</a><button class="f" data-a="fecha">Fechar</button></div>`;
+  if(!$('dlg').open)$('dlg').showModal()}
+const ACS={
+ svabre:b=>abreSv(b.dataset.id),
+ svcat:b=>{svC=b.dataset.id;svN=30;const x=document.querySelector('.chs')?.scrollLeft||0;desenha();const c=document.querySelector('.chs');if(c)c.scrollLeft=x},
+ svmais:()=>{svN+=30;$('svl').innerHTML=listaSv()},
+ async svm(b){const id=b.dataset.id,k=b.dataset.k+id,v=!mSv()[k];if(await grava(()=>D.config.some(c=>c.id==='salvos')?muda('config','salvos',{[k]:v}):db.doc('config/salvos').set({[k]:v}))&&$('dlg').open){abreSv(id);$('dlg').querySelector(`[data-k=${b.dataset.k}]`)?.focus()}}};
+async function carregaSv(){const le=async f=>{const r=await fetch('salvos/'+f);if(!r.ok)throw 0;return r.json()};
+  try{SV=(await le('salvos.json')).map(s=>({...s,b:semAc([s.t,s.d,CAT[s.c],s.u,s.k,...(s.l||[])].join(' '))}))}catch{if(location.hash==='#salvos'&&aba==='salvos')vai('hoje');return}
+  try{AU=await le('audios.json')}catch{}
+  const{metas,lembretes}=VIS;delete VIS.metas;delete VIS.lembretes;Object.assign(VIS,{salvos:'Salvos',metas,lembretes});$('abas').classList.add('seis');if(location.hash==='#salvos')aba='salvos';desenha()}
+
 // grupos dos livros: [nome, ícone, primeiro, depois do último]
 const GRU=[['Lei','rolo',0,5],['História','templo',5,17],['Poesia e sabedoria','pena',17,22],['Profetas','voz',22,39],['Evangelhos','sol',39,43],['Atos','globo',43,44],['Cartas','carta',44,65],['Apocalipse','coroa',65,66]];
 const icoL=i=>GRU.find(g=>i<g[3])[1];
@@ -2688,7 +2730,7 @@ function desenha(){
   $('pe').innerHTML=`<button data-a="mov" aria-pressed="${mov}" aria-label="Animações ${mov?'ligadas':'desligadas'}">${ico('brilho')}<span>Animações ${mov?'ligadas':'desligadas'}</span></button>`;
   if(!pronto){$('tela').innerHTML=`<div class="w" aria-hidden="true"><div class="esq" style="height:44px;max-width:280px;margin-bottom:22px"></div><div class="gd"><div class="esq p c7"></div><div class="esq p c5"></div><div class="esq p"></div></div></div>`;return}
   $('lat').innerHTML=Object.entries(APP).map(([k,a],i)=>`<button data-a="app" data-id="${k}" aria-current="${appA===k}">${appA===k?'<i class="ind"></i>':''}${ico('play')}<span>${k==='ouvido'?'Treinar o ouvido':'Treinar matemática'}</span></button>`).join('')+assuntos().map((a,i)=>`<button${i?'':' class="sep"'} data-a="aba" data-id="a-${E(a.id)}" aria-current="${!appA&&idA()===a.id}">${!appA&&idA()===a.id?'<i class="ind"></i>':''}<i style="color:color-mix(in oklab,${cor(a)} 55%,#fff);display:flex">${ico(icoA(a))}</i><span>${E(a.nome)}</span></button>`).join('')+`<button data-a="novo" data-k="assuntos">${ico('mais')}<span>Novo assunto</span></button>`;
-  $('tela').innerHTML=aba==='hoje'?telaHoje():aba==='assuntos'?telaAssuntos():aba==='biblia'?telaBiblia():aba==='metas'?`<div class="w">${topo('Metas','',bot('metas','Nova'))}${telaMeta()}<section class="p"><div class="cab"><h2>${ico('metas')}Suas metas</h2></div>${lista([...D.metas].sort((a,b)=>!!a.feita-!!b.feita),m=>liMeta(m,1),'Nenhuma meta ainda. Crie uma de horas, de tópicos ou livre.')}</section></div>`:aba==='lembretes'?`<div class="w">${topo('Lembretes','Aparecem quando você abre o site. Para o celular tocar, use “Pôr na agenda do Google”.',bot('lembretes','Novo'))}<section class="p">${lista(ordL(D.lembretes),l=>liLemb(l,1),'Nenhum lembrete ainda.')}</section></div>`:telaAssunto(ass(idA()));
+  $('tela').innerHTML=aba==='hoje'?telaHoje():aba==='assuntos'?telaAssuntos():aba==='biblia'?telaBiblia():aba==='salvos'?telaSalvos():aba==='metas'?`<div class="w">${topo('Metas','',bot('metas','Nova'))}${telaMeta()}<section class="p"><div class="cab"><h2>${ico('metas')}Suas metas</h2></div>${lista([...D.metas].sort((a,b)=>!!a.feita-!!b.feita),m=>liMeta(m,1),'Nenhuma meta ainda. Crie uma de horas, de tópicos ou livre.')}</section></div>`:aba==='lembretes'?`<div class="w">${topo('Lembretes','Aparecem quando você abre o site. Para o celular tocar, use “Pôr na agenda do Google”.',bot('lembretes','Novo'))}<section class="p">${lista(ordL(D.lembretes),l=>liLemb(l,1),'Nenhum lembrete ainda.')}</section></div>`:telaAssunto(ass(idA()));
   if(nova){vista=aba+sub;$('tela').classList.add('entra');clearTimeout(tEntra);tEntra=setTimeout(()=>$('tela').classList.remove('entra'),1300)}
   if(marcado){document.querySelectorAll('.ck').forEach(e=>{if(e.dataset.id===marcado)e.classList.add('agora')});marcado=''}
   // barras e anéis andam do valor antigo até o novo
@@ -2768,7 +2810,7 @@ async function salva(){
 }
 function fecha(){form=null;$('dlg').close()}
 
-const AC={...ACA,
+const AC={...ACA,...ACS,
  aba:b=>vai(b.dataset.id,b),
  app:b=>abreApp(b.dataset.id),
  async appfecha(){await fechaApp();if(!appA&&location.hash.startsWith('#treino-'))location.hash=aba},
@@ -2817,7 +2859,8 @@ async function traz(f){
   let n=0;if(await grava(async()=>{for(const c of COL)for(const[id,x]of Object.entries(d[c]||{})){if(id==='timer'||!/^[\w-]+$/.test(id)||!x||typeof x!=='object')continue;const{id:_,...a}=D[c].find(y=>y.id===id)||{};if(JSON.stringify(Object.entries(a).sort())!==JSON.stringify(Object.entries(x).sort())){await db.doc(c+'/'+id).set(x);n++}}}))aviso(n?pl(n,'item trazido','itens trazidos')+' do arquivo':'Os dados já eram iguais');
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)AC[b.dataset.a]?.(b)});
-document.addEventListener('change',e=>{if(e.target.id==='arq'&&e.target.files[0])traz(e.target.files[0])});
+document.addEventListener('input',e=>{if(e.target.id==='svq'){svQ=e.target.value;svN=30;$('svl').innerHTML=listaSv()}});
+document.addEventListener('change',e=>{if(e.target.id==='svk'){svK=e.target.value;svN=30;$('svl').innerHTML=listaSv()}if(e.target.id==='arq'&&e.target.files[0])traz(e.target.files[0])});
 $('dlg').addEventListener('submit',e=>{e.preventDefault();salva()});
 $('dlg').addEventListener('change',metaCampos);
 $('dlg').addEventListener('input',()=>{$('erro').hidden=true});
@@ -2844,7 +2887,7 @@ async function liga(volta){
 }
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({aba,sub,form:form&&$('fm')?{k:form.k,id:form.id,v:le()}:null,notas:$('notas')?.value??null}));
-const ini=d=>{const h=location.hash.slice(1);if(h.startsWith('treino-')&&APP[h.slice(7)])abrirJa=h.slice(7);if(VIS[h]||h.startsWith('a-'))aba=h;if(d?.aba){aba=d.aba;sub=d.sub||'topicos'}liga(d)};
+const ini=d=>{const h=location.hash.slice(1);if(h.startsWith('treino-')&&APP[h.slice(7)])abrirJa=h.slice(7);if(VIS[h]||h.startsWith('a-'))aba=h;if(d?.aba){aba=d.aba;sub=d.sub||'topicos'}if(aba==='salvos')aba='hoje';liga(d);carregaSv()};
 hot?.ready?hot.ready(ini):ini(hot?.data);
 }
 </script>

@@ -9,6 +9,7 @@ Site (artifact do Claude) para Mazoni se guiar e estudar em 2027: uma aba por as
 - Versão em arquivo (pedido de Mazoni, "tipo um arquivo Excel"): um HTML só, com os dados dentro, que salva por cima dele mesmo no Chrome ou Edge do PC. `node ferramentas/montar-arquivo.cjs dados.json saida.html`. O arquivo com os dados dele não vem para o Git
 - `ferramentas/arquivo.js`: o salvar do arquivo. `testes/arquivo.cjs`: abre, altera, salva e reabre
 - `testes/tela.cjs`: passa pelas funções em tela de celular e de computador, com dados de mentira
+- `testes/salvos.cjs`: o mesmo para a aba Salvos
 
 - `ferramentas/ponte.js` e `ferramentas/montar-apps.cjs`: põem os apps Tocar de Ouvido e Site de Matematica dentro do sistema, sem mudar os originais. Site: `node ferramentas/montar-apps.cjs pasta` e subir a pasta junto com `estudos.html` (como `index.html`). Arquivo: `montar-arquivo.cjs` já inclui os dois (precisa do esbuild)
 - `testes/apps.cjs`: abre os dois no site e no arquivo e confere progresso, tempo e imagens
@@ -26,6 +27,13 @@ O progresso de cada app fica em `config/app-ouvido` e `config/app-matematica`, n
 - Voz do inglês: a do Claude no site; no arquivo, a do aparelho, se houver
 - Pesquisa e fontes: `pesquisa/relatorio.md` e `pesquisa/notas/`. Links de vídeo não foram assistidos
 - `testes/aulas.cjs` (com `japones` no fim, testa só o japonês): faz aulas, revisão, prova e metas com um banco de mentira
+
+## Aba Salvos (31/12/2026)
+Publicações guardadas, com capa, explicação, busca, assuntos, coleções, favoritos e vistos. A lista é pessoal: fica só no site privado, em `salvos/` (`salvos.json`, `audios.json`, `capas-00.jpg` em diante). **Nunca pôr essa pasta aqui, no link aberto nem no arquivo.** Sem ela, a aba não aparece.
+- `salvos.json`: `{n, id, c assunto, t título, d explicação, l? lista, u? autor, k? coleção, v? 1 se o conteúdo só está no vídeo}`. Assuntos: `CAT` em `estudos.html`.
+- Capas: folhas de 1008x768 com 8 colunas e 4 linhas; a capa do item `n` está na folha `n/32`, posição `n%32`.
+- Favoritos e vistos ficam em `config/salvos` (`f_<id>`, `v_<id>`).
+- Ao publicar de novo o site, mandar só o `index.html`: os arquivos de `salvos/` continuam lá.
 
 ## Link para outras pessoas (30/12/2026)
 - https://mazzoniz.github.io/demos/estudos/ (repositório `demos`, pasta `estudos/`, público, fora do Google). Sem os dados de Mazoni; o progresso de cada pessoa fica no aparelho dela (`localStorage`, chave `estudos-2027`), com cópia para guardar em Assuntos
