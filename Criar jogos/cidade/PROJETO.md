@@ -13,6 +13,10 @@ Os monstros se chamam **Zits** e as moedas **Zit Cents** (28/12). No código, `m
 - `conta.js`: o que fica guardado no aparelho (moedas, equipes, itens, troféus)
 - `luta.js`: a luta em 3D, com tela cortada, energia, câmera que segue o golpe e pausa
 - `telas.js`: conversa, escolha da equipe, lojas, ficha, copas, missões, laboratório, bueiros
+- `abertura.js`: tela de título, menu e escolha do primeiro Zit, num terraço em 3D (`INICIAIS`)
+- `torre.js`: a Torre da Lua, menu em forma de prédio aberto (`SALAS`: Equipe, Álbum, Pote, Missões, Troféus, Opções, Treino no telhado e a porta). O botão da casinha na rua abre
+- `ceu.js`: hora do dia (`hora`, 4 fases em `DIA` = 300 s), céu com lua, estrelas e nuvens (`pano`) e névoa; usado na rua, na conversa e nas arenas
+- `ferramentas/musica.py`: monta a música da luta e o som de fundo de cada bairro em `sons/musica/` (fora do hub; cópia em `/mnt/project-files/rpg/sons/musica/`); fontes em `sons/ORIGEM.md`
 - `palco.js`: tudo que é 3D fora da rua: salas das lojas, pedestal, maleta e as 6 arenas
 - `modelos.js` e `m3d/`: os 45 monstros em 3D, feitos por `../mecha/exporta3d.mjs` (`CHROME=/usr/bin/google-chrome node exporta3d.mjs ../cidade/m3d [família]`, com three, playwright-core e meshoptimizer na pasta `mecha`; 16 s para todos)
 - `ossos.js`: corpo articulado dos 45. O esqueleto de cada um está em `../mecha/esqueletos.js`; o gesto de cada golpe em `GESTO`, as posições da mão em `MAO`, do tronco em `TRONCO` e a mania de cada família em `MANIA`. Pé fica onde pisou, peça solta atrasa e assenta. Golpe novo: escolher um gesto na tabela
@@ -29,6 +33,7 @@ Os monstros se chamam **Zits** e as moedas **Zit Cents** (28/12). No código, `m
 ## Como funciona
 - Andar: tocar vai até o lugar pelas ruas; deslizar, setas ou W A S D corre pela rua. Pisar na marca redonda da porta entra. A lupa sobe a câmera e tocar num lugar vai até lá. Brilho só se pega com clique.
 - Luta: a energia enche sozinha, cada golpe fica num ponto dela e o tempo para enquanto ele acontece. Segurar um golpe explica. Troca livre entre três, vantagem 1,5 e desvantagem 0,7. Moedas e cápsulas pulam para tocar. Adversário vencido descansa 60 segundos e volta mais forte.
+- Tempo certo: no golpe, um anel fecha; tocar (ou espaço) na hora aumenta o seu dano (1,15 ou 1,35) e corta o do rival (0,65 ou 0,35). Números em `FECHA`, `OTIMO`, `BOM`, `GANHO` de `luta.js`. A primeira vez pausa e ensina (`S.ensinouBater`, `S.ensinouDefender`). Medido em 60 lutas parelhas: 47 vitórias sem acertar o tempo nenhuma vez, 58 acertando mais ou menos, 60 perfeito.
 - Ritmo da luta: `RITMO` e `CAMERA` em `luta.js` (menor é mais lento). Quem cai perde a energia; o próximo entra com a barra vazia, dos dois lados.
 - Crescer: até o nível 20. Atributos em números inteiros e fixos, como no Teeny Titans: a cada nível uma carta entre três (+4 vida, +1 força, +3 esquiva ou +3 sorte). Nada sobe sozinho; mudar de forma soma um valor fixo.
 - Experiência, como no Curio Quest: a da equipe cai numa bolsa e o jogador escolhe quem recebe (divide ou dá tudo para um). Cada nível dá também 1 ponto de golpe; o máximo é grau 8.
@@ -44,7 +49,7 @@ Os valores +4, +1 e +3 (as páginas que consultei não dão os números exatos d
 O progresso fica no navegador de quem joga, preso ao link. Atualize sempre o mesmo link (`claude.ai/artifact/HFLmEqD8RCNmmi33SVVy7k`), nunca crie outro, e não mude a `CHAVE` de `conta.js`. Se o formato do que é guardado mudar, converta ao abrir, como faz `completa`.
 
 ## Ainda não tem
-Luta contra outra pessoa, gente na cidade, teste do .apk num celular de verdade.
+HISTÓRIA: será a campanha principal (pedido de 31/12), com gente na cidade. Música no menu, na torre e na rua. Luta contra outra pessoa, teste do .apk num celular de verdade.
 
 ## Testar
 `ferramentas/testa-lutas.mjs` faz os 45 lutarem com todos os golpes; `ferramentas/foto-zits.mjs` fotografa um movimento.
@@ -75,3 +80,6 @@ Zits refeitos no Blender (29/12/2026): ele aprovou o Cerne com as 3 evoluções 
 2. Ossos em `ESQ_NOVO` (`esqueletos.js`), com as mesmas coordenadas do desenho; conferir com a skill `modelar-personagem-3d`.
 3. `NOVO=talha-1=/tmp/talha_1.json,... node exporta3d.mjs <pasta> talha`, depois `ferramentas/confere-soltos.mjs` e olhar os golpes.
 4. Aprovado: o `.bin` vai para `m3d/` e `NOVO=... node gerar.js retratos ../cidade/img talha-1,talha-2,talha-3` faz as figurinhas; depois os dois links e o .apk.
+
+
+Versão 21 (31/12/2026): ele comparou com o jogo do irmão e pediu tudo menos a história: abertura, menu, luta com apresentação e tempo certo, céu, hora do dia, som por bairro e música na luta. Também pediu o menu do Teeny Titans na torre: virou a Torre da Lua (só havia descrição em texto do original; a divisão das salas é do Claude). Falta a opinião dele.
