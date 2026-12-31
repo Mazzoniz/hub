@@ -1,4 +1,0 @@
-// Junta tudo num arquivo só: node monta.mjs saida.html   (precisa de `three` e `esbuild`; rode `node corpo.mjs` antes se mudar o corpo)
-import fs from 'fs'; import { build } from 'esbuild'; const D = import.meta.dirname, f = n => 'data:font/woff2;base64,' + fs.readFileSync(`${D}/../cidade/fontes/${n}.woff2`).toString('base64');
-const o = await build({ entryPoints: [D + '/principal.js'], bundle: true, format: 'esm', write: false, minify: true, loader: { '.bin': 'binary' }, legalComments: 'none' });
-const js = o.outputFiles[0].text.replace(/<\/script/g, '<\\/script'); fs.writeFileSync(process.argv[2], fs.readFileSync(D + '/pagina.html', 'utf8').replace('FONTE_ANTON', () => f('anton-400')).replace('FONTE_BARLOW', () => f('barlow-700')).replace('/*PROGRAMA*/', () => js)); console.log(process.argv[2], (fs.statSync(process.argv[2]).size / 1e6).toFixed(1), 'MB');

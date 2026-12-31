@@ -1,8 +1,7 @@
 """Confere um personagem 3D como um diretor de arte chato: braco para a frente, membro inchado, encaixe raso, peca solta,
 espinho que parece colado, pe torto e corpo sem equilibrio. Desenha 6 lados com o defeito em vermelho.
   python confere_modelo.py modelo.json --ossos ossos.json [--saida folha.png] [--aceita regra:nome,...]
-modelo.json: [{osso, tipo, P:[x,y,z por ponto, 3 pontos por triangulo], cores, C}] (o que o kit.py salva). Tambem aceita .glb/.obj (cada parte solta vira peca)
-e o .bin da Cidade da Lua (com --forma; ja traz os ossos, mas so mede braco, pe e equilibrio).
+modelo.json: [{osso, tipo, P:[x,y,z por ponto, 3 pontos por triangulo], cores, C}] (o que o kit.py salva). Tambem aceita .glb/.obj (cada parte solta vira peca).
 ossos.json: {"B": [[ombro, cotovelo, pulso, ponta]], "P": [[quadril, joelho, tornozelo, chao]]}, cada ponto [x lado, y altura, z frente].
 Sai com erro (1) se houver defeito grave. Precisa de: pip install bpy numpy pillow"""
 import sys, os, json, math, argparse
@@ -14,14 +13,6 @@ from PIL import Image, ImageDraw, ImageFont
 # Limites. Os de braco e inchaco foram acertados no Cerne reprovado e no corrigido: servem de alarme, nao de lei.
 LIM = dict(mao=12, cotovelo=9, incha=1.9, grosso=.36, sobra=.25, vao=.004, chao=.008, perna=40)  # vao e chao: parte da altura
 DIR = Vector((.5377, .7312, .4198)).normalized()
-def do_jogo(arq, forma):
-    """Modelo pronto da Cidade da Lua (m3d/<familia>.bin): devolve as pecas por osso e os ossos. As pecas vem abertas, entao o encaixe nao da para medir."""
-    b = open(arq, 'rb').read(); n = int.from_bytes(b[:4], 'little'); f = json.loads(b[4:4 + n])['formas'][forma - 1]; o = 4 + n + f['off']; nv = f['nv']; V = np.frombuffer(b, '<i2', nv * 4, o).reshape(-1, 4)[:, :3] / 30000; C = (np.frombuffer(b, 'u1', nv * 4, o + nv * 8).reshape(-1, 4)[:, :3]); t = 4 if nv > 65535 else 2; k = o + nv * 16; I = np.frombuffer(b, f'<u{t}', f['ni'], k).reshape(-1, 3); k += (f['ni'] * t + 3) & ~3; J = np.frombuffer(b, 'u1', nv * 4, k).reshape(-1, 4); W = np.frombuffer(b, 'u1', nv * 4, k + nv * 4).reshape(-1, 4); dono = J[np.arange(nv), W.argmax(1)]; R = f['rig']; nome = {}
-    pt = lambda q: R['o'][q][1:] if isinstance(q, int) else q; O = {m: [[pt(q) for q in l] for l in R.get(m, [])] for m in 'PB'}
-    for m in 'PB':
-        for i, l in enumerate(R.get(m, [])):
-            for j, q in enumerate(l[:-1]): nome[q] = f'{m}{i}.{j}'
-    d = dono[I[:, 0]]; hexa = np.array(['#%02x%02x%02x' % tuple(c) for c in C[I[:, 0]]]); return [dict(osso=nome.get(int(q), f'o{q}'), tipo='pele', T=V[I[d == q]], cor=list(hexa[d == q]), fechada=False) for q in np.unique(d)], O
 def carrega(arq):
     if arq.lower().endswith('.json'): d = json.load(open(arq)); return [dict(osso=p.get('osso', '?'), tipo=p.get('tipo', 'pele'), T=np.array(p['P'], float).reshape(-1, 3, 3), cor=[p['cores'][c] for c in p['C']]) for p in d]
     bpy.ops.wm.read_factory_settings(use_empty=True); (bpy.ops.import_scene.gltf if arq.lower().endswith(('.glb', '.gltf')) else bpy.ops.wm.obj_import)(filepath=arq); out = []
@@ -139,8 +130,8 @@ def desenha(P, O, R, saida, lado=520):
     for i, (r, gr, t, _) in enumerate(R): D.text((14, lado * 2 + 14 + 24 * i), ('DEFEITO: ' if gr else 'olhar: ') + t, fill='#b3121d' if gr else '#6b5a2a', font=letra(15))
     folha.save(saida)
 if __name__ == '__main__':
-    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('modelo'); a.add_argument('--ossos'); a.add_argument('--forma', type=int, default=1, help='para .bin do jogo: 1, 2 ou 3'); a.add_argument('--saida'); a.add_argument('--aceita', default='', help='regras combinadas com o Mazoni, ex.: inchado,equilibrio'); q = a.parse_args()
-    D, O = do_jogo(q.modelo, q.forma) if q.modelo.endswith('.bin') else (carrega(q.modelo), json.load(open(q.ossos)) if q.ossos else {}); P = [Peca(i, d) for i, d in enumerate(D)]; ok = set(filter(None, q.aceita.split(','))); R = sorted([r for r in confere(P, O) if r[0] not in ok], key=lambda r: not r[1])
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('modelo'); a.add_argument('--ossos'); a.add_argument('--saida'); a.add_argument('--aceita', default='', help='regras combinadas com o Mazoni, ex.: inchado,equilibrio'); q = a.parse_args()
+    D, O = carrega(q.modelo), json.load(open(q.ossos)) if q.ossos else {}; P = [Peca(i, d) for i, d in enumerate(D)]; ok = set(filter(None, q.aceita.split(','))); R = sorted([r for r in confere(P, O) if r[0] not in ok], key=lambda r: not r[1])
     if not O: print('Sem --ossos: braços, pés e equilíbrio NÃO foram conferidos.')
     for r, g, t, _ in R: print('DEFEITO' if g else 'olhar  ', f'[{r}]', t)
     if q.saida: desenha(P, O, R, q.saida); print('folha:', q.saida, '(olhe as 6 vistas antes de mandar)')

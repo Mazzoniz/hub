@@ -15,7 +15,7 @@ Central de todos os meus projetos. Cada projeto tem a sua pasta e um `PROJETO.md
 | Reforma do Quarto | [Reforma do Quarto](Reforma%20do%20Quarto/PROJETO.md) | — | contexto |
 | Ganhar din din (prospecção) | [Ganhar din din](Ganhar%20din%20din/PROJETO.md) | `prospeccao-whatsapp-sites`, `prospeccao-visao-computacional`, `estudar-reels`, `leitura-codigos-iso-6346`, `envio-eventos-api-rest`, `instalar-python-windows-server` | textos de oferta |
 | Curio Quest | [Curio Quest](Curio%20Quest/PROJETO.md) | `rodar-jogo-antigo-no-pc`, `reviver-jogo-com-servidor-morto`, `descobrir-jogo-antigo` | contexto |
-| Criar jogos (RPG) | [Criar jogos](Criar%20jogos/PROJETO.md) | nenhuma ainda | código e PDF |
+| Criar jogos (RPG) | [Criar jogos](Criar%20jogos/PROJETO.md) | `modelar-personagem-3d`, `visual-3d-realista`, `sons-e-musica-livres` | encerrado, só um resumo |
 | Cortada (vôlei para celular) | [Cortada](Cortada/PROJETO.md) | nenhuma ainda | código e APK |
 | Teen Titans Go | [Teen Titans Go](Teen%20Titans%20Go/PROJETO.md) | `rodar-jogo-antigo-no-pc`, `descobrir-jogo-antigo` | contexto |
 | Chrome Wars Arena | [Chrome Wars Arena](Chrome%20Wars%20Arena/PROJETO.md) | `rodar-jogo-antigo-no-pc`, `descobrir-jogo-antigo` | contexto |
@@ -53,6 +53,7 @@ Todas ficam em [`skills/`](skills). Cada uma (menos a do ATM10) traz em `ferrame
 | `sistema-imersivo` | Sistema ou painel com ícones vivos, animações e transições |
 | `visual-3d-realista` | Jogo ou vídeo 3D com cara de cinema, com as 12 técnicas dos reels |
 | `modelar-personagem-3d` | Criar, corrigir e conferir personagem 3D: acusa sozinho braço torto, inchado, peça solta e pé errado |
+| `sons-e-musica-livres` | Sons, ambientes e música de uso livre |
 | `anime-por-codigo` | Curta animado estilo anime com som, feito por código |
 | `cardapio-digital-3d` | Cardápio que rola como o TikTok, em 3D, com pedido no WhatsApp |
 | `cardapio-impresso` | Cardápio de papel em PDF, com fotos, para gráfica |

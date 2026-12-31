@@ -6,8 +6,8 @@ description: Cria, corrige e confere personagem ou criatura 3D para jogo, feito 
 
 ## Comando pronto (rode antes de mostrar qualquer modelo)
 Precisa de `pip install bpy numpy pillow`. Leva cerca de 3 segundos por modelo.
-1. `node ferramentas/ossos.mjs "<hub>/Criar jogos/mecha/esqueletos.js" cerne-2 ossos.json` tira os ossos do jogo. Em outro projeto, escreva o arquivo à mão: `{"B": [[ombro, cotovelo, pulso, ponta]], "P": [[quadril, joelho, tornozelo, chão]]}`, cada ponto `[lado, altura, frente]`.
-2. `python ferramentas/confere_modelo.py modelo.json --ossos ossos.json --saida folha.png` lista os defeitos e desenha 6 lados com o defeito em vermelho. Aceita também `.glb`, `.obj` e o `.bin` da Cidade da Lua (`--forma 1|2|3`; nesse, encaixe não é medido).
+1. Escreva os ossos num arquivo: `{"B": [[ombro, cotovelo, pulso, ponta]], "P": [[quadril, joelho, tornozelo, chão]]}`, cada ponto `[lado, altura, frente]`. `python ferramentas/exemplo.py boneco.json` cria um boneco simples e os ossos dele, para partir daí.
+2. `python ferramentas/confere_modelo.py modelo.json --ossos ossos.json --saida folha.png` lista os defeitos e desenha 6 lados com o defeito em vermelho. Aceita também `.glb` e `.obj`.
 3. **Abra a folha e olhe os 6 lados.** Zero defeitos não é aprovação: o comando não sabe se ficou bonito.
 4. Se algo é de propósito (garra de louva-a-deus, braço de clava), use `--aceita frente` e diga isso ao Mazoni.
 
@@ -21,9 +21,7 @@ Precisa de `pip install bpy numpy pillow`. Leva cerca de 3 segundos por modelo.
 | `pe`, `toco` | pé no ar, tornozelo fora do pé, sola menor que o tornozelo |
 | `equilibrio` | peso caindo fora dos pés |
 
-Só esboço (frente, lado e costas do mesmo corpo, uns 10 a 30 segundos por bicho; `zits2.py` sai colorido em traço de quadrinho, que ele prefere, e `curios.py` sai a lápis): `python "Criar jogos/mecha/esboco/esboco.py" folha.png bigorna,manta`. Cada bicho é uma função curta em `curios.py`; copie uma e mude os pontos. Precisa de gcc, numpy e pillow. Bom para ele escolher antes de esculpir.
-
-Para esculpir: `Criar jogos/mecha/blender/kit.py` (blocos talhados) e `cerne.py` (exemplo com 3 evoluções). Peças soltas durante os golpes: `Criar jogos/cidade/ferramentas/confere-soltos.mjs` no hub.
+Para esculpir: `ferramentas/kit.py` (blocos talhados, cada peça presa inteira num osso) e `ferramentas/pecas.py` (caixa, cilindro, tubo, rocha, junta). O `exemplo.py` mostra o uso.
 
 ## Regras do Mazoni
 - Defeito apontado: **corrigir o mesmo modelo**. Nunca responder com outro modelo nem com "3 opções" novas.
@@ -31,7 +29,7 @@ Para esculpir: `Criar jogos/mecha/blender/kit.py` (blocos talhados) e `cerne.py`
 - Um personagem de cada vez, as 3 evoluções dele, e só entra no jogo depois do ok.
 - Nada de dedo realista. Mão é bloco, garra ou ferramenta, saída da mesma peça do braço.
 - Não inventar o que ele não pediu.
-- **As 3 evoluções têm que parecer o mesmo ser crescendo.** Antes de mostrar, pôr as três lado a lado, no tamanho certo entre elas, junto do desenho aprovado. Ligar por 4 ou 5 peças que vão até o fim (no Cerne: rosto, coroa de folhas, folhas grandes, espinho, cipó e cinta) e deixar a do meio com cara de jovem, não igual à última. Ele reclamou de evoluções "desconexas" quando isso faltou.
+- **As 3 evoluções têm que parecer o mesmo ser crescendo.** Antes de mostrar, pôr as três lado a lado, no tamanho certo entre elas, junto do desenho aprovado. Ligar por 4 ou 5 peças que vão até o fim e deixar a do meio com cara de jovem, não igual à última. Ele reclamou de evoluções "desconexas" quando isso faltou.
 
 ## Ordem do trabalho
 1. **Silhueta**: blocos grandes, de frente e de lado, em preto. Se não dá para reconhecer, não detalhar.

@@ -1,10 +1,10 @@
 # Estudo: desenvolvimento de jogos e modelagem 3D (29/12/2026)
 "Medido" foi testado aqui. "Fonte" foi lido na página indicada. "Leitura" é conclusão do Claude.
 
-## O que deu errado na Cidade da Lua
+## O que deu errado num jogo com 45 criaturas (encerrado em 31/12/2026)
 - **Medido:** dos 29 Zits com braço no jogo, 28 têm o braço jogado para a frente parado (mão a mais de 12 graus do ombro ou cotovelo a mais de 9). O defeito que o Mazoni apontou no Cerne estava em quase todos, na posição dos ossos, e não na mão. Em alguns pode ser estilo (Gume, Vigia, Goela): só ele decide.
 - **Medido:** nos três testes reprovados do Cerne o comando acusa braços para a frente (18 e 22 graus), antebraço 2,2 vezes mais grosso que o braço, e o espinho do ombro fino demais; na opção da tora, também a lasca com a base à mostra. No corrigido, não acusa nada disso.
-- **Medido:** nos corrigidos ele ainda achou os olhos flutuando um fio à frente do rosto. Foi corrigido no `cerne.py`.
+- **Medido:** nos corrigidos ele ainda achou os olhos flutuando um fio à frente do rosto.
 - **Limite:** os números de braço e inchaço foram acertados num personagem só, o mesmo usado na prova. São alarme, não lei. O pé que ele reprovou (dedos separados do pé) o comando não acusa sozinho; isso continua no olho.
 
 ## Modelo feito por IA: erros conhecidos

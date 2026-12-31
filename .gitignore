@@ -55,8 +55,11 @@
 # Site de Matematica: plano, pesquisa e, depois, o site
 !/Site de Matematica/**
 
-# Criar jogos: RPG original, código e PDF de ideias
+# Criar jogos: RPG encerrado, só o resumo
 !/Criar jogos/**
+
+# Gosto do Mazoni, uma página
+!/GOSTO.md
 
 # Cortada: jogo de vôlei nosso, código e APK
 !/Cortada/**
@@ -73,9 +76,6 @@ backup-gastos-*.json
 *.mcworld
 *.apk
 !/Cortada/Cortada.apk
-!/Criar jogos/cidade/CidadeDaLua.apk
-/Criar jogos/cidade/sons/*.mp3
-/Criar jogos/cidade/sons/musica/
 *.obb
 *.csv
 *.xlsx
@@ -87,4 +87,3 @@ node_modules/
 
 # Pacotes gerados (não versionar)
 /ferramentas/pacotes/
-/Criar jogos/cidade/sons/*.bin
