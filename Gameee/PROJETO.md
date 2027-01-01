@@ -8,6 +8,7 @@ Jogo nosso: andar pelo mapa, colecionar e comprar criaturas, lutar, evoluir em 3
 - `src/regras/`: luta, experiência, dinheiro, missões, salvamento. Sem tela, dá para testar sozinho.
 - Arte nova: `src/arte/traco.js`, `criaturas.js` (por enquanto só Lume), `gente.js` e `src/mundo/cidade.js`; amostra em `testes/praca.html`. Arte antiga reprovada: `tinta.js` e `criaturas_v1.js`, apagar quando a nova entrar no jogo.
 - `personagens-3d/`: os personagens em 3D aprovados, com animações. `personagens-3d.html` abre direto; `cogu1`, `cogu2`, `cogu3` e `vert.js` são os bichos; `desenhos/` são os originais de Mazoni. Montar: `npm install` e `python montar.py` nessa pasta. Ainda não estão no jogo.
+- `personagens-3d-novos/`: mais 12 em 3D, **esperando Mazoni aprovar**: Rocha 1 a 3, Raiz 1 e 2, Orbe 1 a 4, Nuvem, Tempestade e Fita (nomes provisórios). Têm shiny, parado, andar, pular e festa, sem ataque. `novos-3d.html` abre direto; `folha4.webp` é o desenho dele. Montar igual à pasta acima. Separado para não mexer nos seis aprovados.
 - Desenhos prontos: pôr em `PRONTOS` com a chave `nome-estágio`.
 - `src/mundo/`: mapa 3D e cena da luta. `src/telas/`: botões e janelas. `src/jogo.js`: junta tudo.
 - `ferramentas/montar.js` gera `pronto/Gameee.html`, um arquivo só, sem internet.
@@ -35,6 +36,7 @@ Jogo nosso: andar pelo mapa, colecionar e comprar criaturas, lutar, evoluir em 3
 
 ## Próximos passos
 - Mazoni aprovar a amostra; depois refazer as outras 7 criaturas, o mapa e a luta nesse visual.
+- Mazoni aprovar os 12 personagens novos em 3D.
 - Personagens 3D: ataques dos outros cinco; colocar no jogo só quando Mazoni pedir.
 - Escolher sons novos.
 
