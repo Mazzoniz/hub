@@ -34,7 +34,7 @@ for(const[nome,w,h,tema]of[['celular',360,740,'light'],['pc',1280,800,'light'],[
  // roteiro
  await p.locator('.atl button',{hasText:'Roteiro'}).click();await p.getByText('O plano de janeiro').waitFor();await foto('roteiro');let aulas=0,cap=0;const por={};
  for(let m=0;m<12;m++){await p.locator('.meses button').nth(m).click();await larga('mes'+m);assert.equal(await p.locator('.rot li').count(),new Date(2027,m+1,0).getDate());for(const x of await p.$$eval('.gd section:first-child li',l=>l.map(e=>e.textContent))){const n=+(/(\d+) aulas? novas?/.exec(x)?.[1]||0);aulas+=n;if(n)(por[x.replace(/\d+ aula.*/,'')]??=[]).push((m+1)+':'+n)}}
- assert.equal(aulas,226,'o roteiro precisa caber todas as aulas');await foto('roteiro-dez');
+ assert.equal(aulas,263,'o roteiro precisa caber todas as aulas');await foto('roteiro-dez');
  // dia seguinte: missões novas, o que passou não acumula
  await p.clock.setFixedTime(new Date('2027-01-04T08:00:00-03:00'));await p.reload();await p.getByText('Missões de hoje').waitFor();assert.equal(await tot(),'0/3');const s=await p.locator('.mis li').allTextContents();assert(/Inglês/.test(s[1])&&/Violão/.test(s[2]),s.join());await p.getByText('2 dias de leitura ficaram para trás').waitFor();await foto('m4');
  await p.locator('.mis li').nth(1).locator('.ir').click();await p.locator('#aula').waitFor();await p.getByRole('button',{name:'Sair da aula'}).click();if(await p.locator('#aula').isVisible())await p.locator('#aula button',{hasText:/Sair/}).last().click();

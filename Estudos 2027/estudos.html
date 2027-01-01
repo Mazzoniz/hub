@@ -150,6 +150,10 @@ form{display:grid;gap:16px}label{display:grid;gap:6px;font-weight:600}
 #treino iframe{flex:1;width:100%;border:0;min-height:0;background:var(--dom)}
 #treino.ab1{animation:circ .4s var(--sai)}
 @media(max-width:900px){#treino{left:0;z-index:9}}
+/* anotações e escada de flexões */
+.nc textarea{min-height:84px;resize:none;field-sizing:content;max-height:50vh}.nc .ac{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}.nc .f{min-width:120px}.ide .cab .x{white-space:nowrap}.rec p{display:flex;align-items:center;gap:10px}.rec b{font-size:28px;font-variant-numeric:tabular-nums}.rec .pt{width:12px;height:12px;border-radius:50%;background:#d22f3a}
+#iq{margin-bottom:8px}#il h3{margin:18px 0 0;font-size:15px;color:var(--mut)}.ida{display:block!important}.ida .tx{white-space:pre-wrap;overflow-wrap:anywhere;max-width:72ch}.ida summary{cursor:pointer;list-style:none}.ida details[open] summary b{display:none}.ib{display:flex;align-items:center;gap:2px}.ib small{margin-right:auto}.ib .fx{color:var(--acc)}.ib .fx svg{fill:currentColor}.aud{display:flex;align-items:center;gap:10px;margin:8px 0;color:var(--mut)}.aud .ir{flex:none;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--acct)}
+.fxs li{align-items:flex-start}.fxs summary{cursor:pointer;min-height:44px;display:grid;align-content:center;list-style:none}.fxs summary span{font-weight:600}.fxs details p{margin:6px 0;max-width:66ch}.fxs .ok summary span{color:var(--mut)}
 /* todo dia */
 .hab li>button:not(.ck):not(.ir){min-width:88px;justify-content:center;white-space:nowrap}.hab .ir{flex:none;margin-inline:20px}.hic{width:88px;display:grid;place-items:center;color:var(--mut)}.hab .b{margin-top:8px;max-width:420px}.hab .b i{background:var(--mk,var(--acc))}
 .cm>.ac{pointer-events:none}.cm>.ac>*{pointer-events:auto}
@@ -159,7 +163,7 @@ form{display:grid;gap:16px}label{display:grid;gap:6px;font-weight:600}
 .gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gr label{display:flex;gap:10px;align-items:flex-start;margin:0}.gr label b{flex:none;width:30px;height:30px;margin-top:9px;display:grid;place-items:center;border-radius:50%;background:var(--n0);font-size:15px}.gra .cab .x{white-space:nowrap}.gr textarea{font-weight:400;min-height:76px;resize:none;field-sizing:content;max-height:300px}.grs{margin-top:10px}
 dialog .gr{grid-template-columns:1fr}.grl .t p{overflow-wrap:anywhere;white-space:pre-line}.grl .t p+p{margin-top:6px}.grl .vaz{color:var(--mut)}.grl .gmt{border:0;padding-bottom:0}.meses .tudo{grid-column:1/-1}
 @media(min-width:901px){.hab ul{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}.hab ul>li:nth-child(2){border-top:0}}
-@media(max-width:900px){.gr{grid-template-columns:1fr}.gr textarea{min-height:52px}.cse>*{order:2}.cse>.mis{order:0}.cse>.hab,.cse>.atv,.cse>.gra{order:1}}
+@media(max-width:900px){.gr{grid-template-columns:1fr}.gr textarea{min-height:52px}.cse>*{order:2}.cse>.mis{order:0}.cse>.ide,.cse>.hab,.cse>.atv,.cse>.gra{order:1}}
 /* aulas */
 .so{display:contents}.mdia{display:flex;gap:20px;align-items:center;margin-bottom:16px}.mdia p{display:flex;gap:8px;align-items:center;color:var(--mut)}.mdia .of{font-size:24px;color:var(--ink)}.mdia .of svg{width:28px;height:28px;color:var(--mut)}.mdia .chama svg{color:#e2762b}.mdia .ring b{display:grid;justify-items:center;font-size:27px;line-height:1.05}.mdia .ring small{font-size:14px;font-weight:400;color:var(--mut)}
 .dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;font-size:14px;color:var(--mut);text-align:center}.dias i{display:grid;place-items:center;height:36px;width:36px;margin:0 auto 4px;border-radius:50%;background:var(--n0);font-style:normal;color:var(--ink);font-size:14px}.dias .ok{background:var(--acc);color:var(--acct)}.dias .me{box-shadow:inset 0 0 0 2px var(--acc)}.dias .es{color:var(--acc)}.dias .h{color:var(--ink);font-weight:700}
@@ -283,6 +287,329 @@ dialog::backdrop{backdrop-filter:blur(4px)}dialog[open]{animation:nasce .3s var(
 <div id="foco" role="region" aria-label="Modo foco" hidden></div>
 <div id="aviso" role="status" hidden></div>
 <!-- aulas -->
+<script type="text/plain" id="au-calistenia">
+## 1 | Começar bem | Um treino curto, com aquecimento e sem dor no dia seguinte.
+# Antes do primeiro treino
+> Calistenia é treinar força com o peso do próprio corpo. Ela funciona desde que o exercício vá ficando mais difícil com o tempo.
+> Responda com calma: você tem problema de coração ou pressão alta? Dor no peito? Teve tontura ou desmaio no último ano? Usa remédio contínuo? Tem problema em osso, articulação ou músculo? Se algum for sim, fale com um profissional de saúde antes.
+> Com febre ou resfriado, espere passar.
+? Você respondeu sim a uma das perguntas. O que faz? | fala com um profissional de saúde antes | começa mais devagar por conta própria | faz só as flexões || A triagem existe para isso. Na maioria das vezes a pessoa é liberada, com orientação.
+? O que faz a calistenia continuar dando resultado? | deixar o exercício mais difícil aos poucos | repetir sempre igual | treinar até não aguentar || O corpo se adapta. Sem dificuldade nova, ele para de mudar.
+? Quantos dias por semana bastam para começar? | 2 ou 3, com um dia de descanso no meio | 7, sem pausa | 1 por mês || A OMS pede pelo menos 2 dias de força por semana.
+! Separe um canto com chão seco e espaço para deitar com os braços abertos.
+* Respondi às perguntas e sei se posso começar.
+@ Questionário de prontidão PAR-Q+ (em inglês) | https://southlake.ca/wp-content/uploads/2025/02/PARQPlus2025-Form-fillable.pdf
+# O semáforo da dor
+> Verde: músculo cansado, ardendo no esforço, ou dolorido no dia seguinte. Pode seguir.
+> Amarelo: dor na articulação ou no tendão (punho, cotovelo, ombro, joelho). Volte para uma versão mais fácil ou troque o exercício.
+> Vermelho: pontada, estalo, formigamento, tontura, desmaio ou dor no peito. Pare. Dor no peito que não passa ou que vai para braço, pescoço ou costas: ligue 192 (SAMU).
+> Urina escura, cor de chá ou cola, com dor muito forte ou fraqueza, horas ou dias depois do treino: vá ao pronto atendimento no mesmo dia.
+? Coxas doloridas no dia seguinte, sem dor no joelho. Qual cor? | verde | amarelo | vermelho || Dor muscular leve é comum quando o exercício é novo.
+? O cotovelo dói em toda flexão. Qual cor? | amarelo | verde | nenhuma, é falta de costume || Dor em articulação pede uma versão mais fácil, não mais força.
+? Urina cor de cola depois de um treino muito pesado é sinal de... | ir ao atendimento no mesmo dia | beber café | treinar de novo para soltar || Pode ser lesão muscular grave (rabdomiólise). Por isso não se começa com volume enorme.
+! Diga em voz alta o que você faz em cada cor.
+* Sei quando continuar, quando facilitar e quando parar.
+@ Dor no peito: quando é emergência (NHS, em inglês) | https://www.nhs.uk/conditions/chest-pain/
+# Aquecer em cinco minutos
+> Aquecer prepara para render mais. Não há prova de que evite lesão, então ele não substitui a progressão lenta.
+> Faça nesta ordem, 30 a 60 segundos cada: girar os ombros; agachar devagar só até onde for fácil; apoiar as mãos no chão de joelhos e balançar o peso sobre os punhos; dead bug (deitado de costas, braço e perna contrários descendo).
+> Termine com algumas flexões de mãos num apoio alto.
+? Para que serve o aquecimento, com certeza? | render melhor no treino | impedir toda lesão | queimar gordura || Os estudos mediram desempenho. Prevenção de lesão não foi provada.
+? Como preparar os punhos? | de joelhos, mãos no chão, balançando o peso devagar | sacudindo um halter | não precisa || A flexão dobra bastante o punho. Ele precisa se acostumar.
+! Faça o aquecimento inteiro uma vez, sem treinar depois.
+* Sei o aquecimento de cor.
+@ Exercícios de punho, vídeo em inglês da GMB | https://www.youtube.com/watch?v=mSZWSQSSEjE
+# O teste da flexão
+> Mesmo quem já faz flexão no braço precisa saber de onde partir. Aqueça, coloque uma toalha enrolada no chão, embaixo do peito, e conte quantas faz sem parar: peito toca a toalha, cotovelo estica em cima.
+> Pare quando não completar uma, ou depois de duas seguidas com o corpo torto.
+> De 0 a 4: comece com as mãos num apoio. De 5 a 14: flexão normal, com pausa. De 15 a 24: fechada e pés elevados. 25 ou mais: diamante, pés elevados e a assimétrica. Essa tabela é uma sugestão para se localizar, não uma regra científica.
+? Quando a repetição conta? | o peito toca a toalha e o cotovelo estica em cima | desce até a metade | o quadril encosta no chão || Meia repetição esconde a fraqueza.
+? Você fez 17 limpas. De onde parte? | fechada e pés elevados | parede | um braço só || O teste serve para não perder tempo no que já é fácil.
+! Faça o teste e escreva o número nas Anotações deste assunto.
+* Tenho meu número de flexões limpas.
+@ Flexão de braço: tipos e como fazer | https://www.tuasaude.com/flexao-de-braco/
+## 2 | Os seis movimentos | Um treino completo de corpo inteiro, com a forma certa.
+# Flexão normal bem feita
+> Mãos na largura dos ombros, dedos para a frente. Corpo reto da cabeça ao calcanhar, glúteo e barriga firmes.
+> Desça com os cotovelos apontando para trás, não abertos em T. Peito quase no chão. Suba empurrando o chão para longe, sem encolher os ombros.
+> Inspire na descida, solte o ar na subida. Na flexão normal, você empurra de 64 a 75 por cento do seu peso.
+? Para onde apontam os cotovelos? | para trás | para os lados, em T | para o teto || É a orientação mais comum entre treinadores e a mais confortável para o ombro.
+? A lombar afunda no meio da série. O que fazer? | contrair glúteo e barriga, ou parar a série | continuar até o fim | levantar a cabeça || Se não dá para corrigir, a série acabou.
+? O punho dói na flexão. Uma boa troca é... | punho fechado em superfície macia ou apoio de flexão | abrir mais os dedos e continuar | apoiar só a ponta dos dedos || Assim o punho fica reto.
+! 3 séries de 5, com um minuto e meio de descanso. Filme uma de lado e compare.
+* O vídeo mostra o corpo reto do começo ao fim.
+@ A flexão perfeita, vídeo em inglês do Calisthenicmovement | https://www.youtube.com/watch?v=IODxDxX7oi4
+# Remada: o puxar que faltava
+> Só empurrar deixa as costas para trás. A remada é a flexão ao contrário: você puxa o peito até um apoio.
+> Com barra baixa (praça, academia): corpo reto, calcanhares no chão, puxe o peito até a barra, desça devagar. Quanto mais em pé, mais fácil.
+> Sem barra: mesa pesada, que não mexa e não tombe. Nunca use mesa de vidro, dobrável ou de tampo solto. Teste antes com pouco peso. Se ranger ou andar, não use.
+> Ainda difícil? Segure um poste ou corrimão firme, em pé, e puxe o corpo.
+? O que deixa a remada mais fácil? | ficar mais em pé | deitar mais | prender a respiração || Quanto mais deitado, mais peso você puxa.
+? A mesa andou no teste. E agora? | não usa, procura outro apoio | puxa mais devagar | pede para alguém sentar em cima || Apoio que se mexe pode virar.
+? Por que treinar o puxar? | para equilibrar com as flexões | para pular o agachamento | porque queima mais || Flexão trabalha peito e tríceps. Costas e bíceps precisam de puxada.
+! 3 séries de 5 a 8, na inclinação em que sobram 2 repetições.
+* Tenho um apoio seguro e puxo sem tranco.
+@ Remada embaixo da mesa | https://fitwill.app/pt-br/exercise/3381/inverted-row-under-table/
+# Agachamento
+> Pés na largura dos ombros. Quadril vai para trás e para baixo, joelhos na linha dos pés, calcanhar no chão.
+> Mais fácil: sente e levante de uma cadeira firme, sem rodas, encostada na parede. Ou segure num apoio.
+? O calcanhar levanta quando você desce. O que faz? | desce menos, até onde ele fica no chão | continua na ponta do pé | junta os pés || Aprofunde aos poucos.
+? Os joelhos devem... | seguir a direção dos pés | cair para dentro | ficar colados || Joelho caindo para dentro é o erro mais comum.
+! 3 séries de 8. Se for fácil, pare um segundo embaixo.
+* 3 séries de 15 com o calcanhar no chão.
+@ Agachamento: como fazer | https://www.cnnbrasil.com.br/esportes/agachamento/
+# Ponte de quadril
+> Deitado de costas, joelhos dobrados. Empurre pelos calcanhares, suba o quadril, aperte o glúteo um segundo, desça devagar.
+> A cãibra atrás da coxa melhora trazendo o pé mais perto do glúteo.
+? Por onde você empurra? | pelos calcanhares | pela nuca | pela ponta dos dedos || A nuca fica solta.
+? Deu cãibra na parte de trás da coxa. Tente... | aproximar o pé do glúteo | afastar o pé | subir mais rápido || Com o pé perto, o glúteo trabalha mais.
+! 3 séries de 10, parando um segundo em cima.
+* 3 séries de 15 sem cãibra.
+@ Elevação pélvica: passo a passo | https://vitat.com.br/elevacao-pelvica/
+# Prancha e dead bug
+> Prancha: cotovelos embaixo dos ombros, corpo reto, respirando. Comece com 10 segundos.
+> Dead bug: deitado de costas, braços para cima, joelhos dobrados no ar. Desça um braço e a perna contrária sem descolar a lombar do chão. Solte o ar ao descer.
+? Na prancha, o quadril começou a cair. Você... | para e descansa | segura mais 30 segundos | prende o ar || Tempo com forma ruim não conta.
+? No dead bug, o que não pode descolar? | a lombar | o braço que desce | o pé || Se descolar, desça menos a perna.
+! 3 pranchas de 10 a 20 segundos e 3 séries de 5 dead bugs por lado.
+* 3 pranchas de 30 segundos e 3 séries de 10 dead bugs por lado.
+@ Prancha abdominal | https://wellhub.com/pt-br/blog/fitness/prancha-abdominal/
+# O treino completo
+> Três dias por semana, com um de descanso no meio. Aqueça e faça em pares: agachamento com remada, ponte com flexão. Termine com prancha e dead bug.
+> De 2 a 3 séries de 5 a 8 em cada um. Descanse um minuto e meio entre séries; até 3 minutos se o rendimento cair.
+> Nas duas primeiras semanas faça só 1 ou 2 séries fáceis. Termine cada série com 1 a 3 repetições sobrando: ir até a falha não deu vantagem consistente nos estudos.
+? Quando parar a série? | com 1 a 3 repetições sobrando | quando cair no chão | sempre em 3 || Você treina melhor na série seguinte e no outro dia.
+? Quantas séries nas duas primeiras semanas? | 1 ou 2, fáceis | 6, pesadas | nenhuma || Tendão se adapta mais devagar que a vontade.
+? O que fazer no dia entre dois treinos? | descansar ou caminhar | repetir o mesmo treino | treinar em dobro || O descanso faz parte do treino.
+! Faça o treino inteiro, com 1 ou 2 séries de cada.
+* Terminei o treino completo sem dor em articulação.
+@ A rotina da comunidade r/bodyweightfitness (em inglês) | https://redditbwf.github.io/wiki/recommended_routine.html
+## 3 | Ficar mais forte | Passar para a versão mais difícil de três exercícios.
+# A regra para avançar
+> Comece a versão nova com 3 séries de 5. A cada treino, tente somar uma repetição. Chegou a 3 séries de 8 limpas em dois treinos seguidos, sem dor no dia seguinte? Passe para a próxima versão e volte para 3 de 5.
+> Posição parada, como a prancha: avance com 3 vezes de 30 segundos.
+> É uma convenção de treinadores. Um estudo usou essa regra com flexões e funcionou, mas ninguém provou que 8 é o número mágico.
+? Você fez 3 de 8 limpas hoje, pela primeira vez. E agora? | repete no próximo treino antes de avançar | pula duas versões | faz 30 repetições || Duas vezes seguidas mostram que não foi sorte.
+? Na versão nova, você começa com... | 3 séries de 5 | 3 séries de 20 | 1 série até cair || Cai a quantidade porque subiu a dificuldade.
+? Dois treinos seguidos pioraram e o sono está ruim. Boa ideia: | uma semana leve, com metade das séries | treinar o dobro | mudar tudo || É bom senso de treino, não castigo.
+! Abra a aba Flexões deste assunto e marque os degraus que você já faz.
+* Sei qual é o meu próximo passo em cada exercício.
+# As 20 flexões do dia e o treino
+> Nos dias de treino, as flexões do treino já contam para a meta de 20. Não precisa somar outras antes.
+> Nos outros dias, faça 20 fáceis, divididas: 4 de 5 ou 2 de 10, com sobra.
+> Doeu punho, cotovelo ou ombro? Troque por mãos num apoio ou deixe passar. As 20 mantêm o hábito; o que faz avançar é a versão mais difícil.
+? No treino você fez 3 séries de 7 flexões. Falta quanto para a meta? | nada | 20 | 10 || 21 flexões. Marque a meta.
+? Só fazer 20 iguais todo dia leva a... | manter, mas parar de evoluir | um braço só | força sem limite || Falta dificuldade nova.
+! Marque a meta de hoje com as flexões do treino.
+* Sei quando as 20 são treino e quando são só hábito.
+# Flexão lenta com pausa
+> Desça contando 3, pare 1 segundo com o peito perto do chão, suba. Pare 1 segundo em cima.
+> A mesma flexão fica bem mais difícil, e cada erro aparece.
+? Onde fica a pausa difícil? | embaixo, sem encostar o peso no chão | deitado no chão | só em cima || Descansar no chão tira o esforço.
+? A pausa serve para... | tirar o impulso e dar controle | fazer mais repetições | descansar || Sem quicar, o músculo trabalha o tempo todo.
+! 3 séries de 5 com a pausa. Conte em voz alta.
+* 3 séries de 8 com pausa, em dois treinos seguidos.
+# Remada mais deitada
+> Abaixe o apoio ou leve os pés mais para a frente. Corpo reto, peito até a barra, desça em 2 segundos.
+> Joelhos dobrados facilitam; pernas esticadas dificultam.
+? Como deixar a remada mais difícil? | ficar mais deitado, com as pernas esticadas | dobrar os joelhos | ficar em pé || Mais deitado, mais peso do corpo.
+? Um erro comum é... | dar tranco e deixar o quadril cair | puxar o peito até o apoio | descer devagar || Tranco tira o trabalho das costas.
+! 3 séries de 5 na nova inclinação.
+* 3 séries de 8 com o corpo quase na horizontal.
+@ Remada com lençol e porta, vídeo em inglês de Antranik | https://www.youtube.com/watch?v=rloXYB8M3vU
+# Avanço e subida no degrau
+> Avanço parado: um pé à frente, desça reto até o joelho de trás quase tocar o chão. Mão na parede, se precisar.
+> Degrau: pé inteiro na plataforma firme, suba com a força da perna de cima, desça devagar. Não empurre com a de baixo.
+? No degrau, quem faz a força? | a perna de cima | a perna de baixo | as duas igual || O impulso de baixo rouba o exercício.
+? O joelho da frente fica... | na linha do pé | caindo para dentro | travado || Igual ao agachamento.
+! 3 séries de 5 por perna de cada um.
+* 3 séries de 8 por perna, sem balançar.
+@ Subida no degrau | https://totalpass.com/br/blog/atividade-fisica/step-up-venha-deixar-o-seu-bumbum-empinado/
+# Descanso, sono e comida
+> Durma de 7 a 9 horas, em horário parecido todo dia. Menos tela na última meia hora ajuda.
+> Proteína: de 1,4 a 2 gramas por quilo de peso por dia basta para a maioria de quem treina. Uma pessoa de 70 quilos fica entre 98 e 140 gramas, divididas nas refeições. Com doença nos rins, fale antes com seu médico.
+> Tendão dolorido: alguns dias de descanso, gelo enrolado em pano, e volte a mexer aos poucos. Não melhorou em semanas? Médico.
+? Faixa de sono recomendada para adulto: | 7 a 9 horas | 4 a 5 horas | 12 horas || Aqui entra a sua meta de dormir em horário adequado.
+? Gelo direto na pele? | não, sempre enrolado em pano | sim, quanto mais frio melhor | sim, a noite toda || Gelo direto queima a pele.
+! Some a proteína do que você comeu ontem, por alto.
+* Sei o que ajustar primeiro: sono, comida ou descanso.
+## 4 | Flexões mais difíceis | 3 séries de 8 de diamante e 3 de 8 com os pés elevados.
+# Da fechada ao diamante
+> Aproxime as mãos um pouco a cada semana, até polegares e indicadores se tocarem embaixo do peito. Cotovelos rentes ao corpo.
+> Não é só para tríceps: com as mãos perto, o peito também trabalhou tanto ou mais do que com as mãos abertas.
+> Doeu o cotovelo ou o punho? Abra um pouco as mãos.
+? Diamante trabalha só o tríceps? | não, o peito também | sim | só o ombro || Os estudos que mediram os músculos mostraram os dois bem ativos.
+? Como chegar lá? | aproximando as mãos aos poucos | direto, no primeiro dia | com as mãos bem abertas || Cotovelo e punho precisam de tempo.
+? O cotovelo reclamou. Você... | abre um pouco as mãos | fecha mais | faz rápido || Dor em articulação: volte meio passo.
+! 3 séries de 5 com as mãos o mais perto que for confortável.
+* 3 séries de 10 em diamante, com o cotovelo rente.
+@ Inclinada, declinada, aberta e diamante | https://www.itatiaia.com.br/esportes/ritmo-de-treino/academia/como-fazer-flexao-de-braco-de-jeitos-diferentes-para-o-peitoral/
+# Pés elevados
+> Pés num degrau ou banco firme, encostado na parede. Comece com uns 30 centímetros.
+> Quanto mais alto, mais peso nos braços: cerca de 70 por cento do corpo com 30 centímetros, 74 com 60. Na normal, são 64 pela mesma medição.
+? Elevar os pés... | aumenta o peso nos braços | diminui o peso | não muda nada || Elevar as mãos faz o contrário.
+? O erro mais comum é... | arquear a lombar | respirar | olhar para o chão || Glúteo e barriga firmes.
+! 3 séries de 5 com os pés num degrau baixo.
+* 3 séries de 10 antes de aumentar a altura.
+# Assimétrica: um braço trabalha mais
+> Uma mão embaixo do ombro, a outra uns dois palmos mais longe, para o lado. Suba e desça reto, sem cair para o lado do apoio.
+> Faça os dois lados, começando pelo mais fraco. É o primeiro passo para a flexão de um braço.
+? Por qual lado começar? | pelo mais fraco | pelo mais forte | tanto faz, só um || O forte acompanha as repetições do fraco.
+? O corpo deve... | descer reto, no meio | girar para o apoio | cair para o lado || O apoio ajuda, não manda.
+! 3 séries de 5 de cada lado.
+* 3 séries de 8 por lado, sem girar.
+@ Onze níveis de flexão, da parede a um braço (em inglês) | https://www.hybridcalisthenics.com/pushups
+# Pike: a flexão para os ombros
+> Quadril bem alto, corpo em V invertido. A cabeça desce à frente das mãos, formando um triângulo, e volta.
+> Não deixe virar flexão comum: o quadril fica no alto o tempo todo.
+? A cabeça desce... | à frente das mãos | entre os pés | para o lado || Mãos e cabeça formam um triângulo.
+? O pike treina mais... | ombros e tríceps | panturrilha | lombar || É a base da flexão em parada de mão.
+! 3 séries de 5, devagar, sem bater a cabeça.
+* 3 séries de 8 com o quadril alto.
+## 5 | Barra, pernas e abdômen | A primeira barra, ou remada na horizontal com pausa.
+# Pendurar e ativar as costas
+> Use barra de praça ou uma bem instalada. Barra de porta: confira o batente, o peso máximo e os encaixes a cada treino.
+> Pendure-se por 15 a 30 segundos. Depois, com os cotovelos retos, puxe os ombros para longe das orelhas e solte: é a puxada escapular.
+> Não pendure o corpo inteiro em toalha na porta, portão, cano ou prateleira. Sem barra, siga na remada.
+? Na puxada escapular, os cotovelos... | ficam retos | dobram até o queixo passar | balançam || Só os ombros se mexem.
+? Não há barra por perto. O que fazer? | continuar evoluindo na remada | pendurar numa prateleira | usar o portão || Remada também deixa as costas fortes.
+! 3 vezes de 15 segundos pendurado e 3 séries de 5 escapulares.
+* 3 vezes de 30 segundos e 3 séries de 8 escapulares.
+@ Como fazer barra fixa | https://vitat.com.br/como-fazer-barra-fixa/
+# Descer devagar até a primeira barra
+> Suba com um banco até o queixo passar da barra. Desça em 5 segundos ou mais. Isso é a negativa.
+> Com as palmas viradas para você costuma ser mais fácil.
+> Prazo? Não há um confiável. Num estudo, 4 de 17 pessoas que não faziam nenhuma conseguiram em 3 meses. Siga o critério, não o calendário.
+? A negativa é... | subir com ajuda e descer devagar | subir rápido e soltar | ficar embaixo da barra || Você é mais forte descendo do que subindo.
+? Passaram 3 meses e a barra não saiu. Isso é... | comum, continue pelo critério | sinal de desistir | falta de talento || Peso, ponto de partida e frequência mudam muito o prazo.
+! 3 séries de 3 negativas de 5 segundos. Pise no banco para subir de novo.
+* 3 séries de 5 negativas de 5 segundos. Depois, tente uma barra.
+@ Barra, vídeo em inglês da Hybrid Calisthenics | https://www.youtube.com/watch?v=fO3dKSQayfg
+# Agachamento búlgaro
+> Pé de trás num banco firme, encostado na parede. Desça até o joelho de trás quase tocar o chão.
+> Mais fácil: desça menos ou apoie a mão na parede.
+? Onde fica o pé de trás? | num banco firme | no ar | na cadeira de rodinhas || Apoio que anda derruba.
+? Para deixar mais fácil... | desça menos | feche os olhos | dê impulso || Amplitude cresce com a força.
+! 3 séries de 5 por perna.
+* 3 séries de 8 por perna.
+@ Agachamento búlgaro | https://www.tuasaude.com/agachamento-bulgaro/
+# Ponte com uma perna
+> Igual à ponte, com um pé só no chão. O quadril fica nivelado.
+> Mais fácil: deixe a ponta do outro pé encostada no chão.
+? O que mostra que está certo? | o quadril fica nivelado | um lado cai | a lombar arqueia || Se cair, volte à ponte com dois pés.
+? Versão mais fácil: | ponta do outro pé no chão | mais rápido | joelho esticado || Ela tira parte do peso.
+! 3 séries de 5 por perna.
+* 3 séries de 10 por perna.
+@ Ponte com uma perna | https://fitwill.app/pt-br/exercise/0726/single-leg-bridge/
+# Prancha lateral e hollow
+> Lateral: cotovelo embaixo do ombro, quadril alto. Mais fácil com o joelho no chão.
+> Hollow: deitado, lombar colada no chão, ombros e pernas fora do chão. Mais fácil: joelhos dobrados e braços à frente.
+? No hollow, a lombar descolou. Você... | dobra os joelhos ou sobe mais as pernas | segura assim mesmo | prende o ar || A lombar no chão é a regra do exercício.
+? Na lateral, o cotovelo fica... | embaixo do ombro | longe, à frente | dobrado atrás || Assim o ombro aguenta melhor.
+! 3 vezes de 15 segundos de cada.
+* 3 vezes de 30 segundos de cada.
+@ Progressão do hollow, vídeo em inglês da GMB | https://www.youtube.com/watch?v=LlDNef_Ztsc
+# Apoio e mergulho nas paralelas
+> Nas paralelas de praça: braços retos, ombros longe das orelhas, pés ajudando. Segure 10 a 30 segundos.
+> Depois desça devagar com os pés ajudando, até o braço ficar mais ou menos paralelo ao chão. Nunca force a profundidade.
+> Evite o mergulho no banco: um estudo mostrou que ele leva o ombro ao limite do movimento. Sem paralela, a flexão diamante substitui.
+? Por que evitar o mergulho no banco? | leva o ombro ao limite | é fácil demais | não treina nada || O estudo mediu o movimento, não lesões. Mas há opção melhor.
+? Sem paralela, o que usar? | flexão diamante | duas cadeiras leves | a pia || Cadeira escorrega e vira.
+! 3 apoios de 15 segundos e 3 séries de 3 descidas com ajuda dos pés.
+* 3 séries de 5 mergulhos sem dor no ombro.
+## 6 | Flexões avançadas | 3 séries de 8 archer por lado ou 3 de 8 no pike elevado.
+# Pike elevado
+> Pés numa caixa ou sofá firme, quadril acima dos ombros. A cabeça desce devagar, à frente das mãos.
+> Quanto mais alto o pé, mais peso vai para os ombros.
+? O quadril fica... | acima dos ombros | na linha dos pés | perto do chão || Se baixar, vira flexão com pés elevados.
+? A cabeça desce... | devagar, tocando de leve | solta | com força || O pescoço não é amortecedor.
+! 3 séries de 5 em altura baixa.
+* 3 séries de 8 em dois treinos seguidos.
+# Archer
+> Mãos bem abertas, quase o dobro dos ombros. Desça na direção de uma mão, com o outro braço esticado. Alterne.
+> Mais fácil: dobre um pouco o braço de apoio.
+? O braço que não trabalha fica... | esticado | dobrado no peito | no ar || Ele só ajuda a equilibrar.
+? Se girar o quadril, você... | dobra um pouco o apoio para facilitar | acelera | junta as mãos || Quadril torto mostra que ainda está pesado.
+! 3 séries de 3 por lado.
+* 3 séries de 8 por lado, com o quadril reto.
+@ Flexão archer (em inglês) | https://www.hybridcalisthenics.com/archer-pushups
+# Pseudo planche
+> Mãos na linha das costelas de baixo, dedos para fora. Os ombros ficam à frente dos punhos a repetição inteira.
+> Só comece com 20 flexões limpas e o punho sem dor. Vá de 5 em 5 centímetros de inclinação.
+? O que não pode se perder? | a inclinação dos ombros à frente | a velocidade | o impulso do quadril || Sem ela, vira flexão comum.
+? O maior risco aqui é... | o punho | o joelho | o tornozelo || Doeu o punho, acabou a série.
+! 3 séries de 4, com os ombros 5 centímetros à frente.
+* 3 séries de 8, com o punho normal no dia seguinte.
+@ Pseudo planche (em inglês) | https://getfitcraft.com/exercises/pseudo-planche-push-up
+# Explosiva e com palma
+> Liberada com 15 flexões normais seguidas. Primeiro suba o mais rápido que puder sem tirar as mãos do chão.
+> Depois, saltinho com joelhos no chão; em seguida, saltinho completo. A palma vem por último. Caia com as duas mãos juntas e os cotovelos já dobrados.
+> No máximo duas vezes por semana, no começo do treino, com 2 minutos de descanso.
+? Boa aterrissagem é... | silenciosa, com os cotovelos dobrados | barulhenta, com o braço reto | numa mão só || Barulho quer dizer impacto.
+? Quando fazer no treino? | no começo, descansado | no fim, sem força | todos os dias || Cansado, a queda piora.
+! 3 séries de 5 rápidas, sem tirar as mãos do chão.
+* 3 séries de 5 saltinhos silenciosos, em dois treinos.
+@ Guia de flexões explosivas (em inglês) | https://getfitcraft.com/guides/plyo-push-up
+# Um braço, com a mão no apoio
+> Mão numa bancada ou degrau firme, pés mais abertos que os ombros. Desça sem girar o tronco.
+> Ache a altura em que sai uma repetição limpa com folga. Baixe o apoio a cada 1 a 3 semanas.
+? Como dificultar? | baixar o apoio | juntar as duas mãos | subir o apoio || Quanto mais baixo, mais peso.
+? O tronco girou. Então... | o apoio está baixo demais | está ótimo | falta velocidade || Suba o apoio e refaça.
+! 4 séries de 3 por braço, começando pelo mais fraco.
+* 4 séries de 5 por braço num apoio na altura do joelho.
+@ Quatro caminhos para a flexão de um braço (em inglês) | https://www.strongfirst.com/four-progressions-to-conquer-the-one-arm-pushup/
+## 7 | Habilidades | Escolha uma: um braço, parada de mão, L-sit ou agachamento numa perna.
+# Flexão de um braço no chão
+> Pés um pouco mais abertos que os ombros, mão embaixo do peito, a outra na coxa. Ombros paralelos ao chão.
+> Com folga, junte os pés aos poucos.
+? Os pés mais abertos servem para... | equilibrar | treinar a perna | descansar || Juntar os pés é o próximo degrau.
+? Falhou embaixo. O melhor é... | voltar para o apoio baixo | girar para subir | forçar com a cabeça || Volte um degrau e ganhe repetições.
+! 3 tentativas limpas por braço, com 3 minutos de descanso.
+* 3 repetições limpas por braço.
+@ Flexão de um braço (em inglês) | https://www.hybridcalisthenics.com/onearm-pushups
+# Parada de mão na parede
+> Evite com pressão alta, problema nos olhos, no ombro ou na coluna sem falar com seu médico.
+> Chão seco, sem móveis perto. De costas para a parede, ponha as mãos no chão e suba andando com os pés, só até 45 graus. Desça andando, antes de cansar.
+> Aprender a sair vem antes de aguentar tempo.
+? O que se treina primeiro? | a saída, descendo andando | ficar um minuto | soltar da parede || Quem sabe sair não cai.
+? Quando descer? | com energia sobrando | quando os braços tremerem muito | nunca || A descida também gasta força.
+! 3 subidas até 45 graus, 10 segundos cada.
+* 3 vezes de 20 segundos perto da parede, com descida controlada.
+@ Parada de mão, vídeo em inglês da GMB | https://www.youtube.com/watch?v=d6_lcWtQDxw
+# Flexão na parada de mão
+> Só com 3 paradas de 30 segundos e 3 séries de 8 no pike elevado.
+> Comece pela descida: barriga para a parede, desça em 5 segundos até a cabeça tocar uma almofada de leve. Saia andando e suba de novo.
+? O primeiro passo é... | descer devagar | subir direto | sem parede || Igual à barra: descendo você é mais forte.
+? A cabeça toca... | de leve, numa almofada | com o peso do corpo | nunca chega perto || Se cair sobre a cabeça, volte para o pike elevado.
+! 3 séries de 2 descidas de 5 segundos.
+* 3 séries de 3 descidas de 8 segundos.
+@ Flexão em parada de mão (em inglês) | https://gmb.io/handstand-push-up/
+# L-sit
+> Sente no chão com as mãos ao lado do quadril, em apoios baixos. Empurre o chão e tire o quadril. Depois um pé, depois os dois joelhos dobrados, depois uma perna esticada.
+> Ombros longe das orelhas, costas retas.
+? A ordem certa é... | um pé, joelhos dobrados, uma perna, as duas | direto as duas pernas | só os braços || Cada etapa soma um pouco de peso.
+? Os ombros ficam... | para baixo, longe das orelhas | encolhidos | para trás do quadril || Encolher é o erro mais comum.
+! 5 tentativas de 5 a 10 segundos na sua etapa.
+* 3 vezes de 10 segundos com os joelhos dobrados.
+@ L-sit passo a passo, vídeo em inglês da GMB | https://www.youtube.com/watch?v=BbAkWxDZKIM
+# Agachamento numa perna
+> Comece sentando e levantando de uma cadeira firme com uma perna só. Baixe o assento aos poucos.
+> Outra opção é o shrimp: segure o pé de trás e desça até o joelho tocar uma almofada.
+> Não quique embaixo nem force a profundidade.
+? O jeito seguro de começar é... | com uma cadeira firme | pulando | de olhos fechados || O assento limita a descida.
+? Joelho doeu com pontada. Então... | pare e volte ao búlgaro | aqueça com mais peso | quique embaixo || Pontada é sinal vermelho.
+! 3 séries de 3 por perna, na cadeira.
+* 3 séries de 5 por perna, controlando a descida.
+@ Alternativas ao pistol, vídeo em inglês da GMB | https://www.youtube.com/watch?v=Pzm_v06MUyk
+# Monte o seu próprio treino
+> Escolha: um empurrar, um puxar, um de perna, um de quadril e um de abdômen. Três dias por semana, 3 séries cada.
+> Se a prioridade é flexão, use um caminho principal (um braço ou pseudo planche) e um secundário (pike). Os dois primeiros juntos cansam o punho.
+> A habilidade vem no começo, descansado. Mude uma coisa por vez.
+? Quantos caminhos avançados de flexão por vez? | um principal e um secundário | todos | nenhum || Punho, cotovelo e ombro agradecem.
+? A habilidade nova entra... | no começo do treino | no fim | no lugar do descanso || Técnica pede corpo descansado.
+! Escreva seu treino nas Anotações e siga por 4 semanas.
+* Tenho meu treino escrito e sei o próximo degrau de cada exercício.
+</script>
 <script type="text/plain" id="au-ingles">
 ## A1 | O básico do básico | Grave 1 minuto falando seu nome, de onde você é, sua família e sua rotina, sem ler.
 # Oi e tchau
@@ -2213,22 +2540,22 @@ const ico=n=>`<svg class="i i-${n}" viewBox="0 0 24 24" aria-hidden="true">${I[n
 Object.assign(I,{mao:'<path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',som:'<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>',trofeu:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',escudo:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',raio:'<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',estrela:'<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>'});
 I.kanji='<path d="M12 3v4"/><path d="M4 7h16"/><path d="M17 7c-1.5 6-5.5 10.5-13 14"/><path d="M7 7c1.5 6 5.5 10.5 13 14"/>';I.lapis='<path d="M21.2 6.8a2.8 2.8 0 0 0-4-4L3.8 16.2 2 22l5.8-1.8z"/><path d="m15 5 4 4"/>';
 I.voltar='<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>';
-const ICA=['livro','cerebro','violao','teclado','violino','musica','subir','idiomas','treino','codigo','arte','conta','ciencia','globo','coracao','camera','mao','kanji'];
-const NIC=['Livro','Cérebro','Violão','Teclado','Violino','Música','Evolução','Idiomas','Treino','Código','Arte','Contas','Ciência','Mundo','Coração','Câmera','Mão','Japonês'];
-const icoA=a=>{if(ICA.includes(a?.icone))return a.icone;const n=String(a?.nome||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return n.includes('violao')?'violao':n.includes('violino')?'violino':/teclado|piano/.test(n)?'teclado':/matem/.test(n)?'conta':/libras|sinais/.test(n)?'mao':/japon/.test(n)?'kanji':/ingles/.test(n)?'idiomas':/intelig/.test(n)?'cerebro':/melhor/.test(n)?'subir':'livro'};
+const ICA=['livro','cerebro','violao','teclado','violino','musica','subir','idiomas','treino','codigo','arte','conta','ciencia','globo','coracao','camera','mao','kanji','halter'];
+const NIC=['Livro','Cérebro','Violão','Teclado','Violino','Música','Evolução','Idiomas','Treino','Código','Arte','Contas','Ciência','Mundo','Coração','Câmera','Mão','Japonês','Halter'];
+const icoA=a=>{if(ICA.includes(a?.icone))return a.icone;const n=String(a?.nome||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return n.includes('violao')?'violao':n.includes('violino')?'violino':/teclado|piano/.test(n)?'teclado':/matem/.test(n)?'conta':/libras|sinais/.test(n)?'mao':/japon/.test(n)?'kanji':/calist/.test(n)?'halter':/ingles/.test(n)?'idiomas':/intelig/.test(n)?'cerebro':/melhor/.test(n)?'subir':'livro'};
 const telha=(a,g)=>`<span class="tl${g?' g':''}" style="background:${cor(a)}">${ico(icoA(a))}</span>`;
 const svgA=(k,v)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="r0" cx="50" cy="50" r="44"/><circle class="r1" data-v="${E(k)}" style="--v:${Math.round(v*10)/10};" cx="50" cy="50" r="44" pathLength="100"/></svg>`;
 const anel=(k,v,s,d)=>`<span class="ring" style="--s:${s}px">${svgA(k,v)}${d}</span>`;
 const barra=(k,v)=>`<span class="b"><i data-v="${E(k)}" style="--v:${Math.round(v*10)/10}"></i></span>`;
 const lap=(k,id)=>`<button class="ic" data-a="ed" data-k="${k}" data-id="${E(id)}" aria-label="Editar">${ico('lapis')}</button>`;
-const VIS={hoje:'Hoje',assuntos:'Assuntos',biblia:'Bíblia',gastos:'Gastos',atividades:'Atividades',gratidao:'Gratidão',metas:'Metas',lembretes:'Lembretes'};
+const VIS={hoje:'Hoje',assuntos:'Assuntos',biblia:'Bíblia',gastos:'Gastos',ideias:'Anotações',atividades:'Atividades',gratidao:'Gratidão',metas:'Metas',lembretes:'Lembretes'};
 // apps que abrem dentro do sistema. O progresso deles fica em config/app-<id>, em texto, como o app grava
 const APP={
  ouvido:{n:'Treino de ouvido',ic:'musica',c:'#9a1c2e',tot:21,un:'lições',d:'Notas, acordes e hinos, em 15 instrumentos',conta:v=>Object.values(v.licoes||{}).filter(l=>l.reduce((a,b)=>a+b,0)>=10).length},
  matematica:{n:'Matemática',ic:'conta',c:'#0072a3',tot:55,un:'degraus',d:'Da base ao ENEM, ITA e aplicada',conta:v=>Object.values(v.hab||{}).filter(h=>/^(provavel|aprendida|firme)$/.test(h.st)).length,
   rev:v=>Object.values(v.hab||{}).filter(h=>/^(provavel|aprendida|firme)$/.test(h.st)&&h.prox<=Date.now()).length},
  gastos:{n:'Controle de gastos',c:'#12805c',tot:1,conta:()=>0,semTempo:1}};
-const COL=['assuntos','topicos','sessoes','metas','lembretes','materiais','config','biblia','trilhas','pontos','gratidao','atividades','habitos'];
+const COL=['assuntos','topicos','sessoes','metas','lembretes','materiais','config','biblia','trilhas','pontos','gratidao','atividades','habitos','ideias'];
 const D=Object.fromEntries(COL.map(c=>[c,[]]));
 let db=null,pronto=false,aba='hoje',sub='topicos',form=null,relogio=0,tAviso=0;
 
@@ -2421,6 +2748,7 @@ function telaHoje(){
   if(sub==='roteiro')return`<div class="w">${topo('Roteiro do ano','A Bíblia é todo dia. O resto se ajusta ao seu ritmo.',`<button data-a="sub" data-k="hoje">${ico('voltar')}Voltar para hoje</button>`)}${telaRoteiro()}</div>`;
   const rev=D.topicos.filter(t=>t.estado===2&&t.prox&&t.prox<=h),lem=ordL(D.lembretes.filter(l=>!l.feito)).slice(0,5),cs=ultC(),pas=livres().map(a=>({a,t:pena(a)})).filter(x=>x.t);
   return`<div class="w">${inicio(diaM(h))}<div class="gd cse">${cartaoM()}<div class="c5 jt">${atalhos()}${cartaoSem()}</div>
+  ${cartaoI()}
   ${cartaoH()}
   ${cartaoAtv()}
   ${cartaoGr()}
@@ -2443,8 +2771,8 @@ function telaAssuntos(){return`<div class="w">${topo('Assuntos',D.assuntos.lengt
 const subs=(l,at)=>`<div class="sub">${l.map(([k,n])=>`<button data-a="sub" data-k="${k}" aria-current="${at===k}">${at===k?'<i class="ind"></i>':''}${n}</button>`).join('')}</div>`;
 function telaAssunto(a){
   const ts=de('topicos',a.id).sort((x,y)=>(x.ordem||0)-(y.ordem||0)),ss=de('sessoes',a.id),ok=ts.filter(t=>t.estado===2).length;
-  const C=curA(a),abas={...(C?{aulas:'Aulas'}:{}),topicos:'Tópicos',estudos:'Estudos',metas:'Metas',lembretes:'Lembretes',materiais:'Materiais',notas:'Anotações'};
-  if(!abas[sub])sub=C?'aulas':'topicos';let c='';nP=1;if(sub==='aulas')c=trilha(a);
+  const C=curA(a),abas={...(C?{aulas:'Aulas'}:{}),...(a.id==='calistenia'?{flexoes:'Flexões'}:{}),topicos:'Tópicos',estudos:'Estudos',metas:'Metas',lembretes:'Lembretes',materiais:'Materiais',notas:'Anotações'};
+  if(!abas[sub])sub=C?'aulas':'topicos';let c='';nP=1;if(sub==='aulas')c=trilha(a);if(sub==='flexoes')c=telaFlex();
   const ap=appDe(a);if(sub==='topicos'){const gr=[...new Set(ts.map(t=>t.grupo||''))];c=painel('','passos','Tópicos',ts.length?gr.map(g=>(g?`<h3>${E(g)}</h3>`:'')+`<ul>${ts.filter(t=>(t.grupo||'')===g).map(liTopico).join('')}</ul>`).join(''):vz('Nenhum tópico ainda. Divida o assunto em partes pequenas: cada uma vira um próximo passo na tela Hoje.'),bot('topicos','Novo tópico'));if(ap)c=`<div class="ab du" style="margin-bottom:16px">${cartao(ap)}</div>`+c}
   if(sub==='estudos')c=painel('','grafico','Tempo por semana',semanas(ss))+'<div style="height:16px"></div>'+painel('','historico','Todos os registros',lista(ordS(ss),s=>liSes(s),'Nenhum estudo registrado neste assunto.'));
   if(sub==='metas')c=painel('','metas','Metas',lista(de('metas',a.id),m=>liMeta(m),'Nenhuma meta neste assunto.'),bot('metas','Nova meta'));
@@ -2508,12 +2836,12 @@ function cartaoB(){const p=plano(),h=hoje(),d=h<p.ini?p.ini:h,l=p.dias[d];if(!l?
 
 // ---------- aulas ----------
 // Os textos ficam em aulas/*.txt; o formato está em ferramentas/montar-aulas.cjs
-const CUR={ingles:'ingles',libras:'libras',instrumentos:'violao',teclado:'teclado',violino:'violino',inteligencia:'inteligencia',japones:'japones'};
+const CUR={ingles:'ingles',libras:'libras',instrumentos:'violao',teclado:'teclado',violino:'violino',inteligencia:'inteligencia',japones:'japones',calistenia:'calistenia'};
 const REVA=[1,3,7,16,35,90],PALVO=[[10,'Leve','uma aula por dia'],[20,'Normal','duas aulas'],[30,'Forte','três aulas'],[50,'Intenso','cinco aulas']];
 const HONESTO={ingles:'Conversar com desenvoltura costuma pedir de 500 a 600 horas de estudo. Estas aulas dão a base; ouvir, ler e falar com gente completam.',
  libras:'Não existe número oficial de horas para Libras. Pela língua de sinais americana, conte em anos, não em meses. O modelo é sempre vídeo de gente, e a fluência vem da convivência com pessoas surdas.',
  violao:'Pouco tempo em muitos dias rende mais que um treino longo por semana. Uma aula com professor no começo evita vícios de postura.',
- teclado:'Você já toca. Se uma parte for fácil, faça a prova dela e pule.',violino:'Aqui o professor faz diferença desde o primeiro dia: o sistema não enxerga sua postura.',
+ calistenia:'Três dias por semana, com um de descanso no meio. A aula ensina; o treino é repetir até o critério. Com doença, dor no peito ou tontura, fale com um profissional de saúde antes.',teclado:'Você já toca. Se uma parte for fácil, faça a prova dela e pule.',violino:'Aqui o professor faz diferença desde o primeiro dia: o sistema não enxerga sua postura.',
  inteligencia:'Nenhum curso promete QI maior. O que cresce é o que você sabe, lembra e consegue explicar.',
  japones:'O governo dos Estados Unidos conta 2.200 horas de aula até o uso profissional do japonês. Estas aulas são a base: as duas escritas de som, 105 kanji e frases do dia a dia. Depois vêm leitura e conversa, por anos. <small>Desenho dos traços: <a href="https://kanjivg.tagaini.net/" target="_blank" rel="noopener">KanjiVG</a>, de Ulrich Apel, licença CC BY-SA 3.0, com números arredondados.</small>'};
 const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -2726,8 +3054,8 @@ const ACA={
 I.mapa='<path d="M14.1 5.6a2 2 0 0 0 1.8 0l3.7-1.9A1 1 0 0 1 21 4.6v12.8a1 1 0 0 1-.6.9l-4.5 2.2a2 2 0 0 1-1.8 0l-4.2-2.1a2 2 0 0 0-1.8 0l-3.7 1.9A1 1 0 0 1 3 19.4V6.6a1 1 0 0 1 .6-.9l4.5-2.2a2 2 0 0 1 1.8 0z"/><path d="M15 5.8v15"/><path d="M9 3.2v15"/>';
 I.gastos='<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>';
 I.grade='<rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/>';
-const VIOLINO='2027-08-01',SEMR=d=>[['inteligencia','topico'],['ingles','instrumentos'],['libras','matematica'],['japones',d<VIOLINO?'teclado':'violino'],['ingles','ouvido'],['libras','instrumentos'],['japones','matematica']][dia(d).getDay()];
-const PRAT={ingles:['Repita em voz alta as frases da última aula','Ouça uma música em inglês com a letra e anote cinco palavras','Escreva cinco frases com o que já aprendeu'],
+const VIOLINO='2027-08-01',SEMR=d=>[['inteligencia','topico'],['ingles','instrumentos'],['libras','matematica','calistenia'],['japones',d<VIOLINO?'teclado':'violino'],['ingles','ouvido','calistenia'],['libras','instrumentos'],['japones','matematica','calistenia']][dia(d).getDay()];
+const PRAT={calistenia:['Treino completo: 3 séries de agachamento, remada, ponte, flexão e prancha','Treino completo, com foco no próximo degrau da escada de flexões','Treino completo, com foco em puxar e em uma perna só'],ingles:['Repita em voz alta as frases da última aula','Ouça uma música em inglês com a letra e anote cinco palavras','Escreva cinco frases com o que já aprendeu'],
  libras:['Refaça na frente do espelho os sinais da última aula','Veja um vídeo de uma pessoa surda e anote três sinais','Soletre com a mão o nome de cinco pessoas'],
  japones:['Escreva de memória o que viu na última aula','Leia em voz alta as frases da última aula','Ouça dez minutos de japonês e tente reconhecer palavras'],
  instrumentos:['Troque de um acorde para outro no ritmo, bem devagar','Toque o que viu na última aula, sem parar','Toque uma música inteira, mesmo errando'],
@@ -2738,7 +3066,7 @@ const TREM={matematica:'Treinar matemática por 10 minutos',ouvido:'Treinar o ou
 const cfgM=()=>D.config.find(c=>c.id==='missoes')||{};
 const livres=()=>assuntos().filter(a=>!curA(a)&&!appDe(a)),topL=()=>{for(const a of livres()){const t=pena(a);if(t)return{a,t}}};
 const podeM=k=>k==='topico'?!!livres().length:k==='ouvido'?assuntos().some(a=>appDe(a)==='ouvido'):k==='matematica'?!!appAss(k):!!curA(ass(k));
-const TODAS=['ingles','libras','japones','inteligencia','instrumentos','teclado','violino','matematica','ouvido','topico'];
+const TODAS=['ingles','libras','japones','inteligencia','instrumentos','teclado','violino','matematica','calistenia','ouvido','topico'];
 function outras(d){const t=cfgM()['t_'+chD(d)];let l=(typeof t==='string'?t.split(','):SEMR(d)).filter(k=>TODAS.includes(k)&&podeM(k)&&(k!=='topico'||topL()||fezM('topico',d)));if(!l.length&&typeof t!=='string'&&topL())l=['topico'];return l}
 // o que já foi feito em cada dia: aula, 10 minutos de estudo ou marcado à mão
 let sesC=null,sesI={};const sesD=d=>{if(sesC!==D.sessoes){sesC=D.sessoes;sesI={};for(const s of D.sessoes)(sesI[s.dia]??=[]).push(s)}return sesI[d]||[]};
@@ -2802,14 +3130,14 @@ const ACM={
  async mpadrao(){if(await grava(()=>poeM('t_'+chD(hoje()),SEMR(hoje()).join(',')),'De volta ao roteiro'))fecha()},
  maismenu(){form=null;$('dlg').innerHTML=`<h2 id="dt">Mais</h2><div class="maisg">${Object.keys(VIS).filter(k=>EXTRA.includes(k)).map(k=>`<button data-a="ir" data-id="${k}">${ico(k)}<span>${VIS[k]}</span></button>`).join('')}<button data-a="ir" data-k="app" data-id="ouvido">${ico('musica')}<span>Treinar o ouvido</span></button><button data-a="ir" data-k="app" data-id="matematica">${ico('conta')}<span>Treinar matemática</span></button><button data-a="ir" data-k="rot">${ico('mapa')}<span>Roteiro do ano</span></button></div><h3 style="margin:22px 0 0">Assuntos</h3><div class="maisg">${assuntos().map(a=>`<button data-a="ir" data-id="a-${E(a.id)}"><i style="color:${cor(a)};display:flex">${ico(icoA(a))}</i><span>${E(a.nome)}</span></button>`).join('')}</div><div class="fim" style="margin-top:16px"><button data-a="fecha">Fechar</button></div>`;if(!$('dlg').open)$('dlg').showModal()},
  ir(b){const{k,id}=b.dataset;fecha();if(k==='app')return abreApp(id);if(k==='rot'){vai('hoje');sub='roteiro';return desenha()}vai(id)}};
-const EXTRA=['atividades','gratidao','salvos','metas','lembretes'];
+const EXTRA=['ideias','atividades','gratidao','salvos','metas','lembretes'];
 const poeM=(c,v)=>D.config.some(x=>x.id==='missoes')?muda('config','missoes',{[c]:v}):db.doc('config/missoes').set({[c]:v});
 
 // ---------- tela de início ----------
 // Mascotes: Nexo e Lume nas áreas de estudo, Byte só em Gastos. O 3D (mascotes/mascotes.js) carrega depois da página; sem ele fica a imagem parada.
 const TEMB=true;
-const MQ={ingles:['nexo','ingles'],japones:['nexo','japones'],instrumentos:['nexo','violao'],matematica:['nexo','matematica'],metas:['nexo','metas'],biblia:['lume','biblia'],libras:['lume','libras'],inteligencia:['lume','inteligencia'],teclado:['lume','teclado'],violino:['lume','violino'],lembretes:['lume','lembretes'],gratidao:['lume','calma'],atividades:['nexo','metas'],salvos:['lume','salvos'],gastos:['byte','gastos']},MNO={nexo:'Nexo',lume:'Lume',byte:'Byte'};
-const MFA={atividades:['Comece pela menor. Ela destrava o resto.','Chute um tempo. Depois a gente compara.'],gratidao:['Pode ser coisa pequena.','Escreva do seu jeito. Só você lê.'],biblia:['Abri na leitura de hoje.','Sem pressa. Um capítulo de cada vez.'],ingles:['Fale em voz alta, mesmo sem ninguém por perto.','Repita a frase antes de ver a resposta.'],libras:['Olhe o rosto também, não só as mãos.','Veja o vídeo duas vezes antes de tentar.'],japones:['Este é 木, árvore. A ordem dos traços ajuda a lembrar.','Escreva no papel junto comigo.'],instrumentos:['Afinou? Então vamos.','Devagar e certo vale mais que rápido.'],teclado:['Uma mão de cada vez, depois as duas.','Toque lento até sair sem parar.'],violino:['Arco reto, ombro solto.','Notas longas primeiro.'],matematica:['Errou? O erro mostra o passo que falta.','Resolva no papel, confira aqui.'],inteligencia:['Explique com as suas palavras. Se travar, releia.','Uma ideia em cima da outra.'],metas:['Diga quando e onde: depois do café, estudo dez minutos.','Meta boa cabe num dia comum.'],lembretes:['Deixe anotado aqui e tire da cabeça.'],salvos:['Guardado. Qual você usa hoje?']};
+const MQ={ingles:['nexo','ingles'],japones:['nexo','japones'],instrumentos:['nexo','violao'],matematica:['nexo','matematica'],metas:['nexo','metas'],biblia:['lume','biblia'],libras:['lume','libras'],inteligencia:['lume','inteligencia'],teclado:['lume','teclado'],violino:['lume','violino'],lembretes:['lume','lembretes'],gratidao:['lume','calma'],atividades:['nexo','metas'],ideias:['lume','calma'],calistenia:['nexo','metas'],salvos:['lume','salvos'],gastos:['byte','gastos']},MNO={nexo:'Nexo',lume:'Lume',byte:'Byte'};
+const MFA={ideias:['Jogue aqui do jeito que vier.','Ideia solta também vale.'],calistenia:['Forma limpa vale mais que número.','Pare com uma repetição sobrando.'],atividades:['Comece pela menor. Ela destrava o resto.','Chute um tempo. Depois a gente compara.'],gratidao:['Pode ser coisa pequena.','Escreva do seu jeito. Só você lê.'],biblia:['Abri na leitura de hoje.','Sem pressa. Um capítulo de cada vez.'],ingles:['Fale em voz alta, mesmo sem ninguém por perto.','Repita a frase antes de ver a resposta.'],libras:['Olhe o rosto também, não só as mãos.','Veja o vídeo duas vezes antes de tentar.'],japones:['Este é 木, árvore. A ordem dos traços ajuda a lembrar.','Escreva no papel junto comigo.'],instrumentos:['Afinou? Então vamos.','Devagar e certo vale mais que rápido.'],teclado:['Uma mão de cada vez, depois as duas.','Toque lento até sair sem parar.'],violino:['Arco reto, ombro solto.','Notas longas primeiro.'],matematica:['Errou? O erro mostra o passo que falta.','Resolva no papel, confira aqui.'],inteligencia:['Explique com as suas palavras. Se travar, releia.','Uma ideia em cima da outra.'],metas:['Diga quando e onde: depois do café, estudo dez minutos.','Meta boa cabe num dia comum.'],lembretes:['Deixe anotado aqui e tire da cabeça.'],salvos:['Guardado. Qual você usa hoje?']};
 let MC=null,mcL=null,mcP=null,mcD=null,mcDia=false,mcJa='',mcI=0,mcN=0;const mcV=new Set();
 let mcX=[];try{mcX=JSON.parse(localStorage.getItem('hub-falas')||'[]')}catch{} // áreas com a fala fechada; o mascote fica
 const mcAbre=()=>mcP??=new Promise((ok,er)=>{const s=document.createElement('script');s.src='mascotes/mascotes.js';s.onload=()=>window.Mascotes?ok(mcL=window.Mascotes):er();s.onerror=er;document.head.append(s)}).catch(()=>null);
@@ -2863,6 +3191,91 @@ function atalhos(){const S=GS(),x=resumoG(S,gMes(S,hoje())),cs=comCurso(),tt=cs.
   ${at('aba','data-id="assuntos"','#2461b8','assuntos','Estudos',tt?ft+'<i> de '+tt+'</i>':pl(D.assuntos.length,'assunto','assuntos'),o?pl(o,'dia seguido','dias seguidos'):tt?'aulas feitas':'para estudar')}
   <div>${at('aba','data-id="gastos"',x.neg?'#9a1c2e':'#8a5a00','gastos','Gastos',S?R$(x.v).replace(/,\d\d$/,''):'Anotar',S?(x.neg?'acima do limite':x.r==='Gasto no mês'?'gastos no mês':'para gastar'):'seu primeiro gasto')}<button class="mais1" data-a="gnovo" aria-label="Novo gasto">${ico('mais')}</button></div>
   ${at('sub','data-k="roteiro"','#5b3cb0','mapa','Roteiro','Dia '+Math.max(0,Math.min(365,difer(hoje(),'2026-12-31'))),'de 365 em 2027')}</div>`}
+
+// ---------- Calistenia: escada de flexões ----------
+// marcados em config/calistenia {d_<id>: dia}. Fontes: pesquisa/notas/calistenia_flexoes.md
+const FLX=[['Base','Siga esta ordem. Cada degrau prepara o próximo.',[
+ ['normal','Flexão normal','Mãos na largura dos ombros, corpo reto, cotovelos para trás. Peito quase no chão.','Mãos num apoio alto.','Lombar afundando.','3 séries de 8'],
+ ['pausa','Lenta com pausa','Desça contando 3, pare 1 segundo embaixo sem encostar, suba.','Pausa mais curta.','Quicar embaixo.','3 séries de 8'],
+ ['fechada','Fechada','Mãos mais perto, cotovelos rentes ao corpo.','Mãos um pouco mais abertas.','Cotovelo abrindo.','3 séries de 10'],
+ ['diamante','Diamante','Polegares e indicadores se tocam embaixo do peito.','Volte para a fechada.','Insistir com dor no cotovelo.','3 séries de 10'],
+ ['pes30','Pés elevados, 30 cm','Pés num degrau firme, corpo reto.','Degrau mais baixo.','Arquear a lombar.','3 séries de 10'],
+ ['pes60','Pés elevados, 60 cm','Igual, com os pés num banco encostado na parede.','Volte para 30 cm.','Apoio que escorrega.','3 séries de 10']]],
+ ['Caminho 1: um braço só','Conte as repetições de cada lado e comece pelo mais fraco.',[
+ ['assim','Assimétrica','Uma mão embaixo do ombro, a outra uns dois palmos mais longe. Desça reto.','Aproxime a mão de apoio.','Cair para o lado do apoio.','3 séries de 8'],
+ ['archer','Archer','Mãos bem abertas. Desça para um lado com o outro braço esticado.','Dobre um pouco o braço de apoio.','Girar o quadril.','3 séries de 8'],
+ ['desliza','Um braço deslizante','Uma mão embaixo do peito; a outra, longe, só ajuda e desliza.','Apoie mais a mão que ajuda.','Jogar o peso no apoio.','3 séries de 8'],
+ ['um-apoio','Um braço, com a mão no apoio','Mão em bancada ou degrau firme, pés abertos. Baixe o apoio aos poucos.','Apoio mais alto.','Girar o tronco.','4 séries de 5'],
+ ['um-chao','Um braço no chão','Pés abertos, a outra mão na coxa, ombros paralelos ao chão.','Volte para o apoio baixo.','Torcer para subir.','3 repetições limpas']]],
+ ['Caminho 2: ombros à frente','Só com o punho sem dor. Se doer, acabou a série.',[
+ ['pp-banco','Pseudo planche no banco','Mãos num banco firme, ombros 5 cm à frente dos punhos do começo ao fim.','Só segure a posição.','Perder a inclinação.','3 séries de 8'],
+ ['pp-chao','Pseudo planche no chão','Mãos na linha das costelas de baixo, dedos para fora, ombros à frente.','Menos inclinação.','Quadril alto ou caído.','3 séries de 8'],
+ ['pp-funda','Pseudo planche inclinada','Ombros de 10 a 15 cm à frente dos punhos.','Volte para 5 cm.','Aumentar tudo de uma vez.','3 séries de 8']]],
+ ['Caminho 3: parada de mão','Com pressão alta ou problema nos olhos, ombro ou coluna, fale antes com seu médico.',[
+ ['pike','Pike','Quadril alto, a cabeça desce à frente das mãos.','Desça menos.','Virar flexão comum.','3 séries de 8'],
+ ['pike-alto','Pike elevado','Igual, com os pés numa caixa firme.','Caixa mais baixa.','Quadril baixo.','3 séries de 8'],
+ ['parede','Parada na parede','Barriga para a parede, suba andando com os pés. Aprenda a descer primeiro.','Só até 45 graus.','Ficar até faltar força para sair.','3 vezes de 30 segundos'],
+ ['hs-neg','Descida na parada','Desça em 5 segundos até a cabeça tocar uma almofada, de leve.','Volte para o pike elevado.','Cair sobre a cabeça.','3 séries de 3, com 8 segundos'],
+ ['hs','Flexão na parada de mão','Barriga para a parede, mãos e cabeça em triângulo.','Menos amplitude, com almofadas.','Abrir os cotovelos.','3 séries de 5']]],
+ ['Caminho 4: explosiva','No máximo duas vezes por semana, no começo do treino.',[
+ ['rapida','Rápida, sem tirar as mãos','Desça normal e suba o mais rápido que puder.','Mãos num apoio.','Perder o corpo reto.','3 séries de 5'],
+ ['salto-j','Saltinho com joelhos no chão','As mãos saem um pouco do chão e voltam juntas, cotovelos dobrados.','Volte para a rápida.','Pouso barulhento.','3 séries de 5 silenciosas'],
+ ['salto','Saltinho completo','Igual, com o corpo inteiro reto.','Joelhos no chão.','Uma mão chegar antes.','3 séries de 5 silenciosas'],
+ ['palma','Com palma','Bata palma no ar e caia com as duas mãos.','Saltinho sem palma.','Fazer cansado.','3 séries de 3']]]];
+const fxF=()=>D.config.find(c=>c.id==='calistenia')||{},fxOk=id=>!!fxF()['d_'+id];
+function telaFlex(){const tot=FLX.flatMap(g=>g[2]),n=tot.filter(x=>fxOk(x[0])).length,prox=FLX[0][2].find(x=>!fxOk(x[0]));
+  return painel('','subir','Escada de flexões',`<p>Faça o critério do degrau em dois treinos seguidos, sem dor no dia seguinte. Aí marque e passe para o próximo, começando com 3 séries de 5.</p><p class="vz">${prox?'Seu próximo degrau: '+prox[1]+'.':'Base completa. Siga um caminho principal e, se quiser, a parada de mão junto.'} Os caminhos se abrem depois da base. Os números são convenção de treinadores.</p>`,`<b>${n} de ${tot.length}</b>`)+
+  FLX.map(([g,s,l],i)=>`<div style="height:16px"></div>`+painel('fxs',i?'mapa':'passos',g,`<p class="vz">${s}</p><ul>${l.map(([id,q,como,facil,erro,crit])=>`<li class="${fxOk(id)?'ok':''}">${ck('fxfeito',id,fxOk(id),(fxOk(id)?'Desmarcar: ':'Já consigo: ')+q)}<details class="t"${!i&&prox?.[0]===id?' open':''}><summary><span>${q}</span><small>Passe com ${crit}</small></summary><p>${como}</p><p><b>Mais fácil:</b> ${facil}</p><p><b>Cuidado:</b> ${erro}</p></details></li>`).join('')}</ul>`,`<b>${l.filter(x=>fxOk(x[0])).length}/${l.length}</b>`)).join('')}
+const ACF={fxfeito(b){const c='d_'+b.dataset.id,on=fxOk(b.dataset.id),tem=D.config.some(x=>x.id==='calistenia'),poe=v=>tem||fxF().id?muda('config','calistenia',{[c]:v}):db.doc('config/calistenia').set({[c]:v});marcado=b.dataset.id;if(!on)festa();grava(()=>poe(on?'':hoje()),on?'Desmarcado':'Degrau vencido!',()=>muda('config','calistenia',{[c]:on?hoje():''}))}};
+// assunto que chega com uma versão nova do HUB. Entra uma vez; se a pessoa apagar, não volta
+async function assuntoNovo(){if(D.config.some(c=>c.id==='novos'&&c.calistenia))return;
+  try{if(!ass('calistenia'))await db.doc('assuntos/calistenia').set({nome:'Calistenia',objetivo:'Ganhar força com o peso do corpo, do zero.',cor:6,icone:'halter',ordem:.5,notas:'',criado:Date.now()});await db.doc('config/novos').set({calistenia:1})}catch{}}
+
+// ---------- Anotações ----------
+// ideias/<id> {t, em, mod, fixa, lixo: quando foi para a lixeira, au: id do áudio, seg}. O som fica só no celular (claude.use('audio'), do APK)
+I.ideias='<path d="M15 14c.2-1 .7-1.700 1.500-2.500A6 6 0 1 0 7.500 11.500c.8.800 1.300 1.500 1.500 2.500"/><path d="M9 18h6"/><path d="M10 22h4"/>';I.pino='<path d="M12 17v5"/><path d="M9 10.800V4h6v6.800l3 3.200v3H6v-3z"/>';I.lixo='<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/>';I.mic='<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/>';
+let auC=null,auR=null,auP=null,auT=0,iQ='',iN=40,iLx=false,iRas='';try{iRas=localStorage.getItem('hub-rascunho')||''}catch{}
+const iSR=v=>{iRas=v;try{v?localStorage.setItem('hub-rascunho',v):localStorage.removeItem('hub-rascunho')}catch{}},iSem=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s)%60).padStart(2,'0'),iDia=x=>iso(new Date(x.em||0)),iHora=x=>new Date(x.em||0).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+const iForm=()=>auR?`<div class="nc rec"><p><i class="pt"></i>Gravando <b class="aur" role="timer">${mmss((Date.now()-auR)/1000)}</b></p><div class="ac"><button class="f" data-a="ipara">${ico('para')}Guardar áudio</button><button data-a="idescarta">Descartar</button></div></div>`:`<div class="nc"><textarea id="ideia" rows="2" maxlength="20000" aria-label="Nova anotação" placeholder="Jogue uma ideia aqui...">${E(iRas)}</textarea><div class="ac"><button class="f" data-a="iguarda">Guardar</button>${auC?`<button data-a="igrava">${ico('mic')}Gravar áudio</button>`:''}</div></div>`;
+const cartaoI=()=>painel('ide','ideias','Anotar uma ideia',iForm(),'<button class="x" data-a="aba" data-id="ideias">Ver todas</button>');
+const iTxt=s=>E(s).replace(/https:\/\/[^\s]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+function iAu(x){if(!x.au)return'';if(!auC)return`<p class="aud">${ico('mic')}Áudio de ${mmss(x.seg||0)}, guardado no celular</p>`;const on=auP?.id===x.au;
+  return`<p class="aud"><button class="ir" data-a="itoca" data-id="${E(x.au)}" aria-label="${on&&!auP.el.paused?'Pausar':'Ouvir'} o áudio">${ico(on&&!auP.el.paused?'pausa':'play')}</button><span class="aup" data-id="${E(x.au)}">${on?mmss(auP.el.currentTime)+' de ':''}${mmss(x.seg||0)}</span>${on?`<button class="x" data-a="ivel">${String(auP.el.playbackRate).replace('.',',')}x</button>`:''}</p>`}
+function liI(x){const g=(x.t||'').length>420;
+  return`<li class="ida">${x.t?`<div class="tx">${g?`<details><summary>${iTxt(x.t.slice(0,260))}... <b>Ler tudo</b></summary>${iTxt(x.t.slice(260))}</details>`:iTxt(x.t)}</div>`:''}${iAu(x)}<div class="ib"><small>${iHora(x)}${x.mod?', editada':''}${x.fixa&&!x.lixo?', '+quando(iDia(x)):''}</small>${x.lixo?`<button class="x" data-a="ivolta" data-id="${E(x.id)}">Trazer de volta</button>`:`<button class="ic ${x.fixa?'fx':''}" data-a="ifixa" data-id="${E(x.id)}" aria-pressed="${!!x.fixa}" aria-label="Fixar no topo">${ico('pino')}</button><button class="ic" data-a="iativ" data-id="${E(x.id)}" aria-label="Virar atividade">${ico('atividades')}</button><button class="ic" data-a="ed" data-k="ideias" data-id="${E(x.id)}" aria-label="Editar">${ico('lapis')}</button><button class="ic" data-a="ilixo" data-id="${E(x.id)}" aria-label="Apagar">${ico('lixo')}</button>`}</div></li>`}
+function iLista(){const q=iSem(iQ).trim(),l=D.ideias.filter(x=>!!x.lixo===iLx&&(!q||iSem(x.t).includes(q))).sort((a,b)=>(b.em||0)-(a.em||0)),fx=iLx?[]:l.filter(x=>x.fixa),r=l.filter(x=>iLx||!x.fixa);let u='',o='';
+  if(fx.length)o+=`<h3>Fixadas</h3><ul>${fx.map(liI).join('')}</ul>`;for(const x of r.slice(0,iN)){const d=iDia(x);if(d!==u){o+=(u?'</ul>':'')+`<h3 class="cap">${quando(d)}</h3><ul>`;u=d}o+=liI(x)}if(u)o+='</ul>';
+  return(o||vz(q?'Nada com essa palavra.':iLx?'A lixeira está vazia.':'Nada anotado ainda. Não precisa de título nem de ordem.'))+(r.length>iN?'<button data-a="imais">Mostrar mais</button>':'')}
+function telaIdeias(){nP=0;const lx=D.ideias.filter(x=>x.lixo).length;
+  return`<div class="w">${topo('Anotações','Ideias, conversas soltas, o que vier.')}<div class="gd">${painel('ide','ideias','Nova',iForm()+`<p class="vz" style="margin-top:10px">Para falar em vez de digitar, use o microfone do teclado.</p>`)}
+  ${painel('idl',iLx?'lixo':'historico',iLx?'Lixeira':'Suas anotações',(iLx?'<p class="vz">O que está aqui some de vez depois de 30 dias.</p>':`<input id="iq" type="search" value="${E(iQ)}" placeholder="Buscar" aria-label="Buscar nas anotações" autocomplete="off">`)+`<div id="il">${iLista()}</div>`,lx||iLx?`<button class="x" data-a="iver">${iLx?'Voltar':'Lixeira, '+lx}</button>`:'')}</div></div>`}
+document.addEventListener('input',e=>{if(e.target.id==='ideia')iSR(e.target.value);if(e.target.id==='iq'){iQ=e.target.value;iN=40;$('il').innerHTML=iLista()}});
+const iLixo=id=>{if(auP?.id===D.ideias.find(x=>x.id===id)?.au)auPara();grava(()=>muda('ideias',id,{lixo:Date.now()}),'Foi para a lixeira',()=>muda('ideias',id,{lixo:0}))};
+// some de vez depois de 30 dias; o som, só no aparelho que o tem
+async function iLimpa(){for(const x of D.ideias)if(x.lixo&&x.lixo<Date.now()-30*864e5){if(x.au){const a=await window.claude.use('audio').catch(()=>null);if(!a?.apaga)continue;try{await a.apaga(x.au)}catch{continue}}try{await apaga('ideias',x.id)}catch{}}}
+function auTique(){clearTimeout(auT);if(!auR)return;document.querySelectorAll('.aur').forEach(e=>e.textContent=mmss((Date.now()-auR)/1000));auT=setTimeout(auTique,500)}
+function auPara(){if(auP){auP.el.pause();auP=null}}
+let auFim=false;async function auGuarda(){if(!auR||auFim)return;auFim=true;let r=null;try{r=await auC.para()}catch{}auR=null;auFim=false;
+  if(!r?.id){desenha();return aviso('Não deu para guardar o áudio.')}
+  const t=iRas.trim(),x={t,em:Date.now(),au:r.id,seg:Math.round(r.seg||0)};desenha();if(await grava(()=>novo('ideias',x),'Áudio guardado')){iSR('');desenha()}else auPend=x}
+let auPend=null;addEventListener('online',async()=>{if(auPend){const x=auPend;auPend=null;if(!await grava(()=>novo('ideias',x),'Áudio guardado'))auPend=x}});
+addEventListener('audio-parou',()=>auGuarda());
+const ACI={
+ async iguarda(){const t=($('ideia')?.value||'').trim();if(!t){$('ideia')?.focus();return}document.activeElement?.blur();if(await grava(()=>novo('ideias',{t,em:Date.now()}),'Guardada')){iSR('');desenha()}},
+ async igrava(){if(auR)return;auPara();try{await auC.grava();auR=Date.now();desenha()}catch(e){aviso(e?.code==='declined'?'Sem permissão para usar o microfone.':'O microfone não está disponível agora.')}},
+ ipara:()=>auGuarda(),
+ async idescarta(){try{await auC.cancela()}catch{}auR=null;desenha();aviso('Áudio descartado')},
+ itoca(b){const id=b.dataset.id;if(auP?.id===id){auP.el.paused?auP.el.play().catch(()=>{}):auP.el.pause();return}
+   auPara();const el=new Audio(auC.url(id));auP={id,el};for(const q of['play','pause','ended'])el.addEventListener(q,()=>{if(auP?.el===el)desenha()});el.addEventListener('timeupdate',()=>document.querySelectorAll('.aup').forEach(e=>{if(e.dataset.id===id&&auP?.el===el)e.textContent=mmss(el.currentTime)+' de '+mmss(D.ideias.find(x=>x.au===id)?.seg||0)}));
+   const erro=()=>{if(auP?.el===el){auP=null;desenha();aviso('Este áudio não está neste aparelho.')}};el.addEventListener('error',erro);el.play().catch(()=>{})},
+ ivel(){if(auP){const v=[1,1.5,2];auP.el.playbackRate=v[(v.indexOf(auP.el.playbackRate)+1)%3];desenha()}},
+ ifixa(b){const x=D.ideias.find(y=>y.id===b.dataset.id);grava(()=>muda('ideias',x.id,{fixa:!x.fixa}),x.fixa?'Solta do topo':'Fixada no topo')},
+ iativ(b){const x=D.ideias.find(y=>y.id===b.dataset.id);abre('atividades','',{nome:(x.t||'Ouvir áudio anotado').split('\n')[0].slice(0,140)})},
+ ilixo:b=>iLixo(b.dataset.id),
+ ivolta:b=>grava(()=>muda('ideias',b.dataset.id,{lixo:0}),'Voltou para as anotações'),
+ iver(){iLx=!iLx;iQ='';desenha()},
+ imais(){iN+=40;$('il').innerHTML=iLista()}};
 
 // ---------- Todo dia ----------
 // habitos/<dia> {agua em ml, flex, orar, orarIni quando o cronômetro está ligado, dormir}
@@ -2925,7 +3338,7 @@ async function grSalva(){clearTimeout(grT);for(const d of Object.keys(grRas)){co
   const antes=grRas[d],ok=await grava(()=>v.some(Boolean)?db.doc('gratidao/'+d).set({m1:v[0],m2:v[1],m3:v[2],em:Date.now()}):apaga('gratidao',d));
   if(ok){delete grEst[d];if(grRas[d]===antes)delete grRas[d]}else grEst[d]='Ainda não salvou. Seu texto continua aqui.';grMostra(d)}}
 document.addEventListener('input',e=>{const g=e.target.closest?.('.gr');if(!g)return;const d=g.dataset.d,v=[...grV(d)];v[e.target.dataset.i]=e.target.value;grRas[d]=v;delete grEst[d];grMostra(d);clearTimeout(grT);grT=setTimeout(grSalva,900)});
-document.addEventListener('focusout',e=>{if(e.target.closest?.('.gr'))setTimeout(async()=>{await grSalva();if(grPend&&!document.activeElement?.closest?.('#tela .gr'))desenha()},150)});
+document.addEventListener('focusout',e=>{if(e.target.closest?.('.gr,.nc'))setTimeout(async()=>{await grSalva();if(grPend&&!document.activeElement?.matches?.('#tela .gr textarea,#tela .nc textarea'))desenha()},150)});
 addEventListener('online',()=>grSalva());addEventListener('pagehide',()=>grSalva());document.addEventListener('visibilitychange',()=>{if(document.hidden)grSalva()});
 function seqGr(){let d=hoje(),n=0;if(!grN(d))d=mais(d,-1);while(grN(d)){n++;d=mais(d,-1)}return n}
 function telaGratidao(){const h=hoje();nP=0;if(grM===null)grM=h>FIM?12:h<INI?0:dia(h).getMonth();
@@ -3064,7 +3477,7 @@ function desenha(){
   const an=$('notas'),rasc=an&&an.value!==an.defaultValue?an.value:null,foco=document.activeElement===an;
   if(an&&foco&&sub==='notas'&&aba===an.dataset.a)return;
   const xs=document.querySelector('.sub')?.scrollLeft||0,velho={},nova=vista!==aba+sub;
-  if(!nova&&document.activeElement?.closest?.('#tela .gr')){grPend=true;return}grPend=false; // não refaz a tela enquanto a pessoa escreve
+  if(!nova&&document.activeElement?.matches?.('#tela .gr textarea,#tela .nc textarea')){grPend=true;return}grPend=false; // não refaz a tela enquanto a pessoa escreve
   document.querySelectorAll('[data-v]').forEach(e=>velho[e.dataset.v]=e.style.getPropertyValue('--v'));
   const pa=Math.max(0,Math.min(365,difer(hoje(),'2026-12-31')));
   $('marca').innerHTML=anel('ano',pa/365*100,42,pa?`<b aria-hidden="true">${pa}</b>`:'')+`<span>HUB 2027<small>${pa?'Dia '+pa+' de 365':'Começa em '+pl(difer(INI,hoje()),'dia','dias')}</small></span>`;
@@ -3072,7 +3485,7 @@ function desenha(){
   $('pe').innerHTML=`<button data-a="mov" aria-pressed="${mov}" aria-label="Animações ${mov?'ligadas':'desligadas'}">${ico('brilho')}<span>Animações ${mov?'ligadas':'desligadas'}</span></button>`;
   if(!pronto){$('tela').innerHTML=`<div class="w" aria-hidden="true"><div class="esq" style="height:44px;max-width:280px;margin-bottom:22px"></div><div class="gd"><div class="esq p c7"></div><div class="esq p c5"></div><div class="esq p"></div></div></div>`;return}
   $('lat').innerHTML=Object.entries(APP).filter(([,a])=>!a.semTempo).map(([k,a],i)=>`<button data-a="app" data-id="${k}" aria-current="${appA===k}">${appA===k?'<i class="ind"></i>':''}${ico('play')}<span>${k==='ouvido'?'Treinar o ouvido':'Treinar matemática'}</span></button>`).join('')+assuntos().map((a,i)=>`<button${i?'':' class="sep"'} data-a="aba" data-id="a-${E(a.id)}" aria-current="${!appA&&idA()===a.id}">${!appA&&idA()===a.id?'<i class="ind"></i>':''}<i style="color:color-mix(in oklab,${cor(a)} 55%,#fff);display:flex">${ico(icoA(a))}</i><span>${E(a.nome)}</span></button>`).join('')+`<button data-a="novo" data-k="assuntos">${ico('mais')}<span>Novo assunto</span></button>`;
-  $('tela').innerHTML=aba==='hoje'?telaHoje():aba==='assuntos'?telaAssuntos():aba==='biblia'?telaBiblia():aba==='atividades'?telaAtv():aba==='gratidao'?telaGratidao():aba==='salvos'?telaSalvos():aba==='gastos'?telaGastos():aba==='metas'?`<div class="w">${topo('Metas e progresso','',bot('metas','Nova'))}${telaMeta()}<section class="p"><div class="cab"><h2>${ico('metas')}Suas metas</h2></div>${lista([...D.metas].sort((a,b)=>!!a.feita-!!b.feita),m=>liMeta(m,1),'Nenhuma meta ainda. Crie uma de horas, de tópicos ou livre.')}</section><section class="p" style="margin-top:16px"><div class="cab"><h2>${ico('sol')}Metas de todo dia em 2027</h2></div>${anoH()}</section>${progresso()}</div>`:aba==='lembretes'?`<div class="w">${topo('Lembretes','Aparecem quando você abre o site. Para o celular tocar, use “Pôr na agenda do Google”.',bot('lembretes','Novo'))}<section class="p">${lista(ordL(D.lembretes),l=>liLemb(l,1),'Nenhum lembrete ainda.')}</section></div>`:telaAssunto(ass(idA()));
+  $('tela').innerHTML=aba==='hoje'?telaHoje():aba==='assuntos'?telaAssuntos():aba==='biblia'?telaBiblia():aba==='ideias'?telaIdeias():aba==='atividades'?telaAtv():aba==='gratidao'?telaGratidao():aba==='salvos'?telaSalvos():aba==='gastos'?telaGastos():aba==='metas'?`<div class="w">${topo('Metas e progresso','',bot('metas','Nova'))}${telaMeta()}<section class="p"><div class="cab"><h2>${ico('metas')}Suas metas</h2></div>${lista([...D.metas].sort((a,b)=>!!a.feita-!!b.feita),m=>liMeta(m,1),'Nenhuma meta ainda. Crie uma de horas, de tópicos ou livre.')}</section><section class="p" style="margin-top:16px"><div class="cab"><h2>${ico('sol')}Metas de todo dia em 2027</h2></div>${anoH()}</section>${progresso()}</div>`:aba==='lembretes'?`<div class="w">${topo('Lembretes','Aparecem quando você abre o site. Para o celular tocar, use “Pôr na agenda do Google”.',bot('lembretes','Novo'))}<section class="p">${lista(ordL(D.lembretes),l=>liLemb(l,1),'Nenhum lembrete ainda.')}</section></div>`:telaAssunto(ass(idA()));
   if(nova){vista=aba+sub;$('tela').classList.add('entra');clearTimeout(tEntra);tEntra=setTimeout(()=>$('tela').classList.remove('entra'),1300)}
   if(marcado){document.querySelectorAll('.ck').forEach(e=>{if(e.dataset.id===marcado)e.classList.add('agora')});marcado=''}
   // barras e anéis andam do valor antigo até o novo
@@ -3080,7 +3493,7 @@ function desenha(){
   if(mexe.length){document.body.getBoundingClientRect();mexe.forEach(([e])=>getComputedStyle(e).width);mexe.forEach(([e,v])=>e.style.setProperty('--v',v))}
   const s=document.querySelector('.sub');if(s){s.scrollLeft=xs;const c=s.querySelector('[aria-current=true]');if(c&&(c.offsetLeft<s.scrollLeft||c.offsetLeft+c.offsetWidth>s.scrollLeft+s.clientWidth))s.scrollLeft=c.offsetLeft-12}
   const n=$('notas');if(n){n.dataset.a=aba;if(rasc!==null&&an.dataset.a===aba)n.value=rasc}
-  $('tela').inert=!!appA;desenhaFoco();tique();atTique();hTique();appTopo();mcSinc();
+  $('tela').inert=!!appA;desenhaFoco();tique();atTique();hTique();auTique();appTopo();mcSinc();
 }
 function desenhaFoco(){const t=timer(),f=$('foco');if(!t)focoAberto=false;
   f.hidden=!focoAberto;document.body.classList.toggle('pre',focoAberto||!!appA||!!A);if(!focoAberto){f.innerHTML='';return}
@@ -3107,9 +3520,10 @@ const F={
  metas:{t:'meta',c:()=>[['titulo','Meta','text'],['assunto','Assunto','sel',optA(1)],['tipo','Medir por','sel',[['horas','Horas de estudo'],['topicos','Tópicos aprendidos'],['livre','Eu mesmo marco']]],['alvo','Quantidade','number'],['periodo','Período','sel',[['semana','Por semana'],['mes','Por mês'],['ano','No ano']]],['prazo','Prazo (opcional)','date']]},
  lembretes:{t:'lembrete',c:()=>[['texto','Lembrar de','text'],['assunto','Assunto','sel',optA(1)],['dia','Dia','date'],['hora','Hora (opcional)','time'],['repete','Repetir','sel',[['','Não repetir'],['dia','Todo dia'],['semana','Toda semana']]]]},
  atividades:{t:'atividade',c:e=>[['nome','O que precisa fazer','text'],['min','Quantos minutos acha que leva (opcional)','min'],['prazo','Concluir até (opcional)','date'],...(e?.feita?[['real','Quantos minutos levou','number']]:[])]},
+ ideias:{t:'anotação',c:()=>[['t','Texto','area']]},
  materiais:{t:'link',c:()=>[['titulo','Nome','text'],['url','Endereço (https://…)','url'],['nota','Observação (opcional)','text']]}};
-const OBR={assuntos:['nome'],topicos:['nome'],sessoes:['assunto','min','dia'],metas:['titulo'],lembretes:['texto','dia'],materiais:['titulo','url'],atividades:['nome']};
-const FEM={metas:1,atividades:1};
+const OBR={assuntos:['nome'],topicos:['nome'],sessoes:['assunto','min','dia'],metas:['titulo'],lembretes:['texto','dia'],materiais:['titulo','url'],atividades:['nome'],ideias:[]};
+const FEM={metas:1,atividades:1,ideias:1};
 
 function abre(k,id,v){
   if(!pronto)return aviso('Espere seus dados abrirem.');
@@ -3141,6 +3555,7 @@ async function salva(){
   if('min'in d)d.min=Number(d.min);if('alvo'in d)d.alvo=Number(d.alvo)||0;if('cor'in d)d.cor=Number(d.cor)||0;
   if(k==='topicos'||k==='materiais')d.assunto=v.assunto||idA();
   if(k==='atividades'&&(d.min<0||d.min>6000||Number(d.real)<0))return erro('Confira os minutos.');
+  if(k==='ideias'){if(!d.t.trim()&&!D.ideias.find(x=>x.id===id)?.au)return erro('Escreva alguma coisa.');d.mod=Date.now()}
   if('real'in d){const a=D[k].find(x=>x.id===id);if(Math.round((a?.seg||0)/60)!==Number(d.real))d.seg=Math.round(Number(d.real)*60);delete d.real}
   const b=$('fm').querySelector('.fim .f');b.disabled=true;let nid='';
   const ok=await grava(async()=>{
@@ -3155,7 +3570,7 @@ async function salva(){
 }
 function fecha(){form=null;$('dlg').close()}
 
-const AC={...ACA,...ACT,...ACH,...ACGR,...ACS,...ACM,...ACG,...ACB,
+const AC={...ACA,...ACI,...ACF,...ACT,...ACH,...ACGR,...ACS,...ACM,...ACG,...ACB,
  aba:b=>vai(b.dataset.id,b),
  app:b=>abreApp(b.dataset.id),
  async appfecha(){await fechaApp();if(!appA&&location.hash.startsWith('#treino-'))location.hash=aba},
@@ -3182,7 +3597,7 @@ const AC={...ACA,...ACT,...ACH,...ACGR,...ACS,...ACM,...ACG,...ACB,
  menor(){focoAberto=false;desenhaFoco()},
  min:b=>{$('f-min').value=b.dataset.id},
 async apagar(b){
-   const{k,id}=form,x=D[k].find(y=>y.id===id);
+   const{k,id}=form,x=D[k].find(y=>y.id===id);if(k==='ideias'){fecha();return iLixo(id)}
    if(k==='assuntos'&&!b.dataset.c){b.dataset.c=1;b.textContent='Apaga tudo deste assunto. Toque de novo';b.classList.add('at');return}
    if(await grava(async()=>{if(k==='assuntos')for(const c of['topicos','sessoes','metas','lembretes','materiais'])for(const y of de(c,id))await apaga(c,y.id);await apaga(k,id)},'Apagado',k==='assuntos'?null:()=>repoe(k,x)))fecha()},
  estado(b){const t=D.topicos.find(x=>x.id===b.dataset.id),v=()=>repoe('topicos',t);
@@ -3226,12 +3641,13 @@ async function liga(volta){
   db=await window.claude?.use?.('db')??null;
   if(!db){clearTimeout(lento);estado('Não consegui abrir seus dados. Entre na sua conta do Claude e abra de novo.');return}
   window.claude.use('downloads').then(v=>{dlC=v?.save?v:null;if(dlC&&pronto&&aba==='assuntos')desenha()}).catch(()=>{});
+  window.claude.use('audio').then(v=>{auC=v?.grava?v:null;if(auC&&pronto)desenha()}).catch(()=>{});
   window.claude.use('tts').then(v=>{vozC=v?.speak?v:null}).catch(()=>{});
   const ok=new Set();
   for(const c of COL)db.collection(c).onSnapshot(s=>{
     D[c]=s.docs.map(d=>({...d.data(),id:d.id}));if(c==='assuntos')D[c]=D[c].filter(a=>a.id!=='melhorar'); // retirado a pedido de Mazoni; nada é apagado do banco
     if(!s.metadata.fromCache)ok.add(c);
-    if(ok.size===COL.length&&!pronto){pronto=true;clearTimeout(lento);estado('');desenha();if(abrirJa){const k=abrirJa;abrirJa='';abreApp(k)}if(volta?.form)try{abre(volta.form.k,volta.form.id,volta.form.v)}catch{}if(volta?.notas!=null&&$('notas'))$('notas').value=volta.notas}
+    if(ok.size===COL.length&&!pronto){pronto=true;assuntoNovo();iLimpa();clearTimeout(lento);estado('');desenha();if(abrirJa){const k=abrirJa;abrirJa='';abreApp(k)}if(volta?.form)try{abre(volta.form.k,volta.form.id,volta.form.v)}catch{}if(volta?.notas!=null&&$('notas'))$('notas').value=volta.notas}
     else if(pronto)desenha();
   },()=>{clearTimeout(lento);pronto=false;estado('A ligação com seus dados caiu. Feche e abra o site de novo.')});
 }

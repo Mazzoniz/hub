@@ -25,7 +25,7 @@ for(const[nome,w,h,tema]of[['celular',360,740,'light'],['pc',1280,800,'light'],[
  // passa do previsto, conclui e compara
  await p.clock.runFor(20*60e3);await p.getByText(/^Passou (7|8) min do previsto$/).waitFor();await foto('passou',false);
  await bt('Concluir: Lavar').click();await p.getByText(/Concluída em 3[78] min, previsto 30 min/).waitFor();a=(await A()).find(x=>/carro/.test(x.nome));assert(a.feita&&!a.ini&&a.feitaEm==='2027-01-02'&&a.seg>2200);
- await p.getByRole('button',{name:'Ver todas'}).click();await p.getByText('Previsto e real').waitFor();await p.getByText('Com 3 ou mais atividades',{exact:false}).waitFor();await foto('tela');
+ await p.locator('.x[data-id=atividades]').click();await p.getByText('Previsto e real').waitFor();await p.getByText('Com 3 ou mais atividades',{exact:false}).waitFor();await foto('tela');
  // corrigir o tempo real, reabrir
  await bt('Editar Lavar').click();assert.match(await p.inputValue('#f-real'),/3[78]/);await p.fill('#f-real','25');await p.locator('#fm .fim .f').click();await p.getByText('levou 25 min').waitFor();
  await bt('Reabrir: Lavar').click();await bt('Continuar: Lavar').waitFor();assert.equal((await A()).find(x=>/carro/.test(x.nome)).feita,false);
