@@ -10,7 +10,35 @@ const limpa = (v, a, b) => Math.max(a, Math.min(b, v));
 const JEITO = {l:u=>u, s:u=>u*u*(3-2*u), o:u=>1-(1-u)**3, i:u=>u**2.4, h:u=>u<1?0:1, v:u=>1+2.9*(u-1)**3+1.9*(u-1)**2,
   r:u=>{const w=Math.min(u/.78,1); return w*w*(3-2*w)+(u>.78?Math.sin((u-.78)/.22*Math.PI*2)*.035*(1-u)/.22:0)}};
 const FISICA = {nexo:{k:190,c:8,r:120,rc:8}, lume:{k:95,c:11,r:48,rc:8}, byte:{k:520,c:7,r:1,rc:1}};
-const PAI = {orelhaE:'cabeca',orelhaD:'cabeca',olhoA:'cabeca',olhoF:'cabeca',olhoD:'cabeca',olhoP:'cabeca',boca:'cabeca',antena:'cabeca',moeda:'bracoD'};
+const PAI = {orelhaE:'cabeca',orelhaD:'cabeca',olhoA:'cabeca',olhoF:'cabeca',olhoD:'cabeca',olhoP:'cabeca',boca:'cabeca',antena:'cabeca',moeda:'maoD'};
+// Braço de dois ossos: a malha dobra no cotovelo e a pata chega no ponto pedido. Punho em relação ao ombro; polo é para onde o cotovelo aponta.
+const PUNHO = {nexo:[.016,-.475,.14], lume:[.016,-.44,.13], byte:[.29,-.32,.1]}, POLO = {nexo:[.75,-.45,-.5], lume:[.75,-.45,-.5], byte:[.5,-.6,-.6]}, ESTICA = 1.45;
+const passo3 = (a, b, x) => { x = Math.max(0, Math.min(1, (x-a)/(b-a))); return x*x*(3-2*x); };
+class Braco {
+  constructor(no, nome, l){
+    this.no = no; this.l = l; this.punho = new T.Vector3(...PUNHO[nome]); this.punho.x *= l; this.L = this.punho.length(); this.eixo = this.punho.clone().normalize(); this.polo = new T.Vector3(...POLO[nome]); this.polo.x *= l; this.M = []; this.ult = new T.Vector3(9,9,9);
+    no.updateMatrixWorld(true); const inv = no.matrixWorld.clone().invert(), L = []; no.traverse(o => o.isMesh && !(o.parent.isMesh) && L.push(o));
+    for (const o of L) { const m = inv.clone().multiply(o.matrixWorld), g = o.geometry.clone(), P = o.geometry.attributes.position, N = o.geometry.attributes.normal, n = P.count, p = new Float32Array(n*3), q = new Float32Array(n*3), nm = new T.Matrix3().getNormalMatrix(m), a = new T.Vector3();
+      for (let i = 0; i < n; i++) { a.fromBufferAttribute(P, i).applyMatrix4(m).toArray(p, i*3); a.fromBufferAttribute(N, i).applyMatrix3(nm).normalize().toArray(q, i*3); }
+      g.setAttribute('position', new T.BufferAttribute(p.slice(), 3)); g.setAttribute('normal', new T.BufferAttribute(q.slice(), 3)); const Co = o.geometry.attributes.color, cf = new Float32Array(n*3); for (let i = 0; i < n; i++) { cf[i*3] = Co.getX(i); cf[i*3+1] = Co.getY(i); cf[i*3+2] = Co.getZ(i); } g.setAttribute('color', new T.BufferAttribute(cf, 3)); g.boundingSphere = new T.Sphere(new T.Vector3(), 3);
+      o.geometry = g; for (const c of o.children) if (c.isMesh) c.geometry = g; no.add(o); o.position.set(0,0,0); o.quaternion.identity(); o.scale.set(1,1,1); this.M.push({g, p, q, n}); }
+  }
+  // alvo em relação ao ombro; devolve onde a pata ficou
+  vai(alvo){
+    const {L, eixo} = this, d0 = alvo.length() || .001, d = Math.max(L*.3, Math.min(d0, L*ESTICA)), A = alvo.clone().multiplyScalar(d/d0); this.falta = d0-d;
+    if (A.distanceToSquared(this.ult) < 1e-8) return A; this.ult.copy(A);
+    const k = Math.max(1, d/(L*.9995)), m = L*k/2, dir = A.clone().normalize(), alt = Math.sqrt(Math.max(0, m*m-d*d/4)), lado = this.polo.clone().addScaledVector(dir, -this.polo.dot(dir)).normalize();
+    const E = dir.clone().multiplyScalar(d/2).addScaledVector(lado, alt), q1 = new T.Quaternion().setFromUnitVectors(eixo, E.clone().normalize()), q2 = new T.Quaternion().setFromUnitVectors(eixo, A.clone().sub(E).normalize());
+    const M1 = new T.Matrix3().setFromMatrix4(new T.Matrix4().makeRotationFromQuaternion(q1)).elements, M2 = new T.Matrix3().setFromMatrix4(new T.Matrix4().makeRotationFromQuaternion(q2)).elements, ex = eixo.x, ey = eixo.y, ez = eixo.z, W = this.punho, H = L/2;
+    for (const {g, p, q, n} of this.M) { const P = g.attributes.position.array, N = g.attributes.normal.array;
+      for (let i = 0; i < n*3; i += 3) { const x = p[i], y = p[i+1], z = p[i+2], t = x*ex+y*ey+z*ez, s = t/L, a = passo3(.3, .7, s), b = passo3(.68, .9, s), e = Math.max(0, Math.min(t, L))*(k-1);
+        const ux = x+ex*e, uy = y+ey*e, uz = z+ez*e, fx = ux-ex*H*k, fy = uy-ey*H*k, fz = uz-ez*H*k, hx = x-W.x, hy = y-W.y, hz = z-W.z;
+        for (let c = 0; c < 3; c++) { const r1 = M1[c]*ux+M1[c+3]*uy+M1[c+6]*uz, r2 = E.getComponent(c)+M2[c]*fx+M2[c+3]*fy+M2[c+6]*fz, r3 = A.getComponent(c)+M2[c]*hx+M2[c+3]*hy+M2[c+6]*hz, r = r1+(r2-r1)*a; P[i+c] = r+(r3-r)*b;
+          const n1 = M1[c]*q[i]+M1[c+3]*q[i+1]+M1[c+6]*q[i+2], n2 = M2[c]*q[i]+M2[c+3]*q[i+1]+M2[c+6]*q[i+2]; N[i+c] = n1+(n2-n1)*a; } }
+      g.attributes.position.needsUpdate = g.attributes.normal.needsUpdate = true; }
+    return A;
+  }
+}
 
 // o site não serve .glb: o modelo vai em .json, com o .glb em base64
 const baixa = (base, n) => guarda[base+n] ??= fetch(base + n + '.json').then(r => r.ok ? r.json() : Promise.reject(Error(r.status))).then(b => loader.parseAsync(Uint8Array.from(atob(b), c => c.charCodeAt(0)).buffer, '')).catch(e => { delete guarda[base+n]; throw e; });
@@ -35,6 +63,8 @@ class Bicho {
     this.raiz.position.x = x0; this.raiz.scale.setScalar(escala);
     const c = g.scene.clone(true); veste(c, nome);
     for (const o of [...c.children]) { this.N[o.name === 'corpo' ? 'tronco' : o.name] = o; this.corpo.add(o); }
+    c.updateMatrixWorld(true); this.B = {}; this.mao = {}; this.maoDe = {};
+    for (const l of 'DE') { const b = this.N['braco'+l]; this.B[l] = new Braco(b, nome, l === 'D' ? 1 : -1); const g = this.N['mao'+l] = new T.Group(); g.position.copy(b.position).add(this.B[l].punho); this.corpo.add(g); }
     for (const f in PAI) if (this.N[f]) { const p = this.N[PAI[f]]; this.N[f].position.sub(p.position); p.add(this.N[f]); }
     for (const k in this.N) this.base(this.N[k]);
     this.olho('F'); this.N.boca && (this.N.boca.visible = false);
@@ -44,13 +74,13 @@ class Bicho {
   olho(n){ if (n === '_') n = this.olhoBase || 'F'; this.olhoQ = n; for (const k of 'AFDP') { const o = this.N['olho'+k]; if (o) o.visible = k === n; } }
   tocar(nome, gesto){
     const c = CLIPES[this.nome][nome]; if (!c) return 0;
-    this.de = {...this.agora}; if (this.de['corpo.ry']) this.de['corpo.ry'] = Math.atan2(Math.sin(this.de['corpo.ry']), Math.cos(this.de['corpo.ry'])); if (!gesto) { for (const n in this.usados) { const u = this.usados[n]; u.sai ??= 0; } this.fim = {}; this.solta(c.solta); }
+    this.de = {...this.agora}; if (this.de['corpo.ry']) this.de['corpo.ry'] = Math.atan2(Math.sin(this.de['corpo.ry']), Math.cos(this.de['corpo.ry'])); if (!gesto) { for (const n in this.usados) { const u = this.usados[n]; u.sai ??= 0; } this.fim = {}; this.solta(c.solta); for (const l of 'DE') this.maoDe[l] = this.N['mao'+l].position.clone(); for (const l of 'DE') this.mao[l] = c.mao?.[l] || null; }
     this.gesto = gesto; this.clipe = c; this.nomeC = nome; this.t = 0; this.evO = 0; this.evB = 0; if (this.N.boca) this.N.boca.visible = false; this.desc = 4 + Math.random()*6;
     for (const n in c.usa || {}) this.pega(n, c.usa[n]);
     const [a,b,v] = c.volta || [0,0,1]; return this.total = c.d + (b-a)*(v-1);
   }
-  solta(L){ const m = this.N.moeda; if (!m) return; const fora = L?.includes('moeda'), p = fora ? this.corpo : this.N.bracoD; if (m.parent === p) return;
-    const b = m.userData.b.p; fora ? b.add(this.N.bracoD.userData.b.p) : b.sub(this.N.bracoD.userData.b.p); p.add(m); }
+  solta(L){ const m = this.N.moeda; if (!m) return; const fora = L?.includes('moeda'), p = fora ? this.corpo : this.N.maoD; if (m.parent === p) return;
+    const b = m.userData.b.p; fora ? b.add(this.N.maoD.userData.b.p) : b.sub(this.N.maoD.userData.b.p); p.add(m); }
   pega(n, u){
     const velho = this.usados[n]; if (velho) velho.o.removeFromParent();
     const fonte = this.coisas.getObjectByName(n); if (!fonte) return; const o = fonte.clone(true), pai = u.em === 'corpo' ? this.corpo : this.N[u.em] || this.usados[u.em]?.o; if (!pai) return;
@@ -77,20 +107,32 @@ class Bicho {
       if (!parado && (this.desc -= dt) < 0) { const G = CLIPES[this.nome]._gestos; let i; do i = Math.random()*G.length|0; while (i === this.ultimo); this.ultimo = i;
         if (!Object.keys(this.usados).some(n => this.usados[n].u.em === 'corpo') || i < 2) this.tocar(G[i], true); }
     }
-    const m = limpa(this.t/.17, 0, 1), mm = m*m*(3-2*m); // emenda sem pulo
+    const tg = this.gesto || !C ? 99 : this.t, m = limpa(this.t/.17, 0, 1), mm = m*m*(3-2*m); // emenda sem pulo
     if (m < 1 && !(C && C.k?.['corpo.x']?.[0][0] === 0 && this.nomeC === 'boasvindas')) { for (const k in this.de) v[k] = this.de[k]*(1-mm) + (v[k] || 0)*mm; for (const k in v) if (!(k in this.de)) v[k] *= mm; }
     this.agora = v;
     for (const k in this.N) { const o = this.N[k], b = o.userData.b; o.position.copy(b.p); o.rotation.copy(b.r); o.scale.copy(b.s); }
     for (const k in this.usados) this.coisa(k, dt, parado);
     let q = (v['corpo.q'] || 0) + (parado || this.nome === 'byte' ? 0 : Math.sin(this.vida*1.9)*.008);
-    for (const k in v) { const [n,c] = k.split('.'); if (c === 'q') continue; const o = this.N[n] || this.usados[n]?.o; o && aplica(o, c, v[k]); }
+    for (const k in v) { const [n,c] = k.split('.'); if (c === 'q' || n.startsWith('mao') || n.startsWith('braco')) continue; const o = this.N[n] || this.usados[n]?.o; o && aplica(o, c, v[k]); }
+    this.patas(v, tg, m, parado);
     this.corpo.scale.set(1-q*.55, 1+q, 1-q*.55);
     const alto = Math.max(0, this.corpo.position.y); this.chao.position.x = this.corpo.position.x; this.chao.position.z = this.corpo.position.z; this.chao.scale.setScalar(1-Math.min(.5, alto*.6));
     this.segue(dt, v);
     const E = this.enq, al = this.clipe && !this.gesto ? this.clipe.enq || [0,1] : this.gesto || !this.ficou ? E.a : this.ficou; E.a = al; const g = parado ? 1 : 1-Math.exp(-dt*7); E.x += (al[0]-E.x)*g; E.w += (al[1]-E.w)*g;
-    if (this.N.faiscas) this.N.faiscas.visible = this.olhoQ === 'F' && !Object.keys(this.usados).length;
+    if (this.N.faiscas) this.N.faiscas.visible = false; // os riscos soltos ao lado da cabeça pareciam desligados do bicho
     // pisca: intervalo irregular, às vezes duas vezes
     if (this.olhoQ === 'A' && !parado) { this.pisca -= dt; if (this.pisca < 0) { const f = -this.pisca/.14; this.N.olhoA.scale.y *= Math.max(.06, Math.abs(1-2*f)); if (f >= 1) this.pisca = Math.random() < .22 ? .12 : 1.6 + Math.random()*4.2; } }
+  }
+  // a pata vai até o objeto (mao: {D:{em, p, de, ate}}) ou segue os ângulos do braço; o cotovelo sai da conta
+  patas(v, t, m, parado){
+    const C = this.clipe, [a,b,n] = !this.gesto && C?.volta || [0,0,1]; if (t !== 99 && t > b && n > 1) t -= (b-a)*(n-1);
+    for (const l of 'DE') { const B = this.B[l], o = B.no.position, rx = v[`braco${l}.rx`] || 0, rz = v[`braco${l}.rz`] || 0, sy = v[`braco${l}.sy`] || 0;
+      const alvo = B.punho.clone().applyEuler(new T.Euler(rx, 0, rz)).multiplyScalar((1+sy)*(1-.16*Math.min(1, Math.hypot(rx, rz)))), M = this.mao[l]; let w = 0;
+      if (M) { w = passo3(M.de || 0, (M.de || 0)+(M.em ? .28 : .26), t) * (M.ate ? 1-passo3(M.ate, M.ate+.3, t) : 1);
+        if (w > 0) { const q = new T.Vector3(M.p[0]+(v[`mao${l}.x`] || 0), M.p[1]+(v[`mao${l}.y`] || 0), M.p[2]+(v[`mao${l}.z`] || 0)); let c = M.em && (this.N[M.em] || this.usados[M.em]?.o); const s = c && this.usados[M.em] ? c.scale.x/(this.usados[M.em].u.s || 1) : 1; if (c && s < .5) c = null, w = 0;
+          for (; c && c !== this.corpo; c = c.parent) { c.updateMatrix(); q.applyMatrix4(c.matrix); } if (w) alvo.lerp(q.sub(o), w); } }
+      const de = this.maoDe[l]; if (de && !this.gesto && C && !parado) { const e = passo3(0, .24, this.t); if (e < 1) alvo.lerp(de.clone().sub(o), 1-e); }
+      this.N['mao'+l].position.copy(B.vai(alvo)).add(o); B.w = w; }
   }
   coisa(n, dt, parado){
     const c = this.usados[n], t = c.clipe === this.clipe ? this.t : 99, [a,b,v] = c.clipe.volta || [0,0,1], tt = t > b && v > 1 ? t-(b-a)*(v-1) : t;

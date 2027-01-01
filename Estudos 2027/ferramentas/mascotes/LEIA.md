@@ -30,3 +30,9 @@ m.parar(); m.seguir(); m.destruir();
 - Falta não vira cobrança: use `voltou`, sem contar os dias perdidos.
 - Libras: o bicho só observa. Não criar sinal com a pata.
 O porquê está em `pesquisa-mascotes-de-apoio.md`.
+
+## Braços e objetos
+O braço tem cotovelo: em `clipes.js`, `mao:{D:{em:'violao', p:[x,y,z], de, ate}}` diz onde a pata encosta, e `maoD.x|y|z` move esse ponto. Objeto carregado fica `em:'maoD'`. Todo objeto precisa estar na pata, no chão ou em cima de outro.
+
+## Julgador (rode antes de mostrar)
+`node julga.mjs x.png` passa todas as animações e acusa pata que não alcança, objeto solto no ar e corte na borda. `node salto.mjs y.png` acusa pulo entre animações. `node folha.mjs folha.png "c=nexo:violao,lume:biblia&n=6&s=300&l=-1" 1800 600` desenha os quadros: olhe, porque zero defeitos não é aprovação. As páginas `.html` ficam em `hubsite/`, junto da pasta `mascotes/`. Para gerar os modelos: `python bichos_hub.py`, `node pack.mjs outh hubsite/mascotes/`, `node embrulha.mjs hubsite/mascotes`.

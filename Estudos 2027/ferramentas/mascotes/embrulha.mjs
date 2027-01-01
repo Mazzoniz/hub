@@ -1,0 +1,1 @@
+import fs from 'fs';const d=process.argv[2];for(const f of fs.readdirSync(d).filter(f=>f.endsWith('.glb'))){fs.writeFileSync(d+'/'+f.replace('.glb','.json'),JSON.stringify(fs.readFileSync(d+'/'+f).toString('base64')));fs.unlinkSync(d+'/'+f)}
