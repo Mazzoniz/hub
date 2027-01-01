@@ -1,0 +1,5 @@
+<body style="margin:0"><script src="mascotes/mascotes.js"></script><script>
+window.grava=async(b,c,nome,cor)=>{const S=720,box=document.createElement('div');box.style.cssText='width:720px;height:720px;position:absolute;left:0;top:0';document.body.append(box);
+const m=Mascotes.montar(box,{bicho:b,mov:true,lado:-1});await m.carregado;m._m.anim=true;m._m.vis=false;m.tocar(c);const tot=m._m.B[0].total+.7,N=Math.round(tot*30),k=document.createElement('canvas');k.width=k.height=S;const g=k.getContext('2d');
+window.N=N;window.quadro=()=>{m._m.B.forEach(q=>q.anda(1/30));m._m.pinta();g.fillStyle=cor;g.fillRect(0,0,S,S);g.drawImage(box.querySelector('canvas'),0,0,S,S);g.fillStyle='#fff';g.font='600 34px sans-serif';g.textAlign='left';g.fillText(nome,36,62);return k.toDataURL('image/jpeg',.93).slice(23)};return N}
+document.title='ok'</script>
