@@ -1,0 +1,2 @@
+import {chromium} from 'playwright-core';import fs from 'fs';
+const [html,saida]=process.argv.slice(2);const b=await chromium.launch({channel:'msedge',args:['--use-gl=angle','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:900,height:900}});p.on('pageerror',e=>console.log('ERRO',e.message));await p.goto('file:///'+html);await p.waitForFunction(()=>window.FILME);const s=await p.evaluate(()=>JSON.stringify(window.FILME()));fs.writeFileSync(saida,s);console.log((s.length/1e6).toFixed(1)+' MB');await b.close();

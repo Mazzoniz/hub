@@ -1,20 +1,31 @@
 """Confere um personagem 3D como um diretor de arte chato: braco para a frente, membro inchado, encaixe raso, peca solta,
 espinho que parece colado, pe torto e corpo sem equilibrio. Desenha 6 lados com o defeito em vermelho.
   python confere_modelo.py modelo.json --ossos ossos.json [--saida folha.png] [--aceita regra:nome,...]
-modelo.json: [{osso, tipo, P:[x,y,z por ponto, 3 pontos por triangulo], cores, C}] (o que o kit.py salva). Tambem aceita .glb/.obj (cada parte solta vira peca).
+Aceita direto o filme do filme.js (ele ja leva os ossos). modelo.json: [{osso, tipo, P:[x,y,z por ponto, 3 pontos por triangulo], cores, C}] (o que o kit.py salva). Tambem aceita .glb/.obj (cada parte solta vira peca).
 ossos.json: {"B": [[ombro, cotovelo, pulso, ponta]], "P": [[quadril, joelho, tornozelo, chao]]}, cada ponto [x lado, y altura, z frente].
 Sai com erro (1) se houver defeito grave. Precisa de: pip install bpy numpy pillow"""
 import sys, os, json, math, argparse
 import numpy as np
+if hasattr(sys.stdout, 'reconfigure'): sys.stdout.reconfigure(encoding='utf-8')
 import bpy  # traz o mathutils
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from PIL import Image, ImageDraw, ImageFont
 # Limites. Os de braco e inchaco foram acertados no Cerne reprovado e no corrigido: servem de alarme, nao de lei.
-LIM = dict(mao=12, cotovelo=9, incha=1.9, grosso=.36, sobra=.25, vao=.004, chao=.008, perna=40)  # vao e chao: parte da altura
+LIM = dict(mao=12, cotovelo=9, incha=1.9, grosso=.36, sobra=.25, vao=.004, chao=.008, perna=40, curto=.3, some=.5)  # vao e chao: parte da altura
 DIR = Vector((.5377, .7312, .4198)).normalized()
+def do_filme(F):
+    """pose parada tirada do filme do filme.js"""
+    nome = {'corpo': 'T', 'chapeu': 'C'}; n = {'braco': 0, 'antebraco': 0, 'pe': 0}; cor = {'corpo': '#efe3c8', 'chapeu': '#d8604e', 'braco': '#e2cfa6', 'antebraco': '#d8c396', 'pe': '#cdb88e'}; out = []; Q = next(iter(F['anims'].values()))['quadros'][0]
+    for k, p in F['partes'].items():
+        t = p['tipo']; o = nome.get(t) or f"{'P' if t == 'pe' else 'B'}{n[t]}.{int(t == 'antebraco')}"; n[t] = n.get(t, 0) + 1; V = np.array(p['P'], float).reshape(-1, 3); M = np.array(Q[k]['m']).reshape(4, 4).T; V = (np.c_[V, np.ones(len(V))] @ M.T)[:, :3]; T = V[np.array(p['I'])].reshape(-1, 3, 3)
+        out.append(dict(osso=o, tipo='pele', T=T, cor=[cor.get(t, '#b0a898')] * len(T)))
+    return out
 def carrega(arq):
-    if arq.lower().endswith('.json'): d = json.load(open(arq)); return [dict(osso=p.get('osso', '?'), tipo=p.get('tipo', 'pele'), T=np.array(p['P'], float).reshape(-1, 3, 3), cor=[p['cores'][c] for c in p['C']]) for p in d]
+    if arq.lower().endswith('.json'):
+        d = json.load(open(arq))
+        if isinstance(d, dict): return do_filme(d)
+        return [dict(osso=p.get('osso', '?'), tipo=p.get('tipo', 'pele'), T=np.array(p['P'], float).reshape(-1, 3, 3), cor=[p['cores'][c] for c in p['C']]) for p in d]
     bpy.ops.wm.read_factory_settings(use_empty=True); (bpy.ops.import_scene.gltf if arq.lower().endswith(('.glb', '.gltf')) else bpy.ops.wm.obj_import)(filepath=arq); out = []
     for o in [o for o in bpy.data.objects if o.type == 'MESH']:
         me = o.data; me.calc_loop_triangles(); V = np.array([(q := o.matrix_world @ v.co) and (q.x, q.z, -q.y) for v in me.vertices]); F = np.array([t.vertices[:] for t in me.loop_triangles]); _, w = np.unique(V.round(5), axis=0, return_inverse=True); w = w.ravel(); pai = list(range(w.max() + 1))
@@ -90,6 +101,11 @@ def confere(P, O):
             r, l = raio(ante, E, W); c, _ = raio(cima, S, E); fino = np.nanmin(c[2:]) if not np.isnan(c[2:]).all() else np.nanmin(r); fim = np.nanmax(r[len(r) // 2:])
             if fim / fino > LIM['incha']: diz('inchado', True, f'braço {k}: antebraço {fim / fino:.1f} vezes mais grosso que a parte fina do braço (até {LIM["incha"]})', ante)
             if fim / l > LIM['grosso']: diz('inchado', False, f'braço {k}: antebraço grosso para o comprimento ({fim / l:.2f}, até {LIM["grosso"]})', ante)
+        gt = math.degrees(math.asin(np.clip((W[2] - S[2]) / max(1e-6, np.linalg.norm(W - S)), -1, 1)))
+        if L < LIM['curto'] * alt and gt > LIM['mao']: diz('dinossauro', True, f'braço {k} curto e dobrado para a frente, parece de dinossauro ({L / alt:.0%} da altura, {gt:.0f} graus)', pc)
+        if pc:
+            o = [p for p in P if not p.osso.startswith('B')]; A = np.concatenate([amostra(p)[:300] for p in pc]); vis = 1 - np.mean([any(x.dentro(v) for x in o) for v in A])
+            if vis < LIM['some']: diz('some', True, f'braço {k} some no corpo: só {vis:.0%} dele fica para fora (pelo menos {LIM["some"]:.0%}), de longe vira um risco', pc)
     # 3. pes: sola no chao, tornozelo em cima do pe, e o corpo apoiado
     apoio = []; tocos = []
     for k, L in enumerate(O.get('P', [])):
@@ -131,7 +147,9 @@ def desenha(P, O, R, saida, lado=520):
     folha.save(saida)
 if __name__ == '__main__':
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('modelo'); a.add_argument('--ossos'); a.add_argument('--saida'); a.add_argument('--aceita', default='', help='regras combinadas com o Mazoni, ex.: inchado,equilibrio'); q = a.parse_args()
-    D, O = carrega(q.modelo), json.load(open(q.ossos)) if q.ossos else {}; P = [Peca(i, d) for i, d in enumerate(D)]; ok = set(filter(None, q.aceita.split(','))); R = sorted([r for r in confere(P, O) if r[0] not in ok], key=lambda r: not r[1])
+    D, O = carrega(q.modelo), json.load(open(q.ossos)) if q.ossos else {}
+    if not O and q.modelo.endswith('.json') and isinstance(f := json.load(open(q.modelo)), dict): O = f.get('ossos', {})
+    P = [Peca(i, d) for i, d in enumerate(D)]; ok = set(filter(None, q.aceita.split(','))); R = sorted([r for r in confere(P, O) if r[0] not in ok], key=lambda r: not r[1])
     if not O: print('Sem --ossos: braços, pés e equilíbrio NÃO foram conferidos.')
     for r, g, t, _ in R: print('DEFEITO' if g else 'olhar  ', f'[{r}]', t)
     if q.saida: desenha(P, O, R, q.saida); print('folha:', q.saida, '(olhe as 6 vistas antes de mandar)')
