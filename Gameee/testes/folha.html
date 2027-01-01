@@ -1,4 +1,4 @@
-<!doctype html><body style="margin:0;background:#8a9a86"><script type="module">
-import {desenha} from '../src/arte/tinta.js';import {DESENHOS} from '../src/arte/criaturas.js';
-const q=new URLSearchParams(location.search).get('q');const N=q?q.split(','):Object.keys(DESENHOS);
-for(const n of N){const d=document.createElement('div');d.style.cssText='display:flex';for(const e of [1,2,3]){const c=desenha(DESENHOS[n](e),512);c.style.cssText='width:400px;height:400px';d.append(c)}document.body.append(d)}document.title='ok'</script>
+<!doctype html><body style="margin:0;background:#8fc4b0"><script type="module">
+import {pinta} from '../src/arte/traco.js';import {DESENHOS} from '../src/arte/criaturas.js';
+const u=new URLSearchParams(location.search),N=u.get('q').split(','),E=(u.get('e')||'1,2,3').split(',');
+for(const n of N){const d=document.createElement('div');d.style.cssText='display:flex';for(const e of E){const c=document.createElement('canvas');c.width=c.height=800;const x=c.getContext('2d');x.scale(2,2);pinta(x,DESENHOS[n](+e));c.style.cssText='width:600px';d.append(c)}document.body.append(d)}</script>

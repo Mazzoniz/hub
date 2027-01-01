@@ -10,8 +10,8 @@ for (let q = 0; q < N; q++) {
     const zona = ['mata', 'mangue', 'pedreira'][k], regiao = GENTE.filter((g) => g.time && (k === 0 ? g.x < 26 : k === 1 ? g.z > 48 : g.z < 20)); let tent = 0;
     for (;;) {
       for (const g of regiao) if (S.podeDesafiar(s, g.id) && luta(novoT(g.time), g.ia, 1.5, g.ouro)) s.venceu[g.id] = s.dia;
-      for (let i = 0; i < 4; i++) { const w = S.selvagem(s, zona); if (luta([w], 0, 1, S.ouroSelvagem(w))) { s.vitorias++; S.tentaSeguir(s, w); arruma(); } }
-      for (const o of S.vitrine(s, k ? 'loja2' : 'loja1')) if (s.criaturas.length < 4 && S.compra(s, o)) arruma();
+      for (let i = 0; i < 4; i++) { const w = S.selvagem(s, zona); if (luta([w], 0, 1, S.ouroSelvagem(w))) s.vitorias++; }
+      for (const o of S.vitrine(s, k ? 'loja2' : 'loja1')) if ((s.criaturas.length < 3 || !s.tidas[o.esp]) && S.compra(s, o)) arruma();
       s.hora = s.hora === 9 ? 22 : (s.dia++, 9);
       if (s.criaturas.length < TACAS[k].min) continue; tent++;
       let ok = true, vida = {}; for (const r of TACAS[k].rivais) { const eq = S.equipe(s).map((b) => ({ ...b, vida: vida[b.id] })); const l = joga(eq, novoT(r.time), jogadores.esperto, r.ia); lutas++; tempo += l.t; if (l.fim !== 0) { ok = false; break; } l.lados[0].time.forEach((f) => vida[f.b.id] = Math.min(f.max, Math.round(f.vida + f.max * S.DESCANSO))); S.premia(s, S.xpDe(r.time, 1.5), 0); }

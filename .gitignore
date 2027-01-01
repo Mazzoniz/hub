@@ -58,7 +58,7 @@
 # Criar jogos: RPG encerrado, só o resumo
 !/Criar jogos/**
 
-# Gameee: RPG de criaturas, só o código (sons e jogo pronto se montam por comando)
+# Gameee: RPG de criaturas, só o código (o jogo pronto se monta por comando)
 !/Gameee/**
 /Gameee/node_modules/
 /Gameee/sons/

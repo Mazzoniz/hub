@@ -17,7 +17,7 @@ Central de todos os meus projetos. Cada projeto tem a sua pasta e um `PROJETO.md
 | Curio Quest | [Curio Quest](Curio%20Quest/PROJETO.md) | `rodar-jogo-antigo-no-pc`, `reviver-jogo-com-servidor-morto`, `descobrir-jogo-antigo` | contexto |
 | Criar jogos (RPG) | [Criar jogos](Criar%20jogos/PROJETO.md) | `modelar-personagem-3d`, `visual-3d-realista`, `sons-e-musica-livres` | encerrado, só um resumo |
 | Cortada (vôlei para celular) | [Cortada](Cortada/PROJETO.md) | nenhuma ainda | código e APK |
-| Gameee (RPG de criaturas) | [Gameee](Gameee/PROJETO.md) | `sons-e-musica-livres` | código |
+| Gameee (RPG de criaturas) | [Gameee](Gameee/PROJETO.md) | | código |
 | Teen Titans Go | [Teen Titans Go](Teen%20Titans%20Go/PROJETO.md) | `rodar-jogo-antigo-no-pc`, `descobrir-jogo-antigo` | contexto |
 | Chrome Wars Arena | [Chrome Wars Arena](Chrome%20Wars%20Arena/PROJETO.md) | `rodar-jogo-antigo-no-pc`, `descobrir-jogo-antigo` | contexto |
 | Organização do Claude (hub) | [Organizacao do Claude](Organizacao%20do%20Claude/PROJETO.md) | — | contexto |

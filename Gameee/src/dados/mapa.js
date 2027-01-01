@@ -23,7 +23,7 @@ export const FONTE = { x: 38, z: 34 }, INICIO = { x: 38, z: 38 }, BANCO = { x: 3
 const T = (...l) => l.map(([e, n]) => ({ esp: e, nivel: n }));
 export const GENTE = [
   { id: 'bento', nome: 'Bento', x: 35.5, z: 36, cor: '#6d3b2c', chapeu: 'palha' },
-  { id: 'feirante', nome: 'Feirante', x: 32.5, z: 28.6, cor: '#2f5f4a', chapeu: 'bone', fala: ['Na loja você compra criatura pronta. Na Mata você ganha a confiança dela.', 'A vitrine muda todo dia. Se viu uma rara, não demore.'] },
+  { id: 'feirante', nome: 'Feirante', x: 32.5, z: 28.6, cor: '#2f5f4a', chapeu: 'bone', fala: ['Criatura se compra na loja. Na Mata você luta, ganha ouro e treina a sua.', 'A vitrine muda todo dia. Se viu uma rara, não demore.'] },
   { id: 'varredor', nome: 'Varredora', x: 46, z: 33.8, cor: '#5b4a75', chapeu: 'lenco', fala: ['Água apaga Brasa, Brasa queima Mata, Mata racha Pedra, Pedra segura Raio, Raio corre na Água.', 'Se a sua está em desvantagem, troque. Trocar não gasta a barra.'] },
   { id: 'rui', nome: 'Rui', x: 22.5, z: 29.2, cor: '#a5482a', chapeu: 'bone', ouro: 70, ia: 0, time: T(['musgo', 3]), antes: 'Ei, você também tem uma? Mostra aí na luta.', depois: 'Certo, a sua bate forte.' },
   { id: 'nair', nome: 'Nair', x: 13.5, z: 24, cor: '#3b5f2a', chapeu: 'palha', ouro: 100, ia: 0, time: T(['pingo', 4], ['musgo', 4]), antes: 'Quem anda na Mata comigo anda lutando.', depois: 'Volte amanhã. Vou treinar hoje.' },

@@ -2,7 +2,7 @@
 export const RODA = ['agua', 'brasa', 'mata', 'pedra', 'raio'];
 export const ELEM = { agua: { nome: 'Água', cor: '#1f7fa6' }, brasa: { nome: 'Brasa', cor: '#c8481a' }, mata: { nome: 'Mata', cor: '#4d7d22' }, pedra: { nome: 'Pedra', cor: '#9a8d6c' }, raio: { nome: 'Raio', cor: '#c9950f' } };
 // Raridade diz o quanto é difícil de achar, não o quanto é forte: a soma dos atributos é igual para todas.
-export const RARO = { comum: { nome: 'Comum', cor: '#a9b0a2', segue: 0.55, preco: 180 }, incomum: { nome: 'Incomum', cor: '#57a05a', segue: 0.38, preco: 380 }, raro: { nome: 'Raro', cor: '#3f8fd0', segue: 0.24, preco: 800 }, epico: { nome: 'Épico', cor: '#c05fc0', segue: 0.14, preco: 2200 } };
+export const RARO = { comum: { nome: 'Comum', cor: '#a9b0a2', preco: 180 }, incomum: { nome: 'Incomum', cor: '#57a05a', preco: 380 }, raro: { nome: 'Raro', cor: '#3f8fd0', preco: 800 }, epico: { nome: 'Épico', cor: '#c05fc0', preco: 2200 } };
 // custo: quanto da barra gasta. prep: segundos preparando, quando pode ser interrompido.
 const leve = (nome, o) => ({ nome, custo: 28, forca: 34, prep: 0.3, tipo: 'leve', ...o }), medio = (nome, o) => ({ nome, custo: 52, forca: 66, prep: 0.6, tipo: 'medio', ...o }), pesado = (nome, o) => ({ nome, custo: 88, forca: 138, prep: 1.1, tipo: 'pesado', ...o });
 export const ESPECIES = {

@@ -4,7 +4,7 @@ import { TACAS, SELVAGEM, LOJAS, GENTE } from '../dados/mapa.js';
 import { novo, ganhaXp, podeEvoluir } from './bicho.js';
 export const DESCANSO = 0.4; // entre lutas da taça volta só esta parte da vida
 export const DIA = 480; // segundos de um dia
-export const inicial = () => ({ v: 1, ouro: 120, criaturas: [], time: [], vistas: {}, tidas: {}, tacas: 0, hora: 9, dia: 1, pos: null, venceu: {}, azar: {}, vendido: {}, achados: {}, feitas: {}, vitorias: 0, final: 0, som: 1 });
+export const inicial = () => ({ v: 1, ouro: 120, criaturas: [], time: [], vistas: {}, tidas: {}, tacas: 0, hora: 9, dia: 1, pos: null, venceu: {}, vendido: {}, achados: {}, feitas: {}, vitorias: 0, final: 0, som: 1 });
 export const noite = (S) => S.hora >= 18.5 || S.hora < 6;
 export const equipe = (S) => S.time.map((id) => S.criaturas.find((c) => c.id === id)).filter(Boolean);
 export const ver = (S, esp, est) => { S.vistas[esp] = Math.max(S.vistas[esp] || 0, est); };
@@ -12,9 +12,6 @@ export function guarda(S, b) { S.criaturas.push(b); if (S.time.length < 3) S.tim
 export const marca = (S, b) => { ver(S, b.esp, b.estagio); S.tidas[b.esp] = Math.max(S.tidas[b.esp] || 0, b.estagio); };
 export const sorteia = (tab, r = Math.random) => { let k = r() * Object.values(tab).reduce((a, b) => a + b, 0); for (const e in tab) if ((k -= tab[e]) < 0) return e; return Object.keys(tab)[0]; };
 export function selvagem(S, zona, r = Math.random) { const z = SELVAGEM[zona], n = z.nivel[0] + Math.floor(r() * (z.nivel[1] - z.nivel[0] + 1)); return novo(sorteia(noite(S) ? z.noite : z.dia, r), n); }
-// chance de a criatura vencida seguir você; cada recusa da mesma espécie aumenta a próxima
-export const chance = (S, esp) => Math.min(1, RARO[ESPECIES[esp].raro].segue + (S.azar[esp] || 0) * 0.13);
-export function tentaSeguir(S, b, r = Math.random) { if (r() < chance(S, b.esp)) { S.azar[b.esp] = 0; guarda(S, { ...b, vida: undefined, xp: 0 }); return true; } S.azar[b.esp] = (S.azar[b.esp] || 0) + 1; return false; }
 // prêmio de luta: todos da equipe ganham a mesma experiência, lutando ou não
 export const xpDe = (time, bonus = 1) => Math.round(time.reduce((a, b) => a + 7 + b.nivel * 4.4, 0) * bonus);
 export const ouroSelvagem = (b) => 10 + b.nivel * 4;
@@ -35,8 +32,8 @@ export const podeDesafiar = (S, id) => S.venceu[id] !== S.dia;
 const gente = (id) => { const g = GENTE.find((x) => x.id === id); return [g.x, g.z]; };
 export const MISSOES = [
   { id: 'inicio', texto: 'Fale com Bento, perto da fonte', onde: () => gente('bento'), ok: (S) => S.criaturas.length > 0, ouro: 0 },
-  { id: 'mata', texto: 'Vença uma criatura no capim alto da Mata', onde: () => [17, 27], ok: (S) => S.vitorias > 0, ouro: 60 },
-  { id: 'dupla', texto: 'Tenha duas criaturas: compre na loja ou ganhe a confiança de uma na Mata', onde: () => [28.5, 27.6], ok: (S) => S.criaturas.length > 1, ouro: 80 },
+  { id: 'mata', texto: 'Vença uma criatura no capim alto da Mata', onde: () => [17, 27], ok: (S) => S.vitorias > 0, ouro: 90 },
+  { id: 'dupla', texto: 'Compre a segunda criatura na loja da praça', onde: () => [28.5, 27.6], ok: (S) => S.criaturas.length > 1, ouro: 80 },
   { id: 'desafio', texto: 'Vença Rui, na entrada da Mata', onde: () => gente('rui'), ok: (S) => !!S.venceu.rui, ouro: 80 },
   { id: 'taca1', texto: 'Vença a Taça da Praça', onde: () => [36, 27.6], ok: (S) => S.tacas > 0, ouro: 0 },
   { id: 'evolui', texto: 'Evolua uma criatura: a partir do nível 7, na tela Equipe', onde: () => null, ok: (S) => Object.values(S.feitas).length && S.evoluiu > 0, ouro: 150 },

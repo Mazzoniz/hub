@@ -1,5 +1,5 @@
 // Desenhos prontos das criaturas, feitos uma vez e reaproveitados em todas as telas.
-import * as T from 'three'; import { desenha } from './tinta.js'; import { DESENHOS, PRONTOS } from './criaturas.js';
+import * as T from 'three'; import { desenha } from './tinta.js'; import { DESENHOS, PRONTOS } from './criaturas_v1.js';
 const C = new Map(), X = new Map(), U = new Map();
 export function tela(esp, est) { const k = esp + est; if (!C.has(k)) C.set(k, desenha(DESENHOS[esp](est), 640)); return C.get(k); }
 export async function carregaProntos() { for (const k in PRONTOS) { const i = new Image(); i.src = PRONTOS[k].imagem; await i.decode(); const c = document.createElement('canvas'); c.width = c.height = 640; const e = Math.min(620 / i.width, 608 / i.height); c.getContext('2d').drawImage(i, 320 - i.width * e / 2, 608 - i.height * e, i.width * e, i.height * e); c.f = 1; C.set(k.replace('-', ''), c); } }

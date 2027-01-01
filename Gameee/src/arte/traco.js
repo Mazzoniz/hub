@@ -1,0 +1,12 @@
+// Traço novo: curva lisa, contorno da cor da peça e de grossura viva, sombra chapada limpa e um degradê leve. Sem facetas nem hachura.
+// Ponto = [x, y] curva; [x, y, 1] canto vivo.
+const num = (s) => typeof s === 'string' ? s.trim().split(/\s+/).map((p) => { const c = p.endsWith('!'), q = p.replace('!', '').split(',').map(Number); return c ? [q[0], q[1], 1] : q; }) : s;
+export function curva(s, aberta) { const P = num(s), n = P.length, q = new Path2D(); q.moveTo(P[0][0], P[0][1]); const tg = (i) => { const p = P[i]; if (p[2] || (aberta && (i === 0 || i === n - 1))) return [0, 0]; const a = P[(i - 1 + n) % n], b = P[(i + 1) % n]; return [(b[0] - a[0]) / 6, (b[1] - a[1]) / 6]; }; for (let i = 0; i < n - (aberta ? 1 : 0); i++) { const j = (i + 1) % n, a = P[i], b = P[j], L = Math.hypot(b[0] - a[0], b[1] - a[1]), lim = ([x, y]) => { const m = Math.hypot(x, y) || 1, k = Math.min(1, L * 0.4 / m); return [x * k, y * k]; }, u = lim(tg(i)), v = lim(tg(j)); q.bezierCurveTo(a[0] + u[0], a[1] + u[1], b[0] - v[0], b[1] - v[1], b[0], b[1]); } if (!aberta) q.closePath(); return q; }
+const rgb = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); export const mistura = (a, b, f) => { const x = rgb(a), y = rgb(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * f).toString(16).padStart(2, '0')).join(''); };
+// peça: { c cor, d forma, s:[formas de sombra], l:[formas de luz], t:[ [cor, forma] manchas por dentro ], r:[ [forma aberta, grossura] riscos ], k cor do contorno, w grossura }
+export function pinta(x, pecas, { linha = 6 } = {}) { for (const p of pecas) {
+  const q = curva(p.d), k = p.k || mistura(p.c, '#1a0820', 0.78); x.save(); x.lineJoin = 'round'; x.lineCap = 'round';
+  if (!p.sem) { x.strokeStyle = k; x.lineWidth = (p.w ?? linha) * 2; x.stroke(q); } x.fillStyle = p.c; x.fill(q); x.clip(q);
+  if (p.g) { const g = x.createLinearGradient(...p.g[0]); g.addColorStop(0, p.g[1]); g.addColorStop(1, p.g[2]); x.fillStyle = g; x.fill(q); }
+  for (const [c, d] of p.t || []) { x.fillStyle = c; x.fill(curva(d)); } for (const d of p.s || []) { x.fillStyle = p.sc || mistura(p.c, '#3a0c4a', 0.42); x.globalAlpha = p.sa ?? 0.85; x.fill(curva(d)); x.globalAlpha = 1; } for (const d of p.l || []) { x.fillStyle = mistura(p.c, '#fff0a8', 0.5); x.fill(curva(d)); }
+  x.restore(); x.save(); x.lineCap = 'round'; for (const [d, w, c] of p.r || []) { x.strokeStyle = c || k; x.lineWidth = w; x.stroke(curva(d, 1)); } x.restore(); } }
