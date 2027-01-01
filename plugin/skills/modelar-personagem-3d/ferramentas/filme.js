@@ -1,5 +1,5 @@
 // Grava um personagem three.js se mexendo, para o confere_movimento.py julgar.
-// partes: {nome:{malha, tipo:'corpo'|'braco'|'antebraco'|'pe'|'chapeu', filtro?:(x,y,z)=>bool}}; anims: {nome:{dur, ciclo, vel, tipo}} (vel = quanto o chao anda para tras por segundo; tipo 'golpe' confere os tempos)
+// partes: {nome:{malha, tipo:'corpo'|'braco'|'antebraco'|'pe'|'chapeu', filtro?:(x,y,z)=>bool}}; anims: {nome:{dur, ciclo, vel, tipo}} (vel = quanto o chao anda para tras por segundo; tipo 'golpe' confere os tempos; eixo = para onde ele bate: 'z' para a frente, '-y' para baixo; aceita: ['atravessa:pe_D'] = de proposito)
 // juntas(): [[ombro, cotovelo, pulso] de cada braco], no mundo, na pose de agora; sem isso o braco torto nao e conferido
 // passo(nome,t,dt) deixa o personagem na pose do instante t. Devolve um objeto para salvar em JSON.
 export function filma(V3, raiz, partes, anims, passo, juntas, fps = 60) {

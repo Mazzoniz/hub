@@ -16,7 +16,7 @@ def julga(F):
     bruto = {k: np.array(PT[k]['P']).reshape(-1, 3)[np.array(PT[k]['I'])].reshape(-1, 3, 3) for k in PT}
     for a, A in F['anims'].items():
         Q = A['quadros']; n = len(Q); V = {k: np.array([q[k]['v'] for q in Q]).reshape(n, -1, 3) for k in PT}; M = {k: np.array([q[k]['m'] for q in Q]).reshape(n, 4, 4).transpose(0, 2, 1) for k in PT}
-        alt = max(v[..., 1].max() - v[..., 1].min() for v in [np.concatenate([V[k][:1] for k in PT], 1)]); diz = lambda r, g, t: R.append((a, r, g, t))
+        alt = max(v[..., 1].max() - v[..., 1].min() for v in [np.concatenate([V[k][:1] for k in PT], 1)]); ac = A.get('aceita', []); diz = lambda r, g, t, de='': R.append((a, r, False, 'de propósito: ' + t) if f'{r}:{de}' in ac else (a, r, g, t))
         for k in PT:  # 1. forma: aresta que muda de tamanho = massinha
             b = np.array(PT[k]['base']).reshape(-1, 3, 3); w = V[k].reshape(n, -1, 3, 3); ar = lambda x: np.linalg.norm(x - np.roll(x, 1, axis=-2), axis=-1); L0 = ar(b); m = L0 > np.median(L0) * .3; r = ar(w)[:, m] / L0[m]; r = np.maximum(r, 1 / np.maximum(r, 1e-6)); p95 = np.percentile(r, 95, axis=1).max(); mx = np.percentile(r, 99.7, axis=1).max()
             if p95 > LIM['estica']: diz('massinha', True, f'{k} muda de forma até {p95 - 1:.0%} (até {LIM["estica"] - 1:.0%})')
@@ -51,7 +51,7 @@ def julga(F):
                 f0 = None; pior = 0
                 for i in [0] + list(range(1, n, max(1, n // 14))):
                     p = np.c_[V[k][i][::13], np.ones(len(V[k][i][::13]))] @ np.linalg.inv(M[o][i]).T; f = dentro(p[:, :3], casca[o]).mean(); f0 = f if f0 is None else f0; pior = max(pior, f - f0)
-                if pior > LIM['entra']: diz('atravessa', True, f'{k} entra em {o} ({pior:.0%} dele some)')
+                if pior > LIM['entra']: diz('atravessa', True, f'{k} entra em {o} ({pior:.0%} dele some)', k)
         if '_B' in Q[0]:  # 8. braco erguido: o cotovelo fica embaixo da linha ombro-mao, nunca em cima
             for j, B in enumerate(np.array([q['_B'] for q in Q]).transpose(1, 0, 2, 3)):
                 s, e, w = B[:, 0], B[:, 1], B[:, 2]; L = np.linalg.norm(e - s, axis=1) + np.linalg.norm(w - e, axis=1); d = w - s; t = ((e - s) * d).sum(1) / np.maximum((d * d).sum(1), 1e-9); sobe = (e - s - t[:, None] * d)[:, 1] / L; alto = d[:, 1] > -.1 * L
@@ -61,7 +61,7 @@ def julga(F):
                 if alto.any() and (x := sobe[alto].max()) > LIM['torto']: diz('torto', True, f'braço {j} erguido com o cotovelo para cima ({x:.0%} do braço, até {LIM["torto"]:.0%}), parece quebrado')
         elif br: diz('torto', False, 'o filme veio sem as juntas: braço erguido NÃO foi conferido')
         if A.get('tipo') == 'golpe' and corpo:  # 7. aviso, golpe, pausa, volta
-            k = (tipo('chapeu') or corpo)[0]; z = C[k][:, 2]; v = np.gradient(z) * fps / alt; i1 = z.argmax(); i0 = z[:i1 + 1].argmin(); ini = np.nonzero(abs(z - z[0]) > .006 * alt)[0]; ini = ini[0] if len(ini) else 0; segura = (z > z.max() - .03 * alt).sum() / fps; volta = (n - i1) / fps
+            k = (tipo('chapeu') or corpo)[0]; ex = A.get('eixo', 'z'); z = C[k][:, 'xyz'.index(ex[-1])] * (-1 if ex[0] == '-' else 1); i1 = z.argmax(); i0 = z[:i1 + 1].argmin(); ini = np.nonzero(abs(z - z[0]) > .006 * alt)[0]; ini = ini[0] if len(ini) else 0; segura = (z > z.max() - .03 * alt).sum() / fps; volta = (n - i1) / fps
             c = (z[i0:i1 + 1] - z[i0]) / max(z[i1] - z[i0], 1e-6); av, go = (i0 - ini) / fps, ((c > .9).argmax() - (c > .1).argmax()) / fps  # so o trecho rapido, de 10% a 90%
             if av < LIM['aviso']: diz('golpe', True, f'quase sem aviso antes de bater ({av:.2f} s, pelo menos {LIM["aviso"]})')
             if go > LIM['golpe']: diz('golpe', True, f'bate devagar ({go:.2f} s, até {LIM["golpe"]})')
