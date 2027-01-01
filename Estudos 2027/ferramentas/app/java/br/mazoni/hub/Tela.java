@@ -39,6 +39,7 @@ public class Tela extends Activity {
   private boolean vozPronta;
   private ValueCallback<Uri[]> escolha;
   private byte[] salvar;
+  private final Gravador som = new Gravador();
 
   @Override
   protected void onCreate(Bundle b) {
@@ -92,6 +93,42 @@ public class Tela extends Activity {
         if (!"true".equals(v)) moveTaskToBack(true);
       }
     });
+  }
+
+  @Override
+  protected void onStop() {
+    // fora da tela o Android corta o microfone: guarda o que já foi gravado
+    if (som.gravando()) {
+      som.para(this);
+      acesa(false);
+      w.evaluateJavascript("window.dispatchEvent(new Event('audio-parou'))", null);
+    }
+    super.onStop();
+  }
+
+  @Override
+  public void onRequestPermissionsResult(int q, String[] p, int[] r) {
+    if (q != 4) return;
+    if (r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED) grava();
+    else {
+      if (!shouldShowRequestPermissionRationale("android.permission.RECORD_AUDIO")) diz("Para gravar, libere o microfone em Configurações > Apps > HUB 2027 > Permissões.");
+      audio("declined");
+    }
+  }
+
+  private void grava() {
+    boolean ok = som.comeca(this);
+    if (ok) acesa(true);
+    audio(ok ? "ok" : "unavailable");
+  }
+
+  private void audio(String r) {
+    w.evaluateJavascript("window.__audio&&window.__audio(" + JSONObject.quote(r) + ")", null);
+  }
+
+  private void acesa(boolean sim) {
+    if (sim) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
   }
 
   @Override
@@ -160,7 +197,12 @@ public class Tela extends Activity {
       if (f.endsWith("/")) f += "index.html";
       byte[] b;
       try {
-        b = Guarda.tudo(getAssets().open("hub" + f));
+        if (f.startsWith("/audio/")) {
+          java.io.File a = Gravador.arquivo(Tela.this, f.substring(7));
+          if (a == null) throw new IOException();
+          b = Guarda.tudo(new java.io.FileInputStream(a));
+          f = "a.m4a";
+        } else b = Guarda.tudo(getAssets().open("hub" + f));
       } catch (IOException e) {
         return responde(404, "Not Found", "text/plain", new byte[0], null);
       }
@@ -246,10 +288,39 @@ public class Tela extends Activity {
       runOnUiThread(new Runnable() {
         @Override
         public void run() {
-          if (sim) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-          else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+          Tela.this.acesa(sim);
         }
       });
+    }
+
+    /** acao: grava, para ou cancela. A resposta chega em window.__audio. */
+    @JavascriptInterface
+    public void audio(final String acao) {
+      runOnUiThread(new Runnable() {
+        @Override
+        public void run() {
+          if ("grava".equals(acao)) {
+            if (checkSelfPermission("android.permission.RECORD_AUDIO") == PackageManager.PERMISSION_GRANTED) grava();
+            else requestPermissions(new String[] {"android.permission.RECORD_AUDIO"}, 4);
+            return;
+          }
+          Tela.this.acesa(false);
+          if ("cancela".equals(acao)) {
+            som.cancela(Tela.this);
+            Tela.this.audio("ok");
+            return;
+          }
+          String p = som.para(Tela.this);
+          som.entregue();
+          Tela.this.audio(p == null ? "unavailable" : p);
+        }
+      });
+    }
+
+    @JavascriptInterface
+    public void apagaAudio(String id) {
+      java.io.File a = Gravador.arquivo(Tela.this, id);
+      if (a != null) a.delete();
     }
 
     @JavascriptInterface

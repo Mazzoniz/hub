@@ -50,6 +50,7 @@ final class Agenda {
       case "jpg": return "image/jpeg";
       case "png": return "image/png";
       case "mp3": return "audio/mpeg";
+      case "m4a": return "audio/mp4";
       case "woff2": return "font/woff2";
       case "txt": return "text/plain";
       default: return "application/octet-stream";

@@ -13,7 +13,11 @@ const falas={};let nf=0;
 window.__falou=(id,ok)=>{const f=falas[id];delete falas[id];if(f)ok?f[0]():f[1]({code:'parou'})};
 const voz={speak:(t,o={})=>new Promise((s,n)=>{const id='f'+ ++nf;falas[id]=[s,n];Cel.falar(id,String(t),o.language||'en',o.rate||1)}),stop:()=>Cel.calar()};
 const baixa={save:({filename,data})=>window.__salva(data instanceof Blob?data:new Blob([data],{type:'text/html'}),filename)};
-window.claude={use:async n=>n==='db'?db:n==='tts'?voz:n==='downloads'?baixa:null};
+// áudios das anotações: um pedido por vez, na ordem
+let fimA=null,filaA=Promise.resolve();window.__audio=r=>{const f=fimA;fimA=null;f?.(r)};
+const pedeA=a=>filaA=filaA.catch(()=>{}).then(()=>new Promise((s,n)=>{fimA=r=>/^(declined|unavailable)$/.test(r)?n({code:r}):s(r);Cel.audio(a)}));
+const audio={grava:()=>pedeA('grava').then(()=>{}),para:()=>pedeA('para').then(r=>{const[id,seg]=r.split(' ');return{id,seg:Number(seg)}}),cancela:()=>pedeA('cancela').then(()=>{}),url:id=>'audio/'+encodeURIComponent(id),apaga:async id=>Cel.apagaAudio(String(id))};
+window.claude={use:async n=>n==='db'?db:n==='tts'?voz:n==='downloads'?baixa:n==='audio'?audio:null};
 lembra();
 
 // botão voltar do celular: fecha o que estiver por cima, depois sobe um nível, e só no Início sai do app
