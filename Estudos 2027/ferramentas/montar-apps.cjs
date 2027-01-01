@@ -6,9 +6,15 @@ const HUB=path.join(__dirname,'../..'),PONTE=fs.readFileSync(path.join(__dirname
 const APPS={ouvido:{pasta:'Tocar de Ouvido/site',chave:'tocar-de-ouvido'},matematica:{pasta:'Site de Matematica/site',chave:'degrau.v1'}};
 // Controle de Gastos: um HTML só, sem módulo. Aqui o script espera o estado chegar; avisos do navegador, que não abrem dentro do site, viram o aviso do próprio programa (dá para desfazer)
 const GASTOS=path.join(HUB,'Softwares/Controle de Gastos.html'),CHG='planilha-gastos-v2';
+// as abas do HUB escolhem a tela do programa, e o programa avisa em que tela está
+const dentro=`{const eu=()=>modal?'parc':view==='inicio'||view==='dash'?view:'mes',r=render;let ult='';render=()=>{const v=eu();document.body.dataset.v=v;r();if(v!==ult){ult=v;parent.postMessage({ponte:1,tipo:'onde',v},'*');const o=document.querySelector('.nav.on');if(v==='mes'&&o)o.parentNode.parentNode.scrollLeft=o.offsetLeft-60}};
+gStart=innerWidth<900?curYM:addM(curYM,-1);
+addEventListener('message',e=>{if(e.source!==parent||!e.data||e.data.tipo!=='ir')return;const{v,mes,tema:tm}=e.data;if(tm){tema=tm;applyTema()}if(!v)return;modal=v==='parc';if(v==='mes'){view=mes||curYM;ano=ymP(view).y}else if(v!=='parc')view=v;markMode=menuOpen=false;newForm=salForm=null;ult='';render();scrollTo(0,0)})}`;
 function gastos(ponte){let h=fs.readFileSync(GASTOS,'utf8');const i=h.lastIndexOf('<script>'),f=h.lastIndexOf('</script>');if(i<0||!h.slice(i).includes(CHG))throw Error('O Controle de Gastos mudou de formato');
   const js=h.slice(i+8,f),antes='const alert=m=>toast(m),confirm=()=>true,prompt=(_,v)=>v;';
-  return h.slice(0,i)+ponte+`<script>window.__app=()=>{${antes}${js}}</script>`+h.slice(f+9)}
+  h=h.replace(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/,'<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">');
+  const pos=h.indexOf('</style>'),k=h.lastIndexOf('<script>');
+  return h.slice(0,pos)+fs.readFileSync(path.join(__dirname,'gastos-dentro.css'),'utf8')+h.slice(pos,k)+ponte+`<script>window.__app=()=>{${antes}${js}\n${dentro}}</script>`+h.slice(h.lastIndexOf('</script>')+9)}
 const FORA=/^(sw\.js|manifest\.webmanifest|icones\/)/;
 const lista=(d,b='')=>fs.readdirSync(path.join(d,b),{withFileTypes:true}).flatMap(x=>x.isDirectory()?lista(d,b+x.name+'/'):[b+x.name]);
 const troca=(h,a,b)=>{if(!h.includes(a))throw Error('Não achei: '+a);return h.replace(a,()=>b)};

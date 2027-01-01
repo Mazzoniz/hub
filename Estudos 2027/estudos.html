@@ -228,6 +228,9 @@ dialog::backdrop{backdrop-filter:blur(4px)}dialog[open]{animation:nasce .3s var(
 .entra .pais .l1{animation:monta .9s var(--sai) backwards}.entra .pais .l2{animation:monta .9s .08s var(--sai) backwards}.entra .pais .l3{animation:monta .9s .16s var(--sai) backwards}@keyframes monta{from{transform:translateY(70px)}}
 .entra .atl>*{animation:sobe .45s .2s var(--sai) backwards}.nuv{animation:nuv 60s ease-in-out infinite alternate}@keyframes nuv{to{transform:translateX(-90px)}}.estr circle{animation:pisca 4s calc(var(--t)*.7s) ease-in-out infinite}
 @media(max-width:900px){.ini{margin:-18px -16px 0;border-radius:0 0 28px 28px;min-height:292px;padding:22px 20px 84px}.ini>div{max-width:none}.ini p:last-child{max-width:62%}.masc{right:5%;height:112px;bottom:62px}.atl .tl{width:34px;height:34px;border-radius:10px}.atl button:not(.mais1){column-gap:8px}.atl .mais1{right:6px;top:8px}.atl>div .tl+span{padding-right:36px}.mis .ac{flex-wrap:nowrap}.mis .ac button{padding-inline:6px;font-size:15px;gap:6px}.cse{margin-top:-58px}.mis .ac button{flex:1 1 auto;white-space:nowrap}}
+/* telas do projeto de gastos dentro da aba */
+.gab{margin:0 0 16px}#treino.dentro{background:var(--bg);color:var(--ink)}#treino.dentro header{flex-wrap:wrap;gap:14px 20px;max-width:1180px;width:100%;margin:0 auto;padding:26px 24px 4px}#treino.dentro h1{flex:1}#treino.dentro .gab{margin:0}#treino.dentro header .sub button{color:var(--mut)}#treino.dentro header .sub button[aria-current=true]{color:var(--ink)}#treino.dentro iframe{background:var(--bg)}#treino.dentro :focus-visible{outline-color:var(--acc)}
+@media(max-width:900px){#treino.dentro{top:calc(var(--tb) + 60px);bottom:calc(66px + env(safe-area-inset-bottom));z-index:4}#treino.dentro header{padding:18px 16px 2px;gap:10px}#treino.dentro h1{flex-basis:100%}.gab button{padding-inline:7px;font-size:14px;flex:1 0 auto}.gab{width:100%;gap:0}}
 /* salvos */
 .bs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-bottom:14px}.bs select{width:auto;max-width:210px}
 .chs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.chs button{background:var(--sup);min-height:44px;font-weight:500;padding:6px 14px}.chs button[aria-pressed=true]{background:var(--acc);color:var(--acct)}.chs small{font-size:14px;opacity:.75}
@@ -2825,13 +2828,14 @@ function telaGastos(){const S=GS(),h=hoje(),k=mesG||gMes(S,h),t=gTot(S,k),x=resu
   const gs=m.gastos.map((g,i)=>({g,i})).filter(o=>gNum(o.g.valor)).sort((a,b)=>(b.g.data||'').localeCompare(a.g.data||'')||b.i-a.i),ct={};for(const{g}of gs)if(!g.fatura)ct[g.categoria||'Outros']=(ct[g.categoria||'Outros']||0)+gNum(g.valor);
   const cs=Object.entries(ct).sort((a,b)=>b[1]-a[1]),mx=cs[0]?.[1]||1,cn=m.contas.map((c,i)=>({c,i})).filter(o=>o.c.nome||gNum(o.c.valor)),fp=cn.filter(o=>!o.c.pago).reduce((s,o)=>s+gNum(o.c.valor||o.c.planejado),0);
   return`<div class="w">${topo('Gastos','',`<div class="nm"><button class="ic" data-a="gmes" data-id="-1" aria-label="Mês anterior">${ico('voltar')}</button><b>${NMES[mm-1]}<small>${y}</small></b><button class="ic" data-a="gmes" data-id="1" aria-label="Próximo mês">${ico('avanca')}</button></div>`)}
+  ${abasG('resumo')}
   ${S?'':`<section class="p" style="margin-bottom:16px;--i:0"><h2>Já usa o Controle de Gastos?</h2><p style="margin:4px 0 14px;color:var(--mut)">Nele, toque em ⋯ e em Baixar backup. Depois traga esse arquivo para cá. Ou comece agora, com um gasto novo.</p>${trazG}</section>`}
   <div class="gd"><section class="p c7 fo st gcd" style="--i:${nP++};--c:${x.neg?'#9a1c2e':'#12805c'}"><div class="fd">${ico('gastos')}</div><div class="gv"><small>${x.r}</small><b>${R$(x.v)}</b><small>${x.s}</small></div><div class="ac"><button class="f" data-a="gnovo">${ico('mais')}Novo gasto</button><button data-a="gentra">${ico('subir')}Entrou dinheiro</button></div></section>
   ${painel('c5 st','grafico','Resumo do mês',`<ul class="gl">${[['Entrou',t.ent,m.entradas.length?'gents':''],['Gastos',t.gas-t.cre],['Contas pagas',t.con],['Guardado',t.res],['Crédito em aberto',t.cre]].map(([n,v,a])=>`<li><div class="t">${n}</div>${a?`<button class="x" data-a="${a}">Ver</button>`:''}<b>${R$(v)}</b></li>`).join('')}</ul><p class="vz">De ${br(p.ini)} a ${br(p.fim)}.${t.cre?' O crédito só sai do saldo quando a fatura for paga.':''}</p>`)}
   ${painel('c7','historico','Gastos do mês',lista(gs.slice(0,gTudo?999:8),o=>liG(o.g,o.i,k),'Nenhum gasto neste mês.')+(gs.length>8&&!gTudo?`<button data-a="gtudo" style="margin-top:10px">Ver todos os ${gs.length}</button>`:''))}
   <div class="c5 jt">${painel('','hoje','Contas do mês',lista(cn,({c,i})=>`<li class="${c.pago?'ok':''}">${ck('gpago',i,c.pago,'Paga: '+c.nome)}<div class="t"><span>${E(c.nome||'Conta')}</span></div><b>${R$(gNum(c.valor||c.planejado))}</b></li>`,pe.length?'As parcelas deste mês ainda não foram puxadas.':'Cadastre suas contas e parcelas no controle completo.')+(pe.length?`<button data-a="gpuxa" style="margin-top:10px">${ico('mais')}Puxar ${pl(pe.length,'parcela','parcelas')} deste mês</button>`:''),fp?`<span>Falta ${R$(fp)}</span>`:'')}
   ${cs.length?painel('','assuntos','Para onde foi',`<ul>${cs.slice(0,6).map(([c,v])=>`<li style="--c:${gC(c)}"><div class="t"><span>${E(gN(c))}</span>${barra('g-'+slug(gN(c)),v/mx*100)}</div><b>${R$(v)}</b></li>`).join('')}</ul>`):''}</div>
-  <section class="p" style="--i:5"><h2>Controle completo</h2><p style="margin:4px 0 14px;color:var(--mut)">O seu programa inteiro: parcelas, salário, metas, reserva e gráficos. Os números são os mesmos daqui.</p><div class="ac"><button class="f" data-a="app" data-id="gastos">${ico('gastos')}Abrir completo</button>${S?trazG:''}</div></section></div></div>`}
+  ${S?`<section class="p" style="--i:5"><h2>Trazer de um backup</h2><p style="margin:4px 0 14px;color:var(--mut)">Troca tudo que está aqui pelo que está no arquivo. Dá para desfazer logo depois.</p>${trazG}</section>`:''}</div></div>`}
 I.avanca='<path d="m12 5 7 7-7 7"/><path d="M5 12h14"/>';
 function abreG(t,k,i){form=null;const S=GS(),l=t==='g'?'gastos':'entradas',o=i===undefined?null:S.meses[k][l][i],h=hoje(),v=o||{forma:GFOR[0],data:mesG&&mesG!==gMes(S,h)?gPer(S,mesG).ini:h};gform={t,k,i,l};
   const us={};for(const m of Object.values(S?.meses||{}))for(const g of m.gastos)if(g.categoria)us[g.categoria]=(us[g.categoria]||0)+1;
@@ -2846,7 +2850,15 @@ async function gSalva(){const{t,k,i,l}=gform,v=gNum($('f-valor').value),d=$('f-d
   if(await gMuda(S=>{const para=gMes(S,d);if(i!==undefined){const a=S.meses[k][l][i],nv={...a,...x};if(para===k)S.meses[k][l][i]=nv;else{S.meses[k][l].splice(i,1);gM(S,para)[l].push(nv)}}else gM(S,para)[l].push(x)},t==='g'?'Gasto anotado':'Entrada anotada')){fecha();if(mesG)mesG=gMes(GS(),d);desenha()}else b.disabled=false}
 async function trazGastos(f){let o=null;try{o=JSON.parse(await f.text())}catch{}if(!o||!Array.isArray(o.blocos)||!o.meses||typeof o.meses!=='object'||!o.config)return aviso('Esse arquivo não é um backup do Controle de Gastos. Nada foi mudado.');
   gMuda(S=>{for(const k of Object.keys(S))delete S[k];Object.assign(S,o);for(const m of Object.values(S.meses))for(const l of['entradas','gastos','contas','reservas'])m[l]??=[];for(const b of S.blocos){b.itens??=[];b.salario??={}}},'Seu controle está aqui')}
+// as telas do projeto Controle de Gastos, do hub, abertas dentro da aba
+let gTela='mes';const GTE={resumo:'Resumo',mes:'Mês',parc:'Parcelas',dash:'Painel',inicio:'Ajustes'};
+const abasG=at=>`<div class="sub gab">${Object.entries(GTE).map(([k,n])=>`<button data-a="gtela" data-id="${k}" aria-current="${at===k}">${at===k?'<i class="ind"></i>':''}${n}</button>`).join('')}</div>`;
+const temaG=()=>document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+const irG=v=>$('treino').querySelector('iframe')?.contentWindow.postMessage({ponte:1,tipo:'ir',v,mes:mesG||gMes(GS(),hoje()),tema:temaG()},'*');
+function poeG(v){gTela=v;const c=$('treino').querySelector('.gab');if(c){const x=c.scrollLeft;c.outerHTML=abasG(v);$('treino').querySelector('.gab').scrollLeft=x;const b=$('treino').querySelector('.gab [aria-current=true]');b?.scrollIntoView({block:'nearest',inline:'nearest'})}}
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{if(appA==='gastos')irG()});
 const ACG={
+ async gtela(b){const v=b.dataset.id;if(v==='resumo'){await fechaApp();if(!appA&&aba!=='gastos')aba='gastos';if(!appA&&location.hash.startsWith('#treino-'))location.hash='gastos';return desenha()}if(appA==='gastos'){poeG(v);return irG(v)}gTela=v;abreApp('gastos')},
  gnovo:b=>{if(!pronto)return aviso('Espere seus dados abrirem.');abreG('g',b.dataset.k,b.dataset.id===undefined?undefined:Number(b.dataset.id))},
  gentra:()=>abreG('e'),
  gents(){const S=GS(),k=mesG||gMes(S,hoje()),m=S.meses[k];form=null;$('dlg').innerHTML=`<h2 id="dt">O que entrou</h2><ul>${m.entradas.map((e,i)=>`<li><div class="t"><span>${E(e.nome||'Entrada')}</span><small>${e.recebido?'Recebido':'Ainda não recebido'}</small></div><b>${R$(gNum(e.valor))}</b><button class="ic" data-a="gente" data-k="${k}" data-id="${i}" aria-label="Editar">${ico('lapis')}</button></li>`).join('')}</ul><div class="fim"><button data-a="fecha">Fechar</button></div>`;$('dlg').showModal()},
@@ -2871,7 +2883,7 @@ const cartao=(id,i=0)=>{const a=APP[id],e=appEst(id);return`<button style="--c:$
 function appAss(id){if(id==='matematica')return ass('matematica')||assuntos().find(a=>/matem/i.test(a.nome));
   let i='';try{i=JSON.parse(appVal??appTxt(id)).cfg.instrumento}catch{}const q=i==='violao'||i==='violino'?i:'teclado',l=assuntos();return l.find(a=>icoA(a)===q)||l.find(a=>appDe(a)==='ouvido')||l[0]}
 const appHoje=id=>D.sessoes.find(s=>s.app===id&&s.dia===hoje()&&s.assunto===appAss(id)?.id);
-function appTopo(){const e=$('treino').querySelector('header span'),m=D.sessoes.filter(s=>s.app===appA&&s.dia===hoje()).reduce((a,s)=>a+s.min,0);if(e)e.textContent=m?tempo(m)+' hoje':''}
+function appTopo(){if(appA==='gastos')return;const e=$('treino').querySelector('header span'),m=D.sessoes.filter(s=>s.app===appA&&s.dia===hoje()).reduce((a,s)=>a+s.min,0);if(e)e.textContent=m?tempo(m)+' hoje':''}
 async function abreApp(id){
   if(!pronto)return aviso('Espere seus dados abrirem.');if(appA===id)return;if(appA)await fechaApp();if(focoAberto)AC.menor();
   if(id==='matematica'&&!appAss(id)&&!await grava(()=>db.doc('assuntos/matematica').set({nome:'Matemática',objetivo:'',cor:7,icone:'conta',ordem:Math.max(0,...D.assuntos.map(a=>a.ordem||0))+1,notas:'',criado:Date.now()})))return;
@@ -2879,7 +2891,7 @@ async function abreApp(id){
   appA=id;appSeg=0;appVal=null;const t=$('treino'),f=document.createElement('iframe'),un=$('app-'+id);
   t.innerHTML=`<header><button data-a="appfecha">${ico('voltar')}Voltar</button><b>${APP[id].n}</b><span></span></header>`;
   f.title=APP[id].n;f.allow='autoplay; midi; fullscreen';f.src=un?URL.createObjectURL(new Blob([JSON.parse(un.textContent)],{type:'text/html'})):id+'/index.html';
-  t.append(f);t.style.setProperty('--x',(px??innerWidth/2)+'px');t.style.setProperty('--y',(py??innerHeight/2)+'px');t.classList.toggle('ab1',mov);t.hidden=false;document.body.classList.add('pre');
+  if(id==='gastos'){aba='gastos';$('aviso').hidden=true;t.innerHTML=`<header><h1>Gastos</h1>${abasG(gTela)}</header>`}t.classList.toggle('dentro',id==='gastos');t.append(f);t.style.setProperty('--x',(px??innerWidth/2)+'px');t.style.setProperty('--y',(py??innerHeight/2)+'px');t.classList.toggle('ab1',mov&&id!=='gastos');t.hidden=false;document.body.classList.add('pre');
   desenha();if(location.hash!=='#treino-'+id)location.hash='treino-'+id;f.focus();
 }
 const appSalva=()=>{clearTimeout(appGuarda);appGuarda=0;const v=appVal,id=appA;if(v===null||!id||v===appTxt(id))return Promise.resolve(true);return grava(()=>db.doc('config/app-'+id).set({valor:v,em:Date.now()}))};
@@ -2890,7 +2902,7 @@ async function fechaApp(){
   if(f.src.startsWith('blob:'))URL.revokeObjectURL(f.src);appA='';appVal=null;$('treino').hidden=true;$('treino').innerHTML='';if(!focoAberto)document.body.classList.remove('pre');desenha()
 }
 addEventListener('message',e=>{const f=$('treino').querySelector('iframe'),m=e.data;if(!f||e.source!==f.contentWindow||!m?.ponte)return;
-  if(m.tipo==='abre')f.contentWindow.postMessage({ponte:1,tipo:'estado',valor:appTxt(appA)},'*');
+  if(m.tipo==='abre')f.contentWindow.postMessage({ponte:1,tipo:'estado',valor:appTxt(appA)},'*');if(m.tipo==='abre'&&appA==='gastos')irG(gTela);if(m.tipo==='onde'&&appA==='gastos'&&GTE[m.v])poeG(m.v);
   if(m.tipo==='salva'&&typeof m.valor==='string'){appVal=m.valor;if(!appGuarda)appGuarda=setTimeout(appSalva,1500)}
   if(m.tipo==='tchau')appFecha?.();
   // com o cronômetro ligado o tempo já está sendo contado lá
@@ -2915,7 +2927,7 @@ function desenha(){
   document.querySelectorAll('[data-v]').forEach(e=>velho[e.dataset.v]=e.style.getPropertyValue('--v'));
   const pa=Math.max(0,Math.min(365,difer(hoje(),'2026-12-31')));
   $('marca').innerHTML=anel('ano',pa/365*100,42,'')+`<span>HUB 2027<small>${pa?'Dia '+pa+' de 365':'Começa em '+pl(difer(INI,hoje()),'dia','dias')}</small></span>`;
-  $('abas').innerHTML=Object.entries(VIS).map(([k,n])=>{const at=!appA&&(aba===k||(k==='assuntos'&&!!idA()));return`<button data-a="aba" data-id="${k}" aria-current="${at}" class="${at&&nova?'vai':''} ${EXTRA.includes(k)?'ex':''}">${at?'<i class="ind"></i>':''}${ico(k)}<span>${n}</span></button>`}).join('')+`<button class="cel" data-a="maismenu" aria-current="${!appA&&EXTRA.includes(aba)}">${ico('grade')}<span>Mais</span></button>`;
+  $('abas').innerHTML=Object.entries(VIS).map(([k,n])=>{const at=appA==='gastos'?k==='gastos':!appA&&(aba===k||(k==='assuntos'&&!!idA()));return`<button data-a="aba" data-id="${k}" aria-current="${at}" class="${at&&nova?'vai':''} ${EXTRA.includes(k)?'ex':''}">${at?'<i class="ind"></i>':''}${ico(k)}<span>${n}</span></button>`}).join('')+`<button class="cel" data-a="maismenu" aria-current="${!appA&&EXTRA.includes(aba)}">${ico('grade')}<span>Mais</span></button>`;
   $('pe').innerHTML=`<button data-a="mov" aria-pressed="${mov}" aria-label="Animações ${mov?'ligadas':'desligadas'}">${ico('brilho')}<span>Animações ${mov?'ligadas':'desligadas'}</span></button>`;
   if(!pronto){$('tela').innerHTML=`<div class="w" aria-hidden="true"><div class="esq" style="height:44px;max-width:280px;margin-bottom:22px"></div><div class="gd"><div class="esq p c7"></div><div class="esq p c5"></div><div class="esq p"></div></div></div>`;return}
   $('lat').innerHTML=Object.entries(APP).filter(([,a])=>!a.semTempo).map(([k,a],i)=>`<button data-a="app" data-id="${k}" aria-current="${appA===k}">${appA===k?'<i class="ind"></i>':''}${ico('play')}<span>${k==='ouvido'?'Treinar o ouvido':'Treinar matemática'}</span></button>`).join('')+assuntos().map((a,i)=>`<button${i?'':' class="sep"'} data-a="aba" data-id="a-${E(a.id)}" aria-current="${!appA&&idA()===a.id}">${!appA&&idA()===a.id?'<i class="ind"></i>':''}<i style="color:color-mix(in oklab,${cor(a)} 55%,#fff);display:flex">${ico(icoA(a))}</i><span>${E(a.nome)}</span></button>`).join('')+`<button data-a="novo" data-k="assuntos">${ico('mais')}<span>Novo assunto</span></button>`;
@@ -2927,7 +2939,7 @@ function desenha(){
   if(mexe.length){document.body.getBoundingClientRect();mexe.forEach(([e])=>getComputedStyle(e).width);mexe.forEach(([e,v])=>e.style.setProperty('--v',v))}
   const s=document.querySelector('.sub');if(s){s.scrollLeft=xs;const c=s.querySelector('[aria-current=true]');if(c&&(c.offsetLeft<s.scrollLeft||c.offsetLeft+c.offsetWidth>s.scrollLeft+s.clientWidth))s.scrollLeft=c.offsetLeft-12}
   const n=$('notas');if(n){n.dataset.a=aba;if(rasc!==null&&an.dataset.a===aba)n.value=rasc}
-  desenhaFoco();tique();appTopo();
+  $('tela').inert=!!appA;desenhaFoco();tique();appTopo();
 }
 function desenhaFoco(){const t=timer(),f=$('foco');if(!t)focoAberto=false;
   f.hidden=!focoAberto;document.body.classList.toggle('pre',focoAberto||!!appA||!!A);if(!focoAberto){f.innerHTML='';return}
