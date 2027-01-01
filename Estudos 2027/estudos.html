@@ -216,9 +216,17 @@ dialog::backdrop{backdrop-filter:blur(4px)}dialog[open]{animation:nasce .3s var(
 .ini{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;min-height:300px;color:#fff;padding:28px 30px 84px;background:#14283f}.ini>div{max-width:min(560px,74%)}
 .ini h1{font-size:clamp(32px,5vw,48px);margin:4px 0 8px}.ini p{color:#ffffffe0;font-size:16px}.ini p:last-child{font-size:18px;color:#fff;text-wrap:balance}
 .pais{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.ms{position:relative;display:block;flex:none;padding:0;background:none;border-radius:20px}button.ms,button.ms:hover{background:none}.ms:active{transform:none}.mh{position:absolute;inset:0}.mh>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.ini .ms{position:absolute;right:5%;bottom:44px;width:250px;height:250px}.fimA .ms{width:200px;height:200px;margin:-14px 0 -10px}
-.mb{display:flex;align-items:center;gap:6px;background:var(--sup);border-radius:18px;padding:4px 6px 4px 4px;margin-block:0 16px}.mb .ms{width:124px;height:124px}.mb>div{flex:1;min-width:0}.mb b{font-size:15px;color:var(--mut);font-weight:600}.mb p{font-size:18px;line-height:1.4;text-wrap:pretty;max-width:60ch;min-height:1.4em}.mb .x{padding-inline:0;color:var(--acc);white-space:nowrap}.mb .ic{align-self:flex-start}.mbv{margin:-8px 0 8px}
-.capa+.mb,.capa+.mbv{margin-top:16px;margin-bottom:0}
+.ini .ms{position:absolute;right:9%;bottom:31px;width:256px;height:256px}.fimA .ms{width:200px;height:200px;margin:-14px 0 -10px}
+/* o mascote fica em pé dentro do cartão da área, e a fala é um balão que aponta para ele */
+.cm{position:relative;--mw:216px}.cm>.ms{position:absolute;right:6px;bottom:-2px;width:var(--mw);height:var(--mw)}.cm>.fd{display:none}.cm>.ac{z-index:1}
+.bal{position:relative;display:flex;align-items:center;flex-wrap:wrap;width:fit-content;max-width:100%;background:#fff;color:#141a17;border-radius:18px;padding:4px 4px 4px 16px;z-index:1}.bal p{flex:1;margin:0;padding-block:8px;font-size:17px;line-height:1.4;text-wrap:pretty;color:inherit;max-width:46ch}
+.bal::after{content:"";position:absolute;right:-9px;bottom:18px;width:20px;height:20px;background:inherit;clip-path:polygon(0 0,100% 62%,0 100%)}
+.bal .bt{display:flex;flex-direction:column-reverse;align-items:flex-end;align-self:flex-start;margin-left:4px}.cm .bal button{background:none;color:#4b5750}.cm .bal .x{color:#0d6b4c;padding-inline:8px;white-space:nowrap}
+.capa.cm{padding-right:calc(var(--mw) + 16px);min-height:236px}.capa>.bal{margin-left:auto}
+.fo.cm>.bal{margin-right:calc(var(--mw) - 12px)}.p.fo.cm{min-height:300px}
+.topo.cm{--mw:164px;padding-right:calc(var(--mw) + 8px);min-height:140px}.topo.cm>.ms{bottom:-36px;right:0}.topo.cm>div:first-child{margin-right:auto}.topo>.bal{order:3;margin-left:auto;background:var(--sup);color:var(--ink)}.cm.topo .bal button{color:var(--mut)}
+.fo>.bal::after{right:12px;bottom:-13px;clip-path:polygon(0 0,70% 0,100% 100%)}
+.astro{position:absolute;right:30px;top:26px;width:52px;height:52px;z-index:-1}
 .dc{display:grid;justify-items:center;text-align:center;gap:10px}.dc .ms{width:min(360px,100%);aspect-ratio:4/3;margin-top:-8px}.dc p{color:var(--mut);text-wrap:balance}.dc .gr{width:100%;margin-top:8px}
 .cse{margin-top:-52px;position:relative}
 .atl{display:grid;grid-template-columns:1fr 1fr;gap:12px}.atl>div{position:relative;display:grid}.atl button:not(.mais1){display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center;justify-content:stretch;text-align:start;background:var(--sup);border-radius:18px;padding:14px;min-height:132px;align-content:start}
@@ -231,7 +239,11 @@ dialog::backdrop{backdrop-filter:blur(4px)}dialog[open]{animation:nasce .3s var(
 .gcd .ac button:not(.f){background:var(--dom2);color:var(--domt)}
 .entra .pais .l1{animation:monta .9s var(--sai) backwards}.entra .pais .l2{animation:monta .9s .08s var(--sai) backwards}.entra .pais .l3{animation:monta .9s .16s var(--sai) backwards}@keyframes monta{from{transform:translateY(70px)}}
 .entra .atl>*{animation:sobe .45s .2s var(--sai) backwards}.nuv{animation:nuv 60s ease-in-out infinite alternate}@keyframes nuv{to{transform:translateX(-90px)}}.estr circle{animation:pisca 4s calc(var(--t)*.7s) ease-in-out infinite}
-@media(max-width:900px){.ini{margin:-18px -16px 0;border-radius:0 0 28px 28px;min-height:292px;padding:22px 20px 84px}.ini>div{max-width:none}.ini p:last-child{max-width:62%}.ini .ms{right:-4px;width:160px;height:160px;bottom:48px}.mb .ms{width:104px;height:104px}.mb p{font-size:17px}.atl .tl{width:34px;height:34px;border-radius:10px}.atl button:not(.mais1){column-gap:8px}.atl .mais1{right:6px;top:8px}.atl>div .tl+span{padding-right:36px}.mis .ac{flex-wrap:nowrap}.mis .ac button{padding-inline:6px;font-size:15px;gap:6px}.cse{margin-top:-58px}.mis .ac button{flex:1 1 auto;white-space:nowrap}}
+@media(max-width:900px){.ini{margin:-18px -16px 0;border-radius:0 0 28px 28px;min-height:292px;padding:22px 20px 84px}.ini>div{max-width:none}.ini p:last-child{max-width:62%}.ini .ms{right:-2px;width:164px;height:164px;bottom:45px}.astro{right:20px;top:20px;width:42px;height:42px}
+ .cm{--mw:158px}.cm>.ms{right:-10px;bottom:-4px}.bal p{font-size:16px}.capa.cm{padding-right:18px}.capa>.bal{order:2;margin-left:0;width:100%}.capa.cm .ac{order:3}.capa.cm>.ac,.gcd.cm>.ac{flex-direction:column;align-items:flex-start;min-height:140px;justify-content:flex-end}
+ .fo.gcd.cm>.bal{margin-right:0;width:100%}.capa>.bal::after,.gcd>.bal::after{right:62px;bottom:-11px;clip-path:polygon(0 0,100% 0,62% 100%)}
+ .fo.cm:not(.gcd)>.ms{bottom:56px}.fo.cm:not(.gcd)>.ac{margin-top:24px}.fo.cm:not(.gcd)>.ac .f{width:100%}.fo.cm:not(.gcd)>.bal{margin-right:132px}.fo.cm:not(.gcd)>.bal::after{right:-9px;bottom:18px;clip-path:polygon(0 0,100% 62%,0 100%)}.gcd.cm>.ac{min-height:118px}
+ .topo.cm{--mw:144px;display:block;padding-right:128px}.topo.cm>.ms{right:-8px;bottom:-32px}.topo.cm>.bal{margin:12px 0}.atl .tl{width:34px;height:34px;border-radius:10px}.atl button:not(.mais1){column-gap:8px}.atl .mais1{right:6px;top:8px}.atl>div .tl+span{padding-right:36px}.mis .ac{flex-wrap:nowrap}.mis .ac button{padding-inline:6px;font-size:15px;gap:6px}.cse{margin-top:-58px}.mis .ac button{flex:1 1 auto;white-space:nowrap}}
 /* telas do projeto de gastos dentro da aba */
 .gab{margin:0 0 16px}#treino.dentro{background:var(--bg);color:var(--ink)}#treino.dentro header{flex-wrap:wrap;gap:14px 20px;max-width:1180px;width:100%;margin:0 auto;padding:26px 24px 4px}#treino.dentro h1{flex:1}#treino.dentro .gab{margin:0}#treino.dentro header .sub button{color:var(--mut)}#treino.dentro header .sub button[aria-current=true]{color:var(--ink)}#treino.dentro iframe{background:var(--bg)}#treino.dentro :focus-visible{outline-color:var(--acc)}
 @media(max-width:900px){#treino.dentro{top:calc(var(--tb) + 60px);bottom:calc(66px + env(safe-area-inset-bottom));z-index:4}#treino.dentro header{padding:18px 16px 2px;gap:10px}#treino.dentro h1{flex-basis:100%}.gab button{padding-inline:7px;font-size:14px;flex:1 0 auto}.gab{width:100%;gap:0}}
@@ -2807,11 +2819,11 @@ function mcSinc(){if(!TEMB||!pronto)return;
   if(mcDia&&!$('dlg').open&&!focoAberto){clearTimeout(mcJa);mcJa=setTimeout(()=>{if(mcDia&&!A&&!appA&&!focoAberto&&!$('dlg').open)mcCompleto(diaM(hoje()))},700)}
   const tl=$('tela'),ini=tl.querySelector('.ini .ms');
   if(ini){const b=difer(h,INI)%2?'lume':'nexo';mcPoe(ini,b,'hoje'+b,'boasvindas',-1);if(toca)mcToca(toca);return}
-  const a=mcArea(),q=MQ[a],pos=q&&(tl.querySelector('.gab')||tl.querySelector('.topo,.capa'));if(!pos)return mcTira();const n=MNO[q[0]];
-  if(mcX.includes(a)){mcTira();pos.insertAdjacentHTML('afterend',`<button class="x mbv" data-a="mcvolta">Mostrar ${n}</button>`);return}
+  const a=mcArea(),q=MQ[a],pos=q&&tl.querySelector(a==='gastos'?'.gcd':a==='biblia'?'.fo':'.capa,.topo');if(!pos)return mcTira();const n=MNO[q[0]],ac=pos.querySelector(':scope>.ac');
+  if(mcX.includes(a)){mcTira();ac.insertAdjacentHTML('beforeend',`<button data-a="mcvolta">Mostrar ${n}</button>`);return}
   let l=null,an=q[1],f='';if(a==='gastos'){l=mcByte();const x=l?.[mcI%l.length];if(x){an=x.anima;f=x.texto}else f=mcP&&!mcL?'':'Anote o primeiro gasto e eu começo as contas.'}else f=MFA[a][dia(h).getDate()%MFA[a].length];
-  pos.insertAdjacentHTML('afterend',`<section class="mb" aria-label="${n}"><button class="ms" data-a="mctoca" aria-label="${n}: repetir a animação"></button><div><b>${n}</b><p aria-live="polite">${E(f)}</p>${l?.length>1?`<button class="x" data-a="mcmais">Próxima (${mcI%l.length+1} de ${l.length})</button>`:''}</div><button class="ic" data-a="mcfecha" aria-label="Esconder ${n}">${ico('x')}</button></section>`);
-  mcPoe(tl.querySelector('.ms'),q[0],a,an);MC.anima=an;if(toca)mcToca(toca)}
+  pos.classList.add('cm');ac.insertAdjacentHTML('beforebegin',`<div class="bal"><p aria-live="polite">${E(f)}</p><div class="bt">${l?.length>1?`<button class="x" data-a="mcmais" aria-label="Próxima conta, ${mcI%l.length+1} de ${l.length}">Outra</button>`:''}<button class="ic" data-a="mcfecha" aria-label="Esconder ${n}">${ico('x')}</button></div></div>`);pos.insertAdjacentHTML('beforeend',`<button class="ms" data-a="mctoca" aria-label="${n}: repetir a animação"></button>`);
+  mcPoe(pos.querySelector(':scope>.ms'),q[0],a,an,-1);MC.anima=an;if(toca)mcToca(toca)}
 function mcCompleto(d){mcDia=false;try{localStorage.setItem('hub-dia',hoje())}catch{}form=null;$('dlg').innerHTML=`<div class="dc"><div class="ms"></div><h2 id="dt">Dia completo!</h2><p>${d.t} de ${d.t} missões feitas${seqB()>1?', e '+seqB()+' dias seguidos de Bíblia':''}. Amanhã a gente continua.</p><button class="f gr" data-a="fecha">Continuar</button></div>`;
   $('dlg').showModal();mcPoe($('dlg').querySelector('.ms'),'dupla','dia'+hoje(),'dia')}
 const ACB={mctoca:()=>{if(MC)mcToca(MC.anima)},mcmais(){mcI++;desenha();if(MC)mcToca(MC.anima)},
@@ -2824,11 +2836,11 @@ const ESTR=Array.from({length:42},(_,i)=>`<circle cx="${(i*263+37)%1200}" cy="${
 function cena(){const k=hora(),[a,b,c,d,e,f]=CEU[k],nt=k==='noite';
   return`<svg class="pais" viewBox="0 0 1200 420" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".48" stop-color="${b}"/><stop offset=".8" stop-color="${c}"/></linearGradient></defs><rect width="1200" height="420" fill="url(#ceu)"/>
   ${nt||k==='poente'?`<g class="estr" fill="#fff" opacity="${nt?.85:.35}">${ESTR}</g>`:''}
-  ${nt?'<circle cx="1136" cy="66" r="32" fill="#f3ecd2"/><g fill="#dcd2ae"><circle cx="1127" cy="58" r="7"/><circle cx="1146" cy="76" r="5"/></g>':`<circle cx="${k==='tarde'?1136:1060}" cy="${{manha:222,tarde:66,poente:236}[k]}" r="${k==='tarde'?34:46}" fill="${k==='poente'?'#ffd39a':'#ffe9b8'}"/>`}
+  ${nt||k==='tarde'?'':`<circle cx="1060" cy="${{manha:222,poente:236}[k]}" r="46" fill="${k==='poente'?'#ffd39a':'#ffe9b8'}"/>`}
   <g class="nuv" fill="#fff" opacity="${nt?.07:.2}"><path d="M690 120h150a20 20 0 0 0-6-39 34 34 0 0 0-62-10 28 28 0 0 0-46 14 18 18 0 0 0-36 35z"/><path d="M1060 176h108a15 15 0 0 0-4-29 26 26 0 0 0-46-7 20 20 0 0 0-34 11 13 13 0 0 0-24 25z"/></g>
   <path class="l1" fill="${d}" d="M0 300l120-70 90 46 130-104 110 88 96-52 128 84 118-112 104 78 92-58 112 74 100-46v200H0z"/>
   <g class="l2" fill="${e}"><path d="M0 332c150-52 300-34 452-6s286 20 420-14 236-30 328-4v120H0z"/>${[[46,322,58],[92,318,76],[140,312,52],[520,338,54],[566,342,74],[612,340,48],[1150,306,66],[1192,308,50]].map(x=>pinho(...x)).join('')}</g>
-  <path class="l3" fill="${f}" d="M0 384c200-34 420-26 620-10s390 2 580-30v80H0z"/></svg>`}
+  <path class="l3" fill="${f}" d="M0 384c200-34 420-26 620-10s390 2 580-30v80H0z"/></svg>${nt?'<svg class="astro" viewBox="-32 -32 64 64" aria-hidden="true"><circle r="32" fill="#f3ecd2"/><g fill="#dcd2ae"><circle cx="-9" cy="-8" r="7"/><circle cx="10" cy="10" r="5"/></g></svg>':k==='tarde'?'<svg class="astro" viewBox="-32 -32 64 64" aria-hidden="true"><circle r="32" fill="#ffe9b8"/></svg>':''}`}
 const nomeU=()=>D.config.find(c=>c.id==='perfil')?.nome||'';
 function inicio(m){const h=hoje(),hr=new Date().getHours(),l=plano().dias[h]||[],k=m.l.find(x=>!fezM(x,h));
   const fr=m.n===m.t?'Dia completo. Descanse ou siga no que gosta.':!m.b&&l.length?'Comece por '+trechos(l).map(t=>t.t).join(' e ')+'.':k?'A próxima é '+nomeK(k)+'.':'Seu dia está em ordem.';
