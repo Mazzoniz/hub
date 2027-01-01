@@ -18,7 +18,7 @@ def do_filme(F):
     """pose parada tirada do filme do filme.js"""
     nome = {'corpo': 'T', 'chapeu': 'C'}; n = {'braco': 0, 'antebraco': 0, 'pe': 0}; cor = {'corpo': '#efe3c8', 'chapeu': '#d8604e', 'braco': '#e2cfa6', 'antebraco': '#d8c396', 'pe': '#cdb88e'}; out = []; Q = next(iter(F['anims'].values()))['quadros'][0]
     for k, p in F['partes'].items():
-        t = p['tipo']; o = nome.get(t) or f"{'P' if t == 'pe' else 'B'}{n[t]}.{int(t == 'antebraco')}"; n[t] = n.get(t, 0) + 1; V = np.array(p['P'], float).reshape(-1, 3); M = np.array(Q[k]['m']).reshape(4, 4).T; V = (np.c_[V, np.ones(len(V))] @ M.T)[:, :3]; T = V[np.array(p['I'])].reshape(-1, 3, 3)
+        t = p['tipo']; o = nome.get(t) or f"{'P' if t == 'pe' else 'B'}{n.get(t, 0)}.{int(t == 'antebraco')}"; n[t] = n.get(t, 0) + 1; V = np.array(p['P'], float).reshape(-1, 3); M = np.array(Q[k]['m']).reshape(4, 4).T; V = (np.c_[V, np.ones(len(V))] @ M.T)[:, :3]; T = V[np.array(p['I'])].reshape(-1, 3, 3)
         out.append(dict(osso=o, tipo='pele', T=T, cor=[cor.get(t, '#b0a898')] * len(T)))
     return out
 def carrega(arq):

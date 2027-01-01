@@ -48,6 +48,13 @@ O que resolveu: cada membro é uma peça inteira presa na junta, nada de pele ú
 
 Para esculpir: `ferramentas/kit.py` (blocos talhados, cada peça presa inteira num osso) e `ferramentas/pecas.py` (caixa, cilindro, tubo, rocha, junta). O `exemplo.py` mostra o uso.
 
+### Vários bichos na mesma página
+- Peça com tamanho fixo diferente de 1: informe `escala` em `filma`, senão o juiz acusa massinha à toa. Perna articulada: use `filtro` para mandar só a ponta que pisa.
+- Cada osso e placa é uma peça inteira. Perna com junta: calcule o joelho a partir do pé plantado, nunca estique.
+- Ao trocar de bicho, zere a pose anterior: misturar a pose de um com a do outro faz peças sumirem. O filme não pega isso; clique na página trocando rápido.
+- No ar, gire em volta do próprio meio, não do ponto mais baixo (dá tranco).
+- `confere_modelo.py` foi feito para bicho de duas pernas em pé. Sentado, de quatro ou mais patas: compare com o desenho, no olho.
+
 ## Regras do Mazoni
 - Defeito apontado: **corrigir o mesmo modelo**. Nunca responder com outro modelo nem com "3 opções" novas.
 - Ele aponta um defeito num personagem: procurar o mesmo defeito em **todos** antes de responder.
