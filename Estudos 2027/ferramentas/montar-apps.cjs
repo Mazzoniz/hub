@@ -7,7 +7,7 @@ const APPS={ouvido:{pasta:'Tocar de Ouvido/site',chave:'tocar-de-ouvido'},matema
 // Controle de Gastos: um HTML só, sem módulo. Aqui o script espera o estado chegar; avisos do navegador, que não abrem dentro do site, viram o aviso do próprio programa (dá para desfazer)
 const GASTOS=path.join(HUB,'Softwares/Controle de Gastos.html'),CHG='planilha-gastos-v2';
 // as abas do HUB escolhem a tela do programa, e o programa avisa em que tela está
-const dentro=`{const eu=()=>modal?'parc':view==='inicio'||view==='dash'?view:'mes',r=render;let ult='';render=()=>{const v=eu();document.body.dataset.v=v;r();if(v!==ult){ult=v;parent.postMessage({ponte:1,tipo:'onde',v},'*');const o=document.querySelector('.nav.on');if(v==='mes'&&o)o.parentNode.parentNode.scrollLeft=o.offsetLeft-60}};
+const dentro=`{const eu=()=>modal?'parc':view==='inicio'||view==='dash'?view:'mes',r=render;let ult='';render=()=>{const v=eu();document.body.dataset.v=v;r();if(v!==ult){ult=v;parent.postMessage({ponte:1,tipo:'onde',v},'*');const o=document.querySelector('.nav.on');if(v==='mes'&&o)o.parentNode.parentNode.scrollLeft=o.offsetLeft-(innerWidth<641?146:60)}};
 gStart=innerWidth<900?curYM:addM(curYM,-1);
 addEventListener('message',e=>{if(e.source!==parent||!e.data||e.data.tipo!=='ir')return;const{v,mes,tema:tm}=e.data;if(tm){tema=tm;applyTema()}if(!v)return;modal=v==='parc';if(v==='mes'){view=mes||curYM;ano=ymP(view).y}else if(v!=='parc')view=v;markMode=menuOpen=false;newForm=salForm=null;ult='';render();scrollTo(0,0)})}`;
 function gastos(ponte){let h=fs.readFileSync(GASTOS,'utf8');const i=h.lastIndexOf('<script>'),f=h.lastIndexOf('</script>');if(i<0||!h.slice(i).includes(CHG))throw Error('O Controle de Gastos mudou de formato');
