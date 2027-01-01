@@ -35,7 +35,7 @@ await Promise.all([['celular',360,740,'light'],['pc',1280,800,'light'],['noite',
  // toda aula do curso monta seus passos, e todo exercício tem três opções diferentes
  assert.deepEqual(await p.evaluate(()=>{const C=curso('japones'),r=[];T.A={C};for(const a of C.l)for(const m of['','rev'])for(const s of passosA(C,a,m))if(s.k==='mc'&&new Set(s.o).size<3)r.push(a.t+' '+s.p);T.A=null;return r}),[]);
  assert.deepEqual(erros,[]);return console.log(nome,'japonês ok, aula de kanji com',nk,'telas')}
- await p.getByText('Sua primeira aula').waitFor();await foto('hoje');await p.getByRole('button',{name:'Começar aula'}).click();await foto('le');
+ await p.getByText('Missões de hoje').waitFor();await foto('hoje');await p.locator('.du2 [data-a=aula][data-k=ingles]').click();await foto('le');
  const n1=await faz(0,'ing');await foto('fim');assert(n1<40,'aula longa: '+n1);assert(await p.evaluate(()=>falas.length>3));
  let e=await p.evaluate(()=>B);assert.equal(e.pontos['2027-03-10'].p,15);const l1=e.trilhas.ingles['a_oi-e-tchau'];assert.equal(l1.prox,'2027-03-11');assert.equal(l1.rev,0);assert.equal(Object.values(e.sessoes)[0].app,'aula');
  await p.getByText('Você bateu a meta de hoje!').waitFor();await p.click('#aula [data-a=maisaula]');await p.locator('#aula h2',{hasText:'Eu, você'}).waitFor();
@@ -44,7 +44,7 @@ await Promise.all([['celular',360,740,'light'],['pc',1280,800,'light'],['noite',
  // sair no meio pede confirmação; o voltar do celular também
  await vai('a-ingles');await foto('trilha');await p.locator('#agora').click();await p.click('#aula [data-a=segue].f');await p.goBack();await p.getByText('Sair agora?').waitFor();await p.click('#aula [data-a=ficaaula]');await p.click('#aula [data-a=saiaula]');await p.click('#aula [data-ja]');await p.locator('#aula').waitFor({state:'hidden'});
  // dia seguinte: revisão e sequência
- await p.clock.setFixedTime(new Date('2027-03-11T12:00:00-03:00'));await vai('hoje');await p.getByRole('button',{name:'Revisar agora'}).click();await faz(0,'rev');await p.click('#aula [data-ja]');e=await p.evaluate(()=>B);assert.equal(e.trilhas.ingles['a_oi-e-tchau'].rev,1);assert.equal(e.trilhas.ingles['a_oi-e-tchau'].prox,'2027-03-14');await p.getByText('2 dias',{exact:true}).first().waitFor();
+ await p.clock.setFixedTime(new Date('2027-03-11T12:00:00-03:00'));await vai('hoje');await p.getByRole('button',{name:/^Revisar: Oi/}).first().click();await faz(0,'rev');await p.click('#aula [data-ja]');e=await p.evaluate(()=>B);assert.equal(e.trilhas.ingles['a_oi-e-tchau'].rev,1);assert.equal(e.trilhas.ingles['a_oi-e-tchau'].prox,'2027-03-14');await p.getByText('2 dias',{exact:true}).first().waitFor();
  // uma aula de cada tema, e todas as aulas abrem
  for(const[a,k]of[['libras','lib'],['instrumentos','vio'],['teclado','tec'],['violino','vln'],['inteligencia','int'],['japones','jap']]){await vai('a-'+a);if(a==='instrumentos')await foto('trilha-vio');await p.locator('#agora').click();if(a!=='libras')await foto(k+'-le');await faz(0,k);await p.click('#aula [data-ja]')}
  await vai('a-libras');await p.getByRole('button',{name:/^Cumprimentar e/}).click();await p.click('#aula [data-a=segue].f');await foto('sinais');assert((await p.locator('#aula .frs a').first().getAttribute('href')).endsWith('?cadastros=oi'));await faz(0,'sin');await p.click('#aula [data-ja]');

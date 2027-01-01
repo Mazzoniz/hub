@@ -1,9 +1,14 @@
 // Prepara os apps que rodam dentro do Estudos 2027, a partir das pastas deles no hub. Não muda os originais.
-// node montar-apps.cjs pasta      copia para a pasta, para subir com o site (pasta/ouvido, pasta/matematica)
+// node montar-apps.cjs pasta      copia para a pasta, para subir com o site (pasta/ouvido, pasta/matematica, pasta/gastos)
 // montar-arquivo.cjs usa "unico": o app inteiro em um HTML só. Precisa do esbuild: npm i esbuild@0.25.10, com NODE_PATH apontando para ele
 const fs=require('fs'),path=require('path');
 const HUB=path.join(__dirname,'../..'),PONTE=fs.readFileSync(path.join(__dirname,'ponte.js'),'utf8');
 const APPS={ouvido:{pasta:'Tocar de Ouvido/site',chave:'tocar-de-ouvido'},matematica:{pasta:'Site de Matematica/site',chave:'degrau.v1'}};
+// Controle de Gastos: um HTML só, sem módulo. Aqui o script espera o estado chegar; avisos do navegador, que não abrem dentro do site, viram o aviso do próprio programa (dá para desfazer)
+const GASTOS=path.join(HUB,'Softwares/Controle de Gastos.html'),CHG='planilha-gastos-v2';
+function gastos(ponte){let h=fs.readFileSync(GASTOS,'utf8');const i=h.lastIndexOf('<script>'),f=h.lastIndexOf('</script>');if(i<0||!h.slice(i).includes(CHG))throw Error('O Controle de Gastos mudou de formato');
+  const js=h.slice(i+8,f),antes='const alert=m=>toast(m),confirm=()=>true,prompt=(_,v)=>v;';
+  return h.slice(0,i)+ponte+`<script>window.__app=()=>{${antes}${js}}</script>`+h.slice(f+9)}
 const FORA=/^(sw\.js|manifest\.webmanifest|icones\/)/;
 const lista=(d,b='')=>fs.readdirSync(path.join(d,b),{withFileTypes:true}).flatMap(x=>x.isDirectory()?lista(d,b+x.name+'/'):[b+x.name]);
 const troca=(h,a,b)=>{if(!h.includes(a))throw Error('Não achei: '+a);return h.replace(a,()=>b)};
@@ -12,8 +17,9 @@ const limpa=h=>h.replace(/<link rel="(manifest|icon|apple-touch-icon)"[^>]*>\n?/
 function copia(para){for(const[id,a]of Object.entries(APPS)){const de=path.join(HUB,a.pasta),d=path.join(para,id);fs.rmSync(d,{recursive:true,force:true});
   for(const f of lista(de)){if(FORA.test(f))continue;fs.mkdirSync(path.dirname(path.join(d,f)),{recursive:true});fs.copyFileSync(path.join(de,f),path.join(d,f))}
   fs.writeFileSync(path.join(d,'ponte.js'),PONTE);
-  fs.writeFileSync(path.join(d,'index.html'),troca(limpa(fs.readFileSync(path.join(de,'index.html'),'utf8')),APP,`<script src="ponte.js" data-chave="${a.chave}" data-app="js/app.js"></script>`))}}
-function unico(id){const a=APPS[id],de=path.join(HUB,a.pasta),le=f=>fs.readFileSync(path.join(de,f));
+  fs.writeFileSync(path.join(d,'index.html'),troca(limpa(fs.readFileSync(path.join(de,'index.html'),'utf8')),APP,`<script src="ponte.js" data-chave="${a.chave}" data-app="js/app.js"></script>`))}
+  const d=path.join(para,'gastos');fs.rmSync(d,{recursive:true,force:true});fs.mkdirSync(d,{recursive:true});fs.writeFileSync(path.join(d,'ponte.js'),PONTE);fs.writeFileSync(path.join(d,'index.html'),gastos(`<script src="ponte.js" data-chave="${CHG}"></script>`))}
+function unico(id){if(id==='gastos')return gastos(`<script data-chave="${CHG}">${PONTE}</script>`);const a=APPS[id],de=path.join(HUB,a.pasta),le=f=>fs.readFileSync(path.join(de,f));
   const js=require('esbuild').buildSync({entryPoints:[path.join(de,'js/app.js')],bundle:true,format:'iife',minify:true,write:false,charset:'utf8',legalComments:'none'}).outputFiles[0].text;
   const arq={};for(const f of lista(de))if(/^(audio|objetos|lib)\//.test(f)&&!/\.txt$/.test(f))arq[f]=le(f).toString('base64');
   const TIPO={mp3:'audio/mpeg',webp:'image/webp',js:'text/javascript',json:'application/json'};

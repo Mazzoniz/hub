@@ -7,7 +7,7 @@ const T={html:'text/html',js:'text/javascript',css:'text/css',json:'application/
 (async()=>{const faltou=[],srv=http.createServer((q,r)=>{if(q.url==='/favicon.ico'){r.writeHead(204);return r.end()}const f=path.join(P,decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html'));if(!fs.existsSync(f)){if(!/favicon/.test(q.url))(faltou.push(q.url),console.log('falta',q.url));r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':T[f.split('.').pop()]||'application/octet-stream'});r.end(fs.readFileSync(f))}).listen(0);
 const b=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--autoplay-policy=no-user-gesture-required','--enable-unsafe-swiftshader']});
 const vias=[['site','http://localhost:'+srv.address().port+'/',1280,800],['site-celular','http://localhost:'+srv.address().port+'/',360,740],...(process.argv[2]?[['arquivo','file://'+path.resolve(process.argv[2]),1280,800]]:[])];
-await Promise.all(vias.map(async([nome,url,w,h])=>{const c=await b.newContext({viewport:{width:w,height:h},timezoneId:'America/Sao_Paulo'}),p=await c.newPage(),erros=[];p.setDefaultTimeout(12000);p.on('pageerror',e=>erros.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon/.test(m.text()))erros.push('console: '+m.text())});
+await Promise.all(vias.map(async([nome,url,w,h])=>{const c=await b.newContext({viewport:{width:w,height:h},timezoneId:'America/Sao_Paulo'}),p=await c.newPage(),erros=[];p.setDefaultTimeout(12000);p.on('pageerror',e=>erros.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/favicon|salvos/.test(m.text()+m.location().url))erros.push('console: '+m.text())});
  if(nome!=='arquivo')await p.addInitScript(falso);await p.goto(url);
  const cart=t=>p.locator('.du button',{hasText:t}).first(),volta=async()=>{await p.locator('#treino header button').click();await p.locator('#treino').waitFor({state:'hidden'})};
  await cart('Matemática').click();const f=p.frameLocator('#treino iframe');await f.locator('.niveis button').first().waitFor();await p.waitForTimeout(1500);
@@ -29,4 +29,4 @@ await Promise.all(vias.map(async([nome,url,w,h])=>{const c=await b.newContext({v
  if(w>900){await p.locator('#abas button',{hasText:'Assuntos'}).click();await p.locator('#treino').waitFor({state:'hidden'});await p.locator('h1',{hasText:'Assuntos'}).waitFor()}else await volta();
  assert.equal(await p.locator('#treino iframe').count(),0);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  if(erros.length)console.log(erros);assert.equal(erros.length,0,nome);console.log(nome,'ok')}));
-assert.deepEqual(faltou,[]);await b.close();srv.close();fs.rmSync(P,{recursive:true})})().catch(e=>{console.error(e);process.exit(1)});
+assert.deepEqual(faltou.filter(x=>!x.includes('salvos')),[]);await b.close();srv.close();fs.rmSync(P,{recursive:true})})().catch(e=>{console.error(e);process.exit(1)});

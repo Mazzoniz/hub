@@ -9,6 +9,7 @@ Site (artifact do Claude) para Mazoni se guiar e estudar em 2027: uma aba por as
 - Versão em arquivo (pedido de Mazoni, "tipo um arquivo Excel"): um HTML só, com os dados dentro, que salva por cima dele mesmo no Chrome ou Edge do PC. `node ferramentas/montar-arquivo.cjs dados.json saida.html`. O arquivo com os dados dele não vem para o Git
 - `ferramentas/arquivo.js`: o salvar do arquivo. `testes/arquivo.cjs`: abre, altera, salva e reabre
 - `testes/tela.cjs`: passa pelas funções em tela de celular e de computador, com dados de mentira
+- `testes/hub.cjs`: missões, roteiro e gastos
 - `testes/salvos.cjs`: o mesmo para a aba Salvos
 
 - `ferramentas/ponte.js` e `ferramentas/montar-apps.cjs`: põem os apps Tocar de Ouvido e Site de Matematica dentro do sistema, sem mudar os originais. Site: `node ferramentas/montar-apps.cjs pasta` e subir a pasta junto com `estudos.html` (como `index.html`). Arquivo: `montar-arquivo.cjs` já inclui os dois (precisa do esbuild)
@@ -16,6 +17,16 @@ Site (artifact do Claude) para Mazoni se guiar e estudar em 2027: uma aba por as
 
 ## Apps dentro do sistema
 O progresso de cada app fica em `config/app-ouvido` e `config/app-matematica`, no formato do próprio app. O tempo de uso vira estudo do dia: matemática no assunto Matemática; ouvido no instrumento escolhido lá dentro (Teclado, Violão ou Violino). Mudou um dos apps? Rode de novo o `montar-apps.cjs` e atualize o site e o arquivo. O progresso feito nos endereços públicos dos apps não vem sozinho: copie o código na tela Progresso de lá e cole na de cá.
+
+## HUB 2027 (01/01/2027)
+O site passou a se chamar HUB 2027 (a pasta e os endereços continuam os mesmos).
+- **Início**: paisagem que muda com a hora (`cena`), missões do dia, atalhos, semana e calendário do ano. `MASC` é o lugar do mascote, vazio até Mazoni aprovar os desenhos. O nome da saudação fica em `config/perfil` {nome}, só no banco.
+- **Missões**: a Bíblia é de todo dia e não sai da lista. Os outros assuntos entram pelo dia da semana (`SEMR`); o violino troca com o teclado em 1º de agosto (`VIOLINO`). `ateM` espalha as 226 aulas até dezembro; nos outros dias a missão é revisão ou prática (`PRAT`). Aula não feita não acumula. A missão se conclui sozinha com uma aula ou 10 minutos no assunto, ou à mão. Guardado em `config/missoes`: `f_AAAAMMDD` (marcadas à mão) e `t_AAAAMMDD` (trocadas só naquele dia).
+- **Roteiro do ano**: `simula` calcula de hoje a 31 de dezembro qual aula cai em que dia.
+- **Gastos**: a aba rápida e o programa inteiro (`Softwares/Controle de Gastos.html`, aberto pela ponte) usam o mesmo estado, em `config/app-gastos`. Mudou categoria ou conta do saldo no programa? Mude também `GCAT` e `gTot`; `testes/hub.cjs` compara os dois. Dados de gastos ficam só no banco privado, nunca aqui.
+- No celular: 4 abas e "Mais"; no PC, tudo no menu.
+- Ao atualizar o site, suba `index.html` e, se o programa mudou, a pasta `gastos/` feita por `montar-apps.cjs`. Não use o modo que substitui tudo, para não perder `salvos/`.
+- O link aberto e o arquivo ainda estão na versão de 30/12.
 
 ## Aulas e metas diárias (30/12/2026)
 - 226 aulas em sequência, do básico: Japonês 62 (hiragana, katakana, frases, 105 kanji), Inglês 51 (A1 a B2), Libras 41, Violão 15, Teclado 13, Violino 12, Ficar mais inteligente 32. Matemática usa os 55 degraus do app dela. "Melhorar no que já sei" espera Mazoni dizer a habilidade

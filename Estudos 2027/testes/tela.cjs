@@ -14,8 +14,8 @@ for(const[nome,w,h,tema]of[['celular',360,740,'light'],['pc',1280,800,'light'],[
  await p.addInitScript(falso);await p.route('http://teste.local/',r=>r.fulfill({contentType:'text/html',body:html}));
  await p.goto('http://teste.local/');const bt=(t,o={})=>p.getByRole('button',{name:t,exact:true,...o}).first();
  const largo=async q=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),nome+' passa da largura: '+q);
- await bt('Registrar estudo').waitFor();await p.screenshot({path:fotos+'/'+nome+'-vazio.png'});
- const menu=async n=>{await p.locator('#abas button',{hasText:n}).click();await largo(n)};
+ await p.getByText('Missões de hoje').waitFor();await p.screenshot({path:fotos+'/'+nome+'-vazio.png'});
+ const menu=async n=>{const x=p.locator('#abas button',{hasText:n});if(await x.isVisible())await x.click();else{await bt('Mais').click();await p.locator('.maisg button',{hasText:n}).click()}await largo(n)};
  for(const a of['Assunto <b>um</b>','Assunto dois']){await menu('Assuntos');await bt('Novo').click();await p.fill('#f-nome',a);await bt('Salvar').click();await p.locator('.capa h1',{hasText:a}).waitFor()}
  await bt('Novo tópico').click();await p.fill('#f-nome','Parte A\nParte B\n\nParte C');await bt('Salvar').click();await p.locator('li').nth(2).waitFor();
  await p.getByLabel('Aprendido: Parte A').click();
@@ -33,7 +33,7 @@ for(const[nome,w,h,tema]of[['celular',360,740,'light'],['pc',1280,800,'light'],[
  await p.getByLabel('Editar',{exact:true}).click();await bt('Apagar').click();await p.locator('#dlg').waitFor({state:'hidden'});assert.equal(await p.evaluate(()=>Object.keys(B.lembretes).length),0);await bt('Desfazer').click();assert.equal(await p.evaluate(()=>Object.keys(B.lembretes).length),1);
  await p.locator('.sub button',{hasText:'Tópicos'}).click();await p.clock.fastForward(8000);await p.screenshot({path:fotos+'/'+nome+'-assunto.png'});
  await p.evaluate(()=>claude.use('db').then(d=>d.doc('sessoes/x').set({assunto:Object.keys(B.assuntos)[0],min:30,dia:'2027-03-10',nota:''})));await menu('Hoje');await p.clock.runFor(3000);await p.waitForTimeout(1500);await p.screenshot({path:fotos+'/'+nome+'-hoje.png',fullPage:true});
- await bt('Estudar agora').click();await p.locator('#foco').waitFor();assert.equal(await p.evaluate(()=>Object.values(B.topicos)[1].estado),1);
+ await p.getByRole('button',{name:'Começar: Parte B'}).click();await p.locator('#foco').waitFor();assert.equal(await p.evaluate(()=>Object.values(B.topicos)[1].estado),1);
  await p.clock.fastForward(25*60000);assert.equal(await p.textContent('#rel'),'25:00');await p.screenshot({path:fotos+'/'+nome+'-relogio.png'});await bt('Minimizar').click();assert(await p.locator('#foco').isHidden());await p.locator('.vivo').first().click();
  await bt('Parar e salvar').click();assert.equal(await p.inputValue('#f-min'),'25');assert.equal(await p.inputValue('#f-nota'),'Parte B');await bt('Salvar').click();await p.locator('#dlg').waitFor({state:'hidden'});assert.equal(await p.evaluate(()=>Object.keys(B.config||{}).length),0);
  await p.goBack();await p.locator('.capa.cor').waitFor({timeout:5000});await menu('Metas');await menu('Lembretes');await menu('Assuntos');await p.waitForTimeout(1200);await p.screenshot({path:fotos+'/'+nome+'-assuntos.png'});
@@ -52,7 +52,7 @@ for(const[nome,w,h,tema]of[['celular',360,740,'light'],['pc',1280,800,'light'],[
  await bt('Desfazer').click();await bt('Marcar como lido').waitFor();await bt('Marcar como lido').click();
  await p.locator('.sub button',{hasText:'Livros'}).click();await largo('livros');await p.locator('.lv button',{hasText:'Rute'}).click();await p.getByLabel('Rute 2',{exact:true}).click();await p.screenshot({path:fotos+'/'+nome+'-livros.png'});assert.equal(await p.evaluate(()=>B.biblia.rut.c2),'2027-03-11');
  await p.clock.setFixedTime(new Date('2027-03-12T12:00:00-03:00'));await menu('Metas');await menu('Bíblia');await bt('Redividir a partir de hoje').click();await p.getByText('ficaram para trás.').waitFor({state:'detached'});
- assert.equal(await p.locator('.pla li').count(),20);await menu('Hoje');await p.getByText('Bíblia de hoje').waitFor();
+ assert.equal(await p.locator('.pla li').count(),20);await menu('Hoje');await p.getByText('Bíblia, obrigatória todo dia').waitFor();
  await menu('Assuntos');await p.locator('.ab button').nth(1).click();await bt('Editar assunto').click();await bt('Apagar').click();await p.getByText('Toque de novo').click();await p.locator('#dlg').waitFor({state:'hidden'});
  assert.equal(await p.evaluate(()=>Object.values(B.topicos).length+Object.values(B.metas).length),0);assert.equal(await p.evaluate(()=>Object.keys(B.assuntos).length),1);
  assert.deepEqual(erros,[]);console.log(nome,'ok');await p.close()}
