@@ -1,8 +1,10 @@
 // Mascotes do HUB: Mascotes.montar(elemento, {bicho, estado}) -> {tocar, parar, destruir}
 import {T, material, traco, TRACO, luzes, sombra} from './site/mascotes.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {CLIPES} from './clipes.js';
+import {pelos, alivia, larga} from './pelo.js';
 import {QUEM, FALAS, fala, analisar} from './falas.js';
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), guarda = {};
@@ -10,12 +12,12 @@ const limpa = (v, a, b) => Math.max(a, Math.min(b, v));
 const JEITO = {l:u=>u, s:u=>u*u*(3-2*u), o:u=>1-(1-u)**3, i:u=>u**2.4, h:u=>u<1?0:1, v:u=>1+2.9*(u-1)**3+1.9*(u-1)**2,
   r:u=>{const w=Math.min(u/.78,1); return w*w*(3-2*w)+(u>.78?Math.sin((u-.78)/.22*Math.PI*2)*.035*(1-u)/.22:0)}};
 const FISICA = {nexo:{k:190,c:8,r:120,rc:8}, lume:{k:95,c:11,r:48,rc:8}, byte:{k:520,c:7,r:1,rc:1}};
-const PAI = {orelhaE:'cabeca',orelhaD:'cabeca',olhoA:'cabeca',olhoF:'cabeca',olhoD:'cabeca',olhoP:'cabeca',boca:'cabeca',antena:'cabeca',moeda:'maoD'};
+const PAI = {olhoW:'cabeca',orelhaE:'cabeca',orelhaD:'cabeca',olhoA:'cabeca',olhoF:'cabeca',olhoD:'cabeca',olhoP:'cabeca',boca:'cabeca',antena:'cabeca',moeda:'maoD'};
 // Braço de dois ossos: a malha dobra no cotovelo e a pata chega no ponto pedido. Punho em relação ao ombro; polo é para onde o cotovelo aponta.
 const PUNHO = {nexo:[.016,-.475,.14], lume:[.016,-.44,.13], byte:[.29,-.32,.1]}, POLO = {nexo:[.75,-.45,-.5], lume:[.75,-.45,-.5], byte:[.5,-.6,-.6]}, ESTICA = 1.42;
 const passo3 = (a, b, x) => { x = Math.max(0, Math.min(1, (x-a)/(b-a))); return x*x*(3-2*x); };
 // a pata gira em volta do ombro em vez de cortar caminho por dentro do corpo
-const gira = (a, b, w) => { const l = a.length()*(1-w)+b.length()*w, d = a.clone().normalize().lerp(b.clone().normalize(), w); d.z += .25*Math.sin(w*Math.PI); return a.copy(d.normalize().multiplyScalar(l)); };
+const gira = (a, b, w) => { const l = a.length()*(1-w)+b.length()*w, d = a.clone().normalize().lerp(b.clone().normalize(), w); d.z += Math.min(.25, a.distanceTo(b)*.8)*Math.sin(w*Math.PI); return a.copy(d.normalize().multiplyScalar(l)); };
 class Braco {
   constructor(no, nome, l){
     this.no = no; this.l = l; this.punho = new T.Vector3(...PUNHO[nome]); this.punho.x *= l; this.L = this.punho.length(); this.eixo = this.punho.clone().normalize(); this.polo = new T.Vector3(...POLO[nome]); this.polo.x *= l; this.M = []; this.ult = new T.Vector3(9,9,9); this.recuo = new T.Vector3(-.05*l, .03, -.15);
@@ -46,9 +48,16 @@ class Braco {
 
 // o site não serve .glb: o modelo vai em .json, com o .glb em base64
 const baixa = (base, n) => guarda[base+n] ??= fetch(base + n + '.json').then(r => r.ok ? r.json() : Promise.reject(Error(r.status))).then(b => loader.parseAsync(Uint8Array.from(atob(b), c => c.charCodeAt(0)).buffer, '')).catch(e => { delete guarda[base+n]; throw e; });
+const PELO = {nexo:'#5d5478', lume:'#5a3c34'};
+// plástico, metal e vidro refletem uma sala: é o que tira a cara de massinha
+let sala; const BRILHO = {plastico:[.3,.3], ouro:[.24,1.1], vidro:[.08,.7], lustro:[.3,.45]};
+function reflete(m, t, nome){ const b = BRILHO[t]; if (!b || !m.isMeshStandardMaterial) return m; if (!sala) { const g = new T.PMREMGenerator(renderizador()); sala = g.fromScene(new RoomEnvironment(), .03).texture; g.dispose(); }
+  m.envMap = sala; m.roughness = b[0]; m.envMapIntensity = b[1]; if (t === 'ouro') m.metalness = .75; if (t === 'plastico') { m.clearcoat = .6; m.clearcoatRoughness = .22; m.color.setScalar(.86); const c = m.onBeforeCompile; m.onBeforeCompile = (s, r) => { c(s, r); s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_fragment>', `#include <lights_physical_fragment>
+ float claro = .12+.88*smoothstep(.02,.2,dot(vColor.rgb, vec3(.3,.6,.1))); material.clearcoat *= claro; material.specularColor *= claro;`); }; m.customProgramCacheKey = () => 'pl'; } return m; }
+const contorno = m => { m = m.clone(); m.vertexShader = 'attribute vec4 raiz;'+m.vertexShader.replace('*.0135', '*(raiz.w > .03 ? -.03 : .0135)'); return m; }; // onde tem pelo não tem traço de tinta
 function veste(cena, nome){ // troca os materiais e põe o traço de tinta
   const mats = {}, tr = traco(TRACO[nome]), L = []; cena.traverse(o => o.isMesh && L.push(o));
-  for (const o of L) { const t = o.material.name; o.material = mats[t] ??= material(t, nome); if (t === 'pele' || t === 'plastico' || nome === 'coisas' && (t === 'lustro' || t === 'ouro')) o.add(new T.Mesh(o.geometry, tr)); }
+  for (const o of L) { const t = o.material.name; o.material = mats[t] ??= reflete(material(t, nome), t, nome); if (t === 'pele' && PELO[nome]) { if (/^(corpo|boca)/.test(o.name)) o.add(new T.Mesh(o.geometry, o.name[0] === 'c' ? contorno(tr) : tr)); if (/^(corpo|cabeca|orelha|rabo|braco)/.test(o.name)) o.add(pelos(o, nome, o.name.split('_')[0], PELO[nome])); } else if (t === 'pele' || t === 'plastico' || nome === 'coisas' && (t === 'lustro' || t === 'ouro')) o.add(new T.Mesh(o.geometry, tr)); }
 }
 function valor(chaves, t, padrao){
   let a = [0, 0];
@@ -61,11 +70,17 @@ const aplica = (n, c, v) => { const b = n.userData.b;
   else if (c === 'rx') n.rotation.x = b.r.x + v; else if (c === 'ry') n.rotation.y = b.r.y + v; else if (c === 'rz') n.rotation.z = b.r.z + v;
   else if (c === 's') n.scale.multiplyScalar(Math.max(.001, 1+v)); else if (c === 'sy') n.scale.y *= 1+v; };
 
+// piscadela: um olho aberto e o outro fechado, cortados dos dois jogos de olhos
+function piscadela(c){ const W = new T.Group(); W.name = 'olhoW'; const A = c.getObjectByName('olhoA'); W.position.copy(A.position);
+  for (const [n, s] of [['olhoA', -1], ['olhoF', 1]]) { const O = c.getObjectByName(n); for (const o of O.children) { const g = new T.BufferGeometry(), P = o.geometry.attributes.position, I = o.geometry.index.array, L = []; for (const k in o.geometry.attributes) g.setAttribute(k, o.geometry.attributes[k]); o.updateMatrix(); const v = new T.Vector3();
+    for (let i = 0; i < I.length; i += 3) if (v.fromBufferAttribute(P, I[i]).applyMatrix4(o.matrix).x*s > 0) L.push(I[i], I[i+1], I[i+2]); g.setIndex(L); const m = new T.Mesh(g, o.material); m.position.copy(o.position).add(O.position).sub(A.position); m.quaternion.copy(o.quaternion); m.scale.copy(o.scale); W.add(m); } }
+  return W; }
 class Bicho {
   constructor(nome, g, coisas, x0, escala){
     this.nome = nome; this.coisas = coisas; this.raiz = new T.Group(); this.corpo = new T.Group(); this.N = {corpo:this.corpo}; this.raiz.add(this.corpo, this.chao = sombra());
     this.raiz.position.x = x0; this.raiz.scale.setScalar(escala);
     const c = g.scene.clone(true); veste(c, nome);
+    if (nome !== 'byte') c.add(piscadela(c));
     for (const o of [...c.children]) { this.N[o.name === 'corpo' ? 'tronco' : o.name] = o; this.corpo.add(o); }
     c.updateMatrixWorld(true); this.B = {}; this.mao = {}; this.maoDe = {};
     for (const l of 'DE') { const b = this.N['braco'+l]; this.B[l] = new Braco(b, nome, l === 'D' ? 1 : -1); const g = this.N['mao'+l] = new T.Group(); g.position.copy(b.position).add(this.B[l].punho); this.corpo.add(g); }
@@ -75,7 +90,7 @@ class Bicho {
     this.de = {}; this.agora = {}; this.fim = {}; this.usados = {}; this.mola = {e:[0,0,0,0], d:[0,0,0,0], r:[0,0,0,0], a:[0,0]}; this.ant = null; this.t = 9; this.clipe = null; this.desc = 3; this.pisca = 2; this.vida = Math.random()*9; this.enq = {x:0, w:1, a:[0,1]};
   }
   base(o){ o.userData.b = {p:o.position.clone(), r:o.rotation.clone(), s:o.scale.clone()}; }
-  olho(n){ if (n === '_') n = this.olhoBase || 'F'; this.olhoQ = n; for (const k of 'AFDP') { const o = this.N['olho'+k]; if (o) o.visible = k === n; } }
+  olho(n){ if (n === '_') n = this.olhoBase || 'F'; this.olhoQ = n; for (const k of 'AFDPW') { const o = this.N['olho'+k]; if (o) o.visible = k === n; } }
   tocar(nome, gesto){
     const c = CLIPES[this.nome][nome]; if (!c) return 0;
     this.de = {...this.agora}; if (this.de['corpo.ry']) this.de['corpo.ry'] = Math.atan2(Math.sin(this.de['corpo.ry']), Math.cos(this.de['corpo.ry'])); if (!gesto) { for (const n in this.usados) { const u = this.usados[n]; u.sai ??= 0; } this.fim = {}; this.solta(c.solta); for (const l of 'DE') this.maoDe[l] = this.N['mao'+l].position.clone(); for (const l of 'DE') this.mao[l] = c.mao?.[l] || null; }
@@ -161,9 +176,9 @@ class Bicho {
   }
 }
 
-let R; const TODOS = new Set(); let ligado = false, ant = 0;
+let R; const TODOS = new Set(); let ligado = false, ant = 0, media = 16, conta = 0;
 function renderizador(){ if (!R) { R = new T.WebGLRenderer({antialias:true, alpha:true, powerPreference:'low-power'}); R.toneMapping = T.NeutralToneMapping; } return R; }
-function laco(a){ let vivo = false; const dt = limpa((a-ant)/1000, 0, .05); ant = a; if (!document.hidden) for (const m of TODOS) if (m.vis && m.pronto && m.anim) { vivo = true; m.quadro(dt); } if (vivo) requestAnimationFrame(laco); else ligado = false; }
+function laco(a){ let vivo = false; const dt = limpa((a-ant)/1000, 0, .05); if (a-ant < 400 && !document.hidden) { media += ((a-ant)-media)*.04; if (++conta > 50 && media > 34) { conta = 0; media = 16; alivia(); } } ant = a; if (!document.hidden) for (const m of TODOS) if (m.vis && m.pronto && m.anim) { vivo = true; m.quadro(dt); } if (vivo) requestAnimationFrame(laco); else ligado = false; }
 const liga = () => { if (!ligado) { ligado = true; ant = performance.now(); requestAnimationFrame(laco); } };
 document.addEventListener('visibilitychange', () => document.hidden || liga());
 
@@ -178,14 +193,14 @@ export function montar(el, op = {}){
     quadro(dt, parado){ for (const b of this.B) b.anda(dt, parado); this.pinta(); },
     pinta(){ const w = caixa.clientWidth, h = caixa.clientHeight; if (!w || !h) return; const q = Math.min(devicePixelRatio || 1, 2), W = Math.round(w*q), H = Math.round(h*q);
       if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } const tam = R.getSize(new T.Vector2()); if (tam.x !== W || tam.y !== H) R.setSize(W, H, false);
-      const asp = W/H, E = this.B[0].enq, fx = !dupla && giro < 0 && nomes[0] === 'lume' ? .2 : 0, mh = dupla ? 1.48 : 1.4*E.w, mw = dupla ? 2.2 : (1.4 + fx*.45)*E.w; cam.clearViewOffset(); cam.aspect = asp; cam.fov = Math.atan(Math.max(mh, mw/asp)/6.7)*360/Math.PI; const cx = dupla ? 0 : E.x + fx, cy = dupla ? 1.2 : 1.12 + (E.w-1)*.9; cam.position.set(cx, cy+.38, 6.7); cam.lookAt(cx, cy, 0); cam.updateProjectionMatrix();
+      const asp = W/H, E = this.B[0].enq, fx = !dupla && giro < 0 && nomes[0] === 'lume' ? .2 : 0, mh = dupla ? 1.48 : 1.4*E.w, mw = dupla ? 2.3 : (1.4 + fx*.45)*E.w; cam.clearViewOffset(); cam.aspect = asp; cam.fov = Math.atan(Math.max(mh, mw/asp)/6.7)*360/Math.PI; const cx = dupla ? 0 : E.x + fx, cy = dupla ? 1.2 : 1.12 + (E.w-1)*.9; cam.position.set(cx, cy+.38, 6.7); cam.lookAt(cx, cy, 0); cam.updateProjectionMatrix();
       R.render(cena, cam); const g = cv.getContext('2d'); g.clearRect(0, 0, W, H); g.drawImage(R.domElement, 0, 0); cv.style.opacity = 1; img.style.opacity = 0; }};
   const eu = {
     tocar(nome){ if (m.morto) return Promise.resolve(); m.fila = nome; if (!m.pronto) return Promise.resolve(); let d = 0; for (const b of m.B) d = Math.max(d, b.tocar(nome));
       if (!m.anim) { for (const b of m.B) { b.t = 0; b.anda(0, true); b.t = b.total; b.anda(0, true); b.anda(0, true); } m.pinta(); return Promise.resolve(); }
       m.vis && liga(); return new Promise(r => setTimeout(r, d*1000)); },
     parar(){ m.anim = false; }, seguir(){ m.anim = mov; liga(); },
-    destruir(){ m.morto = true; TODOS.delete(m); ob.disconnect(); caixa.remove(); }, get carregado(){ return m.carga; }, _m:m };
+    destruir(){ m.morto = true; TODOS.delete(m); larga(cena); ob.disconnect(); caixa.remove(); }, get carregado(){ return m.carga; }, _m:m };
   const ob = new IntersectionObserver(L => { m.vis = L.at(-1).isIntersecting; if (m.vis) liga(); }); ob.observe(caixa);
   m.carga = (async () => { try { renderizador(); const [c, ...G] = await Promise.all([baixa(base, 'coisas'), ...nomes.map(n => baixa(base, n))]); if (m.morto) return false;
       if (!c.vestido) { veste(c.scene, 'coisas'); c.vestido = true; }

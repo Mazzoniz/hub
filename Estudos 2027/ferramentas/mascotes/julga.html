@@ -1,6 +1,6 @@
 <meta charset=utf-8><body><script src="mascotes/mascotes.js"></script><script>
 (async()=>{const box=document.createElement('div');box.style.cssText='width:220px;height:220px';document.body.append(box);let ruim=0,nc=0;
-for(const b of ['nexo','lume','byte','dupla']){for(const c of b==='dupla'?['dia']:Object.keys(Mascotes.CLIPES[b])){if(c[0]==='_')continue;nc++;const m=Mascotes.montar(box,{bicho:b,lado:-1,mov:true});await m.carregado;m._m.vis=false;const BB=m._m.B;m.tocar(c);const P={};const nota=(x,v,t)=>{if(!P[x]||v>P[x][0])P[x]=[v,t]};const r=m._m;
+const q=new URLSearchParams(location.search).get('b');for(const b of q?q.split(','):['nexo','lume','byte','dupla']){for(const c of b==='dupla'?['dia']:Object.keys(Mascotes.CLIPES[b]).filter((_,i,A)=>{const p=new URLSearchParams(location.search).get('p');return !p||(p==1?i<A.length/2:i>=A.length/2)})){if(c[0]==='_')continue;nc++;const m=Mascotes.montar(box,{bicho:b,lado:-1,mov:true});await m.carregado;m._m.vis=false;const BB=m._m.B;m.tocar(c);const P={};const nota=(x,v,t)=>{if(!P[x]||v>P[x][0])P[x]=[v,t]};const r=m._m;
 for(let t=0;t<BB[0].total+.6;t+=1/30){for(const k of BB){k.anda(1/30);k.raiz.updateMatrixWorld(true);
  for(const l of 'DE')if(k.B[l].w>.97&&Math.abs(k.B[l].falta)>.03)nota('pata '+l+' não alcança',+Math.abs(k.B[l].falta).toFixed(2),t);
  for(const n in k.usados){const u=k.usados[n];if(!u.o.visible||u.s<.9||u.u.em!=='corpo')continue;
