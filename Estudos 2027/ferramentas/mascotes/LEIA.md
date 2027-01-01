@@ -37,6 +37,6 @@ O braço tem cotovelo: em `clipes.js`, `mao:{D:{em:'violao', p:[x,y,z], de, ate}
 ## Julgador (rode antes de mostrar)
 `node julga.mjs x.png` passa todas as animações e acusa pata que não alcança, objeto solto no ar e corte na borda. `node salto.mjs y.png` acusa pulo entre animações. `node folha.mjs folha.png "c=nexo:violao,lume:biblia&n=6&s=300&l=-1" 1800 600` desenha os quadros: olhe, porque zero defeitos não é aprovação. As páginas `.html` ficam em `hubsite/`, junto da pasta `mascotes/`. Para gerar os modelos: `python bichos_hub.py`, `node pack.mjs outh hubsite/mascotes/`, `node embrulha.mjs hubsite/mascotes`.
 
-No `mao`, `g` fecha os dedos em volta do objeto (é o giro deles; a palma fica ~.13 atrás), `v:-1` troca o lado dos dedos e `reta` alinha a pata com o antebraço. Sem `g`, a pata fica aberta. O Byte mostra sempre os dedos.
+Nada de mão nem dedos: Mazoni achou horrível. As patas são bolinhas de pelúcia, curtas, com almofadinhas que só aparecem quando a pata sai do chão. O objeto fica no chão, ao lado, ou abraçado; a pata só encosta. Não precisa fazer sentido, precisa ser fofo.
 
 Julgue em tamanho grande: `bash grandes.sh` monta quadros de 600 px em /tmp/g1 a g5. Em miniatura, pata em forma de bola e braço atravessando objeto passam sem ser vistos.

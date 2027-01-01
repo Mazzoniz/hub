@@ -2,10 +2,10 @@
 (async()=>{const box=document.createElement('div');box.style.cssText='width:220px;height:220px';document.body.append(box);let ruim=0,nc=0;
 for(const b of ['nexo','lume','byte','dupla']){for(const c of b==='dupla'?['dia']:Object.keys(Mascotes.CLIPES[b])){if(c[0]==='_')continue;nc++;const m=Mascotes.montar(box,{bicho:b,lado:-1,mov:true});await m.carregado;m._m.vis=false;const BB=m._m.B;m.tocar(c);const P={};const nota=(x,v,t)=>{if(!P[x]||v>P[x][0])P[x]=[v,t]};const r=m._m;
 for(let t=0;t<BB[0].total+.6;t+=1/30){for(const k of BB){k.anda(1/30);k.raiz.updateMatrixWorld(true);
- for(const l of 'DE')if(k.B[l].w>.97&&k.B[l].falta>.03)nota('pata '+l+' não alcança',+k.B[l].falta.toFixed(2),t);
+ for(const l of 'DE')if(k.B[l].w>.97&&Math.abs(k.B[l].falta)>.03)nota('pata '+l+' não alcança',+Math.abs(k.B[l].falta).toFixed(2),t);
  for(const n in k.usados){const u=k.usados[n];if(!u.o.visible||u.s<.9||u.u.em!=='corpo')continue;
   const preso=['D','E'].some(l=>k.mao[l]?.em===n&&k.B[l].w>.6);let ymin=9,C=new (k.N.corpo.position.constructor)();u.o.traverse(o=>{if(o.isMesh&&!o.parent.isMesh){o.geometry.boundingBox||o.geometry.computeBoundingBox();ymin=Math.min(ymin,o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld).min.y)}});
-  const X=u.o.position,apoio=Object.keys(k.usados).some(q=>{const z=k.usados[q].o.position;return q!==n&&k.usados[q].u.em==='corpo'&&Math.abs(z.x-X.x)<.15&&z.y<X.y&&X.y-z.y<.34});if(!preso&&!apoio&&ymin>.06)nota(n+' solto no ar',+ymin.toFixed(2),t)}}
+  const X=u.o.position,noar=!preso&&ymin>.06;u.ar=noar?(u.ar||0)+1:0;if(u.ar<27)continue;/* pulo ou queda de menos de .9 s pode */const apoio=Object.keys(k.usados).some(q=>{const z=k.usados[q].o.position;return q!==n&&k.usados[q].u.em==='corpo'&&Math.abs(z.x-X.x)<.15&&z.y<X.y&&X.y-z.y<.34});if(!preso&&!apoio&&ymin>.06)nota(n+' solto no ar',+ymin.toFixed(2),t)}}
  if(Math.round(t*30)%3===0){r.pinta();const cv=box.querySelector('canvas'),w=cv.width,h=cv.height,g=cv.getContext('2d');let n=0;for(const[x,y,a,e]of[[0,0,w,1],[0,0,1,h],[w-1,0,1,h]]){const d=g.getImageData(x,y,a,e).data;for(let i=3;i<d.length;i+=4)if(d[i]>200)n++}if(n>2)nota('cortado na borda',n,t)}}
  const L=Object.entries(P);if(L.length){ruim++;console.log('DEFEITO '+b+' '+c+': '+L.map(([n,[v,t]])=>`${n} (${v} em ${t.toFixed(1)}s)`).join('; '))}m.destruir()}}
 console.log(nc+' animações julgadas, '+ruim+' com defeito');document.title='ok'})()</script>

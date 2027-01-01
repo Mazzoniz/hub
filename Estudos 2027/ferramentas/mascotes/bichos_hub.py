@@ -9,16 +9,12 @@ def troca(f,pares):
     return s
 ns=dict(vars(bichos))
 VAZIO="lambda p:np.full(p.shape[:-1],9.,np.float32)"
-def dedos(c,cor,mat='pele',e=1.): # tres dedos que fecham por cima do objeto; a palma fica atras
-    def um(y): return tube([(.095*e,y,.02),(.112*e,y*1.04,.11),(.045*e,y,.182),(-.045*e,y*.9,.168)],[.046*e,.047*e,.045*e,.034*e])
-    f=lambda p:np.minimum.reduce([um(y)(p) for y in (-.082*e,0,.082*e)])
-    for n,m in (('dedosD',f),('dedosE',flip(f))): c.node(n,(0,0,0)); c.add(n,m,cor,mat,64,1200,.5,False)
-def patas(c,ombro,pata,r1,r2,paw,pr,cor,cordedo,ux,uz):
-    P=lambda dx:ell((paw[0]+dx,paw[1]-.012,paw[2]+pr[2]*.62),(pr[0]*.37,pr[1]*.72,pr[2]*.52)); k=pr[0]*.62
-    A_=U(.008,U(.04,cone(ombro,pata,r1,r2),ell((paw[0],paw[1],paw[2]-.02),(pr[0]*.97,pr[1],pr[2]*.85))),P(-k),P(0),P(k)); g=lambda p:np.maximum(A_(p),-p[...,1])
+def patas(c,ombro,pata,r1,r2,paw,pr,cor,unha,ux,uz): # patinha de pelucia: curta, lisa, sem dedo
+    g=U(.06,cone(ombro,(pata[0],r2+.012,pata[2]),r1,r2),ell((paw[0],pr[1]+.004,paw[2]),pr)); x0,z0=paw[0],paw[2]-.015
+    fofa=un2(oval2(x0,z0-.035,.05,.042),*[oval2(x0+dx,z0+dz,.019,.023) for dx,dz in ((-.058,.022),(0,.048),(.058,.022))]) # almofadinhas na sola
+    sola=lambda p:np.maximum(np.maximum(off(g,.007)(p),-off(g,-.012)(p)),np.maximum(fofa(p[...,0],p[...,2]),p[...,1]-.075))
     for n,m,s in (('bracoD',lambda f:f,1),('bracoE',flip,-1)):
-        c.node(n,(s*ombro[0],ombro[1],ombro[2])); c.add(n,m(g),cor,'pele',96,2300,.3)
-    dedos(c,cordedo)
+        c.node(n,(s*ombro[0],ombro[1],ombro[2])); c.add(n,m(g),cor,'pele',96,2000,.3); c.add(n,m(sola),unha,'pele2',110,500,False,False)
 def rosto(c,H,y,x,z,abre,fecha,lado_boca):
     for n in ('olhoA','olhoD'): c.node(n,(0,y,z))
     c.node('boca',(0,lado_boca,z))
@@ -28,7 +24,7 @@ s=troca(bichos.nexo,[("def nexo():","def nexoH():"),
  ("    c.add('corpo',decal(body,mir2(un2(rect2(.145","    if 0: c.add('corpo',decal(body,mir2(un2(rect2(.145"),
  ("c.add('cabeca',decal(H,mir2(arc2(.262","c.node('olhoF',(0,1.235,.45)); c.add('olhoF',decal(H,mir2(arc2(.262"),
  ("return c","""
-    patas(c,(.165,.56,.18),(.18,.1,.29),.128,.12,(.18,.08,.33),(.13,.088,.155),ygrad((0,'#4b4553'),(.9,K)),'#5a5363',(.145,.215),.3)
+    patas(c,(.165,.56,.18),(.18,.1,.29),.128,.12,(.18,.08,.33),(.13,.088,.155),ygrad((0,'#4b4553'),(.9,K)),'#f0b878',(.145,.215),.3)
     c.node('olhoA',(0,1.235,.45)); c.add('olhoA',decal(H,mir2(oval2(.262,1.24,.078,.112)),.016,.1),'#ffdf9e','luz',110,900,False,False)
     c.add('olhoA',decal(off(H,.014),mir2(oval2(.25,1.235,.036,.078)),.008,.1,.008),'#1a161f','pele',110,600,False,False)
     c.add('olhoA',decal(off(H,.022),un2(oval2(-.272,1.275,.014,.02),oval2(.24,1.275,.014,.02)),.006,.1,.006),'#fffdf5','brilho',110,300,False,False)
@@ -37,14 +33,14 @@ s=troca(bichos.nexo,[("def nexo():","def nexoH():"),
     c.add('boca',decal(H,rnd(bo,.008),.01,.2,.008),'#1b0f16','pele',60,400,False,False); c.add('boca',decal(off(H,.008),lambda x,y:np.maximum(bo(x,y)+.014,oval2(0,1.04,.05,.04)(x,y)),.008,.2,.006),'#e88a86','pele',60,260,False,False)
     return c""")])
 s=s.replace("mir(ell((.37,.075,.2),(.12,.08,.16))),)","mir(ell((.37,.075,.2),(.12,.08,.16))))")
-ns.update(patas=patas,dedos=dedos); exec(s,ns)
+ns.update(patas=patas); exec(s,ns)
 # ---------- Lume
 s=troca(bichos.lume,[("def lume():","def lumeH():"),("Char('lume')","Char('lume')"),
  ("\n      mir(U(.04,cone((.125,.52,.16),(.14,.1,.26),.105,.1),ell((.14,.075,.3),(.11,.08,.14)))))",")"),
  ("    c.add('corpo',decal(body,mir2(un2(rect2(.11,","    if 0: c.add('corpo',decal(body,mir2(un2(rect2(.11,"),
  ("c.add('cabeca',decal(H,mir2(arc2(.245","c.node('olhoF',(0,1.19,.42)); c.add('olhoF',decal(H,mir2(arc2(.245"),
  ("return c","""
-    patas(c,(.125,.52,.16),(.14,.1,.26),.105,.1,(.14,.075,.3),(.11,.08,.14),ygrad((0,'#fbdccf'),(.35,W),(1,W)),'#ffe6d6',(.11,.172),.28)
+    patas(c,(.125,.52,.16),(.14,.1,.26),.105,.1,(.14,.075,.3),(.11,.08,.14),ygrad((0,'#fbdccf'),(.35,W),(1,W)),'#f4a296',(.11,.172),.28)
     c.node('olhoA',(0,1.19,.42)); c.add('olhoA',decal(H,mir2(oval2(.245,1.195,.06,.098)),.014,.1),'#1d1519','lustro',110,800,False,False)
     c.add('olhoA',decal(off(H,.012),un2(oval2(-.262,1.235,.02,.03),oval2(.228,1.235,.02,.03)),.008,.1,.008),'#fffaf3','brilho',110,300,False,False)
     c.node('olhoD',(0,1.18,.42)); c.add('olhoD',decal(H,mir2(arc2(.245,1.225,.1,.055,.016,195,345)),.012,.1),'#1d1519','lustro',110,700,False,False)
@@ -56,7 +52,7 @@ exec(s,ns)
 # ---------- Byte de financas
 s=troca(bichos.byte,[("def byte(fin=False):","def byteH(fin=True):"),("Char('byteF' if fin else 'byte')","Char('byte')"),
  ("c.add('cabeca',decal(scr,mir2(arc2(.24,1.29","c.node('olhoF',(0,1.31,.4)); c.add('olhoF',decal(scr,mir2(arc2(.24,1.29"),
- ("moeda(c,'bracoD',(.72,.5,.3),.2,(-6,8,-8))","c.node('moeda',(.735,.455,.225)); moeda(c,'moeda',(.735,.455,.225),.2,(-4,6,-8)); dedos(c,w,'plastico',.92); [q.update(occ=False) for q in c.parts if q['node']=='moeda']"),
+ ("moeda(c,'bracoD',(.72,.5,.3),.2,(-6,8,-8))","c.node('moeda',(.69,.46,.27)); moeda(c,'moeda',(.69,.46,.27),.2,(-6,8,-8)); [q.update(occ=False) for q in c.parts if q['node']=='moeda']"),
  ("return c","""
     V='#5dffb4'
     c.node('olhoA',(0,1.31,.4)); c.add('olhoA',decal(scr,mir2(rect2(.24,1.32,.05,.09,.05)),.012,.1),V,'luz',110,800,False,False)
@@ -109,7 +105,7 @@ def coisas():
     cabo=cone((0,-.13,0),(0,.3,0),.02,.02)
     oi=un2(lambda x,y:np.abs(np.hypot((x+.05)/.9,y-.03)-.066)-.021,rect2(.085,.005,.02,.06,.012),oval2(.085,.1,.022,.022))
     n('placa',(cabo,'#e0b98a','pele',80,260),(slab(rnd(rect2(0,.5,.2,.14,.09),.03),0,.032,.02),'#fff6e6','plastico',80,900),(slab(lambda x,y:hi(x/1.05,(y-.48)/1.05),.032,.014,.006),'#3a3144','brilho',90,900),(at(slab(lambda x,y:oi(x/1.05,(y-.48)/1.05),.032,.014,.006),(0,0,0),ry=180),'#c4502b','brilho',90,900))
-    perna=U(0,cone((-.16,.9,-.03),(-.24,0,.05),.02,.02),cone((.16,.9,-.03),(.24,0,.05),.02,.02),cone((0,.9,-.04),(0,0,-.34),.02,.02))
+    perna=U(0,cone((-.16,.9,-.06),(-.24,0,.0),.02,.02),cone((.16,.9,-.06),(.24,0,.0),.02,.02),cone((0,.9,-.06),(0,0,-.34),.02,.02))
     n('cavalete',(perna,'#b9835a','pele',90,500),(box((0,.62,0),(.29,.29,.022),.012),'#fff3dc','pele',90,500),(box((0,.31,.03),(.3,.022,.05),.012),'#b9835a','pele',70,200))
     fr=U(0,mir(box((.46,.34,0),(.03,.34,.05),.018)),box((0,.66,0),(.49,.03,.05),.018),box((0,.03,0),(.49,.035,.09),.018)); va=U(0,*[cone((-.45,y,0),(.45,y,0),.009,.009) for y in (.19,.35,.51)])
     n('abaco',(fr,'#b0703f','lustro',110,1100),(va,'#e9dcc4','brilho',110,300))
