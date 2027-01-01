@@ -64,13 +64,13 @@ public class Aviso extends BroadcastReceiver {
       if (x == null || !id.equals(x.optString("id"))) continue;
       NotificationManager m = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
       m.createNotificationChannel(new NotificationChannel("lembretes", "Lembretes", NotificationManager.IMPORTANCE_HIGH));
-      Intent abre = new Intent(c, Tela.class).putExtra("tela", "lembretes").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-      String assunto = x.optString("assunto");
+      String tela = x.optString("tela", "lembretes");
+      Intent abre = new Intent(c, Tela.class).putExtra("tela", tela).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
       m.notify(id, 1, new Notification.Builder(c, "lembretes")
           .setSmallIcon(R.drawable.aviso).setColor(0xff2f8f6e)
-          .setContentTitle(x.optString("texto")).setContentText(assunto.isEmpty() ? "Lembrete do HUB" : assunto)
+          .setContentTitle(x.optString("texto")).setContentText(x.optString("sub", "Lembrete do HUB"))
           .setAutoCancel(true).setCategory(Notification.CATEGORY_REMINDER)
-          .setContentIntent(PendingIntent.getActivity(c, 1, abre, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE))
+          .setContentIntent(PendingIntent.getActivity(c, tela.hashCode(), abre, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE))
           .build());
       marca(c, x);
     }

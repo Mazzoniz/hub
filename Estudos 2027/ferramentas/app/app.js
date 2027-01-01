@@ -3,9 +3,13 @@
 const L=[],inicio=()=>JSON.parse(document.getElementById('inicio').textContent);let docs;
 // arquivo ilegível nunca é tratado como vazio: isso apagaria o progresso na primeira gravação
 const lido=Cel.ler();if(lido){docs=JSON.parse(lido).docs;if(!docs||typeof docs!=='object')throw Error('dados ilegíveis')}else docs=inicio();
-const lembra=()=>Cel.lembretes(JSON.stringify(Object.entries(docs.lembretes||{}).filter(([,l])=>!l.feito&&l.dia).map(([id,l])=>({id,texto:l.texto||'Lembrete',dia:l.dia,hora:l.hora||'',repete:l.repete||'',assunto:docs.assuntos?.[l.assunto]?.nome||''}))));
+// lembretes, e atividades com data, às 9h do dia
+let dito='';const lembra=()=>{const l=JSON.stringify([
+  ...Object.entries(docs.lembretes||{}).filter(([,l])=>!l.feito&&l.dia).map(([id,l])=>({id,texto:l.texto||'Lembrete',dia:l.dia,hora:l.hora||'',repete:l.repete||'',sub:docs.assuntos?.[l.assunto]?.nome||'Lembrete do HUB',tela:'lembretes'})),
+  ...Object.entries(docs.atividades||{}).filter(([,a])=>!a.feita&&a.prazo).map(([id,a])=>({id:'atividade-'+id,texto:a.nome||'Atividade',dia:a.prazo,hora:'',repete:'',sub:'Atividade para concluir hoje',tela:'atividades'}))]);
+  if(l!==dito){dito=l;Cel.lembretes(l)}};
 const snap=c=>({docs:Object.entries(docs[c]||{}).map(([id,d])=>({id,exists:true,data:()=>d})),metadata:{fromCache:false}});
-const muda=(c,f)=>{const antes=docs[c],C={...antes};f(C);docs[c]=C;if(!Cel.gravar(JSON.stringify({docs}))){docs[c]=antes;throw{code:'unavailable'}}if(c==='lembretes')lembra();L.filter(l=>l.c===c).forEach(l=>l.f(snap(c)))};
+const muda=(c,f)=>{const antes=docs[c],C={...antes};f(C);docs[c]=C;if(!Cel.gravar(JSON.stringify({docs}))){docs[c]=antes;throw{code:'unavailable'}}if(c==='lembretes'||c==='atividades')lembra();L.filter(l=>l.c===c).forEach(l=>l.f(snap(c)))};
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const doc=p=>{const[c,id]=p.split('/');return{id,set:async d=>muda(c,C=>{C[id]={...d}}),update:async d=>muda(c,C=>{if(!C[id])throw{code:'invalid_argument'};C[id]={...C[id],...d}}),delete:async()=>muda(c,C=>{delete C[id]})}};
 const db={doc,collection:c=>({add:async d=>{const r=doc(c+'/'+nid());await r.set(d);return r},onSnapshot:f=>{L.push({c,f});setTimeout(()=>f(snap(c)))}})};
