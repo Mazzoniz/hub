@@ -77,7 +77,7 @@ li.ok .t>span:first-child{background-size:100% 1.5px;color:var(--mut);font-weigh
 .ring{position:relative;display:grid;place-items:center;flex:none;width:var(--s);height:var(--s)}.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke-width:var(--g,9)}
 .ring .r0{stroke:var(--n0)}.ring .r1{stroke:var(--mk,var(--acc));stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--v))}
 .ring .r1[style*="--v:0;"]{stroke:none}.ring b{position:relative;font-weight:700}
-nav .ring .r0{stroke:var(--dom2)}nav .ring .r1{stroke:#46c799}
+nav .ring b{font-size:15px;letter-spacing:-.03em;color:var(--domt);font-variant-numeric:tabular-nums}nav .ring .r0{stroke:var(--dom2)}nav .ring .r1{stroke:#46c799}
 .sem{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;height:190px}
 .sem div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:13px;gap:4px;white-space:nowrap}
 .sem i{width:min(100%,34px);height:calc(var(--v)*.76%);background:var(--n2);border-radius:5px 5px 0 0;min-height:3px}.sem div:last-child i{background:var(--mk,var(--acc))}
@@ -135,7 +135,7 @@ form{display:grid;gap:16px}label{display:grid;gap:6px;font-weight:600}
 @media(max-width:900px){
  main,#estado{margin-left:0}.w{padding-inline:16px}.c7,.c6,.c5{grid-column:span 12}
  nav{position:sticky;top:var(--tb);inset-inline:0;width:auto;flex-direction:row;align-items:center;padding:8px 16px;overflow:visible;z-index:6}
- nav .mr{padding:0;margin-right:auto;font-size:16px}nav .mr .ring{--s:34px!important}#lat{display:none}#pe{margin:0;padding:0}#pe button{width:44px;padding:0;justify-content:center}#pe span{display:none}
+ nav .mr{padding:0;margin-right:auto;font-size:16px}nav .mr .ring{--s:38px!important}nav .mr .ring b{font-size:14px}#lat{display:none}#pe{margin:0;padding:0}#pe button{width:44px;padding:0;justify-content:center}#pe span{display:none}
  #abas{position:fixed;inset:auto 0 0;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--dom);padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:7}
  #abas button{flex-direction:column;justify-content:center;gap:2px;font-size:13px;padding:5px 0;min-height:54px}#abas svg{width:23px;height:23px}
  body{padding-bottom:76px}#aviso{bottom:92px}#tela{padding-block:18px 32px}
@@ -2977,7 +2977,7 @@ function desenha(){
   const xs=document.querySelector('.sub')?.scrollLeft||0,velho={},nova=vista!==aba+sub;
   document.querySelectorAll('[data-v]').forEach(e=>velho[e.dataset.v]=e.style.getPropertyValue('--v'));
   const pa=Math.max(0,Math.min(365,difer(hoje(),'2026-12-31')));
-  $('marca').innerHTML=anel('ano',pa/365*100,42,'')+`<span>HUB 2027<small>${pa?'Dia '+pa+' de 365':'Começa em '+pl(difer(INI,hoje()),'dia','dias')}</small></span>`;
+  $('marca').innerHTML=anel('ano',pa/365*100,42,pa?`<b aria-hidden="true">${pa}</b>`:'')+`<span>HUB 2027<small>${pa?'Dia '+pa+' de 365':'Começa em '+pl(difer(INI,hoje()),'dia','dias')}</small></span>`;
   $('abas').innerHTML=Object.entries(VIS).map(([k,n])=>{const at=appA==='gastos'?k==='gastos':!appA&&(aba===k||(k==='assuntos'&&!!idA()));return`<button data-a="aba" data-id="${k}" aria-current="${at}" class="${at&&nova?'vai':''} ${EXTRA.includes(k)?'ex':''}">${at?'<i class="ind"></i>':''}${ico(k)}<span>${n}</span></button>`}).join('')+`<button class="cel" data-a="maismenu" aria-current="${!appA&&EXTRA.includes(aba)}">${ico('grade')}<span>Mais</span></button>`;
   $('pe').innerHTML=`<button data-a="mov" aria-pressed="${mov}" aria-label="Animações ${mov?'ligadas':'desligadas'}">${ico('brilho')}<span>Animações ${mov?'ligadas':'desligadas'}</span></button>`;
   if(!pronto){$('tela').innerHTML=`<div class="w" aria-hidden="true"><div class="esq" style="height:44px;max-width:280px;margin-bottom:22px"></div><div class="gd"><div class="esq p c7"></div><div class="esq p c5"></div><div class="esq p"></div></div></div>`;return}
