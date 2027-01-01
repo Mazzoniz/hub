@@ -1,0 +1,1 @@
+{"name":"gameee","private":true,"type":"module","scripts":{"build":"node ferramentas/montar.js","test":"node --test testes/regras.test.js"},"dependencies":{"@fontsource/barlow-semi-condensed":"6.0.3","@fontsource/passion-one":"6.0.0","esbuild":"0.28.2","three":"0.188.0"}}

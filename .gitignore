@@ -58,6 +58,12 @@
 # Criar jogos: RPG encerrado, só o resumo
 !/Criar jogos/**
 
+# Gameee: RPG de criaturas, só o código (sons e jogo pronto se montam por comando)
+!/Gameee/**
+/Gameee/node_modules/
+/Gameee/sons/
+/Gameee/pronto/
+
 # Gosto do Mazoni, uma página
 !/GOSTO.md
 

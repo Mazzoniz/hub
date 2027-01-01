@@ -1,0 +1,4 @@
+<!doctype html><body style="margin:0;background:#8a9a86"><script type="module">
+import {desenha} from '../src/arte/tinta.js';import {DESENHOS} from '../src/arte/criaturas.js';
+const q=new URLSearchParams(location.search).get('q');const N=q?q.split(','):Object.keys(DESENHOS);
+for(const n of N){const d=document.createElement('div');d.style.cssText='display:flex';for(const e of [1,2,3]){const c=desenha(DESENHOS[n](e),512);c.style.cssText='width:400px;height:400px';d.append(c)}document.body.append(d)}document.title='ok'</script>

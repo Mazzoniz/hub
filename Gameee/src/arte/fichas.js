@@ -1,0 +1,16 @@
+// Desenhos prontos das criaturas, feitos uma vez e reaproveitados em todas as telas.
+import * as T from 'three'; import { desenha } from './tinta.js'; import { DESENHOS, PRONTOS } from './criaturas.js';
+const C = new Map(), X = new Map(), U = new Map();
+export function tela(esp, est) { const k = esp + est; if (!C.has(k)) C.set(k, desenha(DESENHOS[esp](est), 640)); return C.get(k); }
+export async function carregaProntos() { for (const k in PRONTOS) { const i = new Image(); i.src = PRONTOS[k].imagem; await i.decode(); const c = document.createElement('canvas'); c.width = c.height = 640; const e = Math.min(620 / i.width, 608 / i.height); c.getContext('2d').drawImage(i, 320 - i.width * e / 2, 608 - i.height * e, i.width * e, i.height * e); c.f = 1; C.set(k.replace('-', ''), c); } }
+export function textura(esp, est) { const k = esp + est; if (!X.has(k)) { const t = new T.CanvasTexture(tela(esp, est)); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; X.set(k, t); } return X.get(k); }
+export function url(esp, est, escuro) { const k = esp + est + !!escuro; if (!U.has(k)) { const o = tela(esp, est), c = document.createElement('canvas'); c.width = c.height = 320; const x = c.getContext('2d'); x.drawImage(o, 0, 0, 320, 320); if (escuro) { x.globalCompositeOperation = 'source-in'; x.fillStyle = '#0c1a1c'; x.fillRect(0, 0, 320, 320); } U.set(k, c.toDataURL()); } return U.get(k); }
+export function retrato(esp, est, escuro) { // só a criatura, ocupando o quadro
+  const k = 'r' + esp + est + !!escuro; if (!U.has(k)) { const o = tela(esp, est), e = 640 / 400, [x, y, w, a] = (o.caixa || [0, 0, 400, 400]).map((v) => v * e), L = Math.max(w, a) + 24, c = document.createElement('canvas'); c.width = c.height = 300; const q = c.getContext('2d'); q.drawImage(o, x + w / 2 - L / 2, y + a / 2 - L / 2, L, L, 0, 0, 300, 300); if (escuro) { q.globalCompositeOperation = 'source-in'; q.fillStyle = '#0c1a1c'; q.fillRect(0, 0, 300, 300); } U.set(k, c.toDataURL()); } return U.get(k); }
+export const ALTURA = [0, 1.9, 2.7, 3.6]; // tamanho no mundo, por estágio
+export function boneco(esp, est, esc = 1) { // placa de pé no chão, com respiração
+  const c = tela(esp, est), L = ALTURA[est] * esc * (1 / c.f) * 1.05, g = new T.PlaneGeometry(1, 1, 1, 8); g.translate(0, 0.45, 0);
+  const m = new T.MeshBasicMaterial({ map: textura(esp, est), alphaTest: 0.5, side: T.DoubleSide }); m.uni = { t: { value: 0 }, v: { value: 1 }, clarao: { value: 0 }, tom: { value: new T.Color(1, 1, 1) } };
+  m.onBeforeCompile = (s) => { Object.assign(s.uniforms, { uT: m.uni.t, uV: m.uni.v, uC: m.uni.clarao }); s.vertexShader = 'uniform float uT,uV;\n' + s.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed=position; float h=max(0.,position.y); transformed.x+=sin(uT*2.1)*.014*h*uV; transformed.y+=sin(uT*2.9)*.016*h*uV;'); s.fragmentShader = 'uniform float uC;\n' + s.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight=mix(outgoingLight,vec3(1.,.95,.8),uC);\n#include <opaque_fragment>'); };
+  const o = new T.Mesh(g, m); o.scale.set(L, L, 1); o.L = L; o.castShadow = true; o.customDepthMaterial = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, map: m.map, alphaTest: 0.5 }); return o;
+}
