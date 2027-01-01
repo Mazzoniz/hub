@@ -12,6 +12,7 @@ export function material(tipo, nome){
   const [cor, forca] = BORDA[nome];
   if (tipo === 'luz' || tipo === 'brilho') return new T.MeshBasicMaterial({vertexColors:true, toneMapped:false});
   const m = new T.MeshPhysicalMaterial({vertexColors:true, roughness:.72, metalness:0});
+  if (tipo === 'pele2') m.roughness = .55;
   if (tipo === 'lustro') { m.roughness = .4; m.clearcoat = .5; m.clearcoatRoughness = .25; }
   if (tipo === 'plastico') { m.roughness = .38; m.clearcoat = .35; m.clearcoatRoughness = .3; }
   if (tipo === 'ouro') { m.roughness = .32; m.clearcoat = .6; }
@@ -31,7 +32,7 @@ export function material(tipo, nome){
 }
 export function traco(cor){ // contorno de tinta: a própria malha, virada do avesso e um pouco maior
   return new T.ShaderMaterial({side:T.BackSide, uniforms:{cor:{value:new T.Color(cor)}},
-    vertexShader:`void main(){ vec4 v = modelViewMatrix*vec4(position,1.); v.xyz += normalize(normalMatrix*normal)*.0135; gl_Position = projectionMatrix*v; }`,
+    vertexShader:`void main(){ vec4 v = modelViewMatrix*vec4(position,1.); v.xyz += normalize(normalMatrix*normal)*.0135; gl_Position = projectionMatrix*v; v.z -= .04; vec4 f = projectionMatrix*v; gl_Position.z = f.z/f.w*gl_Position.w; }`,
     fragmentShader:`uniform vec3 cor; void main(){ gl_FragColor = vec4(cor,1.);
 #include <colorspace_fragment>
     }`});

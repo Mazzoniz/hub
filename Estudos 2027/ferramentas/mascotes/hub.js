@@ -14,9 +14,11 @@ const PAI = {orelhaE:'cabeca',orelhaD:'cabeca',olhoA:'cabeca',olhoF:'cabeca',olh
 // Braço de dois ossos: a malha dobra no cotovelo e a pata chega no ponto pedido. Punho em relação ao ombro; polo é para onde o cotovelo aponta.
 const PUNHO = {nexo:[.016,-.475,.14], lume:[.016,-.44,.13], byte:[.29,-.32,.1]}, POLO = {nexo:[.75,-.45,-.5], lume:[.75,-.45,-.5], byte:[.5,-.6,-.6]}, ESTICA = 1.45;
 const passo3 = (a, b, x) => { x = Math.max(0, Math.min(1, (x-a)/(b-a))); return x*x*(3-2*x); };
+// a pata gira em volta do ombro em vez de cortar caminho por dentro do corpo
+const gira = (a, b, w) => { const l = a.length()*(1-w)+b.length()*w, d = a.clone().normalize().lerp(b.clone().normalize(), w); d.z += .25*Math.sin(w*Math.PI); return a.copy(d.normalize().multiplyScalar(l)); };
 class Braco {
   constructor(no, nome, l){
-    this.no = no; this.l = l; this.punho = new T.Vector3(...PUNHO[nome]); this.punho.x *= l; this.L = this.punho.length(); this.eixo = this.punho.clone().normalize(); this.polo = new T.Vector3(...POLO[nome]); this.polo.x *= l; this.M = []; this.ult = new T.Vector3(9,9,9);
+    this.no = no; this.l = l; this.punho = new T.Vector3(...PUNHO[nome]); this.punho.x *= l; this.L = this.punho.length(); this.eixo = this.punho.clone().normalize(); this.polo = new T.Vector3(...POLO[nome]); this.polo.x *= l; this.M = []; this.ult = new T.Vector3(9,9,9); this.recuo = new T.Vector3(-.05*l, .03, -.15);
     no.updateMatrixWorld(true); const inv = no.matrixWorld.clone().invert(), L = []; no.traverse(o => o.isMesh && !(o.parent.isMesh) && L.push(o));
     for (const o of L) { const m = inv.clone().multiply(o.matrixWorld), g = o.geometry.clone(), P = o.geometry.attributes.position, N = o.geometry.attributes.normal, n = P.count, p = new Float32Array(n*3), q = new Float32Array(n*3), nm = new T.Matrix3().getNormalMatrix(m), a = new T.Vector3();
       for (let i = 0; i < n; i++) { a.fromBufferAttribute(P, i).applyMatrix4(m).toArray(p, i*3); a.fromBufferAttribute(N, i).applyMatrix3(nm).normalize().toArray(q, i*3); }
@@ -24,17 +26,18 @@ class Braco {
       o.geometry = g; for (const c of o.children) if (c.isMesh) c.geometry = g; no.add(o); o.position.set(0,0,0); o.quaternion.identity(); o.scale.set(1,1,1); this.M.push({g, p, q, n}); }
   }
   // alvo em relação ao ombro; devolve onde a pata ficou
-  vai(alvo){
-    const {L, eixo} = this, d0 = alvo.length() || .001, d = Math.max(L*.3, Math.min(d0, L*ESTICA)), A = alvo.clone().multiplyScalar(d/d0); this.falta = d0-d;
-    if (A.distanceToSquared(this.ult) < 1e-8) return A; this.ult.copy(A);
+  vai(alvo, reta = 0, fecha = 0){
+    const {L, eixo} = this, d0 = alvo.length() || .001, d = Math.max(L*.5, Math.min(d0, L*ESTICA)), A = alvo.clone().multiplyScalar(d/d0); this.falta = d0-d;
+    if (A.distanceToSquared(this.ult) < 1e-8 && reta === this.reta && fecha === this.fecha) return A; this.fecha = fecha; this.ult.copy(A); this.reta = reta;
+    const sobe = passo3(.04, .3, A.distanceTo(this.punho)), Rx = this.recuo.x*sobe, Ry = this.recuo.y*sobe, Rz = this.recuo.z*sobe, qh = q => reta ? q.clone().multiply(new T.Quaternion().slerp(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, -.1, 1).normalize(), this.eixo), reta)) : q;
     const k = Math.max(1, d/(L*.9995)), m = L*k/2, dir = A.clone().normalize(), alt = Math.sqrt(Math.max(0, m*m-d*d/4)), lado = this.polo.clone().addScaledVector(dir, -this.polo.dot(dir)).normalize();
     const E = dir.clone().multiplyScalar(d/2).addScaledVector(lado, alt), q1 = new T.Quaternion().setFromUnitVectors(eixo, E.clone().normalize()), q2 = new T.Quaternion().setFromUnitVectors(eixo, A.clone().sub(E).normalize());
-    const M1 = new T.Matrix3().setFromMatrix4(new T.Matrix4().makeRotationFromQuaternion(q1)).elements, M2 = new T.Matrix3().setFromMatrix4(new T.Matrix4().makeRotationFromQuaternion(q2)).elements, ex = eixo.x, ey = eixo.y, ez = eixo.z, W = this.punho, H = L/2;
+    const M1 = new T.Matrix3().setFromMatrix4(new T.Matrix4().makeRotationFromQuaternion(q1)).elements, M2 = new T.Matrix3().setFromMatrix4(new T.Matrix4().makeRotationFromQuaternion(q2)).elements, M3 = new T.Matrix3().setFromMatrix4(new T.Matrix4().makeRotationFromQuaternion(qh(q2))).elements, ex = eixo.x, ey = eixo.y, ez = eixo.z, W = this.punho, H = L/2;
     for (const {g, p, q, n} of this.M) { const P = g.attributes.position.array, N = g.attributes.normal.array;
-      for (let i = 0; i < n*3; i += 3) { const x = p[i], y = p[i+1], z = p[i+2], t = x*ex+y*ey+z*ez, s = t/L, a = passo3(.3, .7, s), b = passo3(.68, .9, s), e = Math.max(0, Math.min(t, L))*(k-1);
-        const ux = x+ex*e, uy = y+ey*e, uz = z+ez*e, fx = ux-ex*H*k, fy = uy-ey*H*k, fz = uz-ez*H*k, hx = x-W.x, hy = y-W.y, hz = z-W.z;
-        for (let c = 0; c < 3; c++) { const r1 = M1[c]*ux+M1[c+3]*uy+M1[c+6]*uz, r2 = E.getComponent(c)+M2[c]*fx+M2[c+3]*fy+M2[c+6]*fz, r3 = A.getComponent(c)+M2[c]*hx+M2[c+3]*hy+M2[c+6]*hz, r = r1+(r2-r1)*a; P[i+c] = r+(r3-r)*b;
-          const n1 = M1[c]*q[i]+M1[c+3]*q[i+1]+M1[c+6]*q[i+2], n2 = M2[c]*q[i]+M2[c+3]*q[i+1]+M2[c+6]*q[i+2]; N[i+c] = n1+(n2-n1)*a; } }
+      for (let i = 0; i < n*3; i += 3) { const x = p[i], y = p[i+1], z = p[i+2], t = x*ex+y*ey+z*ez, s = t/L, a = passo3(.3, .7, s), b = passo3(.68, .9, s), e = Math.max(0, Math.min(t, L))*(k-1), o = 1-passo3(-.1, .5, s);
+        const ux = x+ex*e, uy = y+ey*e, uz = z+ez*e, fx = ux-ex*H*k, fy = uy-ey*H*k, fz = uz-ez*H*k, hx = x-W.x, hy = y-W.y, hz = z-W.z > .02 ? .02+(z-W.z-.02)*(1-.85*fecha*b) : z-W.z;
+        for (let c = 0; c < 3; c++) { const r1 = M1[c]*ux+M1[c+3]*uy+M1[c+6]*uz+(c ? c === 1 ? Ry : Rz : Rx)*o, r2 = E.getComponent(c)+M2[c]*fx+M2[c+3]*fy+M2[c+6]*fz, r3 = A.getComponent(c)+M3[c]*hx+M3[c+3]*hy+M3[c+6]*hz, r = r1+(r2-r1)*a; P[i+c] = r+(r3-r)*b;
+          const n1 = M1[c]*q[i]+M1[c+3]*q[i+1]+M1[c+6]*q[i+2], n2 = M2[c]*q[i]+M2[c+3]*q[i+1]+M2[c+6]*q[i+2], n3 = M3[c]*q[i]+M3[c+3]*q[i+1]+M3[c+6]*q[i+2], nn = n1+(n2-n1)*a; N[i+c] = nn+(n3-nn)*b; } }
       g.attributes.position.needsUpdate = g.attributes.normal.needsUpdate = true; }
     return A;
   }
@@ -44,7 +47,7 @@ class Braco {
 const baixa = (base, n) => guarda[base+n] ??= fetch(base + n + '.json').then(r => r.ok ? r.json() : Promise.reject(Error(r.status))).then(b => loader.parseAsync(Uint8Array.from(atob(b), c => c.charCodeAt(0)).buffer, '')).catch(e => { delete guarda[base+n]; throw e; });
 function veste(cena, nome){ // troca os materiais e põe o traço de tinta
   const mats = {}, tr = traco(TRACO[nome]), L = []; cena.traverse(o => o.isMesh && L.push(o));
-  for (const o of L) { const t = o.material.name; o.material = mats[t] ??= material(t, nome); if (t === 'pele' || t === 'plastico') o.add(new T.Mesh(o.geometry, tr)); }
+  for (const o of L) { const t = o.material.name; o.material = mats[t] ??= material(t, nome); if (t === 'pele' || t === 'plastico' || nome === 'coisas' && (t === 'lustro' || t === 'ouro')) o.add(new T.Mesh(o.geometry, tr)); }
 }
 function valor(chaves, t, padrao){
   let a = [0, 0];
@@ -65,6 +68,7 @@ class Bicho {
     for (const o of [...c.children]) { this.N[o.name === 'corpo' ? 'tronco' : o.name] = o; this.corpo.add(o); }
     c.updateMatrixWorld(true); this.B = {}; this.mao = {}; this.maoDe = {};
     for (const l of 'DE') { const b = this.N['braco'+l]; this.B[l] = new Braco(b, nome, l === 'D' ? 1 : -1); const g = this.N['mao'+l] = new T.Group(); g.position.copy(b.position).add(this.B[l].punho); this.corpo.add(g); }
+    for (const l of 'DE') { const d = this.N['dedos'+l]; this.N['mao'+l].add(d); d.position.set(0, 0, 0); }
     for (const f in PAI) if (this.N[f]) { const p = this.N[PAI[f]]; this.N[f].position.sub(p.position); p.add(this.N[f]); }
     for (const k in this.N) this.base(this.N[k]);
     this.olho('F'); this.N.boca && (this.N.boca.visible = false);
@@ -121,7 +125,7 @@ class Bicho {
     const E = this.enq, al = this.clipe && !this.gesto ? this.clipe.enq || [0,1] : this.gesto || !this.ficou ? E.a : this.ficou; E.a = al; const g = parado ? 1 : 1-Math.exp(-dt*7); E.x += (al[0]-E.x)*g; E.w += (al[1]-E.w)*g;
     if (this.N.faiscas) this.N.faiscas.visible = false; // os riscos soltos ao lado da cabeça pareciam desligados do bicho
     // pisca: intervalo irregular, às vezes duas vezes
-    if (this.olhoQ === 'A' && !parado) { this.pisca -= dt; if (this.pisca < 0) { const f = -this.pisca/.14; this.N.olhoA.scale.y *= Math.max(.06, Math.abs(1-2*f)); if (f >= 1) this.pisca = Math.random() < .22 ? .12 : 1.6 + Math.random()*4.2; } }
+    if (this.olhoQ === 'A' && !parado) { this.pisca -= dt; if (this.pisca < 0) { const f = -this.pisca/.14; this.N.olhoA.scale.y *= Math.max(.06, Math.abs(1-2*f)); if (Math.abs(1-2*f) < .45) { this.N.olhoA.visible = false; this.N.olhoD.visible = true; } else { this.N.olhoA.visible = true; this.N.olhoD.visible = false; } if (f >= 1) this.pisca = Math.random() < .22 ? .12 : 1.6 + Math.random()*4.2; } }
   }
   // a pata vai até o objeto (mao: {D:{em, p, de, ate}}) ou segue os ângulos do braço; o cotovelo sai da conta
   patas(v, t, m, parado){
@@ -130,9 +134,11 @@ class Bicho {
       const alvo = B.punho.clone().applyEuler(new T.Euler(rx, 0, rz)).multiplyScalar((1+sy)*(1-.16*Math.min(1, Math.hypot(rx, rz)))), M = this.mao[l]; let w = 0;
       if (M) { w = passo3(M.de || 0, (M.de || 0)+(M.em ? .28 : .26), t) * (M.ate ? 1-passo3(M.ate, M.ate+.3, t) : 1);
         if (w > 0) { const q = new T.Vector3(M.p[0]+(v[`mao${l}.x`] || 0), M.p[1]+(v[`mao${l}.y`] || 0), M.p[2]+(v[`mao${l}.z`] || 0)); let c = M.em && (this.N[M.em] || this.usados[M.em]?.o); const s = c && this.usados[M.em] ? c.scale.x/(this.usados[M.em].u.s || 1) : 1; if (c && s < .5) c = null, w = 0;
-          for (; c && c !== this.corpo; c = c.parent) { c.updateMatrix(); q.applyMatrix4(c.matrix); } if (w) alvo.lerp(q.sub(o), w); } }
-      const de = this.maoDe[l]; if (de && !this.gesto && C && !parado) { const e = passo3(0, .24, this.t); if (e < 1) alvo.lerp(de.clone().sub(o), 1-e); }
-      this.N['mao'+l].position.copy(B.vai(alvo)).add(o); B.w = w; }
+          for (; c && c !== this.corpo; c = c.parent) { c.updateMatrix(); q.applyMatrix4(c.matrix); } if (w) gira(alvo, q.sub(o), w); } }
+      const de = this.maoDe[l]; if (de && !this.gesto && C && !parado) { const e = passo3(0, .24, this.t); if (e < 1) gira(alvo, de.clone().sub(o), 1-e); }
+      this.N['mao'+l].position.copy(B.vai(alvo, w*(M?.reta || 0), M?.g !== undefined ? w : 0)).add(o); B.w = w;
+      const D = this.N['dedos'+l], mo = this.N.moeda, perto = mo && (mo.parent === this.N.maoD || mo.position.distanceTo(this.N.maoD.position) < .24), pega = M && M.g !== undefined && !(l === 'D' && perto) ? M : this.nome === 'byte' ? {g:0, v:-1} : null, f = pega ? pega === M && this.nome !== 'byte' ? passo3(.55, .95, w) : 1 : 0; if (mo) mo.visible = mo.scale.x > .02;
+      D.visible = f > .02; if (D.visible) { D.rotation.set(pega.gx || 0, 0, pega.g); D.scale.set((pega.v || 1)*f, f, f); } }
   }
   coisa(n, dt, parado){
     const c = this.usados[n], t = c.clipe === this.clipe ? this.t : 99, [a,b,v] = c.clipe.volta || [0,0,1], tt = t > b && v > 1 ? t-(b-a)*(v-1) : t;
@@ -168,7 +174,7 @@ export function montar(el, op = {}){
   const img = new Image(); img.alt = op.alt ?? ''; img.src = base + (dupla ? 'dupla' : nomes[0]) + '.webp'; img.draggable = false; const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true');
   for (const x of [img, cv]) x.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain'; cv.style.opacity = 0; caixa.append(img, cv); el.append(caixa);
   const mov = op.mov ?? !matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const cena = new T.Scene(), cam = new T.PerspectiveCamera(24, 1, .1, 50); luzes(cena); const giro = op.giro ?? (dupla ? 0 : (op.lado ?? 1)*.36);
+  const cena = new T.Scene(), cam = new T.PerspectiveCamera(24, 1, 2, 30); luzes(cena); const giro = op.giro ?? (dupla ? 0 : (op.lado ?? 1)*.36);
   const m = {vis:true, pronto:false, anim:mov, B:[], fila:op.estado || null, morto:false,
     quadro(dt, parado){ for (const b of this.B) b.anda(dt, parado); this.pinta(); },
     pinta(){ const w = caixa.clientWidth, h = caixa.clientHeight; if (!w || !h) return; const q = Math.min(devicePixelRatio || 1, 2), W = Math.round(w*q), H = Math.round(h*q);
