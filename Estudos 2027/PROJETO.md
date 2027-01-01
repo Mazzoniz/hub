@@ -53,6 +53,14 @@ Publicações guardadas, com capa, explicação, busca, assuntos, coleções, fa
 - https://mazzoniz.github.io/demos/estudos/ (repositório `demos`, pasta `estudos/`, público, fora do Google). Sem os dados de Mazoni; o progresso de cada pessoa fica no aparelho dela (`localStorage`, chave `estudos-2027`), com cópia para guardar em Assuntos
 - Atualizar: `node ferramentas/montar-web.cjs <demos>/estudos`, `node testes/web.cjs <demos>/estudos`, commit e push no `demos`. Os assuntos iniciais estão em `ferramentas/inicio-web.json`. Mudou o site de Mazoni? O link não muda sozinho
 
+## App do celular (01/01/2027)
+APK para o Android de Mazoni, com o HUB inteiro dentro. Abre sem internet.
+- Código: `ferramentas/app/` (`montar-app.cjs` explica o uso). Usa `estudos.html` e os apps como estão; não há segunda versão da página.
+- **O APK, `dados.json`, `salvos/` e a chave de assinatura são pessoais: ficam na pasta do projeto no Claude (`app-hub/`), nunca aqui.** Sem a mesma chave, o Android não atualiza o app, e desinstalar apaga o progresso.
+- O progresso fica em um arquivo do celular, com cópia interna por dia de uso (10 últimas). `dados.json` só vale na primeira abertura: atualizar o app não mexe no progresso. Celular e site não se atualizam sozinhos; a passagem é por Guardar uma cópia e Trazer.
+- Lembretes tocam pelo Android. A voz das aulas é a do aparelho.
+- App novo: aumente `VERSAO`. Teste: `SO_PAGINA=1` no montador e `testes/app.cjs`. O teste usa um Android de mentira; a parte Java ainda não rodou em aparelho.
+
 ## Skill
 Visual: `sistema-imersivo` (ícones, animações e transições). Não usar o padrão de site de `ux-ui-sites`: Mazoni recusou. Ícones Lucide (licença ISC), fonte Onest. Conteúdo do reel: `estudar-reels`
 

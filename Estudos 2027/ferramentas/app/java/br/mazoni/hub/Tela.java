@@ -1,0 +1,329 @@
+package br.mazoni.hub;
+
+import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
+import android.util.Base64;
+import android.view.View;
+import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.webkit.RenderProcessGoneDetail;
+import android.widget.Toast;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/** O HUB inteiro mora dentro do app (pasta assets/hub) e abre neste endereço de mentira, que nunca vai à internet. */
+public class Tela extends Activity {
+  static final String CASA = "https://hub.local/";
+  private WebView w;
+  private TextToSpeech voz;
+  private boolean vozPronta;
+  private ValueCallback<Uri[]> escolha;
+  private byte[] salvar;
+
+  @Override
+  protected void onCreate(Bundle b) {
+    super.onCreate(b);
+    monta(getIntent().getStringExtra("tela"));
+  }
+
+  private void monta(String tela) {
+    w = new WebView(this);
+    w.setBackgroundColor(0xff101815);
+    WebSettings s = w.getSettings();
+    s.setJavaScriptEnabled(true);
+    s.setDomStorageEnabled(true);
+    s.setMediaPlaybackRequiresUserGesture(false);
+    s.setAllowFileAccess(false);
+    s.setAllowContentAccess(false);
+    s.setSupportMultipleWindows(false);
+    w.addJavascriptInterface(new Ponte(), "Cel");
+    w.setWebViewClient(new Cliente());
+    w.setWebChromeClient(new WebChromeClient() {
+      @Override
+      public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> r, FileChooserParams p) {
+        if (escolha != null) escolha.onReceiveValue(null);
+        escolha = r;
+        try {
+          // todo tipo de arquivo: muitos celulares não reconhecem a cópia pelo tipo e a deixariam apagada na lista
+          startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), 1);
+        } catch (ActivityNotFoundException e) {
+          escolha = null;
+          return false;
+        }
+        return true;
+      }
+    });
+    setContentView(w);
+    w.loadUrl(CASA + "index.html" + (tela == null ? "" : "#" + tela));
+  }
+
+  @Override
+  protected void onNewIntent(Intent i) {
+    super.onNewIntent(i);
+    String t = i.getStringExtra("tela");
+    if (t != null) w.evaluateJavascript("location.hash=" + JSONObject.quote(t), null);
+  }
+
+  @Override
+  public void onBackPressed() {
+    w.evaluateJavascript("!!(window.__volta&&window.__volta())", new ValueCallback<String>() {
+      @Override
+      public void onReceiveValue(String v) {
+        if (!"true".equals(v)) moveTaskToBack(true);
+      }
+    });
+  }
+
+  @Override
+  protected void onDestroy() {
+    if (voz != null) voz.shutdown();
+    w.destroy();
+    super.onDestroy();
+  }
+
+  @Override
+  protected void onActivityResult(int q, int ok, Intent d) {
+    Uri u = ok == RESULT_OK && d != null ? d.getData() : null;
+    if (q == 1 && escolha != null) {
+      escolha.onReceiveValue(u == null ? null : new Uri[] {u});
+      escolha = null;
+    }
+    if (q == 2) {
+      byte[] b = salvar;
+      salvar = null;
+      if (u == null || b == null) {
+        salvou("desistiu");
+        return;
+      }
+      try (OutputStream o = getContentResolver().openOutputStream(u, "wt")) {
+        o.write(b);
+      } catch (IOException | RuntimeException e) {
+        diz("Não consegui salvar o arquivo.");
+        salvou("erro");
+        return;
+      }
+      diz("Arquivo salvo.");
+      salvou("ok");
+    }
+  }
+
+  private void salvou(String r) {
+    w.evaluateJavascript("window.__salvou&&window.__salvou('" + r + "')", null);
+  }
+
+  private void diz(String t) {
+    Toast.makeText(this, t, Toast.LENGTH_LONG).show();
+  }
+
+  private void fora(Uri u) {
+    if (!"https".equals(u.getScheme()) && !"http".equals(u.getScheme())) return;
+    try {
+      startActivity(new Intent(Intent.ACTION_VIEW, u).addCategory(Intent.CATEGORY_BROWSABLE));
+    } catch (ActivityNotFoundException e) {
+      diz("Não achei um navegador neste celular.");
+    }
+  }
+
+  private class Cliente extends WebViewClient {
+    @Override
+    public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+      if (r.getUrl().toString().startsWith(CASA)) return false;
+      fora(r.getUrl());
+      return true;
+    }
+
+    @Override
+    public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+      Uri u = r.getUrl();
+      String f = u.getPath();
+      if (!u.toString().startsWith(CASA) || f == null || f.contains("..")) return responde(404, "Not Found", "text/plain", new byte[0], null);
+      if (f.endsWith("/")) f += "index.html";
+      byte[] b;
+      try {
+        b = Guarda.tudo(getAssets().open("hub" + f));
+      } catch (IOException e) {
+        return responde(404, "Not Found", "text/plain", new byte[0], null);
+      }
+      String pede = null;
+      for (Map.Entry<String, String> h : r.getRequestHeaders().entrySet()) if ("range".equalsIgnoreCase(h.getKey())) pede = h.getValue();
+      int[] t = Agenda.trecho(pede, b.length);
+      if (t == null) return responde(200, "OK", Agenda.tipo(f), b, null);
+      byte[] p = new byte[t[1] - t[0] + 1];
+      System.arraycopy(b, t[0], p, 0, p.length);
+      return responde(206, "Partial Content", Agenda.tipo(f), p, "bytes " + t[0] + "-" + t[1] + "/" + b.length);
+    }
+
+    private WebResourceResponse responde(int n, String m, String tipo, byte[] b, String trecho) {
+      Map<String, String> h = new HashMap<>();
+      h.put("Accept-Ranges", "bytes");
+      h.put("Cache-Control", "no-store");
+      h.put("Content-Length", String.valueOf(b.length));
+      if (trecho != null) h.put("Content-Range", trecho);
+      boolean texto = tipo.startsWith("text/") || tipo.endsWith("json");
+      return new WebResourceResponse(tipo, texto ? "utf-8" : null, n, m, h, new ByteArrayInputStream(b));
+    }
+
+    @Override
+    public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
+      // faltou memória no celular: monta a tela de novo em vez de fechar o app. Os dados já estão no arquivo.
+      if (v == w) {
+        v.destroy();
+        monta(null);
+      }
+      return true;
+    }
+  }
+
+  /** O que a página pode pedir ao celular. Só as páginas de dentro do app chegam aqui. */
+  private class Ponte {
+    @JavascriptInterface
+    public String ler() {
+      return Guarda.le(Tela.this, "dados.json");
+    }
+
+    @JavascriptInterface
+    public boolean gravar(String t) {
+      Guarda.copiaDoDia(Tela.this);
+      return Guarda.grava(Tela.this, "dados.json", t);
+    }
+
+    @JavascriptInterface
+    public void lembretes(final String l) {
+      try {
+        Aviso.troca(Tela.this, l);
+      } catch (JSONException e) {
+        return;
+      }
+      if (l.length() > 2 && Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED)
+        runOnUiThread(new Runnable() {
+          @Override
+          public void run() {
+            requestPermissions(new String[] {"android.permission.POST_NOTIFICATIONS"}, 3);
+          }
+        });
+    }
+
+    @JavascriptInterface
+    public void salvar(final String nome, final String tipo, final String base64) {
+      final byte[] b = Base64.decode(base64, Base64.DEFAULT);
+      runOnUiThread(new Runnable() {
+        @Override
+        public void run() {
+          salvar = b;
+          try {
+            startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(tipo).putExtra(Intent.EXTRA_TITLE, nome), 2);
+          } catch (ActivityNotFoundException e) {
+            salvar = null;
+            salvou("erro");
+            diz("Este celular não deixou escolher onde salvar.");
+          }
+        }
+      });
+    }
+
+    @JavascriptInterface
+    public void acesa(final boolean sim) {
+      runOnUiThread(new Runnable() {
+        @Override
+        public void run() {
+          if (sim) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+          else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        }
+      });
+    }
+
+    @JavascriptInterface
+    public void cor(final int fundo, final boolean clara) {
+      runOnUiThread(new Runnable() {
+        @Override
+        public void run() {
+          getWindow().setStatusBarColor(0xff000000 | fundo);
+          getWindow().setNavigationBarColor(0xff000000 | fundo);
+          getWindow().getDecorView().setSystemUiVisibility(clara ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0);
+        }
+      });
+    }
+
+    @JavascriptInterface
+    public void falar(final String id, final String texto, final String lingua, final float ritmo) {
+      runOnUiThread(new Runnable() {
+        @Override
+        public void run() {
+          if (voz != null && vozPronta) {
+            fala(id, texto, lingua, ritmo);
+            return;
+          }
+          if (voz != null) voz.shutdown();
+          voz = new TextToSpeech(Tela.this, new TextToSpeech.OnInitListener() {
+            @Override
+            public void onInit(int s) {
+              vozPronta = s == TextToSpeech.SUCCESS;
+              if (!vozPronta) {
+                diz("Este celular está sem voz. Instale “Serviços de fala do Google”.");
+                falou(id, false);
+                return;
+              }
+              voz.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                @Override public void onStart(String i) {}
+                @Override public void onDone(String i) { falou(i, true); }
+                @Override public void onError(String i) { falou(i, false); }
+                @Override public void onStop(String i, boolean x) { falou(i, false); }
+              });
+              fala(id, texto, lingua, ritmo);
+            }
+          });
+        }
+      });
+    }
+
+    private void fala(String id, String texto, String lingua, float ritmo) {
+      Locale l = "ja".equals(lingua) ? Locale.JAPAN : "pt".equals(lingua) ? new Locale("pt", "BR") : Locale.US;
+      if (voz.setLanguage(l) < TextToSpeech.LANG_AVAILABLE) {
+        diz("Falta a voz em " + l.getDisplayLanguage(new Locale("pt", "BR")) + ". Baixe nas configurações do celular, em Conversão de texto em voz.");
+        falou(id, false);
+        return;
+      }
+      voz.setSpeechRate(ritmo);
+      if (voz.speak(texto, TextToSpeech.QUEUE_FLUSH, null, id) != TextToSpeech.SUCCESS) falou(id, false);
+    }
+
+    private void falou(final String id, final boolean ok) {
+      runOnUiThread(new Runnable() {
+        @Override
+        public void run() {
+          if (!isDestroyed()) w.evaluateJavascript("window.__falou&&window.__falou(" + JSONObject.quote(id) + "," + ok + ")", null);
+        }
+      });
+    }
+
+    @JavascriptInterface
+    public void calar() {
+      runOnUiThread(new Runnable() {
+        @Override
+        public void run() {
+          if (voz != null && vozPronta) voz.stop();
+        }
+      });
+    }
+  }
+}

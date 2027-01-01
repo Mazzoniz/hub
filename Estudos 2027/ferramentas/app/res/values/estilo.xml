@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- claro aqui e escuro em values-night: é pelo tema do app que a página sabe se o celular está no modo escuro -->
+  <color name="fundo">#101815</color>
+  <style name="Hub" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:windowBackground">@color/fundo</item>
+    <item name="android:statusBarColor">@color/fundo</item>
+    <item name="android:navigationBarColor">@color/fundo</item>
+    <item name="android:colorAccent">#46c799</item>
+  </style>
+</resources>
