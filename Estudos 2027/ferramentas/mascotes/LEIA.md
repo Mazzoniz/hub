@@ -41,6 +41,5 @@ Nada de mão nem dedos: Mazoni achou horrível. As patas são bolinhas de pelúc
 
 Julgue em tamanho grande: `bash grandes.sh` monta quadros de 600 px em /tmp/g1 a g5. Em miniatura, pata em forma de bola e braço atravessando objeto passam sem ser vistos.
 
-## Pelo (`pelo.js`)
-Mazoni achou a pele lisa "massinha". Nexo e Lume têm pelo em 18 camadas (12 no celular, menos se o aparelho for lento). O comprimento em cada ponto sai do `pack.mjs` (função `pelo`) e vai no quarto número da cor: curto perto dos olhos, zero no lenço. Byte não tem pelo: plástico e metal refletem uma sala (`reflete`, em `hub.js`). `sh gera.sh` monta tudo. O julgador demora: rode em partes, `node julga.mjs x.png "b=nexo&p=1"`.
-Entrada do Nexo: só acena e pisca um olho, sem pular (pedido de Mazoni).
+## Estilo
+A pele é lisa. Testei pelo em camadas e Mazoni mandou voltar: não refazer (o código ficou no histórico, commit "Mascotes: pelo em Nexo e Lume"). Entrada do Nexo: só acena e pisca um olho, sem pular (pedido de Mazoni). `sh gera.sh` monta tudo. O julgador demora: rode em partes, `node julga.mjs x.png "b=nexo&p=1"`.
