@@ -1,0 +1,4 @@
+<body><div id=a style="width:120px;height:120px"></div><script src="mascotes/mascotes.js"></script><script>
+(async()=>{const out=[];for(const b of ['nexo','lume','byte']){const m=Mascotes.montar(a,{bicho:b});await m.carregado;m._m.vis=false;const k=m._m.B[0];
+for(const c of Object.keys(Mascotes.CLIPES[b]).filter(c=>c!=='_gestos'))for(const neg of [0,1]){k.mola={e:[0,0,0,0],d:[0,0,0,0],r:[0,0,0,0],a:[0,0]};k.tocar(c,c[0]==='_');if(neg)k.anda(-.012);for(let i=0;i<160;i++)k.anda([.008,.05,.016,.033][i%4]);
+const r=[k.N.orelhaE||k.N.antena,k.N.cabeca].map(o=>o.rotation.z);if(r.some(x=>!isFinite(x)))out.push(b+' '+c+(neg?' tempo negativo':''))}m.destruir()}console.log('quebras: '+(out.join(', ')||'nenhuma'));document.title='ok'})()</script>

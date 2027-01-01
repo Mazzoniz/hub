@@ -1,0 +1,32 @@
+# Mascotes no HUB 2027
+
+Copie a pasta `mascotes/` para junto de `index.html`. Nada vem de fora. Os modelos vão em `.json` (o `.glb` em base64), porque o site não aceita `.glb`: depois de gerar um `.glb`, converta. Carregue `mascotes/mascotes.js` só quando precisar (857 KB, 225 KB compactado).
+
+```js
+const m = Mascotes.montar(el, {bicho:'nexo', estado:'boasvindas', lado:-1, mov:true});
+m.tocar('missao');   // devolve uma promessa que termina com a animação
+m.parar(); m.seguir(); m.destruir();
+```
+
+- `el` precisa de largura e altura. O canvas ocupa tudo, com fundo transparente. Para 112 px visíveis de bicho, use uma caixa de uns 150 px.
+- `bicho`: `nexo`, `lume`, `byte` ou `dupla` (Nexo e Lume juntos, só com `dia`; caixa mais larga que alta). `lado`: 1 olha para a direita, -1 para a esquerda.
+- `mov`: passe a chave de animações do app. Sem passar, segue o aparelho. Com `false`, mostra a pose final parada.
+- Fora da tela e com a aba escondida, para sozinho. Sem WebGL ou sem arquivo, fica o `.webp`.
+- Um mascote montado por vez. Ao trocar de aba, `destruir()`.
+
+## Quem aparece
+`Mascotes.QUEM[lugar]` devolve `[bicho, animação]` para: hoje, ingles, japones, instrumentos, ouvido, matematica, metas, biblia, libras, inteligencia, teclado, violino, lembretes, salvos, gastos, gastosResumo, contaPaga, passouLimite, metaGuardada, missao, aula, naoPassou, diaCompleto, voltou. `auto` quer dizer: o bicho que já estiver na tela; no início, alterne Nexo e Lume por dia.
+
+## Falas
+`Mascotes.fala(lugar, {nome, n, t, hora})`. Texto sempre fora do canvas. São sugestões, todas em `falas.js`.
+
+## Byte
+`Mascotes.analisar(S, hoje, {k, ini, fim, resta, ent}, {ini})` devolve `[{id, anima, texto}]` em ordem de importância. `k` vem de `gMes`, `ini` e `fim` de `gPer`, `resta` e `ent` de `gTot`; o último argumento é o `gPer` do mês anterior. Mostre uma frase por vez, com um botão para a próxima. Roda no aparelho; nenhum número sai dele.
+
+## Dose
+- Missão: 1,2 s. Aula: 2,4 s. Dupla: uma vez por dia, só quando fecha tudo.
+- Área: toca ao abrir, uma vez por visita, e depois fica quieto.
+- Nunca cobre botão. Toque no bicho repete; um botão de fechar guarda a escolha.
+- Falta não vira cobrança: use `voltou`, sem contar os dias perdidos.
+- Libras: o bicho só observa. Não criar sinal com a pata.
+O porquê está em `pesquisa-mascotes-de-apoio.md`.

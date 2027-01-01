@@ -1,0 +1,9 @@
+import {chromium} from 'playwright-core';import http from 'http';import fs from 'fs';
+const srv=http.createServer((q,s)=>{const f='site'+q.url.split('?')[0];if(!fs.existsSync(f)){s.writeHead(404);return s.end()}s.writeHead(200,{'content-type':f.endsWith('js')?'text/javascript':f.endsWith('html')?'text/html':f.endsWith('webp')?'image/webp':'application/octet-stream'});s.end(fs.readFileSync(f))}).listen(0);
+const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+await Promise.all([['pc',1280,1000],['cel',390,844]].map(async([n,w,h])=>{const p=await b.newPage({viewport:{width:w,height:h}});
+p.on('console',m=>/Driver/.test(m.text())||console.log(n,m.text().slice(0,300)));p.on('pageerror',e=>console.log('ERR',n,e.message));
+await p.route('https://cdn.jsdelivr.net/npm/three@0.187.0/**',r=>r.fulfill({path:'node_modules/three'+new URL(r.request().url()).pathname.split('three@0.187.0')[1],contentType:'text/javascript'}));await p.route('https://fonts.**',r=>r.abort());
+await p.goto(`http://localhost:${srv.address().port}/index.html`);await p.waitForFunction(()=>document.querySelectorAll('.palco.vivo').length>=0&&document.querySelector('#cena canvas')?.style.opacity==='1',null,{timeout:40000});
+await p.waitForTimeout(2500);await p.screenshot({path:n+'.png'});await p.click('#m-byte-resumo');await p.waitForTimeout(6000);console.log(n,await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth,document.querySelector('#texto').textContent]+''));await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:n+'2.png'});await p.click('#m-dupla-dia');await p.waitForTimeout(5000);await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:n+'3.png'});}));
+await b.close();srv.close()

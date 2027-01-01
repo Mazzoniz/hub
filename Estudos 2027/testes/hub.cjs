@@ -25,7 +25,7 @@ for(const[nome,w,h,tema]of[['celular',360,740,'light'],['pc',1280,800,'light'],[
  await p.locator('.mis li').nth(2).locator('.ck').click();await p.getByText('Bíblia em dia. Falta 1 missão.').waitFor();assert.equal((await B()).config.missoes.f_20270101,'instrumentos');
  await p.locator('.mis li').nth(2).locator('.ck').click();await p.getByText('Faltam 2 missões').waitFor();await p.locator('.mis li').nth(2).locator('.ck').click();await p.getByText('Falta 1 missão').waitFor();
  // a aula conta sozinha
- await p.evaluate(()=>claude.use('db').then(d=>d.doc('sessoes/aula-libras-2027-01-01').set({assunto:'libras',min:6,dia:'2027-01-01',nota:'Aulas',app:'aula'})));await p.getByText('Tudo feito por hoje.').waitFor();await foto('m1',false);
+ await p.evaluate(()=>claude.use('db').then(d=>d.doc('sessoes/aula-libras-2027-01-01').set({assunto:'libras',min:6,dia:'2027-01-01',nota:'Aulas',app:'aula'})));await p.getByText('Tudo feito por hoje.').waitFor();await p.getByText('Dia completo!').waitFor();await p.waitForTimeout(3500);await foto('dia',false);await bt('Continuar').click();await p.locator('#dlg').waitFor({state:'hidden'});await p.waitForTimeout(900);assert(!await p.locator('#dlg').isVisible(),'o parabéns aparece uma vez por dia');await foto('m1',false);
  await p.locator('.mis li').nth(1).locator('.ck').click();await p.getByText('já conta pelo estudo').waitFor();
  // mais uma e trocar
  await bt('Mais uma missão').click();await p.locator('.esc2 button',{hasText:'Inglês'}).click();await foto('ajusta',false);await bt('Salvar').click();await p.waitForFunction(()=>document.querySelector('.mis .ring b').textContent==='3/4');assert.equal((await B()).config.missoes.t_20270101,'ingles,libras,instrumentos');

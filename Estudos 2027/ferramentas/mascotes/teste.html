@@ -1,0 +1,9 @@
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script><body style="margin:0"><canvas id=c></canvas><script type=module>
+import {carregar,luzes,T} from './mascotes.js';
+window.ok=1;const q=new URLSearchParams(location.search),Y=(q.get('y')||'25').split(',').map(Number),L=(q.get('b')||'nexo,pingo,lume,zuzu,baku,byte').split(','),S=+(q.get('s')||600),col=+(q.get('c')||3);
+const r=new T.WebGLRenderer({canvas:c,antialias:true,alpha:true,preserveDrawingBuffer:true});r.toneMapping=T.NeutralToneMapping;r.autoClear=false;
+const n=L.length*Y.length,rows=Math.ceil(n/col);r.setSize(col*S,rows*S);r.setClearColor('#221f2a',q.has('a')?0:1);r.clear();r.setScissorTest(true);
+let i=0;for(const b of L){const m=await carregar(b);for(const y of Y){const s=new T.Scene();luzes(s);s.add(m.raiz);m.raiz.rotation.y=y*Math.PI/180;m.anima(0,.01);if(q.has('p')){m.pular();for(let k=0;k<12;k++)m.anima(k*.033,.033)}
+const cam=new T.PerspectiveCamera(24,1,.1,50);cam.position.set(0,1.5,6.7);cam.lookAt(0,1.08,0);
+const X=i%col*S,Z=(rows-1-Math.floor(i/col))*S;r.setViewport(X,Z,S,S);r.setScissor(X,Z,S,S);r.render(s,cam);i++}}
+document.title='ok'</script>

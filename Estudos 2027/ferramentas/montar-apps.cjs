@@ -20,7 +20,7 @@ const lista=(d,b='')=>fs.readdirSync(path.join(d,b),{withFileTypes:true}).flatMa
 const troca=(h,a,b)=>{if(!h.includes(a))throw Error('Não achei: '+a);return h.replace(a,()=>b)};
 const APP='<script type="module" src="js/app.js"></script>';
 const limpa=h=>h.replace(/<link rel="(manifest|icon|apple-touch-icon)"[^>]*>\n?/g,'').replace(/<meta (name="(claude:search|robots|description)"|property="og:)[^\n]*\n/g,'');
-function copia(para){for(const[id,a]of Object.entries(APPS)){const de=path.join(HUB,a.pasta),d=path.join(para,id);fs.rmSync(d,{recursive:true,force:true});
+function copia(para){fs.cpSync(path.join(__dirname,'../mascotes'),path.join(para,'mascotes'),{recursive:true});for(const[id,a]of Object.entries(APPS)){const de=path.join(HUB,a.pasta),d=path.join(para,id);fs.rmSync(d,{recursive:true,force:true});
   for(const f of lista(de)){if(FORA.test(f))continue;fs.mkdirSync(path.dirname(path.join(d,f)),{recursive:true});fs.copyFileSync(path.join(de,f),path.join(d,f))}
   fs.writeFileSync(path.join(d,'ponte.js'),PONTE);
   fs.writeFileSync(path.join(d,'index.html'),troca(limpa(fs.readFileSync(path.join(de,'index.html'),'utf8')),APP,`<script src="ponte.js" data-chave="${a.chave}" data-app="js/app.js"></script>`))}

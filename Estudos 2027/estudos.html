@@ -215,7 +215,11 @@ dialog::backdrop{backdrop-filter:blur(4px)}dialog[open]{animation:nasce .3s var(
 /* tela de início */
 .ini{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;min-height:300px;color:#fff;padding:28px 30px 84px;background:#14283f}.ini>div{max-width:min(560px,74%)}
 .ini h1{font-size:clamp(32px,5vw,48px);margin:4px 0 8px}.ini p{color:#ffffffe0;font-size:16px}.ini p:last-child{font-size:18px;color:#fff;text-wrap:balance}
-.pais{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.masc{position:absolute;right:7%;bottom:58px;height:190px;width:auto;z-index:-1}
+.pais{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.ms{position:relative;display:block;flex:none;padding:0;background:none;border-radius:20px}button.ms,button.ms:hover{background:none}.ms:active{transform:none}.mh{position:absolute;inset:0}.mh>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ini .ms{position:absolute;right:5%;bottom:44px;width:250px;height:250px}.fimA .ms{width:200px;height:200px;margin:-14px 0 -10px}
+.mb{display:flex;align-items:center;gap:6px;background:var(--sup);border-radius:18px;padding:4px 6px 4px 4px;margin-block:0 16px}.mb .ms{width:124px;height:124px}.mb>div{flex:1;min-width:0}.mb b{font-size:15px;color:var(--mut);font-weight:600}.mb p{font-size:18px;line-height:1.4;text-wrap:pretty;max-width:60ch;min-height:1.4em}.mb .x{padding-inline:0;color:var(--acc);white-space:nowrap}.mb .ic{align-self:flex-start}.mbv{margin:-8px 0 8px}
+.capa+.mb,.capa+.mbv{margin-top:16px;margin-bottom:0}
+.dc{display:grid;justify-items:center;text-align:center;gap:10px}.dc .ms{width:min(360px,100%);aspect-ratio:4/3;margin-top:-8px}.dc p{color:var(--mut);text-wrap:balance}.dc .gr{width:100%;margin-top:8px}
 .cse{margin-top:-52px;position:relative}
 .atl{display:grid;grid-template-columns:1fr 1fr;gap:12px}.atl>div{position:relative;display:grid}.atl button:not(.mais1){display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center;justify-content:stretch;text-align:start;background:var(--sup);border-radius:18px;padding:14px;min-height:132px;align-content:start}
 .atl .tl{margin-bottom:8px}.atl .tl+span{margin-bottom:8px;font-size:15px}.atl b,.atl small{grid-column:1/-1}.atl b{font-size:24px;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}.atl b i{font-style:normal;font-size:15px;font-weight:500;color:var(--mut);letter-spacing:0}.atl small{color:var(--mut);font-size:14px;font-weight:400}
@@ -227,7 +231,7 @@ dialog::backdrop{backdrop-filter:blur(4px)}dialog[open]{animation:nasce .3s var(
 .gcd .ac button:not(.f){background:var(--dom2);color:var(--domt)}
 .entra .pais .l1{animation:monta .9s var(--sai) backwards}.entra .pais .l2{animation:monta .9s .08s var(--sai) backwards}.entra .pais .l3{animation:monta .9s .16s var(--sai) backwards}@keyframes monta{from{transform:translateY(70px)}}
 .entra .atl>*{animation:sobe .45s .2s var(--sai) backwards}.nuv{animation:nuv 60s ease-in-out infinite alternate}@keyframes nuv{to{transform:translateX(-90px)}}.estr circle{animation:pisca 4s calc(var(--t)*.7s) ease-in-out infinite}
-@media(max-width:900px){.ini{margin:-18px -16px 0;border-radius:0 0 28px 28px;min-height:292px;padding:22px 20px 84px}.ini>div{max-width:none}.ini p:last-child{max-width:62%}.masc{right:5%;height:112px;bottom:62px}.atl .tl{width:34px;height:34px;border-radius:10px}.atl button:not(.mais1){column-gap:8px}.atl .mais1{right:6px;top:8px}.atl>div .tl+span{padding-right:36px}.mis .ac{flex-wrap:nowrap}.mis .ac button{padding-inline:6px;font-size:15px;gap:6px}.cse{margin-top:-58px}.mis .ac button{flex:1 1 auto;white-space:nowrap}}
+@media(max-width:900px){.ini{margin:-18px -16px 0;border-radius:0 0 28px 28px;min-height:292px;padding:22px 20px 84px}.ini>div{max-width:none}.ini p:last-child{max-width:62%}.ini .ms{right:-4px;width:160px;height:160px;bottom:48px}.mb .ms{width:104px;height:104px}.mb p{font-size:17px}.atl .tl{width:34px;height:34px;border-radius:10px}.atl button:not(.mais1){column-gap:8px}.atl .mais1{right:6px;top:8px}.atl>div .tl+span{padding-right:36px}.mis .ac{flex-wrap:nowrap}.mis .ac button{padding-inline:6px;font-size:15px;gap:6px}.cse{margin-top:-58px}.mis .ac button{flex:1 1 auto;white-space:nowrap}}
 /* telas do projeto de gastos dentro da aba */
 .gab{margin:0 0 16px}#treino.dentro{background:var(--bg);color:var(--ink)}#treino.dentro header{flex-wrap:wrap;gap:14px 20px;max-width:1180px;width:100%;margin:0 auto;padding:26px 24px 4px}#treino.dentro h1{flex:1}#treino.dentro .gab{margin:0}#treino.dentro header .sub button{color:var(--mut)}#treino.dentro header .sub button[aria-current=true]{color:var(--ink)}#treino.dentro iframe{background:var(--bg)}#treino.dentro :focus-visible{outline-color:var(--acc)}
 @media(max-width:900px){#treino.dentro{top:calc(var(--tb) + 60px);bottom:calc(66px + env(safe-area-inset-bottom));z-index:4}#treino.dentro header{padding:18px 16px 2px;gap:10px}#treino.dentro h1{flex-basis:100%}.gab button{padding-inline:7px;font-size:14px;flex:1 0 auto}.gab{width:100%;gap:0}}
@@ -2650,6 +2654,7 @@ function desA(){const e=$('aula');if(!A){e.hidden=true;e.innerHTML='';return}
   e.innerHTML=`<header><button class="ic" data-a="saiaula" aria-label="Sair da aula">${ico('x')}</button><span class="b" role="progressbar" aria-label="Progresso da aula" aria-valuenow="${Math.round(A.fim?100:pc)}"><i style="--v:${A.ant??0}"></i></span><small>${E(A.as.nome)}</small></header><div class="pal ${A.novo===false?'':'nv'}"><div class="mi">${c}</div></div><footer class="${A.res&&'ok'in A.res?(A.res.ok?'ce':'er'):''}"><div>${pe}</div></footer>`;
   e.hidden=false;const b=e.querySelector('header i');b.getBoundingClientRect();A.ant=A.fim?100:pc;b.style.setProperty('--v',A.ant);A.novo=true;
   const fo=e.querySelector('#esc:not(:disabled)')||e.querySelector('footer .f:not(:disabled)')||e.querySelector('.ops button');fo?.focus({preventScroll:true});
+  if(A.fim)mcSinc();
   if(s?.ouv&&!A.res&&!A.fim&&!A.sair&&!s.foi){s.foi=1;fala(s.ouv)}}
 function responde(ok,o={}){const s=A.fila[A.i];conta();if(!s.volta)ok?A.ok++:A.erro++;if(!ok&&(s.n||0)<2)A.fila.push({...s,ord:null,esc:null,v:'',foi:0,t:s.k==='traca'?0:s.t,er:0,f:0,dica:0,volta:1,n:(s.n||0)+1});
   if(ok&&o.festa)festa();if(o.pula)return segue();A.res={ok,t:TX.certo[A.i%4],...o};A.novo=false;try{ok&&navigator.vibrate?.(10)}catch{}desA()}
@@ -2664,7 +2669,7 @@ async function termina(){if(A.salvo)return;A.salvo=1;const{C,a,u,m,as}=A,t=A.ok+
     await(se?muda('sessoes',sid,{min:se.min+min}):db.doc('sessoes/'+sid).set({assunto:as.id,min,dia:h,nota:'Aulas',app:'aula',criado:Date.now()}))};
   const eu=A;eu.guarda=guarda;eu.fim.salvo=await grava(guarda);if(A===eu){eu.novo=false;desA();if(passou){px=innerWidth/2;py=innerHeight*.3;festa()}}}
 function telaFim(){const f=A.fim,m=A.m,n=f.n;
-  return[`<div class="fimA"><span class="tl g" style="background:var(--c)">${ico(f.passou?m==='prova'?'trofeu':'estrela':'volta')}</span><h2>${!f.passou?'Ainda não foi desta vez':m==='prova'?'Nível concluído!':m==='rev'?'Revisão feita!':'Aula concluída!'}</h2><p>${!f.passou?'Para fechar o nível é preciso acertar 80% e fazer a tarefa final. Reveja as aulas e tente de novo quando quiser.':f.prox?'Ela volta '+quando(f.prox)+' para você não esquecer.':m==='rev'?'Esta já está firme na memória.':'As aulas deste nível foram marcadas como feitas.'}</p>
+  return[`<div class="fimA">${TEMB?'<div class="ms"></div>':`<span class="tl g" style="background:var(--c)">${ico(f.passou?m==='prova'?'trofeu':'estrela':'volta')}</span>`}<h2>${!f.passou?'Ainda não foi desta vez':m==='prova'?'Nível concluído!':m==='rev'?'Revisão feita!':'Aula concluída!'}</h2><p>${!f.passou?'Para fechar o nível é preciso acertar 80% e fazer a tarefa final. Reveja as aulas e tente de novo quando quiser.':f.prox?'Ela volta '+quando(f.prox)+' para você não esquecer.':m==='rev'?'Esta já está firme na memória.':'As aulas deste nível foram marcadas como feitas.'}</p>
   <div class="tri"><span><b>+${f.pts}</b>pontos</span><span><b>${f.nota}%</b>de acerto</span><span><b>${f.seq}</b>${f.seq===1?'dia seguido':'dias seguidos'}</span></div>${f.salvo?`<p>${ico('metas')}${n>=alvoD()?(f.bateu?'Você bateu a meta de hoje!':'Meta de hoje batida.'):'Faltam '+(alvoD()-n)+' pontos para a meta de hoje.'}</p>`:f.salvo===false?'<p class="at">Não consegui guardar. Confira a internet e toque em Guardar de novo.</p>':''}
   ${A.a?.l.length?`<h3>Para ir além</h3><ul class="frs">${A.a.l.map(([t,u])=>`<li><a href="${E(u)}" target="_blank" rel="noopener">${E(t)}${ico('fora')}</a></li>`).join('')}</ul>`:''}</div>`,
   f.salvo===false?'<button class="f gr" data-a="guardaula">Guardar de novo</button>':`<button class="${proxA(A.C)?'':'f '}gr" data-a="saiaula" data-ja="1">Terminar por agora</button>${proxA(A.C)?'<button class="f gr" data-a="maisaula">Próxima aula</button>':''}`]}
@@ -2776,8 +2781,42 @@ const EXTRA=['salvos','metas','lembretes'];
 const poeM=(c,v)=>D.config.some(x=>x.id==='missoes')?muda('config','missoes',{[c]:v}):db.doc('config/missoes').set({[c]:v});
 
 // ---------- tela de início ----------
-// A paisagem muda com a hora. MASC é o lugar do mascote, no chão à direita: [arquivo, nome]. Vazio até Mazoni aprovar os desenhos.
-const MASC=null;
+// Mascotes: Nexo e Lume nas áreas de estudo, Byte só em Gastos. O 3D (mascotes/mascotes.js) carrega depois da página; sem ele fica a imagem parada.
+const TEMB=true;
+const MQ={ingles:['nexo','ingles'],japones:['nexo','japones'],instrumentos:['nexo','violao'],matematica:['nexo','matematica'],metas:['nexo','metas'],biblia:['lume','biblia'],libras:['lume','libras'],inteligencia:['lume','inteligencia'],teclado:['lume','teclado'],violino:['lume','violino'],lembretes:['lume','lembretes'],salvos:['lume','salvos'],gastos:['byte','gastos']},MNO={nexo:'Nexo',lume:'Lume',byte:'Byte'};
+const MFA={biblia:['Abri na leitura de hoje.','Sem pressa. Um capítulo de cada vez.'],ingles:['Fale em voz alta, mesmo sem ninguém por perto.','Repita a frase antes de ver a resposta.'],libras:['Olhe o rosto também, não só as mãos.','Veja o vídeo duas vezes antes de tentar.'],japones:['Este é 木, árvore. A ordem dos traços ajuda a lembrar.','Escreva no ar junto comigo.'],instrumentos:['Afinou? Então vamos.','Devagar e certo vale mais que rápido.'],teclado:['Uma mão de cada vez, depois as duas.','Toque lento até sair sem parar.'],violino:['Arco reto, ombro solto.','Notas longas primeiro.'],matematica:['Errou? O erro mostra o passo que falta.','Resolva no papel, confira aqui.'],inteligencia:['Explique com as suas palavras. Se travar, releia.','Uma ideia em cima da outra.'],metas:['Diga quando e onde: depois do café, estudo dez minutos.','Meta boa cabe num dia comum.'],lembretes:['Deixe anotado aqui e tire da cabeça.'],salvos:['Guardado. Qual você usa hoje?']};
+let MC=null,mcL=null,mcP=null,mcD=null,mcDia=false,mcJa='',mcI=0,mcN=0;const mcV=new Set();
+let mcX=[];try{mcX=JSON.parse(localStorage.getItem('hub-mascotes')||'[]')}catch{}
+const mcAbre=()=>mcP??=new Promise((ok,er)=>{const s=document.createElement('script');s.src='mascotes/mascotes.js';s.onload=()=>window.Mascotes?ok(mcL=window.Mascotes):er();s.onerror=er;document.head.append(s)}).catch(()=>null);
+const mcArea=()=>aba.startsWith('a-')?aba.slice(2):aba;
+function mcTira(){if(!MC)return;MC.m?.destruir();MC.host.remove();MC=null}
+// um mascote por vez: a tela é refeita a cada mudança, e ele só troca de lugar
+function mcPoe(slot,bicho,ch,anima,lado=1){
+  if(MC?.ch===ch){if(MC.host.parentNode!==slot)slot.append(MC.host);return}
+  mcTira();const host=document.createElement('div'),eu=MC={ch,host,anima,m:null};host.className='mh';host.innerHTML=`<img src="mascotes/${bicho}.webp" alt="">`;slot.append(host);
+  const im=host.firstChild;mcAbre().then(L=>{if(!L||MC!==eu)return;const novo=!mcV.has(ch);mcV.add(ch);eu.m=L.montar(host,{bicho,estado:novo?eu.ja||anima:null,lado,mov});const i2=host.querySelector('.mascote img');(i2?.decode?.()||Promise.resolve()).catch(()=>{}).then(()=>im.remove());if(mcArea()==='gastos'&&!eu.leu){eu.leu=1;desenha()}})}
+const mcToca=n=>{if(!MC)return;if(MC.m)MC.m.tocar(n);else MC.ja=n};
+// Byte fala dos números que já estão na tela; a conta é feita no aparelho
+function mcByte(){const S=GS(),h=hoje();if(!S||!mcL)return null;const k=mesG||gMes(S,h),t=gTot(S,k);return mcL.analisar(S,h,{k,...gPer(S,k),resta:t.resta,ent:t.ent},{ini:gPer(S,mAdd(k,-1)).ini})}
+function mcSinc(){if(!TEMB||!pronto)return;
+  const h=hoje(),d=diaM(h);let toca='';
+  if(mcD?.h===h&&d.n>mcD.n){let ja='';try{ja=localStorage.getItem('hub-dia')}catch{}if(d.n===d.t&&ja!==h)mcDia=true;else toca='missao'}mcD={h,n:d.n};if(d.n<d.t)mcDia=false;
+  if(A){const s=$('aula').querySelector('.ms');if(!s)return mcTira();A.mc??=++mcN;const ok=A.fim.passou;return mcPoe(s,ok?MQ[A.as.id]?.[0]||'nexo':'lume','fim'+A.mc,ok?'aula':'calma')}
+  if($('dlg').open&&$('dlg').querySelector('.ms'))return;
+  if(appA)return mcTira();
+  if(mcDia&&!$('dlg').open&&!focoAberto){clearTimeout(mcJa);mcJa=setTimeout(()=>{if(mcDia&&!A&&!appA&&!focoAberto&&!$('dlg').open)mcCompleto(diaM(hoje()))},700)}
+  const tl=$('tela'),ini=tl.querySelector('.ini .ms');
+  if(ini){const b=difer(h,INI)%2?'lume':'nexo';mcPoe(ini,b,'hoje'+b,'boasvindas',-1);if(toca)mcToca(toca);return}
+  const a=mcArea(),q=MQ[a],pos=q&&(tl.querySelector('.gab')||tl.querySelector('.topo,.capa'));if(!pos)return mcTira();const n=MNO[q[0]];
+  if(mcX.includes(a)){mcTira();pos.insertAdjacentHTML('afterend',`<button class="x mbv" data-a="mcvolta">Mostrar ${n}</button>`);return}
+  let l=null,an=q[1],f='';if(a==='gastos'){l=mcByte();const x=l?.[mcI%l.length];if(x){an=x.anima;f=x.texto}else f=mcP&&!mcL?'':'Anote o primeiro gasto e eu começo as contas.'}else f=MFA[a][dia(h).getDate()%MFA[a].length];
+  pos.insertAdjacentHTML('afterend',`<section class="mb" aria-label="${n}"><button class="ms" data-a="mctoca" aria-label="${n}: repetir a animação"></button><div><b>${n}</b><p aria-live="polite">${E(f)}</p>${l?.length>1?`<button class="x" data-a="mcmais">Próxima (${mcI%l.length+1} de ${l.length})</button>`:''}</div><button class="ic" data-a="mcfecha" aria-label="Esconder ${n}">${ico('x')}</button></section>`);
+  mcPoe(tl.querySelector('.ms'),q[0],a,an);MC.anima=an;if(toca)mcToca(toca)}
+function mcCompleto(d){mcDia=false;try{localStorage.setItem('hub-dia',hoje())}catch{}form=null;$('dlg').innerHTML=`<div class="dc"><div class="ms"></div><h2 id="dt">Dia completo!</h2><p>${d.t} de ${d.t} missões feitas${seqB()>1?', e '+seqB()+' dias seguidos de Bíblia':''}. Amanhã a gente continua.</p><button class="f gr" data-a="fecha">Continuar</button></div>`;
+  $('dlg').showModal();mcPoe($('dlg').querySelector('.ms'),'dupla','dia'+hoje(),'dia')}
+const ACB={mctoca:()=>{if(MC)mcToca(MC.anima)},mcmais(){mcI++;desenha();if(MC)mcToca(MC.anima)},
+ mcfecha(){mcX=[...new Set([...mcX,mcArea()])];mcGuarda();desenha()},mcvolta(){mcX=mcX.filter(x=>x!==mcArea());mcV.delete(mcArea());mcGuarda();desenha()}};
+const mcGuarda=()=>{try{localStorage.setItem('hub-mascotes',JSON.stringify(mcX))}catch{}};
 const CEU={manha:['#173f52','#3f7f86','#f0b27a','#2c6a68','#1d4f4c','#123733'],tarde:['#0f4a5e','#2b8290','#a9d4bd','#2f7f73','#1f5f55','#13423b'],poente:['#26204a','#7a3b62','#ee8a5a','#4a3158','#2f2445','#1b1a32'],noite:['#0a1120','#14283f','#2f5a68','#16323f','#10252f','#0a1a20']};
 const hora=()=>{const h=new Date().getHours();return h>=5&&h<11?'manha':h>=11&&h<17?'tarde':h>=17&&h<19?'poente':'noite'};
 const pinho=(x,y,s)=>`<path d="M${x} ${y-s}l${s*.2} ${s*.36}h${-s*.07}l${s*.17} ${s*.3}h${-s*.07}l${s*.18} ${s*.34}h${-s*.82}l${s*.18} ${-s*.34}h${-s*.07}l${s*.17} ${-s*.3}h${-s*.07}z"/>`;
@@ -2793,7 +2832,7 @@ function cena(){const k=hora(),[a,b,c,d,e,f]=CEU[k],nt=k==='noite';
 const nomeU=()=>D.config.find(c=>c.id==='perfil')?.nome||'';
 function inicio(m){const h=hoje(),hr=new Date().getHours(),l=plano().dias[h]||[],k=m.l.find(x=>!fezM(x,h));
   const fr=m.n===m.t?'Dia completo. Descanse ou siga no que gosta.':!m.b&&l.length?'Comece por '+trechos(l).map(t=>t.t).join(' e ')+'.':k?'A próxima é '+nomeK(k)+'.':'Seu dia está em ordem.';
-  return`<header class="ini">${cena()}${MASC?`<img class="masc" src="${MASC[0]}" alt="${MASC[1]}">`:''}<div><p>${DSEM[dia(h).getDay()]}, ${dia(h).getDate()} de ${NMES[dia(h).getMonth()].toLowerCase()}</p><h1>${hr>=5&&hr<12?'Bom dia':hr>=12&&hr<18?'Boa tarde':'Boa noite'}${nomeU()?', '+E(nomeU()):''}</h1><p>${E(fr)}</p></div></header>`}
+  return`<header class="ini">${cena()}${TEMB?'<button class="ms" data-a="mctoca" aria-label="Mascote: repetir a animação"></button>':''}<div><p>${DSEM[dia(h).getDay()]}, ${dia(h).getDate()} de ${NMES[dia(h).getMonth()].toLowerCase()}</p><h1>${hr>=5&&hr<12?'Bom dia':hr>=12&&hr<18?'Boa tarde':'Boa noite'}${nomeU()?', '+E(nomeU()):''}</h1><p>${E(fr)}</p></div></header>`}
 function atalhos(){const S=GS(),x=resumoG(S,gMes(S,hoje())),cs=comCurso(),tt=cs.reduce((s,y)=>s+y.C.l.length,0),ft=cs.reduce((s,y)=>s+feitaN(y.C),0),b=seqB(),o=ofens().n,at=(k,id,c,ic,n,v,s)=>`<button data-a="${k}" ${id} style="--c:${c}"><span class="tl">${ico(ic)}</span><span>${n}</span><b>${v}</b><small>${s}</small></button>`;
   return`<div class="atl">${at('aba','data-id="biblia"','#12805c','biblia','Bíblia',numB(),b?pl(b,'dia seguido','dias seguidos'):Object.keys(lidos).length+' de 1.189 capítulos')}
   ${at('aba','data-id="assuntos"','#2461b8','assuntos','Estudos',tt?ft+'<i> de '+tt+'</i>':pl(D.assuntos.length,'assunto','assuntos'),o?pl(o,'dia seguido','dias seguidos'):tt?'aulas feitas':'para estudar')}
@@ -2868,7 +2907,7 @@ const ACG={
  async gapaga(){const{k,i,l}=gform;if(await gMuda(S=>S.meses[k][l].splice(i,1),'Apagado'))fecha()},
  gmes:b=>{mesG=mAdd(mesG||gMes(GS(),hoje()),Number(b.dataset.id));gTudo=false;desenha()},
  gtudo:()=>{gTudo=true;desenha()},
- gpago(b){const i=Number(b.dataset.id),k=mesG||gMes(GS(),hoje()),on=GS().meses[k].contas[i].pago;marcado=b.dataset.id;if(!on)festa();gMuda(S=>{const c=S.meses[k].contas[i];c.pago=!on;if(!on){c.data||=hoje();c.valor=c.valor||c.planejado}},on?'Conta reaberta':'Conta paga')},
+ gpago(b){const i=Number(b.dataset.id),k=mesG||gMes(GS(),hoje()),on=GS().meses[k].contas[i].pago;marcado=b.dataset.id;if(!on)festa();gMuda(S=>{const c=S.meses[k].contas[i];c.pago=!on;if(!on){c.data||=hoje();c.valor=c.valor||c.planejado}},on?'Conta reaberta':'Conta paga').then(ok=>{if(ok&&!on&&MC?.ch==='gastos')mcToca('contapaga')})},
  gpuxa(){const k=mesG||gMes(GS(),hoje());gMuda(S=>{for(const i of gPend(S,k)){const ks=Object.keys(i.valores).filter(x=>i.valores[x]>0).sort();gM(S,k).contas.push({nome:i.nome+(ks.length>1?` ${ks.indexOf(k)+1}/${ks.length}`:''),planejado:i.valores[k],valor:i.valores[k],pago:!!i.pagos?.[k],src:i.id})}},'Parcelas puxadas')},
  gtraz:()=>$('arqg').click()};
 
@@ -2939,7 +2978,7 @@ function desenha(){
   if(mexe.length){document.body.getBoundingClientRect();mexe.forEach(([e])=>getComputedStyle(e).width);mexe.forEach(([e,v])=>e.style.setProperty('--v',v))}
   const s=document.querySelector('.sub');if(s){s.scrollLeft=xs;const c=s.querySelector('[aria-current=true]');if(c&&(c.offsetLeft<s.scrollLeft||c.offsetLeft+c.offsetWidth>s.scrollLeft+s.clientWidth))s.scrollLeft=c.offsetLeft-12}
   const n=$('notas');if(n){n.dataset.a=aba;if(rasc!==null&&an.dataset.a===aba)n.value=rasc}
-  $('tela').inert=!!appA;desenhaFoco();tique();appTopo();
+  $('tela').inert=!!appA;desenhaFoco();tique();appTopo();mcSinc();
 }
 function desenhaFoco(){const t=timer(),f=$('foco');if(!t)focoAberto=false;
   f.hidden=!focoAberto;document.body.classList.toggle('pre',focoAberto||!!appA||!!A);if(!focoAberto){f.innerHTML='';return}
@@ -3011,7 +3050,7 @@ async function salva(){
 }
 function fecha(){form=null;$('dlg').close()}
 
-const AC={...ACA,...ACS,...ACM,...ACG,
+const AC={...ACA,...ACS,...ACM,...ACG,...ACB,
  aba:b=>vai(b.dataset.id,b),
  app:b=>abreApp(b.dataset.id),
  async appfecha(){await fechaApp();if(!appA&&location.hash.startsWith('#treino-'))location.hash=aba},
@@ -3030,7 +3069,7 @@ const AC={...ACA,...ACS,...ACM,...ACG,
  fecha,
  cor:b=>{form.v.cor=Number(b.dataset.id);for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b)},
  icone:b=>{form.v.icone=b.dataset.id;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b)},
- mov(){mov=!mov;try{localStorage.setItem('estudos-mov',mov?'sim':'nao')}catch{}poeMov();desenha();aviso(mov?'Animações ligadas':'Animações desligadas')},
+ mov(){mov=!mov;mcTira();try{localStorage.setItem('estudos-mov',mov?'sim':'nao')}catch{}poeMov();desenha();aviso(mov?'Animações ligadas':'Animações desligadas')},
  foco(){focoAberto=focoNovo=true;$('foco').dataset.ch='';desenhaFoco();tique()},
  menor(){focoAberto=false;desenhaFoco()},
  min:b=>{$('f-min').value=b.dataset.id},
@@ -3068,6 +3107,7 @@ $('dlg').addEventListener('input',()=>{$('erro').hidden=true});
 $('dlg').addEventListener('click',e=>{if(e.target.dataset?.a==='min')$('erro').hidden=true});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dlg').open&&!A&&!$('aula').dataset.f)focoAberto?AC.menor():appA&&AC.appfecha()});
 $('dlg').addEventListener('cancel',()=>{form=null});
+$('dlg').addEventListener('close',()=>{if(MC?.ch.startsWith('dia')&&!$('dlg').open){mcTira();$('dlg').innerHTML='';desenha()}});
 // virou o dia com o site aberto
 let ult=hoje();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ult!==hoje()){ult=hoje();desenha()}});
 

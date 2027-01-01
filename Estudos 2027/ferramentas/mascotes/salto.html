@@ -1,0 +1,8 @@
+<body><div id=a style="width:200px;height:200px"></div><script src="mascotes/mascotes.js"></script><script>
+(async()=>{const r=[];for(const b of ['nexo','lume','byte']){const m=Mascotes.montar(a,{bicho:b,mov:true});if(!await m.carregado)console.log('ERR carga');m._m.vis=false;const k=m._m.B[0],C=Object.keys(Mascotes.CLIPES[b]).filter(c=>c!=='_gestos');
+const L=['cabeca','bracoD','bracoE','corpo','orelhaD','rabo'].filter(n=>k.N[n]);let p=null,pior={};
+for(const c of [...C,...C.slice().reverse()]){k.tocar(c,c[0]==='_');for(let i=0;i<(c[0]==='_'?50:C.indexOf(c)%2?75:k.total*60+20);i++){k.anda(1/60);const s={};for(const n of L){const o=k.N[n];for(const e of 'xyz'){s[n+'.r'+e]=o.rotation[e];s[n+'.p'+e]=o.position[e]}}
+if(Object.values(s).some(x=>!isFinite(x)))console.log('ERR nan',b,c);if(p)for(const q in s){const d=Math.abs(s[q]-p[q]);if(d>(q.startsWith('corpo.ry')?.9:.42))pior[c+' '+q]=Math.max(pior[c+' '+q]||0,+d.toFixed(2))}p=s}}
+r.push(b+' '+C.length+' clipes, saltos: '+JSON.stringify(pior));m.destruir()}
+const s=Mascotes.montar(a,{bicho:'nexo',estado:'metas',mov:false});await s.carregado;r.push('parado: '+[s._m.B[0].fim!=null,a.querySelector('canvas').style.opacity,Object.keys(s._m.B[0].usados)]);s.destruir();
+const f=Mascotes.montar(a,{bicho:'nexo',base:'nada/'});r.push('sem arquivo: '+await f.carregado+' img '+a.querySelector('img').style.opacity);f.destruir();r.push('sobras: '+a.children.length);console.log(r.join('\n'));document.title='ok'})()</script>
