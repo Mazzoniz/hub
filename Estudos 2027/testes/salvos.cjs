@@ -14,5 +14,5 @@ await Promise.all([360,1280].map(async w=>{const p=await abre(w,1),c=p.locator('
   assert.deepEqual(await p.evaluate(()=>B.config.salvos),{f_item5:true,v_item5:true});await p.fill('#svq','');await ch('Favoritos');assert.equal(await c.count(),1);await ch('Só no vídeo');assert.equal(await c.count(),1);await ch('Todos');
   await p.selectOption('#svk','Minha coleção');assert.equal(await c.count(),10);await ch('Áudios');assert.equal(await p.locator('#svl li').count(),1);
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(p.er,[]);console.log(w,'ok')}));
-const p=await abre(360,0);await p.waitForTimeout(1200);assert.equal(await p.locator('#abas button').count(),10);assert.deepEqual(p.er,[]);console.log('sem os arquivos, a aba não aparece: ok');
+const p=await abre(360,0);await p.waitForTimeout(1200);assert.equal(await p.locator('#abas button').count(),12);assert.deepEqual(p.er,[]);console.log('sem os arquivos, a aba não aparece: ok');
 await b.close()})().catch(e=>{console.error(e);process.exit(1)});

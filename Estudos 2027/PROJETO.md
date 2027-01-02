@@ -61,6 +61,13 @@ Publicações guardadas, com capa, explicação, busca, assuntos, coleções, fa
 - https://mazzoniz.github.io/demos/estudos/ (repositório `demos`, pasta `estudos/`, público, fora do Google). Sem os dados de Mazoni; o progresso de cada pessoa fica no aparelho dela (`localStorage`, chave `estudos-2027`), com cópia para guardar em Assuntos
 - Atualizar: `node ferramentas/montar-web.cjs <demos>/estudos`, `node testes/web.cjs <demos>/estudos`, commit e push no `demos`. Os assuntos iniciais estão em `ferramentas/inicio-web.json`. Mudou o site de Mazoni? O link não muda sozinho
 
+## Pomodoro, 1 segundo por dia e adiantar (02/01/2027)
+- **Pomodoro**: `config/pomodoro` (tempos e assunto) e `config/pomo` (o que corre). Tudo sai de `ini` e `fim`; o que passou com o app fechado é fechado na volta (`poAnda`). Cada foco vira `sessoes/pomo-<ini>`. Não corre junto com o cronômetro. No app, `claude.use('avisos')` toca com ele fechado.
+- **1 segundo por dia** (`#ano`): vídeos só no celular, por `claude.use('ano')`, feito no APK. No site a aba só explica. `config/ano` {hora, liga} é o lembrete, lido pelo APK. Nada dos vídeos vai ao site nem ao hub.
+- **Adiantar**: os dias no cartão de missões (até 7 dias à frente). Fica em `f_<dia>` e `e_<dia>` de `config/missoes`; `e_` faz a sequência de estudo contar o dia. Assunto ainda pendente hoje conta primeiro para hoje.
+- **Contas do mês** no Resumo separadas pelo bloco de salário de onde vieram (`gContas`).
+- Teste: `testes/novos.cjs`.
+
 ## App do celular (01/01/2027)
 APK para o Android de Mazoni, com o HUB inteiro dentro. Abre sem internet.
 - Código: `ferramentas/app/` (`montar-app.cjs` explica o uso). Usa `estudos.html` e os apps como estão; não há segunda versão da página.
