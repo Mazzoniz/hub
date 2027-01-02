@@ -66,6 +66,7 @@ Publicações guardadas, com capa, explicação, busca, assuntos, coleções, fa
 - **1 segundo por dia** (`#ano`): vídeos só no celular, por `claude.use('ano')`, feito no APK. No site a aba só explica. `config/ano` {hora, liga} é o lembrete, lido pelo APK. Nada dos vídeos vai ao site nem ao hub.
 - **Adiantar**: os dias no cartão de missões (até 7 dias à frente). Fica em `f_<dia>` e `e_<dia>` de `config/missoes`; `e_` faz a sequência de estudo contar o dia. Assunto ainda pendente hoje conta primeiro para hoje.
 - **Contas do mês** no Resumo separadas pelo bloco de salário de onde vieram (`gContas`).
+- **Calendário do celular**, só no app (`claude.use('agenda')`): compromissos em Hoje e em Lembretes, lidos na hora. Nunca gravar no banco. No site segue o link da agenda do Google.
 - Teste: `testes/novos.cjs`.
 
 ## App do celular (01/01/2027)

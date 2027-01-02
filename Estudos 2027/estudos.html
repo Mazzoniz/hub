@@ -165,6 +165,7 @@ form{display:grid;gap:16px}label{display:grid;gap:6px;font-weight:600}
 .ang{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.ang>span{font-size:13px;color:var(--mut);text-align:center}.ang button{position:relative;padding:0;min-height:0;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:var(--n0);display:block;color:var(--mut)}.ang button b{position:absolute;left:6px;top:4px;font-size:14px;font-weight:600}.ang button svg{position:absolute;inset:auto 0 8px;margin:auto;width:18px;height:18px;opacity:.6}.ang img{width:100%;height:100%;object-fit:cover;display:block}.ang .tem b{color:#fff;text-shadow:0 1px 3px #000c}.ang .hj{outline:3px solid var(--acc);outline-offset:1px}
 .anh{display:flex;gap:14px;align-items:center;margin-bottom:12px}.anc{position:relative;flex:none;padding:0;width:72px;height:96px;border-radius:12px;overflow:hidden;background:var(--dom2)}.anc img{width:100%;height:100%;object-fit:cover}.anc svg{position:absolute;inset:0;margin:auto;color:#fff;filter:drop-shadow(0 1px 3px #000c)}.gr2{width:120px;height:160px}.anho p{color:var(--domm);margin-top:6px;max-width:44ch}.anho .ac button:not(.f){background:var(--dom2);color:var(--domt)}.anv{display:block;width:100%;max-height:54vh;border-radius:14px;background:#000;margin:12px 0 16px}.hab2 input{width:128px;flex:none}.ana .cab .x{white-space:nowrap}
 .chs.mdv{margin-bottom:0}.chs.mdv button{white-space:nowrap}.chs.mdv button:not([aria-pressed=true]){background:var(--n0)}.pom .ring .r1[style*="--v:0;"]{stroke:none}.anb{margin-top:14px}.ang{max-width:640px}@media(max-width:900px){.pom{gap:12px}}
+.agf{flex:none;width:5px;align-self:stretch;margin-block:6px;border-radius:3px;background:var(--c)}.agd li{min-height:60px}.agd .pas{opacity:.6}.agp{justify-self:start;padding-inline:12px;margin-left:-12px;min-height:44px}.gdh.cap{display:block}
 /* todo dia */
 .hab li>button:not(.ck):not(.ir){min-width:88px;justify-content:center;white-space:nowrap}.hab .ir{flex:none;margin-inline:20px}.hic{width:88px;display:grid;place-items:center;color:var(--mut)}.hab .b{margin-top:8px;max-width:420px}.hab .b i{background:var(--mk,var(--acc))}
 .cm>.ac{pointer-events:none}.cm>.ac>*{pointer-events:auto}
@@ -174,7 +175,7 @@ form{display:grid;gap:16px}label{display:grid;gap:6px;font-weight:600}
 .gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gr label{display:flex;gap:10px;align-items:flex-start;margin:0}.gr label b{flex:none;width:30px;height:30px;margin-top:9px;display:grid;place-items:center;border-radius:50%;background:var(--n0);font-size:15px}.gra .cab .x{white-space:nowrap}.gr textarea{font-weight:400;min-height:76px;resize:none;field-sizing:content;max-height:300px}.grs{margin-top:10px}
 dialog .gr{grid-template-columns:1fr}.grl .t p{overflow-wrap:anywhere;white-space:pre-line}.grl .t p+p{margin-top:6px}.grl .vaz{color:var(--mut)}.grl .gmt{border:0;padding-bottom:0}.meses .tudo{grid-column:1/-1}
 @media(min-width:901px){.hab ul{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}.hab ul>li:nth-child(2){border-top:0}}
-@media(max-width:900px){.gr{grid-template-columns:1fr}.gr textarea{min-height:52px}.cse>*{order:2}.cse>.mis{order:0}.cse>.ide,.cse>.hab,.cse>.ana,.cse>.atv,.cse>.gra{order:1}}
+@media(max-width:900px){.gr{grid-template-columns:1fr}.gr textarea{min-height:52px}.cse>*{order:2}.cse>.mis{order:0}.cse>.agd,.cse>.ide,.cse>.hab,.cse>.ana,.cse>.atv,.cse>.gra{order:1}}
 /* aulas */
 .so{display:contents}.mdia{display:flex;gap:20px;align-items:center;margin-bottom:16px}.mdia p{display:flex;gap:8px;align-items:center;color:var(--mut)}.mdia .of{font-size:24px;color:var(--ink)}.mdia .of svg{width:28px;height:28px;color:var(--mut)}.mdia .chama svg{color:#e2762b}.mdia .ring b{display:grid;justify-items:center;font-size:27px;line-height:1.05}.mdia .ring small{font-size:14px;font-weight:400;color:var(--mut)}
 .dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;font-size:14px;color:var(--mut);text-align:center}.dias i{display:grid;place-items:center;height:36px;width:36px;margin:0 auto 4px;border-radius:50%;background:var(--n0);font-style:normal;color:var(--ink);font-size:14px}.dias .ok{background:var(--acc);color:var(--acct)}.dias .me{box-shadow:inset 0 0 0 2px var(--acc)}.dias .es{color:var(--acc)}.dias .h{color:var(--ink);font-weight:700}
@@ -2623,7 +2624,7 @@ function liTopico(t){const e=t.estado||0;
 function liMeta(m,x){const g=progMeta(m);
   return`<li${m.assunto?` style="--c:${cor(ass(m.assunto))}"`:''}>${m.tipo==='livre'?ck('meta',m.id,m.feita,'Concluir meta'):''}<div class="t"><span>${E(m.titulo)}</span><small>${nomeA(m.assunto,x)}${E(g.t)}${m.tipo!=='livre'?' '+PER[m.periodo||'semana']:''}${m.prazo&&!m.feita?` · <span class="${m.prazo<hoje()?'at':''}">até ${quando(m.prazo)}</span>`:''}</small>${m.tipo!=='livre'?`${barra('m-'+m.id,Math.min(100,g.p*100))}`:''}</div><button class="ic" data-a="ed" data-k="metas" data-id="${E(m.id)}" aria-label="Editar">${ico('lapis')}</button></li>`}
 function liLemb(l,x){const at=!l.feito&&l.dia<hoje();
-  return`<li class="${l.feito?'ok':''}">${ck('lemb',l.id,l.feito,'Concluir lembrete')}<div class="t"><span>${E(l.texto)}</span><small>${nomeA(l.assunto,x)}<span class="${at?'at':''}">${at?'atrasado, ':''}${quando(l.dia)}${l.hora?' às '+E(l.hora):''}</span>${l.repete==='dia'?' · todo dia':l.repete==='semana'?' · toda semana':''}</small>${l.feito?'':`<small><a href="${E(agenda(l))}" target="_blank" rel="noopener">Pôr na agenda do Google</a></small>`}</div><button class="ic" data-a="ed" data-k="lembretes" data-id="${E(l.id)}" aria-label="Editar">${ico('lapis')}</button></li>`}
+  return`<li class="${l.feito?'ok':''}">${ck('lemb',l.id,l.feito,'Concluir lembrete')}<div class="t"><span>${E(l.texto)}</span><small>${nomeA(l.assunto,x)}<span class="${at?'at':''}">${at?'atrasado, ':''}${quando(l.dia)}${l.hora?' às '+E(l.hora):''}</span>${l.repete==='dia'?' · todo dia':l.repete==='semana'?' · toda semana':''}</small>${l.feito?'':`${agC?`<button class="x agp" data-a="aglem" data-id="${E(l.id)}">Pôr no calendário</button>`:`<small><a href="${E(agenda(l))}" target="_blank" rel="noopener">Pôr na agenda do Google</a></small>`}`}</div><button class="ic" data-a="ed" data-k="lembretes" data-id="${E(l.id)}" aria-label="Editar">${ico('lapis')}</button></li>`}
 function liSes(s,x){return`<li><div class="t"><span>${tempo(s.min)}${x&&ass(s.assunto)?' de '+E(ass(s.assunto).nome):''}</span><small>${quando(s.dia)}${s.nota?' · '+E(s.nota):''}</small></div><button class="ic" data-a="ed" data-k="sessoes" data-id="${E(s.id)}" aria-label="Editar">${ico('lapis')}</button></li>`}
 const ordL=l=>[...l].sort((a,b)=>(!!a.feito-!!b.feito)||(a.dia+(a.hora||'')).localeCompare(b.dia+(b.hora||'')));
 const ordS=l=>[...l].sort((a,b)=>b.dia.localeCompare(a.dia)||(b.criado||0)-(a.criado||0));
@@ -2759,6 +2760,7 @@ function telaHoje(){
   if(sub==='roteiro')return`<div class="w">${topo('Roteiro do ano','A Bíblia é todo dia. O resto se ajusta ao seu ritmo.',`<button data-a="sub" data-k="hoje">${ico('voltar')}Voltar para hoje</button>`)}${telaRoteiro()}</div>`;
   const rev=D.topicos.filter(t=>t.estado===2&&t.prox&&t.prox<=h),lem=ordL(D.lembretes.filter(l=>!l.feito)).slice(0,5),cs=ultC(),pas=livres().map(a=>({a,t:pena(a)})).filter(x=>x.t);
   return`<div class="w">${inicio(diaM(h))}<div class="gd cse">${cartaoM()}<div class="c5 jt">${atalhos()}${cartaoSem()}</div>
+  ${cartaoAg()}
   ${cartaoI()}
   ${cartaoH()}
   ${cartaoAno()}
@@ -3442,6 +3444,29 @@ const ACAN={angrava:b=>anFaz('grava',b.dataset.id),antraz:b=>anFaz('traz',b.data
  anpara(){try{anC.para()}catch{}},
  async anve(){try{await anC.ve()}catch{aviso('Abra o filme pela galeria do celular.')}}};
 
+// ---------- Calendário do celular ----------
+// Só no app (claude.use('agenda')). Os compromissos são lidos na hora e ficam só na memória: nunca vão para o banco nem para a cópia
+let agC=null,agP=false,agL=null,agB=false,agX=false;try{agX=localStorage.getItem('hub-agenda')==='nao'}catch{}
+const AGN=14,agCor=c=>typeof c==='number'?'#'+(c&0xffffff).toString(16).padStart(6,'0'):/^#[0-9a-f]{6}$/i.test(c)?c:'#12805c',agUTC=ms=>new Date(ms).toISOString().slice(0,10),agH=ms=>new Date(ms).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+async function agLe(pede){if(!agC||agB)return;agB=true;try{agP=pede||!!await agC.pode();if(agP){agL=await agC.ler(hoje(),mais(hoje(),AGN));agE=false}}catch(e){if(e?.code==='declined'){agP=false;agL=null;if(pede)aviso('Sem permissão para ver o calendário. Dá para liberar nos ajustes do celular.')}else{agE=true;if(pede)aviso('Não consegui abrir o calendário agora.')}}agB=false;if(pronto)desenha()}
+let agE=false;addEventListener('agenda-mudou',()=>agLe());
+// evento de dia todo vem em UTC e o fim é o dia seguinte; os outros valem em todo dia que tocam
+const agDia=d=>(agL||[]).filter(e=>{if(e.diaTodo){const a=agUTC(e.ini),b=agUTC(Math.max(e.ini,e.fim-1));return d>=a&&d<=b}const a=+dia(d),b=+dia(mais(d,1));return e.ini<b&&(e.fim>a||e.ini>=a)}).sort((a,b)=>!!b.diaTodo-!!a.diaTodo||a.ini-b.ini);
+const liAg=(e,d)=>`<li class="${!e.diaTodo&&e.fim<Date.now()?'pas':''}" style="--c:${agCor(e.cor)}"><i class="agf"></i><button class="t pit" data-a="agabre" data-id="${agL.indexOf(e)}" aria-label="Abrir no calendário: ${E(e.titulo||'Sem título')}"><span>${E(e.titulo||'Sem título')}</span><small>${e.diaTodo?'Dia todo':(iso(new Date(e.ini))<d?'desde '+br(iso(new Date(e.ini))):agH(e.ini))+(e.fim>e.ini?' até '+(iso(new Date(e.fim))>d&&agH(e.fim)!=='00:00'?br(iso(new Date(e.fim))):agH(e.fim)):'')}${e.local?', '+E(e.local):''}</small></button></li>`;
+const agLiga=`<button class="f" data-a="agliga">${ico('hoje')}Conectar calendário</button>`,agNovo=(d='')=>`<button data-a="agnovo" data-id="${d}">${ico('mais')}Novo</button>`;
+function cartaoAg(){if(!agC||!agP&&agX)return'';const d=mDia();
+  if(!agP)return painel('agd','hoje','Seus compromissos',`<p>Veja aqui o que está no calendário do celular, junto das missões.</p><div class="ac" style="margin-top:12px">${agLiga}<button data-a="agnao">Agora não</button></div>`);
+  const l=agDia(d);return painel('agd','hoje','Agenda de '+nomeD(d),agE&&!agL?vz('Não consegui abrir o calendário agora.'):lista(l,e=>liAg(e,d),'Nada marcado.'),agNovo(d))}
+function agLista(){if(!agC)return'';if(!agP)return`<div style="height:16px"></div>`+painel('agd','hoje','Calendário do celular',`<p>Veja seus compromissos no HUB.</p><div class="ac" style="margin-top:12px">${agLiga}</div>`);
+  const ds=[...Array(AGN+1)].map((_,i)=>mais(hoje(),i)).map(d=>({d,l:agDia(d)})).filter(x=>x.l.length);
+  return`<div style="height:16px"></div>`+painel('agd','hoje','Próximos dias',ds.length?ds.map(x=>`<h3 class="gdh cap">${quando(x.d)}</h3><ul>${x.l.map(e=>liAg(e,x.d)).join('')}</ul>`).join(''):vz(agE&&!agL?'Não consegui abrir o calendário agora.':'Nada marcado nas próximas duas semanas.'),agNovo())}
+function agNova(titulo,d,hora,repete='',texto='',min=30){const ini=hora?new Date(d+'T'+hora).getTime():Date.parse(d+'T00:00:00Z');try{Promise.resolve(agC.nova({titulo,ini,fim:ini+(hora?min*6e4:864e5),diaTodo:!hora,texto,repete})).catch(()=>aviso('Não consegui abrir o calendário.'))}catch{aviso('Não consegui abrir o calendário.')}}
+const ACAG={agliga:()=>agLe(1),agnao(){agX=true;try{localStorage.setItem('hub-agenda','nao')}catch{}desenha();aviso('Tudo bem. Dá para conectar depois, em Lembretes.')},
+ agabre(b){const e=agL?.[b.dataset.id];if(e)try{Promise.resolve(agC.abre(e.id,e.ini,e.fim)).catch(()=>{})}catch{}},
+ agnovo(b){const d=b.dataset.id||hoje(),n=new Date(),h=d===hoje()?Math.min(23,n.getHours()+1):9;agNova('',d,String(h).padStart(2,'0')+':00','','',60)},
+ aglem(b){const l=D.lembretes.find(x=>x.id===b.dataset.id);if(l)agNova(l.texto,l.dia,l.hora,l.repete||'',ass(l.assunto)?'Estudo: '+ass(l.assunto).nome:'')},
+ agatv(){const a=D.atividades.find(x=>x.id===form?.id);if(a?.prazo)agNova(a.nome,a.prazo,'','',a.min?'Previsto: '+tempo(a.min):'')}};
+
 // ---------- Adiantar ----------
 // Missão de um dia que não chegou: vale em f_<dia>, como a marcada à mão, e também em e_<dia>, para a sequência de estudo contar o dia
 let mDs='';const mDia=()=>mDs>hoje()&&mDs<=FIM?mDs:hoje(),adiM=d=>String(cfgM()['e_'+chD(d)]||'').split(',').filter(Boolean);
@@ -3625,7 +3650,7 @@ function desenha(){
   $('pe').innerHTML=`<button data-a="mov" aria-pressed="${mov}" aria-label="Animações ${mov?'ligadas':'desligadas'}">${ico('brilho')}<span>Animações ${mov?'ligadas':'desligadas'}</span></button>`;
   if(!pronto){$('tela').innerHTML=`<div class="w" aria-hidden="true"><div class="esq" style="height:44px;max-width:280px;margin-bottom:22px"></div><div class="gd"><div class="esq p c7"></div><div class="esq p c5"></div><div class="esq p"></div></div></div>`;return}
   $('lat').innerHTML=Object.entries(APP).filter(([,a])=>!a.semTempo).map(([k,a],i)=>`<button data-a="app" data-id="${k}" aria-current="${appA===k}">${appA===k?'<i class="ind"></i>':''}${ico('play')}<span>${k==='ouvido'?'Treinar o ouvido':'Treinar matemática'}</span></button>`).join('')+assuntos().map((a,i)=>`<button${i?'':' class="sep"'} data-a="aba" data-id="a-${E(a.id)}" aria-current="${!appA&&idA()===a.id}">${!appA&&idA()===a.id?'<i class="ind"></i>':''}<i style="color:color-mix(in oklab,${cor(a)} 55%,#fff);display:flex">${ico(icoA(a))}</i><span>${E(a.nome)}</span></button>`).join('')+`<button data-a="novo" data-k="assuntos">${ico('mais')}<span>Novo assunto</span></button>`;
-  $('tela').innerHTML=aba==='hoje'?telaHoje():aba==='assuntos'?telaAssuntos():aba==='biblia'?telaBiblia():aba==='pomodoro'?telaPomo():aba==='ano'?telaAno():aba==='ideias'?telaIdeias():aba==='atividades'?telaAtv():aba==='gratidao'?telaGratidao():aba==='salvos'?telaSalvos():aba==='gastos'?telaGastos():aba==='metas'?`<div class="w">${topo('Metas e progresso','',bot('metas','Nova'))}${telaMeta()}<section class="p"><div class="cab"><h2>${ico('metas')}Suas metas</h2></div>${lista([...D.metas].sort((a,b)=>!!a.feita-!!b.feita),m=>liMeta(m,1),'Nenhuma meta ainda. Crie uma de horas, de tópicos ou livre.')}</section><section class="p" style="margin-top:16px"><div class="cab"><h2>${ico('sol')}Metas de todo dia em 2027</h2></div>${anoH()}</section>${progresso()}</div>`:aba==='lembretes'?`<div class="w">${topo('Lembretes','Aparecem quando você abre o site. Para o celular tocar, use “Pôr na agenda do Google”.',bot('lembretes','Novo'))}<section class="p">${lista(ordL(D.lembretes),l=>liLemb(l,1),'Nenhum lembrete ainda.')}</section></div>`:telaAssunto(ass(idA()));
+  $('tela').innerHTML=aba==='hoje'?telaHoje():aba==='assuntos'?telaAssuntos():aba==='biblia'?telaBiblia():aba==='pomodoro'?telaPomo():aba==='ano'?telaAno():aba==='ideias'?telaIdeias():aba==='atividades'?telaAtv():aba==='gratidao'?telaGratidao():aba==='salvos'?telaSalvos():aba==='gastos'?telaGastos():aba==='metas'?`<div class="w">${topo('Metas e progresso','',bot('metas','Nova'))}${telaMeta()}<section class="p"><div class="cab"><h2>${ico('metas')}Suas metas</h2></div>${lista([...D.metas].sort((a,b)=>!!a.feita-!!b.feita),m=>liMeta(m,1),'Nenhuma meta ainda. Crie uma de horas, de tópicos ou livre.')}</section><section class="p" style="margin-top:16px"><div class="cab"><h2>${ico('sol')}Metas de todo dia em 2027</h2></div>${anoH()}</section>${progresso()}</div>`:aba==='lembretes'?`<div class="w">${topo('Lembretes','Aparecem quando você abre o site. Para o celular tocar, use “Pôr na agenda do Google”.',bot('lembretes','Novo'))}<section class="p">${lista(ordL(D.lembretes),l=>liLemb(l,1),'Nenhum lembrete ainda.')}</section>${agLista()}</div>`:telaAssunto(ass(idA()));
   if(nova){vista=aba+sub;$('tela').classList.add('entra');clearTimeout(tEntra);tEntra=setTimeout(()=>$('tela').classList.remove('entra'),1300)}
   if(marcado){document.querySelectorAll('.ck').forEach(e=>{if(e.dataset.id===marcado)e.classList.add('agora')});marcado=''}
   // barras e anéis andam do valor antigo até o novo
@@ -3679,7 +3704,7 @@ function abre(k,id,v){
     if(t==='icone')return`<div><b>${r}</b><div class="op" style="margin-top:8px">${ICA.map((c,j)=>`<button type="button" class="iq" data-a="icone" data-id="${c}" aria-label="${NIC[j]}" aria-pressed="${icoA(v)===c}">${ico(c)}</button>`).join('')}</div></div>`;
     if(t==='min')return`<div style="display:grid;gap:8px"><label>${r}<input ${i} type="number" inputmode="numeric" min="1" max="1440" value="${q}"></label><div class="op">${[15,30,45,60,90].map(m=>`<button type="button" data-a="min" data-id="${m}">${m}</button>`).join('')}</div></div>`;
     return`<label>${r}<input ${i} type="${t}"${t==='number'?' inputmode="decimal" min="1" step="any"':''} value="${q}" autocomplete="off"></label>`}).join('')}
-  <p id="erro" class="at" role="alert" hidden></p><div class="fim">${id?'<button type="button" class="x" data-a="apagar">Apagar</button>':''}<button type="button" data-a="fecha">Cancelar</button><button class="f s">Salvar</button></div></form>`;
+  ${agC&&id&&k==='atividades'&&e?.prazo?`<button type="button" data-a="agatv">${ico('hoje')}Pôr no calendário</button>`:''}<p id="erro" class="at" role="alert" hidden></p><div class="fim">${id?'<button type="button" class="x" data-a="apagar">Apagar</button>':''}<button type="button" data-a="fecha">Cancelar</button><button class="f s">Salvar</button></div></form>`;
   metaCampos();if(!$('dlg').open)$('dlg').showModal();
   const q=$('dlg').getBoundingClientRect();if(px!==null)$('dlg').style.transformOrigin=(px-q.left)+'px '+(py-q.top)+'px';
 }
@@ -3711,7 +3736,7 @@ async function salva(){
 }
 function fecha(){form=null;$('dlg').close()}
 
-const AC={...ACA,...ACI,...ACF,...ACT,...ACH,...ACGR,...ACP,...ACAN,...ACS,...ACM,...ACG,...ACB,
+const AC={...ACA,...ACI,...ACF,...ACT,...ACH,...ACGR,...ACP,...ACAN,...ACAG,...ACS,...ACM,...ACG,...ACB,
  aba:b=>vai(b.dataset.id,b),
  app:b=>abreApp(b.dataset.id),
  async appfecha(){await fechaApp();if(!appA&&location.hash.startsWith('#treino-'))location.hash=aba},
@@ -3784,6 +3809,7 @@ async function liga(volta){
   window.claude.use('downloads').then(v=>{dlC=v?.save?v:null;if(dlC&&pronto&&aba==='assuntos')desenha()}).catch(()=>{});
   window.claude.use('audio').then(v=>{auC=v?.grava?v:null;if(auC&&pronto)desenha()}).catch(()=>{});
   window.claude.use('avisos').then(v=>{avC=v?.marca?v:null}).catch(()=>{});
+  window.claude.use('agenda').then(v=>{agC=v?.ler?v:null;agLe()}).catch(()=>{});
   window.claude.use('ano').then(v=>{anC=v?.lista?v:null;anLe()}).catch(()=>{});
   window.claude.use('tts').then(v=>{vozC=v?.speak?v:null}).catch(()=>{});
   const ok=new Set();
