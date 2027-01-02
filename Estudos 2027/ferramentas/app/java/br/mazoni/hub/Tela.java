@@ -40,6 +40,9 @@ public class Tela extends Activity {
   private ValueCallback<Uri[]> escolha;
   private byte[] salvar;
   private final Gravador som = new Gravador();
+  private volatile Montador monta;
+  private volatile boolean montando;
+  private Uri filme;
 
   @Override
   protected void onCreate(Bundle b) {
@@ -108,12 +111,79 @@ public class Tela extends Activity {
 
   @Override
   public void onRequestPermissionsResult(int q, String[] p, int[] r) {
+    if (q == 3 && r.length > 0 && r[0] != PackageManager.PERMISSION_GRANTED && !shouldShowRequestPermissionRationale("android.permission.POST_NOTIFICATIONS") && !Videos.hoje().equals(Guarda.le(this, "avisei.txt"))) {
+      // o Android não pergunta de novo: diz onde ligar, no máximo uma vez por dia
+      Guarda.grava(this, "avisei.txt", Videos.hoje());
+      diz("Os avisos do HUB estão desligados. Ligue em Configurações > Aplicativos > HUB 2027 > Notificações.");
+    }
     if (q != 4) return;
     if (r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED) grava();
     else {
       if (!shouldShowRequestPermissionRationale("android.permission.RECORD_AUDIO")) diz("Para gravar, libere o microfone em Configurações > Apps > HUB 2027 > Permissões.");
       audio("declined");
     }
+  }
+
+  private void ano(String r) {
+    w.evaluateJavascript("window.__ano&&window.__ano(" + JSONObject.quote(r) + ")", null);
+  }
+
+  private static final String[] MESES = {"janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"};
+
+  /** Junta os dias de um período em um vídeo, na galeria. Só um por vez. */
+  private void montaAno(final String de, final String ate) {
+    final android.content.Context app = getApplicationContext();
+    montando = true;
+    acesa(true);
+    new Thread() {
+      @Override
+      public void run() {
+        String r = "unavailable";
+        java.io.File f = new java.io.File(getCacheDir(), "ano.mp4");
+        try {
+          java.util.List<Montador.Trecho> l = new java.util.ArrayList<>();
+          for (Map.Entry<String, Uri> e : Videos.lista(app).subMap(de, true, ate, true).entrySet()) {
+            String[] p = e.getKey().split("-");
+            l.add(new Montador.Trecho(e.getValue(), 0, Integer.parseInt(p[2]) + " de " + MESES[Integer.parseInt(p[1]) - 1]));
+          }
+          if (!l.isEmpty()) {
+            Montador.junta(app, l, f, new Montador.Ouvinte() {
+              @Override
+              public void andou(final int feito, final int total) {
+                runOnUiThread(new Runnable() {
+                  @Override
+                  public void run() {
+                    if (!isDestroyed()) w.evaluateJavascript("window.dispatchEvent(new CustomEvent('ano-progresso',{detail:{feito:" + feito + ",total:" + total + "}}))", null);
+                  }
+                });
+              }
+            }, new Montador.Posse() {
+              @Override
+              public void e(Montador m) {
+                monta = m;
+              }
+            });
+            boolean todo = de.endsWith("-01-01") && ate.endsWith("-12-31");
+            filme = Videos.guarda(app, f, todo ? "Meu ano " + de.substring(0, 4) : "Meu ano " + de + " a " + ate, false);
+            r = "filme:" + (monta == null ? 0 : monta.pulados) + ":" + Videos.nome(app, filme);
+          }
+        } catch (IOException | RuntimeException e) {
+          r = monta != null && monta.parar ? "declined" : "unavailable";
+        }
+        f.delete();
+        monta = null;
+        montando = false;
+        final String x = r;
+        runOnUiThread(new Runnable() {
+          @Override
+          public void run() {
+            if (isDestroyed()) return;
+            acesa(false);
+            ano(x);
+          }
+        });
+      }
+    }.start();
   }
 
   private void grava() {
@@ -145,6 +215,7 @@ public class Tela extends Activity {
       escolha.onReceiveValue(u == null ? null : new Uri[] {u});
       escolha = null;
     }
+    if (q == 5) ano(ok == RESULT_OK && d != null ? d.getStringExtra("dia") : ok == RESULT_FIRST_USER ? "unavailable" : "declined");
     if (q == 2) {
       byte[] b = salvar;
       salvar = null;
@@ -202,8 +273,17 @@ public class Tela extends Activity {
           if (a == null) throw new IOException();
           b = Guarda.tudo(new java.io.FileInputStream(a));
           f = "a.m4a";
+        } else if (f.startsWith("/ano/")) {
+          String n = f.substring(5), d = n.length() > 4 ? n.substring(0, n.length() - 4) : "";
+          Uri a = Videos.dia(d) ? Videos.lista(Tela.this).get(d) : null;
+          if (a == null) throw new IOException();
+          if (n.endsWith(".jpg")) {
+            java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
+            getContentResolver().loadThumbnail(a, new android.util.Size(270, 480), null).compress(android.graphics.Bitmap.CompressFormat.JPEG, 82, o);
+            b = o.toByteArray();
+          } else b = Guarda.tudo(getContentResolver().openInputStream(a));
         } else b = Guarda.tudo(getAssets().open("hub" + f));
-      } catch (IOException e) {
+      } catch (IOException | RuntimeException e) {
         return responde(404, "Not Found", "text/plain", new byte[0], null);
       }
       String pede = null;
@@ -256,7 +336,11 @@ public class Tela extends Activity {
       } catch (JSONException e) {
         return;
       }
-      if (l.length() > 2 && Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED)
+      if (l.length() > 2) pedeAviso();
+    }
+
+    private void pedeAviso() {
+      if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED)
         runOnUiThread(new Runnable() {
           @Override
           public void run() {
@@ -315,6 +399,66 @@ public class Tela extends Activity {
           Tela.this.audio(p == null ? "unavailable" : p);
         }
       });
+    }
+
+    /** Dias que já têm vídeo, ou null neste celular se o Android for antigo demais (antes do 10). */
+    @JavascriptInterface
+    public String anoLista() {
+      return Build.VERSION.SDK_INT < 29 ? null : new org.json.JSONArray(Videos.lista(Tela.this).keySet()).toString();
+    }
+
+    /** acao: grava, traz ou monta. A resposta chega em window.__ano. */
+    @JavascriptInterface
+    public void ano(final String acao, final String a, final String b) {
+      runOnUiThread(new Runnable() {
+        @Override
+        public void run() {
+          if ("monta".equals(acao)) {
+            if (montando || !Videos.dia(a) || !Videos.dia(b) || a.compareTo(b) > 0) Tela.this.ano("unavailable");
+            else montaAno(a, b);
+          } else if (Videos.dia(a)) startActivityForResult(new Intent(Tela.this, Segundo.class).putExtra("dia", a).putExtra("galeria", "traz".equals(acao)), 5);
+          else Tela.this.ano("unavailable");
+        }
+      });
+    }
+
+    /** Abre o último vídeo montado no aplicativo de vídeos do celular. */
+    @JavascriptInterface
+    public void anoVe() {
+      if (filme == null) return;
+      try {
+        startActivity(new Intent(Intent.ACTION_VIEW).setDataAndType(filme, "video/mp4").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));
+      } catch (ActivityNotFoundException e) {
+        runOnUiThread(new Runnable() {
+          @Override
+          public void run() {
+            diz("O vídeo está na galeria, no álbum HUB 2027.");
+          }
+        });
+      }
+    }
+
+    @JavascriptInterface
+    public void anoPara() {
+      Montador m = monta;
+      if (m != null) m.parar = true;
+    }
+
+    @JavascriptInterface
+    public boolean anoApaga(String dia) {
+      Uri u = Videos.lista(Tela.this).get(dia);
+      return u == null || getContentResolver().delete(u, null, null) > 0;
+    }
+
+    @JavascriptInterface
+    public void marca(String id, double quando, String titulo, String texto, String tela) {
+      Aviso.marcaUnico(Tela.this, id, (long) quando, titulo, texto, tela);
+      pedeAviso();
+    }
+
+    @JavascriptInterface
+    public void tira(String id) {
+      Aviso.tiraUnico(Tela.this, id);
     }
 
     @JavascriptInterface

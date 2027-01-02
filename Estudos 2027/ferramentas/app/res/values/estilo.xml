@@ -8,4 +8,8 @@
     <item name="android:navigationBarColor">@color/fundo</item>
     <item name="android:colorAccent">#46c799</item>
   </style>
+  <style name="Camera" parent="@android:style/Theme.Material.NoActionBar">
+    <item name="android:windowBackground">@android:color/black</item>
+    <item name="android:colorAccent">#46c799</item>
+  </style>
 </resources>
