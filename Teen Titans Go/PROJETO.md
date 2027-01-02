@@ -20,6 +20,8 @@ Estudo do APK 1.2.7 do Teeny Titans (archive.org) para rodar localmente. Arquivo
 
 - Teto de level up aumentado para vida 160 e força 35 (antes 75/20), já instalado no celular. As mecânicas estão em `MECANICAS.md` (fica no PC).
 
+- Combos de equipe religados: o objeto `TeamBonusStatGroup` do level8 vinha desligado (`estudo/ligar_combos.py`). Confirmado no celular.
+
 ## Próximos passos
 - Jogar e ver se alguma parte ainda fecha (batalhas, loja). Se fechar, ler o logcat com o cabo.
 - Passar as duas correções para a skill rodar-jogo-antigo-no-pc.
