@@ -43,6 +43,7 @@ public class Tela extends Activity {
   private volatile Montador monta;
   private volatile boolean montando;
   private Uri filme;
+  private String[] periodo;
 
   @Override
   protected void onCreate(Bundle b) {
@@ -116,12 +117,53 @@ public class Tela extends Activity {
       Guarda.grava(this, "avisei.txt", Videos.hoje());
       diz("Os avisos do HUB estão desligados. Ligue em Configurações > Aplicativos > HUB 2027 > Notificações.");
     }
+    if (q == 6) {
+      if (r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED) leAgenda();
+      else {
+        if (!shouldShowRequestPermissionRationale("android.permission.READ_CALENDAR")) diz("Para ver sua agenda, libere o calendário em Configurações > Aplicativos > HUB 2027 > Permissões.");
+        agenda("declined");
+      }
+    }
     if (q != 4) return;
     if (r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED) grava();
     else {
       if (!shouldShowRequestPermissionRationale("android.permission.RECORD_AUDIO")) diz("Para gravar, libere o microfone em Configurações > Apps > HUB 2027 > Permissões.");
       audio("declined");
     }
+  }
+
+  private void agenda(String r) {
+    w.evaluateJavascript("window.__agenda&&window.__agenda(" + JSONObject.quote(r) + ")", null);
+  }
+
+  private void leAgenda() {
+    final String[] p = periodo;
+    if (p == null) return;
+    new Thread() {
+      @Override
+      public void run() {
+        String r;
+        try {
+          r = Calendario.le(Tela.this, p[0], p[1]);
+        } catch (JSONException | RuntimeException e) {
+          android.util.Log.w("HUB", "agenda", e);
+          r = "unavailable";
+        }
+        final String x = r;
+        runOnUiThread(new Runnable() {
+          @Override
+          public void run() {
+            if (!isDestroyed()) agenda(x);
+          }
+        });
+      }
+    }.start();
+  }
+
+  @Override
+  protected void onRestart() {
+    super.onRestart();
+    w.evaluateJavascript("window.dispatchEvent(new Event('agenda-mudou'))", null);
   }
 
   private void ano(String r) {
@@ -397,6 +439,43 @@ public class Tela extends Activity {
           String p = som.para(Tela.this);
           som.entregue();
           Tela.this.audio(p == null ? "unavailable" : p);
+        }
+      });
+    }
+
+    @JavascriptInterface
+    public boolean agendaPode() {
+      return checkSelfPermission("android.permission.READ_CALENDAR") == PackageManager.PERMISSION_GRANTED;
+    }
+
+    /** A resposta chega em window.__agenda: a lista, "declined" ou "unavailable". */
+    @JavascriptInterface
+    public void agendaLe(final String de, final String ate) {
+      runOnUiThread(new Runnable() {
+        @Override
+        public void run() {
+          if (!Videos.dia(de) || !Videos.dia(ate)) {
+            agenda("unavailable");
+            return;
+          }
+          periodo = new String[] {de, ate};
+          if (agendaPode()) leAgenda();
+          else requestPermissions(new String[] {"android.permission.READ_CALENDAR"}, 6);
+        }
+      });
+    }
+
+    /** Abre o calendário do celular: um evento novo já preenchido, ou um que existe. */
+    @JavascriptInterface
+    public void agendaTela(final String nova, final double id, final double ini, final double fim) {
+      runOnUiThread(new Runnable() {
+        @Override
+        public void run() {
+          try {
+            startActivity(nova.isEmpty() ? Calendario.abre((long) id, (long) ini, (long) fim) : Calendario.nova(nova));
+          } catch (ActivityNotFoundException | JSONException e) {
+            diz("Não achei um calendário neste celular.");
+          }
         }
       });
     }

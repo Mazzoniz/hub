@@ -28,8 +28,12 @@ const pedeV=(...a)=>new Promise((s,n)=>{if(fimV)return n({code:'unavailable'});f
 const ano={lista:async()=>JSON.parse(Cel.anoLista()||'[]').map(dia=>({dia})),grava:d=>pedeV('grava',d,'').then(dia=>({dia})),traz:d=>pedeV('traz',d,'').then(dia=>({dia})),
   monta:(de,ate)=>pedeV('monta',de,ate).then(r=>{const[,n,...x]=r.split(':');return{nome:x.join(':'),pulados:Number(n)}}),ve:()=>Cel.anoVe(),para:()=>Cel.anoPara(),capa:d=>'ano/'+d+'.jpg?'+verV,url:d=>'ano/'+d+'.mp4?'+verV,
   apaga:async d=>{verV++;if(!Cel.anoApaga(d))throw{code:'unavailable'}}};
+// agenda do celular: lida na hora, nunca guardada aqui
+let fimG=null,filaG=Promise.resolve();window.__agenda=r=>{const f=fimG;fimG=null;f?.(r)};
+const agenda={pode:()=>!!Cel.agendaPode(),ler:(de,ate)=>filaG=filaG.catch(()=>{}).then(()=>new Promise((s,n)=>{fimG=r=>/^(declined|unavailable)$/.test(r)?n({code:r}):s(JSON.parse(r));Cel.agendaLe(de,ate)})),
+  nova:e=>Cel.agendaTela(JSON.stringify(e),0,0,0),abre:(id,ini,fim)=>Cel.agendaTela('',Number(id),Number(ini),Number(fim))};
 const avisos={marca:(id,ms,t,x='',tela='hoje')=>Cel.marca(String(id),Number(ms),String(t),String(x),String(tela)),tira:id=>Cel.tira(String(id))};
-window.claude={use:async n=>n==='db'?db:n==='tts'?voz:n==='downloads'?baixa:n==='audio'?audio:n==='avisos'?avisos:n==='ano'&&Cel.anoLista()?ano:null};
+window.claude={use:async n=>n==='db'?db:n==='tts'?voz:n==='downloads'?baixa:n==='audio'?audio:n==='avisos'?avisos:n==='agenda'?agenda:n==='ano'&&Cel.anoLista()?ano:null};
 lembra();
 
 // botão voltar do celular: fecha o que estiver por cima, depois sobe um nível, e só no Início sai do app
