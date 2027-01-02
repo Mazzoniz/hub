@@ -6,10 +6,11 @@ const lido=Cel.ler();if(lido){docs=JSON.parse(lido).docs;if(!docs||typeof docs!=
 // lembretes, e atividades com data, às 9h do dia
 let dito='';const lembra=()=>{const l=JSON.stringify([
   ...Object.entries(docs.lembretes||{}).filter(([,l])=>!l.feito&&l.dia).map(([id,l])=>({id,texto:l.texto||'Lembrete',dia:l.dia,hora:l.hora||'',repete:l.repete||'',sub:docs.assuntos?.[l.assunto]?.nome||'Lembrete do HUB',tela:'lembretes'})),
-  ...Object.entries(docs.atividades||{}).filter(([,a])=>!a.feita&&a.prazo).map(([id,a])=>({id:'atividade-'+id,texto:a.nome||'Atividade',dia:a.prazo,hora:'',repete:'',sub:'Atividade para concluir hoje',tela:'atividades'}))]);
+  ...Object.entries(docs.atividades||{}).filter(([,a])=>!a.feita&&a.prazo).map(([id,a])=>({id:'atividade-'+id,texto:a.nome||'Atividade',dia:a.prazo,hora:'',repete:'',sub:'Atividade para concluir hoje',tela:'atividades'})),
+  ...(docs.config?.ano?.liga===false||!Cel.anoLista()?[]:[{id:'ano',texto:'Grave o seu segundo de hoje',dia:'2027-01-01',hora:docs.config?.ano?.hora||'20:00',repete:'dia',sub:'1 segundo por dia',tela:'ano'}])]);
   if(l!==dito){dito=l;Cel.lembretes(l)}};
 const snap=c=>({docs:Object.entries(docs[c]||{}).map(([id,d])=>({id,exists:true,data:()=>d})),metadata:{fromCache:false}});
-const muda=(c,f)=>{const antes=docs[c],C={...antes};f(C);docs[c]=C;if(!Cel.gravar(JSON.stringify({docs}))){docs[c]=antes;throw{code:'unavailable'}}if(c==='lembretes'||c==='atividades')lembra();L.filter(l=>l.c===c).forEach(l=>l.f(snap(c)))};
+const muda=(c,f)=>{const antes=docs[c],C={...antes};f(C);docs[c]=C;if(!Cel.gravar(JSON.stringify({docs}))){docs[c]=antes;throw{code:'unavailable'}}if(c==='lembretes'||c==='atividades'||c==='config')lembra();L.filter(l=>l.c===c).forEach(l=>l.f(snap(c)))};
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const doc=p=>{const[c,id]=p.split('/');return{id,set:async d=>muda(c,C=>{C[id]={...d}}),update:async d=>muda(c,C=>{if(!C[id])throw{code:'invalid_argument'};C[id]={...C[id],...d}}),delete:async()=>muda(c,C=>{delete C[id]})}};
 const db={doc,collection:c=>({add:async d=>{const r=doc(c+'/'+nid());await r.set(d);return r},onSnapshot:f=>{L.push({c,f});setTimeout(()=>f(snap(c)))}})};
@@ -21,7 +22,14 @@ const baixa={save:({filename,data})=>window.__salva(data instanceof Blob?data:ne
 let fimA=null,filaA=Promise.resolve();window.__audio=r=>{const f=fimA;fimA=null;f?.(r)};
 const pedeA=a=>filaA=filaA.catch(()=>{}).then(()=>new Promise((s,n)=>{fimA=r=>/^(declined|unavailable)$/.test(r)?n({code:r}):s(r);Cel.audio(a)}));
 const audio={grava:()=>pedeA('grava').then(()=>{}),para:()=>pedeA('para').then(r=>{const[id,seg]=r.split(' ');return{id,seg:Number(seg)}}),cancela:()=>pedeA('cancela').then(()=>{}),url:id=>'audio/'+encodeURIComponent(id),apaga:async id=>Cel.apagaAudio(String(id))};
-window.claude={use:async n=>n==='db'?db:n==='tts'?voz:n==='downloads'?baixa:n==='audio'?audio:null};
+// 1 segundo por dia: os vídeos ficam na galeria; aqui só passam os pedidos, um por vez
+let fimV=null,verV=Date.now();window.__ano=r=>{const f=fimV;fimV=null;f?.(r)};
+const pedeV=(...a)=>new Promise((s,n)=>{if(fimV)return n({code:'unavailable'});fimV=r=>{verV++;/^(declined|unavailable)$/.test(r)?n({code:r}):s(r)};Cel.ano(...a)});
+const ano={lista:async()=>JSON.parse(Cel.anoLista()||'[]').map(dia=>({dia})),grava:d=>pedeV('grava',d,'').then(dia=>({dia})),traz:d=>pedeV('traz',d,'').then(dia=>({dia})),
+  monta:(de,ate)=>pedeV('monta',de,ate).then(r=>{const[,n,...x]=r.split(':');return{nome:x.join(':'),pulados:Number(n)}}),ve:()=>Cel.anoVe(),para:()=>Cel.anoPara(),capa:d=>'ano/'+d+'.jpg?'+verV,url:d=>'ano/'+d+'.mp4?'+verV,
+  apaga:async d=>{verV++;if(!Cel.anoApaga(d))throw{code:'unavailable'}}};
+const avisos={marca:(id,ms,t,x='',tela='hoje')=>Cel.marca(String(id),Number(ms),String(t),String(x),String(tela)),tira:id=>Cel.tira(String(id))};
+window.claude={use:async n=>n==='db'?db:n==='tts'?voz:n==='downloads'?baixa:n==='audio'?audio:n==='avisos'?avisos:n==='ano'&&Cel.anoLista()?ano:null};
 lembra();
 
 // botão voltar do celular: fecha o que estiver por cima, depois sobe um nível, e só no Início sai do app

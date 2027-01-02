@@ -158,6 +158,13 @@ form{display:grid;gap:16px}label{display:grid;gap:6px;font-weight:600}
 .nc textarea{min-height:84px;resize:none;field-sizing:content;max-height:50vh}.nc .ac{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}.nc .f{min-width:120px}.ide .cab .x{white-space:nowrap}.rec p{display:flex;align-items:center;gap:10px}.rec b{font-size:28px;font-variant-numeric:tabular-nums}.rec .pt{width:12px;height:12px;border-radius:50%;background:#d22f3a}
 #iq{margin-bottom:8px}#il h3{margin:18px 0 0;font-size:15px;color:var(--mut)}.ida{display:block!important}.ida .tx{white-space:pre-wrap;overflow-wrap:anywhere;max-width:72ch}.ida summary{cursor:pointer;list-style:none}.ida details[open] summary b{display:none}.ib{display:flex;align-items:center;gap:2px}.ib small{margin-right:auto}.ib .fx{color:var(--acc)}.ib .fx svg{fill:currentColor}.aud{display:flex;align-items:center;gap:10px;margin:8px 0;color:var(--mut)}.aud .ir{flex:none;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--acct)}
 .fxs li{align-items:flex-start}.fxs summary{cursor:pointer;min-height:44px;display:grid;align-content:center;list-style:none}.fxs summary span{font-weight:600}.fxs details p{margin:6px 0;max-width:66ch}.fxs .ok summary span{color:var(--mut)}
+/* pomodoro, 1 segundo por dia, adiantar */
+.gdh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:18px 0 2px;padding-bottom:6px;border-bottom:2px solid var(--linha)}.cab+.gdh{margin-top:4px}.gdh span{font-size:15px;font-weight:400;color:var(--mut);font-variant-numeric:tabular-nums}.gdh+ul>li:first-child{border-top:0}
+.pom{align-items:center;text-align:center;gap:16px}.pom .ring{--g:5}.pom .ring .r0{stroke:var(--dom2)}.pom .ring .r1{stroke:color-mix(in oklab,var(--c) 45%,#fff)}.pom.pausa .ring .r1,.pom.longa .ring .r1{stroke:#f0b27a}.pom .porel{position:relative;font-size:clamp(44px,13vw,64px);font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1}.pom p{color:var(--domm)}.pom .ac{justify-content:center}.pom .ac button:not(.f){background:var(--dom2);color:var(--domt)}.pon{display:flex;gap:10px}.pon i{width:12px;height:12px;border-radius:50%;background:var(--dom2)}.pon .ok{background:#46c799}.pon .ag{box-shadow:0 0 0 2px #46c799}
+.pog li{gap:4px}.pog li>b{min-width:64px;text-align:center;display:grid;line-height:1.15;font-size:19px}.pog li>b small{font-weight:400;font-size:13px;color:var(--mut)}.pog .ic{flex:none;background:var(--n0)}button:disabled{opacity:.4;cursor:default}
+.ang{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.ang>span{font-size:13px;color:var(--mut);text-align:center}.ang button{position:relative;padding:0;min-height:0;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:var(--n0);display:block;color:var(--mut)}.ang button b{position:absolute;left:6px;top:4px;font-size:14px;font-weight:600}.ang button svg{position:absolute;inset:auto 0 8px;margin:auto;width:18px;height:18px;opacity:.6}.ang img{width:100%;height:100%;object-fit:cover;display:block}.ang .tem b{color:#fff;text-shadow:0 1px 3px #000c}.ang .hj{outline:3px solid var(--acc);outline-offset:1px}
+.anh{display:flex;gap:14px;align-items:center;margin-bottom:12px}.anc{position:relative;flex:none;padding:0;width:72px;height:96px;border-radius:12px;overflow:hidden;background:var(--dom2)}.anc img{width:100%;height:100%;object-fit:cover}.anc svg{position:absolute;inset:0;margin:auto;color:#fff;filter:drop-shadow(0 1px 3px #000c)}.gr2{width:120px;height:160px}.anho p{color:var(--domm);margin-top:6px;max-width:44ch}.anho .ac button:not(.f){background:var(--dom2);color:var(--domt)}.anv{display:block;width:100%;max-height:54vh;border-radius:14px;background:#000;margin:12px 0 16px}.hab2 input{width:128px;flex:none}.ana .cab .x{white-space:nowrap}
+.chs.mdv{margin-bottom:0}.chs.mdv button{white-space:nowrap}.chs.mdv button:not([aria-pressed=true]){background:var(--n0)}.pom .ring .r1[style*="--v:0;"]{stroke:none}.anb{margin-top:14px}.ang{max-width:640px}@media(max-width:900px){.pom{gap:12px}}
 /* todo dia */
 .hab li>button:not(.ck):not(.ir){min-width:88px;justify-content:center;white-space:nowrap}.hab .ir{flex:none;margin-inline:20px}.hic{width:88px;display:grid;place-items:center;color:var(--mut)}.hab .b{margin-top:8px;max-width:420px}.hab .b i{background:var(--mk,var(--acc))}
 .cm>.ac{pointer-events:none}.cm>.ac>*{pointer-events:auto}
@@ -167,7 +174,7 @@ form{display:grid;gap:16px}label{display:grid;gap:6px;font-weight:600}
 .gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gr label{display:flex;gap:10px;align-items:flex-start;margin:0}.gr label b{flex:none;width:30px;height:30px;margin-top:9px;display:grid;place-items:center;border-radius:50%;background:var(--n0);font-size:15px}.gra .cab .x{white-space:nowrap}.gr textarea{font-weight:400;min-height:76px;resize:none;field-sizing:content;max-height:300px}.grs{margin-top:10px}
 dialog .gr{grid-template-columns:1fr}.grl .t p{overflow-wrap:anywhere;white-space:pre-line}.grl .t p+p{margin-top:6px}.grl .vaz{color:var(--mut)}.grl .gmt{border:0;padding-bottom:0}.meses .tudo{grid-column:1/-1}
 @media(min-width:901px){.hab ul{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}.hab ul>li:nth-child(2){border-top:0}}
-@media(max-width:900px){.gr{grid-template-columns:1fr}.gr textarea{min-height:52px}.cse>*{order:2}.cse>.mis{order:0}.cse>.ide,.cse>.hab,.cse>.atv,.cse>.gra{order:1}}
+@media(max-width:900px){.gr{grid-template-columns:1fr}.gr textarea{min-height:52px}.cse>*{order:2}.cse>.mis{order:0}.cse>.ide,.cse>.hab,.cse>.ana,.cse>.atv,.cse>.gra{order:1}}
 /* aulas */
 .so{display:contents}.mdia{display:flex;gap:20px;align-items:center;margin-bottom:16px}.mdia p{display:flex;gap:8px;align-items:center;color:var(--mut)}.mdia .of{font-size:24px;color:var(--ink)}.mdia .of svg{width:28px;height:28px;color:var(--mut)}.mdia .chama svg{color:#e2762b}.mdia .ring b{display:grid;justify-items:center;font-size:27px;line-height:1.05}.mdia .ring small{font-size:14px;font-weight:400;color:var(--mut)}
 .dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;font-size:14px;color:var(--mut);text-align:center}.dias i{display:grid;place-items:center;height:36px;width:36px;margin:0 auto 4px;border-radius:50%;background:var(--n0);font-style:normal;color:var(--ink);font-size:14px}.dias .ok{background:var(--acc);color:var(--acct)}.dias .me{box-shadow:inset 0 0 0 2px var(--acc)}.dias .es{color:var(--acc)}.dias .h{color:var(--ink);font-weight:700}
@@ -2552,7 +2559,7 @@ const svgA=(k,v)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="
 const anel=(k,v,s,d)=>`<span class="ring" style="--s:${s}px">${svgA(k,v)}${d}</span>`;
 const barra=(k,v)=>`<span class="b"><i data-v="${E(k)}" style="--v:${Math.round(v*10)/10}"></i></span>`;
 const lap=(k,id)=>`<button class="ic" data-a="ed" data-k="${k}" data-id="${E(id)}" aria-label="Editar">${ico('lapis')}</button>`;
-const VIS={hoje:'Hoje',assuntos:'Assuntos',biblia:'Bíblia',gastos:'Gastos',ideias:'Anotações',atividades:'Atividades',gratidao:'Gratidão',metas:'Metas',lembretes:'Lembretes'};
+const VIS={hoje:'Hoje',assuntos:'Assuntos',biblia:'Bíblia',gastos:'Gastos',pomodoro:'Pomodoro',ano:'1 segundo por dia',ideias:'Anotações',atividades:'Atividades',gratidao:'Gratidão',metas:'Metas',lembretes:'Lembretes'};
 // apps que abrem dentro do sistema. O progresso deles fica em config/app-<id>, em texto, como o app grava
 const APP={
  ouvido:{n:'Treino de ouvido',ic:'musica',c:'#9a1c2e',tot:21,un:'lições',d:'Notas, acordes e hinos, em 15 instrumentos',conta:v=>Object.values(v.licoes||{}).filter(l=>l.reduce((a,b)=>a+b,0)>=10).length},
@@ -2741,8 +2748,8 @@ function anoB(){const p=plano(),h=hoje(),dl=new Set(Object.values(lidos));
 const reg=`<button class="f" data-a="novo" data-k="sessoes">${ico('mais')}Registrar estudo</button>`;
 const topAt=()=>D.topicos.find(t=>t.id===timer()?.topico);
 const pena=a=>de('topicos',a.id).filter(t=>t.estado!==2).sort((x,y)=>(y.estado||0)-(x.estado||0)||(x.ordem||0)-(y.ordem||0))[0];
-const vivo=()=>`<button class="vivo" data-a="foco"><span class="rel">0:00</span>Abrir foco</button>`;
-const acoes=(id='')=>timer()?vivo():reg+`<button data-a="comeca" data-id="${E(id)}">${ico('relogio')}Cronômetro</button>`;
+const corre=()=>timer()||poAnd(),vivo=()=>timer()?`<button class="vivo" data-a="foco"><span class="rel">0:00</span>Abrir foco</button>`:`<button class="vivo" data-a="povai"><span class="porel">${poRel(pomo())}</span>${pomo().fase==='foco'?'Pomodoro':'Pausa'}</button>`;
+const acoes=(id='')=>corre()?vivo():reg+`<button data-a="povai" data-id="${E(id)}">${ico('pomodoro')}Pomodoro</button><button data-a="comeca" data-id="${E(id)}">${ico('relogio')}Cronômetro</button>`;
 const topo=(t,s,b='')=>`<header class="topo"><div><h1>${t}</h1>${s?`<p>${s}</p>`:''}</div><div class="ac">${b}</div></header>`;
 let nP=0;const painel=(cl,ic,t,c,b='')=>`<section class="p ${cl}" style="--i:${nP++}"><div class="cab"><h2>${ico(ic)}${t}</h2>${b}</div>${c}</section>`;
 const passo=(x,b)=>`<li style="--c:${cor(x.a)}">${telha(x.a)}<div class="t"><span>${E(x.t.nome)}</span><small>${E(x.a.nome)}</small></div>${timer()?.topico===x.t.id?'<b>Agora</b>':`<button data-a="comeca" data-id="${E(x.a.id)}" data-t="${E(x.t.id)}" aria-label="Estudar ${E(x.t.nome)}">${ico('play')}Estudar</button>`}</li>`;
@@ -2754,6 +2761,7 @@ function telaHoje(){
   return`<div class="w">${inicio(diaM(h))}<div class="gd cse">${cartaoM()}<div class="c5 jt">${atalhos()}${cartaoSem()}</div>
   ${cartaoI()}
   ${cartaoH()}
+  ${cartaoAno()}
   ${cartaoAtv()}
   ${cartaoGr()}
   ${rev.length?painel(lem.length?'c6':'','volta','Revisar hoje',lista(rev,t=>`<li style="--c:${cor(ass(t.assunto))}">${telha(ass(t.assunto))}<div class="t"><span>${E(t.nome)}</span><small>${(t.rev||0)+1}ª revisão</small></div><button data-a="revisei" data-id="${E(t.id)}">Revisei</button></li>`,'')):''}
@@ -2869,7 +2877,7 @@ const comCurso=()=>assuntos().map(a=>({a,C:curA(a)})).filter(x=>x.C);
 const ptsDia=()=>{const t={};for(const p of D.pontos)t[p.id]=(t[p.id]||0)+(Number(p.p)||0);for(const s of D.sessoes)if(s.app!=='aula')t[s.dia]=(t[s.dia]||0)+(Number(s.min)||0);return t};
 const alvoD=()=>Number(D.config.find(c=>c.id==='diaria')?.alvo)||10;
 // sequência: cada 7 dias seguidos dá um escudo (até 2), que cobre um dia sem estudo
-function ofens(t=ptsDia()){const ds=Object.keys(t).filter(d=>t[d]>0).sort(),h=hoje();let n=0,e=0,mx=0;const cob=new Set();if(!ds.length)return{n,e,mx,cob};
+function ofens(t=ptsDia()){for(const d of adiDias())t[d]||=1;const ds=Object.keys(t).filter(d=>t[d]>0).sort(),h=hoje();let n=0,e=0,mx=0;const cob=new Set();if(!ds.length)return{n,e,mx,cob};
   for(let d=ds[0];d<=h;d=mais(d,1)){if(t[d]>0){n++;if(n%7===0)e=Math.min(2,e+1);mx=Math.max(mx,n)}else if(d!==h){if(e&&n){e--;cob.add(d)}else n=0}}return{n,e,mx,cob}}
 const nivel=p=>Math.floor(Math.sqrt(p/50))+1,pisoN=n=>50*(n-1)**2;
 function conquistas(){const t=ptsDia(),o=ofens(t),au=comCurso().reduce((s,x)=>s+feitaN(x.C),0),pr=D.trilhas.reduce((s,x)=>s+Object.keys(x).filter(k=>k.startsWith('p_')).length,0),rv=D.trilhas.reduce((s,x)=>s+Object.entries(x).filter(([k,v])=>k.startsWith('a_')&&v.rev>=3).length,0),tm=comCurso().filter(x=>feitaN(x.C)).length;
@@ -3093,26 +3101,26 @@ function dadosM(k,d,ok){
   if(TREM[k])return{t:TREM[k],s:nomeK(k),b:`data-a="app" data-id="${k}"`};
   if(k==='topico'){const x=topL();return x?{t:x.t.nome,s:x.a.nome,b:`data-a="comeca" data-id="${E(x.a.id)}" data-t="${E(x.t.id)}"`}:{t:'Estudar por 10 minutos',s:nomeK(k),b:`data-a="comeca" data-id="${E(livres()[0].id)}"`}}
   const C=curA(ass(k)),x=proxA(C),r=revA(C),n=feitaN(C),p=PRAT[k][Math.max(0,vezesD(k).filter(y=>y<=d).length)%3];
-  if(ok)return{t:nomeK(k)+', feito hoje',s:x?'A próxima é '+x.t:'Curso completo',b:x?`data-a="aula" data-k="${C.k}" data-id="${x.id}"`:''};
+  if(ok)return{t:nomeK(k)+(adiM(d).includes(k)?', adiantado':d===hoje()?', feito hoje':', feito'),s:x?'A próxima é '+x.t:'Curso completo',b:x?`data-a="aula" data-k="${C.k}" data-id="${x.id}"`:''};
   if(x&&(n<ateM(k,d,C.l.length)||!n))return{t:x.t,s:nomeK(k)+', aula '+(C.l.indexOf(x)+1)+' de '+C.l.length,b:`data-a="aula" data-k="${C.k}" data-id="${x.id}"`};
   if(r.length)return{t:'Revisar: '+r[0].t,s:nomeK(k)+(r.length>1?', '+r.length+' para revisar':', hora de lembrar'),b:`data-a="aula" data-k="${C.k}" data-id="${r[0].id}" data-m="rev"`};
   return{t:p,s:nomeK(k)+', prática de 10 minutos',b:`data-a="comeca" data-id="${k}"`}}
 const liM=(k,d)=>{const ok=fezM(k,d),x=dadosM(k,d,ok);return`<li class="${ok?'ok':''}" style="--c:${corK(k)}">${ck('mfeito',k,ok,'Concluir: '+x.t)}<div class="t"><span>${J(x.t)}</span><small>${E(x.s)}</small></div>${x.b?`<button class="ir" ${x.b} aria-label="Começar: ${E(x.t)}">${ico('play')}</button>`:''}</li>`};
 function cartaoM(){
-  const h=hoje(),l=plano().dias[h]||[],ts=trechos(l),m=diaM(h),at=atrasoB().length,px=ts.find(t=>!lido(t.cs))||ts[0],tudo=m.n===m.t,f=m.t-m.n;
-  return`<section class="p c7 st mis ${tudo?'tudo':''}" style="--i:${nP++};--c:#12805c"><div class="mt"><div><h2>Missões de hoje</h2><p role="status">${tudo?'Tudo feito por hoje.':!m.b?(m.n?'Falta a Bíblia para fechar o dia.':'São '+m.t+', no seu tempo.'):'Bíblia em dia. '+(f===1?'Falta 1 missão.':'Faltam '+f+' missões.')}</p></div>${anel('mis',m.n/m.t*100,76,`<b>${m.n}/${m.t}</b>`)}</div>
-  <ul><li class="bi ${m.b?'ok':''}">${l.length?ckB(l,ts.map(t=>t.t).join(', ')):ck('aba','biblia',m.b,'Abrir a Bíblia')}<div class="t"><span>${E(ts.map(t=>t.t).join(', ')||'Leitura livre')}</span><small>Bíblia, obrigatória todo dia</small></div>${px?`<a class="ir" href="${px.url}" target="_blank" rel="noopener" aria-label="Ler ${E(px.t)} na Bible.com">${ico('biblia')}</a>`:''}</li>${m.l.map(k=>liM(k,h)).join('')}</ul>
+  const h=hoje(),d=mDia(),fu=d>h,l=plano().dias[d]||[],ts=trechos(l),m=diaM(d),at=fu?0:atrasoB().length,px=ts.find(t=>!lido(t.cs))||ts[0],tudo=m.n===m.t,f=m.t-m.n;
+  return`<section class="p c7 st mis ${tudo?'tudo':''}" style="--i:${nP++};--c:#12805c"><div class="mt"><div><h2>Missões de ${nomeD(d)}</h2><p role="status">${fu?(tudo?'Dia adiantado. Pode descansar nele.':m.n?'Faltam '+f+' para adiantar o dia todo.':'Faça agora o que quiser. No dia, já aparece feito.'):tudo?'Tudo feito por hoje.':!m.b?(m.n?'Falta a Bíblia para fechar o dia.':'São '+m.t+', no seu tempo.'):'Bíblia em dia. '+(f===1?'Falta 1 missão.':'Faltam '+f+' missões.')}</p></div>${anel('mis',m.n/m.t*100,76,`<b>${m.n}/${m.t}</b>`)}</div>${mChips()}
+  <ul><li class="bi ${m.b?'ok':''}">${l.length?ckB(l,ts.map(t=>t.t).join(', ')):ck('aba','biblia',m.b,'Abrir a Bíblia')}<div class="t"><span>${E(ts.map(t=>t.t).join(', ')||'Leitura livre')}</span><small>Bíblia, obrigatória todo dia</small></div>${px?`<a class="ir" href="${px.url}" target="_blank" rel="noopener" aria-label="Ler ${E(px.t)} na Bible.com">${ico('biblia')}</a>`:''}</li>${m.l.map(k=>liM(k,d)).join('')}</ul>
   ${at?`<button class="atb" data-a="aba" data-id="biblia">${ico('volta')}<span>${pl(at,'dia de leitura ficou','dias de leitura ficaram')} para trás. Pôr em dia</span></button>`:''}
-  <div class="ac"><button data-a="majusta">${ico('mapa')}${tudo?'Mais uma missão':'Trocar missões'}</button>${timer()?vivo():`<button data-a="comeca" data-id="">${ico('relogio')}Cronômetro</button>`}</div></section>`}
+  <div class="ac"><button data-a="majusta">${ico('mapa')}${tudo&&!fu?'Mais uma missão':'Trocar missões'}</button>${corre()?vivo():fu?`<button data-a="mdiav" data-id="${h}">${ico('voltar')}Hoje</button>`:`<button data-a="comeca" data-id="">${ico('relogio')}Cronômetro</button>`}</div></section>`}
 function cartaoSem(){const h=hoje(),s=seg(h),b=seqB(),o=ofens();
-  return painel('','hoje','Sua semana',`<div class="dias">${[...Array(7)].map((_,i)=>{const d=mais(s,i),f=d>h,m=f?null:diaM(d),c=m&&m.n===m.t;return`<span class="${d===h?'h':''}" title="${br(d)}: ${f?outras(d).map(nomeK).join(', '):m.n+' de '+m.t+' missões'}"><i class="${c?'ok':m?.b?'me':''}">${c?ico('ok'):m?.b?ico('biblia'):dia(d).getDate()}</i>${SEM[dia(d).getDay()]}</span>`}).join('')}</div>
+  return painel('','hoje','Sua semana',`<div class="dias">${[...Array(7)].map((_,i)=>{const d=mais(s,i),f=d>h&&!adiM(d).length&&!fezB(d),m=f?null:diaM(d),c=m&&m.n===m.t;return`<span class="${d===h?'h':''}" title="${br(d)}: ${f?outras(d).map(nomeK).join(', '):m.n+' de '+m.t+' missões'}"><i class="${c?'ok':m?.b?'me':''}">${c?ico('ok'):m?.b?ico('biblia'):dia(d).getDate()}</i>${SEM[dia(d).getDay()]}</span>`}).join('')}</div>
   <div class="fatos" style="margin-top:14px"><span>${ico('biblia')}Bíblia: <b>${pl(b,'dia','dias')}</b>${b===1?'':' seguidos'}</span><span class="${o.n?'chama':''}">${ico('chama')}Estudo: <b>${pl(o.n,'dia','dias')}</b>${o.n===1?'':' seguidos'}</span></div>`,`<button class="x" data-a="sub" data-k="roteiro">Roteiro</button>`)}
 function anoM(){const h=hoje();
-  return`<div class="ano" role="img" aria-label="Calendário de 2027 com as missões de cada dia">${MES.map((m,i)=>`<div style="--m:${i}"><span>${m}</span>${Array.from({length:new Date(2027,i+1,0).getDate()},(_,j)=>{const d='2027-'+String(i+1).padStart(2,'0')+'-'+String(j+1).padStart(2,'0'),r=d<=h?diaM(d):null,k=!r||!r.n?0:r.n===r.t?4:r.b?2:1;return`<i class="${d===h?'h':''}" ${k?`style="background:var(--n${k})"`:''} data-a="dia" data-id="${d}" title="${br(d)}: ${r?r.n+' de '+r.t+' missões':outras(d).map(nomeK).join(', ')||'Bíblia'}"></i>`}).join('')}</div>`).join('')}</div>
+  return`<div class="ano" role="img" aria-label="Calendário de 2027 com as missões de cada dia">${MES.map((m,i)=>`<div style="--m:${i}"><span>${m}</span>${Array.from({length:new Date(2027,i+1,0).getDate()},(_,j)=>{const d='2027-'+String(i+1).padStart(2,'0')+'-'+String(j+1).padStart(2,'0'),r=d<=h||adiM(d).length||fezB(d)?diaM(d):null,k=!r||!r.n?0:r.n===r.t?4:r.b?2:1;return`<i class="${d===h?'h':''}" ${k?`style="background:var(--n${k})"`:''} data-a="dia" data-id="${d}" title="${br(d)}: ${r?r.n+' de '+r.t+' missões':outras(d).map(nomeK).join(', ')||'Bíblia'}"></i>`}).join('')}</div>`).join('')}</div>
   <div class="leg">${[['Nada ainda',0],['Sem a Bíblia',1],['Com a Bíblia',2],['Dia completo',4]].map(([x,i])=>`<span><i style="background:var(--n${i})"></i>${x}</span>`).join('')}</div>`}
 // o ano simulado a partir de hoje: que aula cai em que dia, se as missões forem feitas
 function simula(){const h=hoje(),c={},r={};for(let d=h<INI?INI:h;d<=FIM;d=mais(d,1)){r[d]=outras(d).map(k=>{if(!CUR[k])return{k,t:k==='topico'?topL()?.t.nome||'Estudo livre':'10 minutos'};const C=curA(ass(k)),f=feitas(C.k);c[k]??=C.l.filter(a=>!f[a.id]);const feito=C.l.length-c[k].length;
-    return d!==h||!fezM(k,d)?(c[k].length&&(feito<ateM(k,d,C.l.length)||!feito)?{k,a:c[k].shift(),t:''}:{k,t:'revisão e prática'}):{k,t:'feito'}})}return r}
+    return!fezM(k,d)?(c[k].length&&(feito<ateM(k,d,C.l.length)||!feito)?{k,a:c[k].shift(),t:''}:{k,t:'revisão e prática'}):{k,t:d>h?'adiantado':'feito'}})}return r}
 let mesR=null;
 function telaRoteiro(){const h=hoje(),s=simula(),p=plano();if(mesR===null)mesR=dia(h).getFullYear()>2027?11:h<INI?0:dia(h).getMonth();
   const ds=[];for(let d=`2027-${String(mesR+1).padStart(2,'0')}-01`;dia(d).getMonth()===mesR;d=mais(d,1))ds.push(d);
@@ -3124,24 +3132,25 @@ function telaRoteiro(){const h=hoje(),s=simula(),p=plano();if(mesR===null)mesR=d
   ${painel('c5','mapa','O plano de '+NMES[mesR].toLowerCase(),`<ul><li style="--c:#12805c"><span class="tl" style="background:#12805c">${ico('biblia')}</span><div class="t"><span>Bíblia, todo dia</span><small>${E(de1)}</small></div></li>${Object.entries(au).sort((a,b)=>TODAS.indexOf(a[0])-TODAS.indexOf(b[0])).map(linha).join('')}</ul><p class="vz">O roteiro anda no seu ritmo. Aula que não foi feita passa para o próximo dia do mesmo assunto, sem acumular.${mesR>=7&&podeM('violino')?' O violino entra em agosto, para dar tempo de comprar.':''}</p>`)}
   ${painel('c7','hoje','Dia a dia',`<ul class="rot">${ds.map(d=>{const x=s[d],q=p.dias[d]||[],m=x?null:diaM(d);return`<li id="r-${d}" class="${d===h?'hj':''}"><b>${dia(d).getDate()}<small>${SEM[dia(d).getDay()]}</small></b><div class="t"><span>${E(trechos(q).map(t=>t.t).join(', ')||'Bíblia')}</span>${x?x.map(y=>`<small><i style="background:${corK(y.k)}"></i>${E(nomeK(y.k))}: ${E(y.a?y.a.t:y.t)}</small>`).join(''):`<small>${m.n} de ${m.t} missões feitas</small>`}</div></li>`}).join('')}</ul>`)}</div>`}
 const ACM={
- mfeito(b){const k=b.dataset.id,h=hoje(),c='f_'+chD(h),l=maoM(h),on=l.includes(k);
-   if(!on&&autoM(k,h))return aviso('Esta já conta pelo estudo de hoje.');
-   marcado=k;if(!on)festa();const poe=v=>poeM(c,v);grava(()=>poe((on?l.filter(x=>x!==k):[...l,k]).join(',')),on?'Missão reaberta':'Missão concluída!',()=>poe(l.join(',')))},
+ mfeito(b){const k=b.dataset.id,h=hoje(),d=mDia(),fu=d>h,c=chD(d),l=maoM(d),a=adiM(d),on=l.includes(k);
+   if(!on&&autoM(k,d))return aviso('Esta já conta pelo estudo de hoje.');
+   marcado=k;if(!on)festa();const t=x=>(on?x.filter(y=>y!==k):[...x,k]).join(',');grava(()=>poeMs({['f_'+c]:t(l),...(fu||a.includes(k)?{['e_'+c]:t(a)}:{})}),on?'Missão reaberta':fu?'Adiantado! No dia, já aparece feito.':'Missão concluída!',()=>poeMs({['f_'+c]:l.join(','),...(fu||a.length?{['e_'+c]:a.join(',')}:{})}))},
+ mdiav(b){mDs=b.dataset.id;desenha()},
  rmes:b=>{mesR=Number(b.dataset.id);desenha()},
- majusta(){form=null;const l=outras(hoje());$('dlg').innerHTML=`<h2 id="dt">Missões de hoje</h2><p style="margin:4px 0 14px;color:var(--mut)">A Bíblia fica sempre. Escolha o resto só para hoje.</p><div class="op esc2">${TODAS.filter(podeM).map(k=>`<button data-a="mliga" data-id="${k}" aria-pressed="${l.includes(k)}" ${fezM(k,hoje())?'disabled':''}>${ico(icoK(k))}<span>${E(nomeK(k))}</span></button>`).join('')}</div><div class="fim" style="margin-top:20px"><button class="x" data-a="mpadrao">Voltar ao roteiro</button><button data-a="fecha">Cancelar</button><button class="f" data-a="msalva">Salvar</button></div>`;if(!$('dlg').open)$('dlg').showModal()},
+ majusta(){form=null;const l=outras(mDia());$('dlg').innerHTML=`<h2 id="dt">Missões de ${nomeD(mDia())}</h2><p style="margin:4px 0 14px;color:var(--mut)">A Bíblia fica sempre. Escolha o resto só para este dia.</p><div class="op esc2">${TODAS.filter(podeM).map(k=>`<button data-a="mliga" data-id="${k}" aria-pressed="${l.includes(k)}" ${fezM(k,mDia())?'disabled':''}>${ico(icoK(k))}<span>${E(nomeK(k))}</span></button>`).join('')}</div><div class="fim" style="margin-top:20px"><button class="x" data-a="mpadrao">Voltar ao roteiro</button><button data-a="fecha">Cancelar</button><button class="f" data-a="msalva">Salvar</button></div>`;if(!$('dlg').open)$('dlg').showModal()},
  mliga:b=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'),
- async msalva(){const c='t_'+chD(hoje()),a=cfgM()[c]??'-',v=[...$('dlg').querySelectorAll('.esc2 [aria-pressed=true]')].map(b=>b.dataset.id).join(',');if(await grava(()=>poeM(c,v),'Missões de hoje trocadas',()=>poeM(c,a==='-'?SEMR(hoje()).join(','):a)))fecha()},
- async mpadrao(){if(await grava(()=>poeM('t_'+chD(hoje()),SEMR(hoje()).join(',')),'De volta ao roteiro'))fecha()},
+ async msalva(){const c='t_'+chD(mDia()),a=cfgM()[c]??'-',v=[...$('dlg').querySelectorAll('.esc2 [aria-pressed=true]')].map(b=>b.dataset.id).join(',');if(await grava(()=>poeM(c,v),'Missões trocadas',()=>poeM(c,a==='-'?SEMR(mDia()).join(','):a)))fecha()},
+ async mpadrao(){if(await grava(()=>poeM('t_'+chD(mDia()),SEMR(mDia()).join(',')),'De volta ao roteiro'))fecha()},
  maismenu(){form=null;$('dlg').innerHTML=`<h2 id="dt">Mais</h2><div class="maisg">${Object.keys(VIS).filter(k=>EXTRA.includes(k)).map(k=>`<button data-a="ir" data-id="${k}">${ico(k)}<span>${VIS[k]}</span></button>`).join('')}<button data-a="ir" data-k="app" data-id="ouvido">${ico('musica')}<span>Treinar o ouvido</span></button><button data-a="ir" data-k="app" data-id="matematica">${ico('conta')}<span>Treinar matemática</span></button><button data-a="ir" data-k="rot">${ico('mapa')}<span>Roteiro do ano</span></button></div><h3 style="margin:22px 0 0">Assuntos</h3><div class="maisg">${assuntos().map(a=>`<button data-a="ir" data-id="a-${E(a.id)}"><i style="color:${cor(a)};display:flex">${ico(icoA(a))}</i><span>${E(a.nome)}</span></button>`).join('')}</div><div class="fim" style="margin-top:16px"><button data-a="fecha">Fechar</button></div>`;if(!$('dlg').open)$('dlg').showModal()},
  ir(b){const{k,id}=b.dataset;fecha();if(k==='app')return abreApp(id);if(k==='rot'){vai('hoje');sub='roteiro';return desenha()}vai(id)}};
-const EXTRA=['ideias','atividades','gratidao','salvos','metas','lembretes'];
+const EXTRA=['pomodoro','ano','ideias','atividades','gratidao','salvos','metas','lembretes'];
 const poeM=(c,v)=>D.config.some(x=>x.id==='missoes')?muda('config','missoes',{[c]:v}):db.doc('config/missoes').set({[c]:v});
 
 // ---------- tela de início ----------
 // Mascotes: Nexo e Lume nas áreas de estudo, Byte só em Gastos. O 3D (mascotes/mascotes.js) carrega depois da página; sem ele fica a imagem parada.
 const TEMB=true;
-const MQ={ingles:['nexo','ingles'],japones:['nexo','japones'],instrumentos:['nexo','violao'],matematica:['nexo','matematica'],metas:['nexo','metas'],biblia:['lume','biblia'],libras:['lume','libras'],inteligencia:['lume','inteligencia'],teclado:['lume','teclado'],violino:['lume','violino'],lembretes:['lume','lembretes'],gratidao:['lume','calma'],atividades:['nexo','metas'],ideias:['lume','calma'],calistenia:['nexo','metas'],salvos:['lume','salvos'],gastos:['byte','gastos']},MNO={nexo:'Nexo',lume:'Lume',byte:'Byte'};
-const MFA={ideias:['Jogue aqui do jeito que vier.','Ideia solta também vale.'],calistenia:['Forma limpa vale mais que número.','Pare com uma repetição sobrando.'],atividades:['Comece pela menor. Ela destrava o resto.','Chute um tempo. Depois a gente compara.'],gratidao:['Pode ser coisa pequena.','Escreva do seu jeito. Só você lê.'],biblia:['Abri na leitura de hoje.','Sem pressa. Um capítulo de cada vez.'],ingles:['Fale em voz alta, mesmo sem ninguém por perto.','Repita a frase antes de ver a resposta.'],libras:['Olhe o rosto também, não só as mãos.','Veja o vídeo duas vezes antes de tentar.'],japones:['Este é 木, árvore. A ordem dos traços ajuda a lembrar.','Escreva no papel junto comigo.'],instrumentos:['Afinou? Então vamos.','Devagar e certo vale mais que rápido.'],teclado:['Uma mão de cada vez, depois as duas.','Toque lento até sair sem parar.'],violino:['Arco reto, ombro solto.','Notas longas primeiro.'],matematica:['Errou? O erro mostra o passo que falta.','Resolva no papel, confira aqui.'],inteligencia:['Explique com as suas palavras. Se travar, releia.','Uma ideia em cima da outra.'],metas:['Diga quando e onde: depois do café, estudo dez minutos.','Meta boa cabe num dia comum.'],lembretes:['Deixe anotado aqui e tire da cabeça.'],salvos:['Guardado. Qual você usa hoje?']};
+const MQ={ingles:['nexo','ingles'],japones:['nexo','japones'],instrumentos:['nexo','violao'],matematica:['nexo','matematica'],metas:['nexo','metas'],biblia:['lume','biblia'],libras:['lume','libras'],inteligencia:['lume','inteligencia'],teclado:['lume','teclado'],violino:['lume','violino'],lembretes:['lume','lembretes'],gratidao:['lume','calma'],pomodoro:['nexo','metas'],ano:['lume','calma'],atividades:['nexo','metas'],ideias:['lume','calma'],calistenia:['nexo','metas'],salvos:['lume','salvos'],gastos:['byte','gastos']},MNO={nexo:'Nexo',lume:'Lume',byte:'Byte'};
+const MFA={pomodoro:['Foco curto, pausa de verdade.','Na pausa, levante e olhe para longe.'],ano:['O comum também vira lembrança.','Um segundo basta.'],ideias:['Jogue aqui do jeito que vier.','Ideia solta também vale.'],calistenia:['Forma limpa vale mais que número.','Pare com uma repetição sobrando.'],atividades:['Comece pela menor. Ela destrava o resto.','Chute um tempo. Depois a gente compara.'],gratidao:['Pode ser coisa pequena.','Escreva do seu jeito. Só você lê.'],biblia:['Abri na leitura de hoje.','Sem pressa. Um capítulo de cada vez.'],ingles:['Fale em voz alta, mesmo sem ninguém por perto.','Repita a frase antes de ver a resposta.'],libras:['Olhe o rosto também, não só as mãos.','Veja o vídeo duas vezes antes de tentar.'],japones:['Este é 木, árvore. A ordem dos traços ajuda a lembrar.','Escreva no papel junto comigo.'],instrumentos:['Afinou? Então vamos.','Devagar e certo vale mais que rápido.'],teclado:['Uma mão de cada vez, depois as duas.','Toque lento até sair sem parar.'],violino:['Arco reto, ombro solto.','Notas longas primeiro.'],matematica:['Errou? O erro mostra o passo que falta.','Resolva no papel, confira aqui.'],inteligencia:['Explique com as suas palavras. Se travar, releia.','Uma ideia em cima da outra.'],metas:['Diga quando e onde: depois do café, estudo dez minutos.','Meta boa cabe num dia comum.'],lembretes:['Deixe anotado aqui e tire da cabeça.'],salvos:['Guardado. Qual você usa hoje?']};
 let MC=null,mcL=null,mcP=null,mcD=null,mcDia=false,mcJa='',mcI=0,mcN=0;const mcV=new Set();
 let mcX=[];try{mcX=JSON.parse(localStorage.getItem('hub-falas')||'[]')}catch{} // áreas com a fala fechada; o mascote fica
 const mcAbre=()=>mcP??=new Promise((ok,er)=>{const s=document.createElement('script');s.src='mascotes/mascotes.js';s.onload=()=>window.Mascotes?ok(mcL=window.Mascotes):er();s.onerror=er;document.head.append(s)}).catch(()=>null);
@@ -3357,6 +3366,97 @@ const ACGR={
  grdia(b){const d=b.dataset.id;if(d>hoje())return aviso('Esse dia ainda não chegou.');form=null;$('dlg').innerHTML=`<h2 id="dt">${DSEM[dia(d).getDay()]}, ${dia(d).getDate()} de ${NMES[dia(d).getMonth()].toLowerCase()}</h2><p style="margin:4px 0 14px;color:var(--mut)">3 motivos para agradecer</p>${grForm(d,'d')}<div class="fim" style="margin-top:16px"><button class="f" data-a="grok">Pronto</button></div>`;if(!$('dlg').open)$('dlg').showModal()},
  async grok(){await grSalva();if(!Object.keys(grRas).length)fecha()}};
 
+// ---------- Pomodoro ----------
+// config/pomodoro {foco,pausa,longa,cada,assunto}: ajustes. config/pomo: o que está correndo {fase: foco|pausa|longa|pronto, ini, fim (0 se parado), resta, min, pa, lo, cada, n focos da rodada, assunto}.
+// O tempo sai sempre de ini e fim, nunca de contagem: com o app fechado, o que passou é fechado na volta.
+I.pomodoro='<circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l2.500 1.500"/><path d="M9.500 2.500h5"/><path d="M12 2.500V6"/>';
+const POM={foco:['Foco',25,5,90,5],pausa:['Pausa',5,1,30,1],longa:['Pausa longa',15,5,60,5],cada:['Pausa longa a cada',4,2,8,1]},PFA={foco:'Foco',pausa:'Pausa',longa:'Pausa longa',pronto:'Pronto para mais um?'};
+const poG=()=>D.config.find(c=>c.id==='pomodoro')||{},poC=k=>Number(poG()[k])||POM[k][1],pomo=()=>D.config.find(c=>c.id==='pomo'&&c.fase),poFoco=()=>{const p=pomo();return p?.fase==='foco'?p:null},poAnd=()=>{const p=pomo();return p&&p.fase!=='pronto'?p:null};
+const poRes=p=>Math.max(0,p.fim?p.fim-Date.now():p.resta||0),poRel=p=>mmss(Math.ceil(poRes(p)/1000)),poPct=p=>Math.min(100,100-poRes(p)/p.min/600);
+const poA=()=>{const c=[poG().assunto,...outras(hoje()).filter(k=>ass(k)&&!fezM(k,hoje()))];return c.find(ass)||assuntos()[0]?.id||''};
+let avC=null,poBusy=false,poT=0;
+// no app, o aviso toca mesmo com tudo fechado; por isso os dois próximos já ficam marcados
+async function poAvisa(p){if(!avC)return;try{await avC.tira('pomodoro');await avC.tira('pomodoro-2');if(!p?.fim||p.fim<=Date.now())return;const f=p.fase==='foco',m=(p.n+1)%p.cada===0?p.lo:p.pa;
+  await avC.marca('pomodoro',p.fim,f?'Foco concluído':'A pausa acabou',f?`Agora, ${m} min de pausa.`:'Pronto para mais um foco?','pomodoro');if(f)await avC.marca('pomodoro-2',p.fim+m*6e4,'A pausa acabou','Pronto para mais um foco?','pomodoro')}catch{}}
+const poPoe=({id,...p})=>db.doc('config/pomo').set(p);
+const poSes=(p,min,foco)=>ass(p.assunto)?db.doc('sessoes/pomo-'+p.ini).set({assunto:p.assunto,min,dia:iso(new Date(p.ini)),nota:'Pomodoro',pomo:foco?1:0,criado:Date.now()}):0;
+function sino(){try{navigator.vibrate?.([200,120,200])}catch{}if(avC)return;try{const c=som();[660,880].forEach((h,i)=>{const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+i*.28;o.frequency.value=h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.7);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.75)})}catch{}}
+async function poAnda(){const p=pomo();if(!pronto||poBusy||!p?.fim||Date.now()<p.fim)return;poBusy=true;const f=p.fase==='foco',n=(p.n||0)+(f?1:0),lg=n%p.cada===0,m=lg?p.lo:p.pa,ja=Date.now()-p.fim<4000;let ok=true;
+  try{if(f)await poSes(p,p.min,1);await poPoe(f?{...p,fase:lg?'longa':'pausa',ini:p.fim,fim:p.fim+m*6e4,resta:0,min:m,n}:{...p,fase:'pronto',fim:0,resta:0,n:p.fase==='longa'?0:n})}catch{ok=false}
+  poBusy=false;if(!ok)return;if(ja){sino();aviso(f?`Foco concluído. ${m} min de pausa.`:'A pausa acabou.')}poAnda()}
+function poTique(){clearTimeout(poT);const p=pomo();if(!p)return;document.querySelectorAll('.porel').forEach(e=>e.textContent=poRel(p));document.querySelector('.pom [data-v=pomo]')?.style.setProperty('--v',p.fase==='pronto'?0:poPct(p));if(!p.fim)return;if(Date.now()>=p.fim)poAnda();poT=setTimeout(poTique,500)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&pronto)poTique()});
+const poSoma=l=>{const s=l.filter(x=>x.id.startsWith('pomo-'));return[s.filter(x=>x.pomo).length,soma(s)]};
+function telaPomo(){nP=0;const p=pomo(),h=hoje(),fa=p?.fase||'nada',a=ass(p?.assunto||poA()),an=poAnd(),n=p&&iso(new Date(p.ini))===h?p.n||0:0,cd=an?p.cada:poC('cada'),c=a?cor(a):'#12805c';
+  if(!D.assuntos.length)return`<div class="w">${topo('Pomodoro','Foco com hora para acabar.')}${vz('Crie um assunto primeiro.')}${bot('assuntos','Novo assunto')}</div>`;
+  const ac=fa==='foco'?`<button class="f" data-a="popausa">${ico(p.fim?'pausa':'play')}${p.fim?'Pausar':'Continuar'}</button><button data-a="pofim">${ico('para')}Encerrar</button>`:fa==='pausa'||fa==='longa'?`<button class="f" data-a="pocomeca">${ico('play')}Pular a pausa</button><button data-a="pofim">${ico('para')}Encerrar</button>`:`<button class="f" data-a="pocomeca">${ico('play')}Começar foco</button>`;
+  const lin=(t,l)=>{const[f,m]=poSoma(l);return`<li><div class="t"><span>${t}</span><small>${pl(f,'foco completo','focos completos')}</small></div><b>${tempo(m)}</b></li>`};
+  return`<div class="w">${topo('Pomodoro','O tempo conta como estudo.')}<div class="gd"><section class="p c7 fo pom ${fa}" style="--i:${nP++};--c:${c}"><h2 role="status">${fa==='foco'&&!p.fim?'Foco pausado':PFA[fa]||'Um foco de cada vez'}</h2><div class="ring" style="--s:min(50vw,250px,30vh)">${svgA('pomo',an?poPct(p):0)}<span class="porel" role="timer">${an?poRel(p):mmss(poC('foco')*60)}</span></div>
+  <p>${E(a?.nome||'')}</p><div class="pon" role="img" aria-label="${n} de ${cd} focos até a pausa longa">${Array.from({length:cd},(_,i)=>`<i class="${i<n?'ok':i===n&&fa==='foco'?'ag':''}"></i>`).join('')}</div><div class="ac">${ac}</div></section>
+  <div class="c5 jt">${painel('','assuntos','<label for="poas">O que você vai estudar</label>',`<select id="poas" ${an?'disabled':''}>${assuntos().map(x=>`<option value="${E(x.id)}"${x.id===a?.id?' selected':''}>${E(x.nome)}</option>`).join('')}</select>${an?'<p class="vz">Para trocar, encerre este primeiro.</p>':''}`)}
+  ${painel('pog','relogio','Tempos',`<ul>${Object.entries(POM).map(([k,[t,,mi,mx]])=>{const v=poC(k),u=k==='cada'?'focos':'min';return`<li><div class="t"><span>${t}</span></div><button class="ic" data-a="popasso" data-k="${k}" data-id="-1" ${v<=mi?'disabled':''} aria-label="Diminuir: ${t}">${ico('menos')}</button><b>${v}<small>${u}</small></b><button class="ic" data-a="popasso" data-k="${k}" data-id="1" ${v>=mx?'disabled':''} aria-label="Aumentar: ${t}">${ico('mais')}</button></li>`}).join('')}</ul>${an?'<p class="vz">Vale a partir do próximo foco.</p>':''}`)}
+  ${painel('','historico','Seus focos',`<ul>${lin('Hoje',D.sessoes.filter(s=>s.dia===h))}${lin('Esta semana',D.sessoes.filter(s=>s.dia>=seg(h)&&s.dia<=h))}${lin('Em 2027',D.sessoes.filter(s=>s.dia.startsWith('2027')))}</ul>`)}</div></div></div>`}
+I.menos='<path d="M5 12h14"/>';
+document.addEventListener('change',e=>{if(e.target.id==='poas')grava(()=>db.doc('config/pomodoro').set({...Object.fromEntries(Object.keys(POM).map(k=>[k,poC(k)])),assunto:e.target.value}))});
+const ACP={
+ async pocomeca(){if(timer())return aviso('O cronômetro já está ligado. Pare antes de começar o Pomodoro.');const x=pomo(),ini=Date.now(),min=poC('foco');try{som()}catch{}
+   const p={fase:'foco',ini,fim:ini+min*6e4,resta:0,min,pa:poC('pausa'),lo:poC('longa'),cada:poC('cada'),n:x&&x.fase!=='longa'&&iso(new Date(x.ini))===hoje()?x.n||0:0,assunto:(poAnd()?x.assunto:'')||poA()};
+   if(await grava(()=>poPoe(p)))poAvisa(p)},
+ async popausa(){const x=poFoco();if(!x)return;const p=x.fim?{...x,resta:poRes(x),fim:0}:{...x,fim:Date.now()+x.resta,resta:0};if(await grava(()=>poPoe(p)))poAvisa(p)},
+ async pofim(){const x=pomo();if(!x)return;const f=x.fase==='foco',m=f?Math.floor((x.min*6e4-poRes(x))/6e4):0;
+   if(await grava(async()=>{if(m)await poSes(x,m,0);await apaga('config','pomo')},m?`Encerrado. ${m} min de estudo guardados.`:'Encerrado',async()=>{if(m)await apaga('sessoes','pomo-'+x.ini);await poPoe(x);poAvisa(x)}))poAvisa(null)},
+ popasso(b){const k=b.dataset.k,[,,mi,mx,ps]=POM[k],v=Math.max(mi,Math.min(mx,poC(k)+ps*b.dataset.id));grava(()=>db.doc('config/pomodoro').set({...Object.fromEntries(Object.keys(POM).map(q=>[q,poC(q)])),...(poG().assunto?{assunto:poG().assunto}:{}),[k]:v}))},
+ async povai(b){vai('pomodoro');const id=b.dataset.id;if(id&&!poAnd()&&poG().assunto!==id)grava(()=>db.doc('config/pomodoro').set({...Object.fromEntries(Object.keys(POM).map(k=>[k,poC(k)])),assunto:id}))}};
+
+// ---------- 1 segundo por dia ----------
+// Os vídeos ficam só no celular (claude.use('ano'), do APK). Aqui: que dias têm vídeo, e config/ano {hora, liga} do lembrete, que o APK lê
+I.ano='<path d="m16 10 5.200-3.100a.5.5 0 0 1 .8.4v9.400a.5.5 0 0 1-.8.4L16 14"/><rect x="2" y="6" width="14" height="12" rx="2.500"/>';I.imagem='<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4-4L6 21"/>';
+let anC=null,anL=null,anE=false,anM=null,anJ=null,anV=0,anB=false,anF=null;
+const anG=()=>{const c=D.config.find(x=>x.id==='ano')||{};return{hora:c.hora||'20:00',liga:c.liga!==false}},anTem=d=>!!anL?.has(d),anU=u=>anV&&!/^(data|blob):/.test(u)?u+(u.includes('?')?'&':'?')+'v='+anV:u,anDe=(a,b)=>[...anL||[]].filter(d=>d>=a&&d<=b).sort();
+async function anLe(){if(!anC)return;try{anL=new Set((await anC.lista()).map(x=>x.dia));anE=false}catch{anE=true}if(pronto)desenha()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)anLe()});
+const anBt=d=>`${d===hoje()?`<button class="f" data-a="angrava" data-id="${d}">${ico('ano')}${anTem(d)?'Gravar de novo':'Gravar agora'}</button>`:''}<button ${d===hoje()?'':'class="f"'} data-a="antraz" data-id="${d}">${ico('imagem')}${anTem(d)?'Trocar pela galeria':'Trazer da galeria'}</button>`;
+const nomeD=d=>{const n=difer(d,hoje());return n===0?'hoje':n===1?'amanhã':n===-1?'ontem':DSEM[dia(d).getDay()].toLowerCase()+', '+dia(d).getDate()};
+function cartaoAno(){const h=hoje();if(!anC||!anL||h<INI||h>FIM)return'';const ok=anTem(h);
+  return painel('ana','ano','1 segundo de hoje',`<div class="anh">${ok?`<button class="anc" data-a="andia" data-id="${h}" aria-label="Ver o segundo de hoje"><img src="${E(anU(anC.capa(h)))}" alt="">${ico('play')}</button>`:''}<p>${ok?'O de hoje está guardado.':'Ainda não gravou. Vale qualquer segundo do dia.'}</p></div>${ok?'':`<div class="ac">${anBt(h)}</div>`}`,'<button class="x" data-a="aba" data-id="ano">Ver o ano</button>')}
+function telaAno(){nP=0;const h=hoje(),T=(s,c)=>`<div class="w">${topo('1 segundo por dia',s)}${c}</div>`;
+  if(!anC)return T('Um vídeo curto por dia. Em dezembro, o filme do seu ano.',`<section class="p" style="--i:0"><h2>Grave pelo celular</h2><p style="margin-top:6px;max-width:60ch">Os vídeos ficam só na galeria do seu celular. Para gravar, ver e montar o filme, abra esta aba no app HUB 2027 do celular.</p></section>`);
+  if(!anL)return T('',anE?`<section class="p" style="--i:0"><h2>Não consegui abrir seus vídeos</h2><p style="margin:6px 0 14px">Eles continuam na galeria do celular.</p><button data-a="anle">Tentar de novo</button></section>`:'<div class="esq p" style="height:200px"></div>');
+  if(anM===null)anM=h>FIM?11:h<INI?0:dia(h).getMonth();const ate=h>FIM?FIM:h,tt=anDe(INI,FIM).length,pas=Math.max(0,difer(ate,INI)+1),p1=`2027-${String(anM+1).padStart(2,'0')}-01`,pu=mais(mAdd(p1.slice(0,7),1)+'-01',-1),ms=anDe(p1,pu).length,g=anG(),fr=h>=INI&&h<=FIM;
+  const ds=[];for(let d=p1;d<=pu;d=mais(d,1))ds.push(d);const vg=(dia(p1).getDay()+6)%7;
+  return T(tt?`${pl(tt,'dia gravado','dias gravados')} de ${pas} até agora.`:'Um vídeo curto por dia. Em dezembro, o filme do seu ano.',`<div class="gd">
+  ${fr?`<section class="p c7 fo anho" style="--i:${nP++};--c:#12805c"><div><h2>${anTem(h)?'O segundo de hoje está guardado':'Grave o segundo de hoje'}</h2><p>${anTem(h)?'Dá para ver, trocar ou gravar de novo.':'Não precisa ser especial. O comum também conta a história do ano.'}</p></div>${anTem(h)?`<button class="anc gr2" data-a="andia" data-id="${h}" aria-label="Ver o segundo de hoje"><img src="${E(anU(anC.capa(h)))}" alt="">${ico('play')}</button>`:''}<div class="ac">${anBt(h)}</div></section>`:''}
+  <div class="${fr?'c5 ':''}jt">${painel('','play','Seu filme',anJ?`<p>Juntando <b class="anp">${anJ.feito} de ${anJ.total}</b></p>${barra('anj',anJ.feito/Math.max(1,anJ.total)*100)}<p class="vz">Deixe o app aberto na tela até terminar.</p><button data-a="anpara">Cancelar</button>`:tt?`<p style="margin-bottom:12px">Os dias na ordem, com a data na tela. O filme vai para a galeria do celular.</p><div class="ac"><button data-a="anmonta" data-id="mes" ${ms?'':'disabled'}>Montar ${NMES[anM].toLowerCase()}</button><button class="f" data-a="anmonta" data-id="ano">Montar o ano</button></div>${anF?`<p style="margin:16px 0 10px"><b>Pronto, está na galeria.</b>${anF.p?' '+pl(anF.p,'dia ficou','dias ficaram')+' de fora, porque o vídeo não abriu.':''}</p>${anC.ve?`<button data-a="anve">${ico('play')}Ver o filme</button>`:''}`:''}`:vz('Aparece aqui depois do primeiro vídeo.'))}
+  ${painel('hab2','lembretes','Lembrete de gravar',`<ul><li>${ck('anliga','',g.liga,g.liga?'Desligar o lembrete':'Ligar o lembrete')}<div class="t"><label for="anhora">${g.liga?'Avisar às':'Desligado'}</label><small>Só toca se o dia ainda não tiver vídeo</small></div><input id="anhora" type="time" value="${E(g.hora)}" ${g.liga?'':'disabled'}></li></ul>`)}</div>
+  ${painel('','hoje',NMES[anM],`<div class="meses" role="group" aria-label="Mês">${MES.map((m,i)=>`<button data-a="anmes" data-id="${i}" aria-pressed="${i===anM}">${m}</button>`).join('')}</div><div class="ang"><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span><span>dom</span>${'<i></i>'.repeat(vg)}${ds.map(d=>{const t=anTem(d),f=d>h;return`<button data-a="andia" data-id="${d}" class="${t?'tem':''} ${d===h?'hj':''}" ${f?'disabled':''} aria-label="${br(d)}: ${t?'gravado':f?'ainda não chegou':'sem vídeo'}">${t?`<img loading="lazy" src="${E(anU(anC.capa(d)))}" alt="">`:''}<b>${dia(d).getDate()}</b>${!t&&!f?ico('mais'):''}</button>`}).join('')}</div><p class="vz">Esqueceu um dia? Toque nele e traga um vídeo da galeria.</p>`,`<b>${ms} de ${ds.length}</b>`)}</div>`)}
+function anAbre(d){form=null;const t=anTem(d);$('dlg').innerHTML=`<h2 id="dt">${DSEM[dia(d).getDay()]}, ${dia(d).getDate()} de ${NMES[dia(d).getMonth()].toLowerCase()}</h2>${t?`<video class="anv" src="${E(anU(anC.url(d)))}" poster="${E(anU(anC.capa(d)))}" controls playsinline autoplay></video><p id="anx" class="at" role="alert" hidden>Não achei este vídeo no celular. Ele pode ter sido apagado da galeria.</p>`:'<p style="margin:6px 0 16px;color:var(--mut)">Este dia ainda está sem vídeo. Escolha um da galeria e o segundo que mais gostou.</p>'}<div class="ac anb">${anBt(d)}</div><div class="fim" style="margin-top:16px">${t?`<button class="x" data-a="anapaga" data-id="${d}">Apagar</button>`:''}<button data-a="fecha">Fechar</button></div>`;
+  const v=$('dlg').querySelector('video');if(v)v.onerror=()=>{v.hidden=true;$('anx').hidden=false};if(!$('dlg').open)$('dlg').showModal()}
+async function anFaz(f,d){if(anB)return;anB=true;try{await anC[f](d);anV=Date.now();if($('dlg').open)fecha();await anLe();festa();aviso(`Guardado em ${br(d)}`)}catch(e){if(e?.code!=='declined')aviso('Não deu para guardar o vídeo. Tente de novo.')}anB=false}
+addEventListener('ano-progresso',e=>{if(!anJ)return;anJ={feito:Number(e.detail?.feito)||0,total:Number(e.detail?.total)||anJ.total};document.querySelectorAll('.anp').forEach(x=>x.textContent=`${anJ.feito} de ${anJ.total}`);document.querySelector('[data-v=anj]')?.style.setProperty('--v',anJ.feito/Math.max(1,anJ.total)*100)});
+const anSalva=m=>{const v={...anG(),...m};return grava(()=>db.doc('config/ano').set(v),v.liga?'Lembrete às '+v.hora:'Lembrete desligado')};
+document.addEventListener('change',e=>{if(e.target.id==='anhora'&&e.target.value)anSalva({hora:e.target.value})});
+const ACAN={angrava:b=>anFaz('grava',b.dataset.id),antraz:b=>anFaz('traz',b.dataset.id),anle:()=>anLe(),anmes:b=>{anM=Number(b.dataset.id);desenha()},andia:b=>anAbre(b.dataset.id),anliga:()=>anSalva({liga:!anG().liga}),
+ async anapaga(b){const d=b.dataset.id;if(!b.dataset.c){b.dataset.c=1;b.textContent='Apagar de vez? Toque de novo';b.classList.add('at');return}try{await anC.apaga(d);anV=Date.now();fecha();await anLe();aviso('Vídeo apagado')}catch(e){if(e?.code!=='declined')aviso('Não deu para apagar. Tente de novo.')}},
+ async anmonta(b){if(anJ)return;const p=`2027-${String(anM+1).padStart(2,'0')}-01`,[de,ate]=b.dataset.id==='mes'?[p,mais(mAdd(p.slice(0,7),1)+'-01',-1)]:[INI,FIM];anF=null;anJ={feito:0,total:anDe(de,ate).length};desenha();
+   try{const x=await anC.monta(de,ate);anJ=null;anF={p:Number(x?.pulados)||0};desenha();festa();aviso('Seu filme está na galeria do celular')}catch(e){anJ=null;desenha();aviso(e?.code==='declined'?'Cancelado':'Não deu para montar o filme. Seus vídeos continuam guardados.')}},
+ anpara(){try{anC.para()}catch{}},
+ async anve(){try{await anC.ve()}catch{aviso('Abra o filme pela galeria do celular.')}}};
+
+// ---------- Adiantar ----------
+// Missão de um dia que não chegou: vale em f_<dia>, como a marcada à mão, e também em e_<dia>, para a sequência de estudo contar o dia
+let mDs='';const mDia=()=>mDs>hoje()&&mDs<=FIM?mDs:hoje(),adiM=d=>String(cfgM()['e_'+chD(d)]||'').split(',').filter(Boolean);
+const poeMs=o=>D.config.some(x=>x.id==='missoes')?muda('config','missoes',o):db.doc('config/missoes').set(o);
+const adiDias=()=>Object.keys(cfgM()).filter(k=>/^e_\d{8}$/.test(k)&&cfgM()[k]).map(k=>k.slice(2,6)+'-'+k.slice(6,8)+'-'+k.slice(8)).filter(d=>d<=hoje());
+// começou a aula ou o treino pela lista de outro dia: quando terminar hoje, conta lá
+let adi={};try{adi=JSON.parse(localStorage.getItem('hub-adianta')||'{}')}catch{}
+const adiSes=k=>{const ids=k==='topico'?livres().map(a=>a.id):[k==='matematica'?appAss(k)?.id:k],s=sesD(hoje()).filter(x=>k==='ouvido'?x.app==='ouvido':x.app===k||ids.includes(x.assunto)&&x.app!=='ouvido');return{a:soma(s.filter(x=>x.app==='aula')),n:soma(s)}};
+const adiGu=()=>{try{localStorage.setItem('hub-adianta',JSON.stringify(adi))}catch{}};
+function adiComeca(k){const d=mDia(),h=hoje();if(d<=h||fezM(k,d))return;if(adi.h!==h)adi={h,m:{}};if(outras(h).includes(k)&&!fezM(k,h)){delete adi.m[k];adiGu();return aviso(nomeK(k)+' também é missão de hoje. Vai contar primeiro para hoje.')}adi.m[k]={d,...adiSes(k)};adiGu()}
+function adiVe(){if(adi.h!==hoje()||!adi.m)return;const o={};let n=0;for(const[k,x]of Object.entries(adi.m)){const s=adiSes(k);if(s.a>x.a||s.n>=x.n+10){delete adi.m[k];n++;if(!maoM(x.d).includes(k))for(const q of['f_','e_']){const c=q+chD(x.d);o[c]=[...String(o[c]??cfgM()[c]??'').split(',').filter(Boolean),k].join(',')}}}
+  if(n){adiGu();if(Object.keys(o).length)grava(()=>poeMs(o),'Adiantado!')}}
+document.addEventListener('click',e=>{const b=e.target.closest('.mis .ir[data-a]');if(b)adiComeca(b.closest('li').querySelector('.ck').dataset.id)},true);
+const mChips=()=>{const h=hoje(),at=mDia();return`<div class="chs mdv" role="group" aria-label="Dia das missões">${[...Array(8)].map((_,i)=>mais(h,i)).filter(d=>d<=FIM).map((d,i)=>{const m=i?diaM(d):null;return`<button data-a="mdiav" data-id="${d}" aria-pressed="${d===at}">${i===0?'Hoje':i===1?'Amanhã':SEM[dia(d).getDay()]+' '+dia(d).getDate()}${m?.n?` <small>${m.n}/${m.t}</small>`:''}</button>`}).join('')}</div>`};
+
 // ---------- Gastos ----------
 // Mesmo estado do Controle de Gastos do hub (Softwares/), guardado em config/app-gastos. Aqui fica o uso rápido; o programa inteiro abre em #treino.
 const GCAT=[["💪 Academia","#e5484d"],["🍗 Alimentação","#d9730d"],["🔋 Saúde e Bem-estar","#30a46c"],["🚗 Uber/99/inDrive","#6f6e77"],["🧺 Mercado","#c2853d"],["🧾 Parcela","#8e6c4a"],["🧾 Contas","#8e6c4a"],["🧾 Assinaturas","#3e63dd"],["📖 Educação","#0b68cb"],["📱 Eletrônicos","#5b5bd6"],["👔 Vestuário e Acessórios","#8e4ec6"],["🍔 Restaurante","#e5723d"],["🚴 Lazer","#ab4aba"],["⛽ Gasolina","#c79a00"],["📦 Compras Online","#0090ff"],["📶 Plano Telefone","#0d74ce"],["🚘 Seguro Carro","#7c7c84"],["🤳 Seguro Telefone","#7c7c84"],["Outros","#8b8d98"]];
@@ -3375,6 +3475,10 @@ const gMes=(S,d)=>{const k=d.slice(0,7),p=gPer(S,k);return d<p.ini?mAdd(k,-1):d>
 function gTot(S,k,n=0){const m=S?.meses[k]||{entradas:[],gastos:[],contas:[],reservas:[]},s=(l,f)=>l.reduce((t,x)=>t+(!f||f(x)?gNum(x.valor):0),0),ant=m.trazSaldo&&n<48?gTot(S,mAdd(k,-1),n+1).resta:0;
   const ent=s(m.entradas,e=>e.recebido)+ant,gas=s(m.gastos),cre=s(m.gastos,g=>g.forma==='Crédito'),con=s(m.contas,c=>c.pago),res=s(m.reservas);return{m,ent,gas,cre,con,res,resta:ent-(gas+res+con-cre)}}
 const gPend=(S,k)=>S?S.blocos.flatMap(b=>b.itens).filter(i=>i.valores[k]&&!S.meses[k]?.contas.some(c=>c.src===i.id)):[];
+// contas separadas pelo bloco de salário de onde vieram (dia 15, dia 30); as digitadas à mão ficam em Outras
+function gContas(S,cn,v){const li=({c,i})=>`<li class="${c.pago?'ok':''}">${ck('gpago',i,c.pago,'Paga: '+c.nome)}<div class="t"><span>${E(c.nome||'Conta')}</span></div><b>${R$(gNum(c.valor||c.planejado))}</b></li>`,g=S?S.blocos.map(b=>({n:(/^\d+$/.test(b.nome)?'Dia ':'')+b.nome,d:parseInt(b.nome)||99,l:cn.filter(o=>o.c.src&&gIt(S,o.c.src).b===b)})).filter(x=>x.l.length).sort((a,b)=>a.d-b.d):[],o=cn.filter(x=>!g.some(y=>y.l.includes(x)));
+  if(!g.length)return lista(cn,li,v);if(o.length)g.push({n:'Outras',l:o});
+  return g.map(x=>{const f=x.l.reduce((s,y)=>s+(y.c.pago?0:gNum(y.c.valor||y.c.planejado)),0);return`<h3 class="gdh">${E(x.n)}<span>${f?'Falta '+R$(f):'Tudo pago'}</span></h3><ul>${x.l.map(li).join('')}</ul>`}).join('')}
 async function gMuda(f,ok){const a=appTxt('gastos'),S=structuredClone(GS()||gZero());f(S);const v=JSON.stringify(S);return grava(()=>db.doc('config/app-gastos').set({valor:v,em:Date.now()}),ok,()=>a===null?apaga('config','app-gastos'):db.doc('config/app-gastos').set({valor:a,em:Date.now()}))}
 const gM=(S,k)=>S.meses[k]??={entradas:[],gastos:[],contas:[],reservas:[]};
 function resumoG(S,k){const t=gTot(S,k),p=gPer(S,k),h=hoje(),n=h>=p.ini&&h<=p.fim?difer(p.fim,h)+1:0;
@@ -3390,7 +3494,7 @@ function telaGastos(){if(gSub==='parc')return telaParc();const S=GS(),h=hoje(),k
   <div class="gd"><section class="p c7 fo st gcd" style="--i:${nP++};--c:${x.neg?'#9a1c2e':'#12805c'}"><div class="fd">${ico('gastos')}</div><div class="gv"><small>${x.r}</small><b>${R$(x.v)}</b><small>${x.s}</small></div><div class="ac"><button class="f" data-a="gnovo">${ico('mais')}Novo gasto</button><button data-a="gentra">${ico('subir')}Entrou dinheiro</button></div></section>
   ${painel('c5 st','grafico','Resumo do mês',`<ul class="gl">${[['Entrou',t.ent,m.entradas.length?'gents':''],['Gastos',t.gas-t.cre],['Contas pagas',t.con],['Guardado',t.res],['Crédito em aberto',t.cre]].map(([n,v,a])=>`<li><div class="t">${n}</div>${a?`<button class="x" data-a="${a}">Ver</button>`:''}<b>${R$(v)}</b></li>`).join('')}</ul><p class="vz">De ${br(p.ini)} a ${br(p.fim)}.${t.cre?' O crédito só sai do saldo quando a fatura for paga.':''}</p>`)}
   ${painel('c7','historico','Gastos do mês',lista(gs.slice(0,gTudo?999:8),o=>liG(o.g,o.i,k),'Nenhum gasto neste mês.')+(gs.length>8&&!gTudo?`<button data-a="gtudo" style="margin-top:10px">Ver todos os ${gs.length}</button>`:''))}
-  <div class="c5 jt">${painel('','hoje','Contas do mês',lista(cn,({c,i})=>`<li class="${c.pago?'ok':''}">${ck('gpago',i,c.pago,'Paga: '+c.nome)}<div class="t"><span>${E(c.nome||'Conta')}</span></div><b>${R$(gNum(c.valor||c.planejado))}</b></li>`,pe.length?'As parcelas deste mês ainda não foram puxadas.':'Cadastre suas contas e parcelas no controle completo.')+(pe.length?`<button data-a="gpuxa" style="margin-top:10px">${ico('mais')}Puxar ${pl(pe.length,'parcela','parcelas')} deste mês</button>`:''),fp?`<span>Falta ${R$(fp)}</span>`:'')}
+  <div class="c5 jt">${painel('','hoje','Contas do mês',gContas(S,cn,pe.length?'As parcelas deste mês ainda não foram puxadas.':'Cadastre suas contas e parcelas no controle completo.')+(pe.length?`<button data-a="gpuxa" style="margin-top:10px">${ico('mais')}Puxar ${pl(pe.length,'parcela','parcelas')} deste mês</button>`:''),fp?`<span>Falta ${R$(fp)}</span>`:'')}
   ${en.length?painel('pcl ent','subir','Entradas',lista(en,({e,i})=>`<li class="${e.recebido?'ok':''}">${ck('greceb',i,e.recebido,'Recebida: '+e.nome)}<button class="t pit" data-a="gente" data-k="${k}" data-id="${i}" aria-label="Editar ${E(e.nome||'entrada')}"><span>${E(e.nome||'Entrada')}</span><small>${e.recebido?'Recebida':'A receber'}</small></button><b>${R$(gNum(e.valor))}</b></li>`),fr?`<span>Falta ${R$(fr)}</span>`:''):''}
   ${cs.length?painel('','assuntos','Para onde foi',`<ul>${cs.slice(0,6).map(([c,v])=>`<li style="--c:${gC(c)}"><div class="t"><span>${E(gN(c))}</span>${barra('g-'+slug(gN(c)),v/mx*100)}</div><b>${R$(v)}</b></li>`).join('')}</ul>`):''}</div>
   ${S?`<section class="p" style="--i:5"><h2>Trazer de um backup</h2><p style="margin:4px 0 14px;color:var(--mut)">Troca tudo que está aqui pelo que está no arquivo. Dá para desfazer logo depois.</p>${trazG}</section>`:''}</div></div>`}
@@ -3495,7 +3599,7 @@ addEventListener('message',e=>{const f=$('treino').querySelector('iframe'),m=e.d
   if(m.tipo==='salva'&&typeof m.valor==='string'){appVal=m.valor;if(!appGuarda)appGuarda=setTimeout(appSalva,1500)}
   if(m.tipo==='tchau')appFecha?.();
   // com o cronômetro ligado o tempo já está sendo contado lá
-  if(m.tipo==='tempo'&&!timer()&&!APP[appA].semTempo){appSeg+=Math.min(60,Math.max(0,Number(m.seg)||0));if(appSeg>=60){const n=Math.floor(appSeg/60),s=appHoje(appA),a=appAss(appA);appSeg-=n*60;
+  if(m.tipo==='tempo'&&!timer()&&!poFoco()&&!APP[appA].semTempo){appSeg+=Math.min(60,Math.max(0,Number(m.seg)||0));if(appSeg>=60){const n=Math.floor(appSeg/60),s=appHoje(appA),a=appAss(appA);appSeg-=n*60;
     if(a)grava(()=>s?muda('sessoes',s.id,{min:Math.min(1440,s.min+n)}):db.doc(`sessoes/app-${appA}-${a.id}-${hoje()}`).set({assunto:a.id,min:n,dia:hoje(),nota:APP[appA].n,app:appA,criado:Date.now()}))}}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&appGuarda)appSalva()});
 
@@ -3521,7 +3625,7 @@ function desenha(){
   $('pe').innerHTML=`<button data-a="mov" aria-pressed="${mov}" aria-label="Animações ${mov?'ligadas':'desligadas'}">${ico('brilho')}<span>Animações ${mov?'ligadas':'desligadas'}</span></button>`;
   if(!pronto){$('tela').innerHTML=`<div class="w" aria-hidden="true"><div class="esq" style="height:44px;max-width:280px;margin-bottom:22px"></div><div class="gd"><div class="esq p c7"></div><div class="esq p c5"></div><div class="esq p"></div></div></div>`;return}
   $('lat').innerHTML=Object.entries(APP).filter(([,a])=>!a.semTempo).map(([k,a],i)=>`<button data-a="app" data-id="${k}" aria-current="${appA===k}">${appA===k?'<i class="ind"></i>':''}${ico('play')}<span>${k==='ouvido'?'Treinar o ouvido':'Treinar matemática'}</span></button>`).join('')+assuntos().map((a,i)=>`<button${i?'':' class="sep"'} data-a="aba" data-id="a-${E(a.id)}" aria-current="${!appA&&idA()===a.id}">${!appA&&idA()===a.id?'<i class="ind"></i>':''}<i style="color:color-mix(in oklab,${cor(a)} 55%,#fff);display:flex">${ico(icoA(a))}</i><span>${E(a.nome)}</span></button>`).join('')+`<button data-a="novo" data-k="assuntos">${ico('mais')}<span>Novo assunto</span></button>`;
-  $('tela').innerHTML=aba==='hoje'?telaHoje():aba==='assuntos'?telaAssuntos():aba==='biblia'?telaBiblia():aba==='ideias'?telaIdeias():aba==='atividades'?telaAtv():aba==='gratidao'?telaGratidao():aba==='salvos'?telaSalvos():aba==='gastos'?telaGastos():aba==='metas'?`<div class="w">${topo('Metas e progresso','',bot('metas','Nova'))}${telaMeta()}<section class="p"><div class="cab"><h2>${ico('metas')}Suas metas</h2></div>${lista([...D.metas].sort((a,b)=>!!a.feita-!!b.feita),m=>liMeta(m,1),'Nenhuma meta ainda. Crie uma de horas, de tópicos ou livre.')}</section><section class="p" style="margin-top:16px"><div class="cab"><h2>${ico('sol')}Metas de todo dia em 2027</h2></div>${anoH()}</section>${progresso()}</div>`:aba==='lembretes'?`<div class="w">${topo('Lembretes','Aparecem quando você abre o site. Para o celular tocar, use “Pôr na agenda do Google”.',bot('lembretes','Novo'))}<section class="p">${lista(ordL(D.lembretes),l=>liLemb(l,1),'Nenhum lembrete ainda.')}</section></div>`:telaAssunto(ass(idA()));
+  $('tela').innerHTML=aba==='hoje'?telaHoje():aba==='assuntos'?telaAssuntos():aba==='biblia'?telaBiblia():aba==='pomodoro'?telaPomo():aba==='ano'?telaAno():aba==='ideias'?telaIdeias():aba==='atividades'?telaAtv():aba==='gratidao'?telaGratidao():aba==='salvos'?telaSalvos():aba==='gastos'?telaGastos():aba==='metas'?`<div class="w">${topo('Metas e progresso','',bot('metas','Nova'))}${telaMeta()}<section class="p"><div class="cab"><h2>${ico('metas')}Suas metas</h2></div>${lista([...D.metas].sort((a,b)=>!!a.feita-!!b.feita),m=>liMeta(m,1),'Nenhuma meta ainda. Crie uma de horas, de tópicos ou livre.')}</section><section class="p" style="margin-top:16px"><div class="cab"><h2>${ico('sol')}Metas de todo dia em 2027</h2></div>${anoH()}</section>${progresso()}</div>`:aba==='lembretes'?`<div class="w">${topo('Lembretes','Aparecem quando você abre o site. Para o celular tocar, use “Pôr na agenda do Google”.',bot('lembretes','Novo'))}<section class="p">${lista(ordL(D.lembretes),l=>liLemb(l,1),'Nenhum lembrete ainda.')}</section></div>`:telaAssunto(ass(idA()));
   if(nova){vista=aba+sub;$('tela').classList.add('entra');clearTimeout(tEntra);tEntra=setTimeout(()=>$('tela').classList.remove('entra'),1300)}
   if(marcado){document.querySelectorAll('.ck').forEach(e=>{if(e.dataset.id===marcado)e.classList.add('agora')});marcado=''}
   // barras e anéis andam do valor antigo até o novo
@@ -3529,7 +3633,8 @@ function desenha(){
   if(mexe.length){document.body.getBoundingClientRect();mexe.forEach(([e])=>getComputedStyle(e).width);mexe.forEach(([e,v])=>e.style.setProperty('--v',v))}
   const s=document.querySelector('.sub');if(s){s.scrollLeft=xs;const c=s.querySelector('[aria-current=true]');if(c&&(c.offsetLeft<s.scrollLeft||c.offsetLeft+c.offsetWidth>s.scrollLeft+s.clientWidth))s.scrollLeft=c.offsetLeft-12}
   const n=$('notas');if(n){n.dataset.a=aba;if(rasc!==null&&an.dataset.a===aba)n.value=rasc}
-  $('tela').inert=!!appA;desenhaFoco();tique();atTique();hTique();auTique();appTopo();mcSinc();
+  $('tela').inert=!!appA;desenhaFoco();tique();atTique();hTique();auTique();poTique();appTopo();mcSinc();
+  const md=document.querySelector('.mdv [aria-pressed=true]');if(md)md.parentNode.scrollLeft=md.offsetLeft-md.parentNode.offsetLeft-60;
 }
 function desenhaFoco(){const t=timer(),f=$('foco');if(!t)focoAberto=false;
   f.hidden=!focoAberto;document.body.classList.toggle('pre',focoAberto||!!appA||!!A);if(!focoAberto){f.innerHTML='';return}
@@ -3541,7 +3646,7 @@ function desenhaFoco(){const t=timer(),f=$('foco');if(!t)focoAberto=false;
 function troca(f,dir=1){if(!mov||!document.startViewTransition||document.hidden)return f();document.documentElement.style.setProperty('--dir',dir);
   try{const t=document.startViewTransition(f);t.ready.catch(()=>{});t.finished.catch(()=>{})}catch{f()}}
 const lugar=v=>{const i=Object.keys(VIS).indexOf(v);return i<0?1.5:i};
-function vai(v,b){if(appA)fechaApp();const dir=lugar(v)>=lugar(aba)?1:-1;if(v!==aba)sub='';aba=v;const c=v.startsWith('a-')&&b?.closest?.('.ab')?b:null;if(c)c.style.viewTransitionName='capa';
+function vai(v,b){if(appA)fechaApp();const dir=lugar(v)>=lugar(aba)?1:-1;if(v!==aba){sub='';mDs=''}aba=v;const c=v.startsWith('a-')&&b?.closest?.('.ab')?b:null;if(c)c.style.viewTransitionName='capa';
   troca(()=>{if(c)c.style.viewTransitionName='';desenha();scrollTo(0,0)},dir);const h='#'+v;if(/^#[\w-]+$/.test(h)&&location.hash!==h)location.hash=h}
 addEventListener('hashchange',()=>{const v=location.hash.slice(1)||'hoje';if(v.startsWith('treino-')){const k=v.slice(7);if(APP[k])abreApp(k);return}if(appA)fechaApp();if(v!==aba&&(VIS[v]||v.startsWith('a-')))vai(v)});
 function tique(){const t=timer(),r=document.querySelectorAll('.rel');clearTimeout(relogio);if(!t||!r.length)return;const s=Math.max(0,Math.floor((Date.now()-t.inicio)/1000)),h=Math.floor(s/3600);
@@ -3606,7 +3711,7 @@ async function salva(){
 }
 function fecha(){form=null;$('dlg').close()}
 
-const AC={...ACA,...ACI,...ACF,...ACT,...ACH,...ACGR,...ACS,...ACM,...ACG,...ACB,
+const AC={...ACA,...ACI,...ACF,...ACT,...ACH,...ACGR,...ACP,...ACAN,...ACS,...ACM,...ACG,...ACB,
  aba:b=>vai(b.dataset.id,b),
  app:b=>abreApp(b.dataset.id),
  async appfecha(){await fechaApp();if(!appA&&location.hash.startsWith('#treino-'))location.hash=aba},
@@ -3619,7 +3724,7 @@ const AC={...ACA,...ACI,...ACF,...ACT,...ACH,...ACGR,...ACS,...ACM,...ACG,...ACB
  bord:b=>{const c=cfgB();grava(()=>db.doc('config/biblia').set({ordem:b.dataset.id,inicio:c.inicio||INI}),'Ordem trocada',()=>db.doc('config/biblia').set({ordem:c.ordem||'canonica',inicio:c.inicio||INI}))},
  breca(){const c=cfgB(),v={ordem:c.ordem||'canonica',inicio:c.inicio||INI};mesB=null;grava(()=>db.doc('config/biblia').set({...v,inicio:hoje()}),'Pronto. O que falta foi dividido até 31 de dezembro.',()=>db.doc('config/biblia').set(v))},
  traz:()=>$('arq').click(),
- async leva(){await grSalva();const docs=Object.fromEntries(COL.map(c=>[c,Object.fromEntries(D[c].filter(x=>x.id!=='timer').map(({id,...x})=>[id,x]))]));
+ async leva(){await grSalva();const docs=Object.fromEntries(COL.map(c=>[c,Object.fromEntries(D[c].filter(x=>x.id!=='timer'&&x.id!=='pomo').map(({id,...x})=>[id,x]))]));
    const t='<!DOCTYPE html><meta charset="utf-8"><title>Cópia do HUB 2027</title><p>Esta é a cópia dos seus dados. Para usar, abra o HUB 2027, entre em Assuntos e traga este arquivo.</p><script type="application/json" id="dados">'+JSON.stringify({docs}).replace(/</g,'\\u003c')+'<\/script>';
    try{await dlC.save({filename:'HUB 2027 - copia '+hoje()+'.html',data:t});aviso('Cópia guardada')}catch(e){if(e?.code!=='declined')aviso(e?.code==='host_unavailable'?'Este app não consegue guardar. Abra o HUB no navegador.':'Não deu para guardar a cópia. Tente de novo.')}},
  sub:b=>{const k=[...b.parentNode.children],d=k.indexOf(b)>=k.findIndex(x=>x.getAttribute('aria-current')==='true')?1:-1;sub=b.dataset.k;troca(desenha,d)},
@@ -3644,7 +3749,7 @@ async apagar(b){
  lemb(b){const l=D.lembretes.find(x=>x.id===b.dataset.id);marcado=l.id;
    if(l.repete&&!l.feito){const p=l.repete==='dia'?1:7;let d=mais(l.dia,p);while(d<=hoje())d=mais(d,p);grava(()=>muda('lembretes',l.id,{dia:d}),'Feito. Volta '+quando(d)+'.',()=>repoe('lembretes',l))}
    else grava(()=>muda('lembretes',l.id,{feito:!l.feito}),l.feito?'Lembrete reaberto':'Lembrete concluído',()=>repoe('lembretes',l))},
- async comeca(b){if(!D.assuntos.length)return abre('assuntos');if(timer())return aviso('O cronômetro já está ligado. Pare antes de começar outro.');
+ async comeca(b){if(!D.assuntos.length)return abre('assuntos');if(timer())return aviso('O cronômetro já está ligado. Pare antes de começar outro.');if(poFoco())return aviso('O Pomodoro já está contando. Encerre antes de ligar o cronômetro.');
    const id=b.dataset.id||'',tp=b.dataset.t||'';
    if(await grava(async()=>{await db.doc('config/timer').set({inicio:Date.now(),assunto:id,topico:tp});if(tp&&!D.topicos.find(x=>x.id===tp)?.estado)await muda('topicos',tp,{estado:1})}))AC.foco()},
  para(){const t=timer(),A=ass(t.assunto)||ass(idA())||assuntos()[0];abre('sessoes','',{assunto:A?.id,min:Math.min(1440,Math.max(1,Math.round((Date.now()-t.inicio)/6e4))),dia:iso(new Date(t.inicio)),nota:topAt()?.nome||'',crono:1});
@@ -3655,7 +3760,7 @@ async apagar(b){
 async function traz(f){
   const m=(await f.text()).match(/<script type="application\/json" id="dados">([\s\S]*?)<\/script>/);let d=null;try{d=JSON.parse(m[1]).docs}catch{}
   if(!d)return aviso('Esse arquivo não é do Estudos 2027. Nada foi mudado.');
-  let n=0;if(await grava(async()=>{for(const c of COL)for(const[id,x]of Object.entries(d[c]||{})){if(id==='timer'||!/^[\w-]+$/.test(id)||!x||typeof x!=='object')continue;const{id:_,...a}=D[c].find(y=>y.id===id)||{};if(JSON.stringify(Object.entries(a).sort())!==JSON.stringify(Object.entries(x).sort())){await db.doc(c+'/'+id).set(x);n++}}}))aviso(n?pl(n,'item trazido','itens trazidos')+' do arquivo':'Os dados já eram iguais');
+  let n=0;if(await grava(async()=>{for(const c of COL)for(const[id,x]of Object.entries(d[c]||{})){if(id==='timer'||id==='pomo'||!/^[\w-]+$/.test(id)||!x||typeof x!=='object')continue;const{id:_,...a}=D[c].find(y=>y.id===id)||{};if(JSON.stringify(Object.entries(a).sort())!==JSON.stringify(Object.entries(x).sort())){await db.doc(c+'/'+id).set(x);n++}}}))aviso(n?pl(n,'item trazido','itens trazidos')+' do arquivo':'Os dados já eram iguais');
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)AC[b.dataset.a]?.(b)});
 document.addEventListener('input',e=>{if(e.target.id==='svq'){svQ=e.target.value;svN=30;$('svl').innerHTML=listaSv()}});
@@ -3666,7 +3771,7 @@ $('dlg').addEventListener('input',()=>{const e=$('erro');if(e)e.hidden=true});
 $('dlg').addEventListener('click',e=>{if(e.target.dataset?.a==='min')$('erro').hidden=true});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dlg').open&&!A&&!$('aula').dataset.f)focoAberto?AC.menor():appA&&AC.appfecha()});
 $('dlg').addEventListener('cancel',()=>{form=null});
-$('dlg').addEventListener('close',()=>{if(MC?.ch.startsWith('dia')&&!$('dlg').open){mcTira();$('dlg').innerHTML='';desenha()}});
+$('dlg').addEventListener('close',()=>{$('dlg').querySelector('video')?.pause();if(MC?.ch.startsWith('dia')&&!$('dlg').open){mcTira();$('dlg').innerHTML='';desenha()}});
 // virou o dia com o site aberto
 let ult=hoje();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ult!==hoje()){ult=hoje();desenha()}});
 
@@ -3678,13 +3783,15 @@ async function liga(volta){
   if(!db){clearTimeout(lento);estado('Não consegui abrir seus dados. Entre na sua conta do Claude e abra de novo.');return}
   window.claude.use('downloads').then(v=>{dlC=v?.save?v:null;if(dlC&&pronto&&aba==='assuntos')desenha()}).catch(()=>{});
   window.claude.use('audio').then(v=>{auC=v?.grava?v:null;if(auC&&pronto)desenha()}).catch(()=>{});
+  window.claude.use('avisos').then(v=>{avC=v?.marca?v:null}).catch(()=>{});
+  window.claude.use('ano').then(v=>{anC=v?.lista?v:null;anLe()}).catch(()=>{});
   window.claude.use('tts').then(v=>{vozC=v?.speak?v:null}).catch(()=>{});
   const ok=new Set();
   for(const c of COL)db.collection(c).onSnapshot(s=>{
     D[c]=s.docs.map(d=>({...d.data(),id:d.id}));if(c==='assuntos')D[c]=D[c].filter(a=>a.id!=='melhorar'); // retirado a pedido de Mazoni; nada é apagado do banco
     if(!s.metadata.fromCache)ok.add(c);
     if(ok.size===COL.length&&!pronto){pronto=true;assuntoNovo();iLimpa();clearTimeout(lento);estado('');desenha();if(abrirJa){const k=abrirJa;abrirJa='';abreApp(k)}if(volta?.form)try{abre(volta.form.k,volta.form.id,volta.form.v)}catch{}if(volta?.notas!=null&&$('notas'))$('notas').value=volta.notas}
-    else if(pronto)desenha();
+    else if(pronto){desenha();if(c==='sessoes')adiVe()}
   },()=>{clearTimeout(lento);pronto=false;estado('A ligação com seus dados caiu. Feche e abra o site de novo.')});
 }
 const hot=window.claude?.hot;
